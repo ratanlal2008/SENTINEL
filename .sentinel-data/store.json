@@ -1,6 +1,282 @@
 {
   "logs": [
     {
+      "id": "log_b1b08bea70",
+      "mode": "DEMO",
+      "timestamp": "2026-12-05T18:35:57.867Z",
+      "level": "CRITICAL",
+      "errorType": "ANRTimeout",
+      "service": "Frontend",
+      "source": "android-debugger",
+      "message": "[com.sentinel.shop] Input dispatching timed out (Waiting to send non-key event because the touched window has not finished processing all of the input events that were previously delivered to it.)",
+      "rawRedacted": "12-05 18:09:50.411  1890  1922 E ActivityManager: ANR in com.sentinel.shop (com.sentinel.shop/.CheckoutActivity)\n12-05 18:09:50.411  1890  1922 E ActivityManager: Reason: Input dispatching timed out (Waiting to send non-key event because the touched window has not finished processing all of the input events that were previously delivered to it.)",
+      "redactionCount": 0,
+      "requestId": null,
+      "httpStatus": null,
+      "stackTrace": "12-05 18:09:50.411  1890  1922 E ActivityManager: ANR in com.sentinel.shop (com.sentinel.shop/.CheckoutActivity)\n12-05 18:09:50.411  1890  1922 E ActivityManager: Reason: Input dispatching timed out (Waiting to send non-key event because the touched window has not finished processing all of the input events that were previously delivered to it.)",
+      "fingerprint": "93ca2a1b6e89e949",
+      "incidentId": "INC-AND-2DA2FC",
+      "duplicateCount": 1,
+      "metadata": {
+        "platform": "ANDROID",
+        "sourceFile": "sample-android-bugreport.txt",
+        "packageName": "com.sentinel.shop"
+      }
+    },
+    {
+      "id": "log_49be4cc575",
+      "mode": "DEMO",
+      "timestamp": "2026-12-05T18:35:57.867Z",
+      "level": "CRITICAL",
+      "errorType": "NullPointerException",
+      "service": "Frontend",
+      "source": "android-debugger",
+      "message": "[com.sentinel.shop] java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.String com.sentinel.shop.CartModel.getCurrency()' on a null object reference",
+      "rawRedacted": "12-05 18:09:45.102 14221 14221 E AndroidRuntime: FATAL EXCEPTION: main\n12-05 18:09:45.102 14221 14221 E AndroidRuntime: Process: com.sentinel.shop, PID: 14221\n12-05 18:09:45.102 14221 14221 E AndroidRuntime: java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.String com.sentinel.shop.CartModel.getCurrency()' on a null object reference\n12-05 18:09:45.102 14221 14221 E AndroidRuntime: \tat com.sentinel.shop.CheckoutActivity.onResume(CheckoutActivity.kt:142)\n12-05 18:09:45.102 14221 14221 E AndroidRuntime: \tat android.app.Instrumentation.callActivityOnResume(Instrumentation.java:1615)",
+      "redactionCount": 0,
+      "requestId": null,
+      "httpStatus": null,
+      "stackTrace": "12-05 18:09:45.102 14221 14221 E AndroidRuntime: FATAL EXCEPTION: main\n12-05 18:09:45.102 14221 14221 E AndroidRuntime: Process: com.sentinel.shop, PID: 14221\n12-05 18:09:45.102 14221 14221 E AndroidRuntime: java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.String com.sentinel.shop.CartModel.getCurrency()' on a null object reference\n12-05 18:09:45.102 14221 14221 E AndroidRuntime: \tat com.sentinel.shop.CheckoutActivity.onResume(CheckoutActivity.kt:142)\n12-05 18:09:45.102 14221 14221 E AndroidRuntime: \tat android.app.Instrumentation.callActivityOnResume(Instrumentation.java:1615)",
+      "fingerprint": "c870dc55c88cf1d2",
+      "incidentId": "INC-AND-B6D4B2",
+      "duplicateCount": 1,
+      "metadata": {
+        "platform": "ANDROID",
+        "sourceFile": "sample-android-bugreport.txt",
+        "packageName": "com.sentinel.shop"
+      }
+    },
+    {
+      "id": "log_b4f82b24d0",
+      "mode": "DEMO",
+      "timestamp": "2026-12-05T18:35:33.820Z",
+      "level": "MEDIUM",
+      "errorType": "ApplicationError",
+      "service": "Backend",
+      "source": "web-debugger",
+      "message": "[Pasted Web Application Logs] 2026-12-05T18:05:11.210Z ERROR [checkout-api] user=[REDACTED_EMAIL] Authorization: [REDACTED_HEADER]",
+      "rawRedacted": "2026-12-05T18:05:11.210Z ERROR [checkout-api] user=[REDACTED_EMAIL] Authorization: [REDACTED_HEADER]",
+      "redactionCount": 0,
+      "requestId": null,
+      "httpStatus": null,
+      "stackTrace": null,
+      "fingerprint": "94e9ecd2fa524865",
+      "incidentId": "INC-WEB-6EEE44",
+      "duplicateCount": 1,
+      "metadata": {
+        "platform": "WEB",
+        "sourceFile": "pasted-logs.log",
+        "packageName": null
+      }
+    },
+    {
+      "id": "log_5bf4df984c",
+      "mode": "DEMO",
+      "timestamp": "2026-12-05T18:35:33.820Z",
+      "level": "HIGH",
+      "errorType": "TypeError",
+      "service": "Frontend",
+      "source": "web-debugger",
+      "message": "[Pasted Web Application Logs] TypeError: Cannot read properties of undefined (reading 'checkoutTotal')",
+      "rawRedacted": "TypeError: Cannot read properties of undefined (reading 'checkoutTotal')\n    at calculateOrderSummary (/app/src/routes/checkout.ts:88:24)\n    at processRequest (/app/src/middleware/handler.ts:41:12)",
+      "redactionCount": 0,
+      "requestId": null,
+      "httpStatus": null,
+      "stackTrace": "TypeError: Cannot read properties of undefined (reading 'checkoutTotal')\n    at calculateOrderSummary (/app/src/routes/checkout.ts:88:24)\n    at processRequest (/app/src/middleware/handler.ts:41:12)",
+      "fingerprint": "fa942bb9e2829aff",
+      "incidentId": "INC-WEB-9D396D",
+      "duplicateCount": 1,
+      "metadata": {
+        "platform": "WEB",
+        "sourceFile": "pasted-logs.log",
+        "packageName": null
+      }
+    },
+    {
+      "id": "log_a3520f0794",
+      "mode": "DEMO",
+      "timestamp": "2026-12-05T18:35:33.820Z",
+      "level": "CRITICAL",
+      "errorType": "HTTP_502",
+      "service": "API",
+      "source": "web-debugger",
+      "message": "[Pasted Web Application Logs] 2026-12-05T18:05:12.400Z ERROR [nginx] 502 Bad Gateway upstream prematurely closed connection while reading response header from upstream",
+      "rawRedacted": "2026-12-05T18:05:12.400Z ERROR [nginx] 502 Bad Gateway upstream prematurely closed connection while reading response header from upstream",
+      "redactionCount": 0,
+      "requestId": null,
+      "httpStatus": 502,
+      "stackTrace": null,
+      "fingerprint": "02374d3750cbb69a",
+      "incidentId": "INC-WEB-FE78E7",
+      "duplicateCount": 1,
+      "metadata": {
+        "platform": "WEB",
+        "sourceFile": "pasted-logs.log",
+        "packageName": null
+      }
+    },
+    {
+      "id": "log_c6f56c170c",
+      "mode": "DEMO",
+      "timestamp": "2026-12-05T18:34:12.382Z",
+      "level": "HIGH",
+      "errorType": "TypeError",
+      "service": "Frontend",
+      "source": "web-debugger",
+      "message": "[Pasted Web Application Logs] 2026-12-05T18:05:11Z ERROR TypeError: Cannot read properties of undefined (reading checkoutTotal)",
+      "rawRedacted": "2026-12-05T18:05:11Z ERROR TypeError: Cannot read properties of undefined (reading checkoutTotal)\n at checkout.ts:88:24",
+      "redactionCount": 0,
+      "requestId": null,
+      "httpStatus": null,
+      "stackTrace": "2026-12-05T18:05:11Z ERROR TypeError: Cannot read properties of undefined (reading checkoutTotal)\n at checkout.ts:88:24",
+      "fingerprint": "364f2a42d74e66f0",
+      "incidentId": "INC-WEB-CC9CB8",
+      "duplicateCount": 1,
+      "metadata": {
+        "platform": "WEB",
+        "sourceFile": "pasted-logs.log",
+        "packageName": null
+      }
+    },
+    {
+      "id": "log_fdeafc1adb",
+      "mode": "DEMO",
+      "timestamp": "2026-12-05T18:33:53.917Z",
+      "level": "MEDIUM",
+      "errorType": "ApplicationError",
+      "service": "Backend",
+      "source": "web-debugger",
+      "message": "[Pasted Web Application Logs] 2026-12-05T18:05:11.210Z ERROR [checkout-api] user=[REDACTED_EMAIL] Authorization: [REDACTED_HEADER]",
+      "rawRedacted": "2026-12-05T18:05:11.210Z ERROR [checkout-api] user=[REDACTED_EMAIL] Authorization: [REDACTED_HEADER]",
+      "redactionCount": 0,
+      "requestId": null,
+      "httpStatus": null,
+      "stackTrace": null,
+      "fingerprint": "94e9ecd2fa524865",
+      "incidentId": "INC-WEB-6EEE44",
+      "duplicateCount": 1,
+      "metadata": {
+        "platform": "WEB",
+        "sourceFile": "pasted-logs.log",
+        "packageName": null
+      }
+    },
+    {
+      "id": "log_01bcc069b8",
+      "mode": "DEMO",
+      "timestamp": "2026-12-05T18:33:53.917Z",
+      "level": "HIGH",
+      "errorType": "TypeError",
+      "service": "Frontend",
+      "source": "web-debugger",
+      "message": "[Pasted Web Application Logs] TypeError: Cannot read properties of undefined (reading 'checkoutTotal')",
+      "rawRedacted": "TypeError: Cannot read properties of undefined (reading 'checkoutTotal')\n    at calculateOrderSummary (/app/src/routes/checkout.ts:88:24)\n    at processRequest (/app/src/middleware/handler.ts:41:12)",
+      "redactionCount": 0,
+      "requestId": null,
+      "httpStatus": null,
+      "stackTrace": "TypeError: Cannot read properties of undefined (reading 'checkoutTotal')\n    at calculateOrderSummary (/app/src/routes/checkout.ts:88:24)\n    at processRequest (/app/src/middleware/handler.ts:41:12)",
+      "fingerprint": "fa942bb9e2829aff",
+      "incidentId": "INC-WEB-9D396D",
+      "duplicateCount": 1,
+      "metadata": {
+        "platform": "WEB",
+        "sourceFile": "pasted-logs.log",
+        "packageName": null
+      }
+    },
+    {
+      "id": "log_cfd95b2e9a",
+      "mode": "DEMO",
+      "timestamp": "2026-12-05T18:33:53.917Z",
+      "level": "CRITICAL",
+      "errorType": "HTTP_502",
+      "service": "API",
+      "source": "web-debugger",
+      "message": "[Pasted Web Application Logs] 2026-12-05T18:05:12.400Z ERROR [nginx] 502 Bad Gateway upstream prematurely closed connection while reading response header from upstream",
+      "rawRedacted": "2026-12-05T18:05:12.400Z ERROR [nginx] 502 Bad Gateway upstream prematurely closed connection while reading response header from upstream",
+      "redactionCount": 0,
+      "requestId": null,
+      "httpStatus": 502,
+      "stackTrace": null,
+      "fingerprint": "02374d3750cbb69a",
+      "incidentId": "INC-WEB-FE78E7",
+      "duplicateCount": 1,
+      "metadata": {
+        "platform": "WEB",
+        "sourceFile": "pasted-logs.log",
+        "packageName": null
+      }
+    },
+    {
+      "id": "log_1b0e0df372",
+      "mode": "DEMO",
+      "timestamp": "2026-12-05T18:31:02.271Z",
+      "level": "MEDIUM",
+      "errorType": "ApplicationError",
+      "service": "Backend",
+      "source": "web-debugger",
+      "message": "[Pasted Web Application Logs] 2026-12-05T18:05:11.210Z ERROR [checkout-api] user=[REDACTED_EMAIL] Authorization: [REDACTED_HEADER]",
+      "rawRedacted": "2026-12-05T18:05:11.210Z ERROR [checkout-api] user=[REDACTED_EMAIL] Authorization: [REDACTED_HEADER]",
+      "redactionCount": 0,
+      "requestId": null,
+      "httpStatus": null,
+      "stackTrace": null,
+      "fingerprint": "94e9ecd2fa524865",
+      "incidentId": "INC-WEB-6EEE44",
+      "duplicateCount": 1,
+      "metadata": {
+        "platform": "WEB",
+        "sourceFile": "pasted-logs.log",
+        "packageName": null
+      }
+    },
+    {
+      "id": "log_7d438fe526",
+      "mode": "DEMO",
+      "timestamp": "2026-12-05T18:31:02.271Z",
+      "level": "HIGH",
+      "errorType": "TypeError",
+      "service": "Frontend",
+      "source": "web-debugger",
+      "message": "[Pasted Web Application Logs] TypeError: Cannot read properties of undefined (reading 'checkoutTotal')",
+      "rawRedacted": "TypeError: Cannot read properties of undefined (reading 'checkoutTotal')\n    at calculateOrderSummary (/app/src/routes/checkout.ts:88:24)\n    at processRequest (/app/src/middleware/handler.ts:41:12)",
+      "redactionCount": 0,
+      "requestId": null,
+      "httpStatus": null,
+      "stackTrace": "TypeError: Cannot read properties of undefined (reading 'checkoutTotal')\n    at calculateOrderSummary (/app/src/routes/checkout.ts:88:24)\n    at processRequest (/app/src/middleware/handler.ts:41:12)",
+      "fingerprint": "fa942bb9e2829aff",
+      "incidentId": "INC-WEB-9D396D",
+      "duplicateCount": 1,
+      "metadata": {
+        "platform": "WEB",
+        "sourceFile": "pasted-logs.log",
+        "packageName": null
+      }
+    },
+    {
+      "id": "log_917fc934ac",
+      "mode": "DEMO",
+      "timestamp": "2026-12-05T18:31:02.271Z",
+      "level": "CRITICAL",
+      "errorType": "HTTP_502",
+      "service": "API",
+      "source": "web-debugger",
+      "message": "[Pasted Web Application Logs] 2026-12-05T18:05:12.400Z ERROR [nginx] 502 Bad Gateway upstream prematurely closed connection while reading response header from upstream",
+      "rawRedacted": "2026-12-05T18:05:12.400Z ERROR [nginx] 502 Bad Gateway upstream prematurely closed connection while reading response header from upstream",
+      "redactionCount": 0,
+      "requestId": null,
+      "httpStatus": 502,
+      "stackTrace": null,
+      "fingerprint": "02374d3750cbb69a",
+      "incidentId": "INC-WEB-FE78E7",
+      "duplicateCount": 1,
+      "metadata": {
+        "platform": "WEB",
+        "sourceFile": "pasted-logs.log",
+        "packageName": null
+      }
+    },
+    {
       "id": "log_752c784ade",
       "mode": "LIVE",
       "timestamp": "2026-12-05T17:14:58.648Z",
@@ -326,6 +602,621 @@
     }
   ],
   "incidents": [
+    {
+      "id": "INC-AND-2DA2FC",
+      "mode": "DEMO",
+      "fingerprint": "93ca2a1b6e89e949",
+      "title": "[Android] ANR (Application Not Responding) in com.sentinel.shop",
+      "errorType": "ANRTimeout",
+      "errorMessage": "Input dispatching timed out (Waiting to send non-key event because the touched window has not finished processing all of the input events that were previously delivered to it.)",
+      "service": "Frontend",
+      "severity": "CRITICAL",
+      "status": "ROOT_CAUSE_IDENTIFIED",
+      "occurrenceCount": 1,
+      "firstSeenAt": "12-05 18:09:50.411",
+      "lastSeenAt": "2026-12-05T18:35:57.867Z",
+      "logIds": [
+        "log_b1b08bea70"
+      ],
+      "stackTrace": "12-05 18:09:50.411  1890  1922 E ActivityManager: ANR in com.sentinel.shop (com.sentinel.shop/.CheckoutActivity)\n12-05 18:09:50.411  1890  1922 E ActivityManager: Reason: Input dispatching timed out (Waiting to send non-key event because the touched window has not finished processing all of the input events that were previously delivered to it.)",
+      "requestIds": [],
+      "rca": {
+        "incidentId": "INC-AND-2DA2FC",
+        "errorSummary": "Identified 2 distinct Android diagnostic error signature(s), led by NullPointerException (Crash / Fatal Exception).",
+        "severity": "CRITICAL",
+        "affectedService": "Frontend",
+        "affectedFiles": [
+          "sample-android-bugreport.txt"
+        ],
+        "primaryRootCause": "NullPointerException in com.sentinel.shop: java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.String com.sentinel.shop.CartModel.getCurrency()' on a null object reference",
+        "suggestedSolution": "Inspect the top Crash / Fatal Exception (NullPointerException) in com.sentinel.shop. Add defensive nullability/lifecycle guards at the top application frame in the captured stack trace. Validate the fix on a matching Android OS version and device profile before releasing an update to Google Play.",
+        "confirmedEvidence": [
+          "NullPointerException (sample-android-bugreport.txt:12): java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.String com.sentinel.shop.CartModel.getCurrency()' on a null obje",
+          "ANRTimeout (sample-android-bugreport.txt:17): Input dispatching timed out (Waiting to send non-key event because the touched window has not finished processing all of the input events th"
+        ],
+        "hypotheses": [
+          "Trigger observed in sample-android-bugreport.txt line 12",
+          "Crash / Fatal Exception (NullPointerException) raised across 1 occurrence(s)",
+          "Cascading/secondary issues detected (ANRTimeout)"
+        ],
+        "relevantTimestamps": [
+          "2026-12-05T18:35:57.867Z"
+        ],
+        "alternativeHypotheses": [],
+        "confidenceScore": 84,
+        "missingInformation": [],
+        "recommendedNextStep": "Inspect the top Crash / Fatal Exception (NullPointerException) in com.sentinel.shop.",
+        "analyzedAt": "2026-12-05T18:35:57.867Z",
+        "modelUsed": "deterministic (deterministic fallback)"
+      },
+      "debugging": null,
+      "repairId": null,
+      "similarHistoricalFixes": [],
+      "agentRuns": [
+        {
+          "runId": "run_ea7f4872",
+          "jobId": "dbg_913cee",
+          "incidentId": "INC-AND-2DA2FC",
+          "agent": "ERROR_DETECTION_AGENT",
+          "responsibility": "ANDROID Application Debugger extraction & root cause triage",
+          "status": "COMPLETED",
+          "startedAt": "2026-12-05T18:35:57.867Z",
+          "completedAt": "2026-12-05T18:35:57.867Z",
+          "durationMs": 120,
+          "inputSummary": "com.sentinel.shop (sample-android-bugreport.txt)",
+          "outputSummary": "NullPointerException in com.sentinel.shop: java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.String com.sentinel.shop.CartModel.getCurrency()' on a null o",
+          "error": null,
+          "retryCount": 0
+        }
+      ],
+      "createdAt": "2026-12-05T18:35:57.867Z",
+      "updatedAt": "2026-12-05T18:35:57.867Z"
+    },
+    {
+      "id": "INC-AND-B6D4B2",
+      "mode": "DEMO",
+      "fingerprint": "c870dc55c88cf1d2",
+      "title": "[Android] NullPointerException in com.sentinel.shop",
+      "errorType": "NullPointerException",
+      "errorMessage": "java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.String com.sentinel.shop.CartModel.getCurrency()' on a null object reference",
+      "service": "Frontend",
+      "severity": "CRITICAL",
+      "status": "ROOT_CAUSE_IDENTIFIED",
+      "occurrenceCount": 1,
+      "firstSeenAt": "12-05 18:09:45.102",
+      "lastSeenAt": "2026-12-05T18:35:57.867Z",
+      "logIds": [
+        "log_49be4cc575"
+      ],
+      "stackTrace": "12-05 18:09:45.102 14221 14221 E AndroidRuntime: FATAL EXCEPTION: main\n12-05 18:09:45.102 14221 14221 E AndroidRuntime: Process: com.sentinel.shop, PID: 14221\n12-05 18:09:45.102 14221 14221 E AndroidRuntime: java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.String com.sentinel.shop.CartModel.getCurrency()' on a null object reference\n12-05 18:09:45.102 14221 14221 E AndroidRuntime: \tat com.sentinel.shop.CheckoutActivity.onResume(CheckoutActivity.kt:142)\n12-05 18:09:45.102 14221 14221 E AndroidRuntime: \tat android.app.Instrumentation.callActivityOnResume(Instrumentation.java:1615)",
+      "requestIds": [],
+      "rca": {
+        "incidentId": "INC-AND-B6D4B2",
+        "errorSummary": "Identified 2 distinct Android diagnostic error signature(s), led by NullPointerException (Crash / Fatal Exception).",
+        "severity": "CRITICAL",
+        "affectedService": "Frontend",
+        "affectedFiles": [
+          "sample-android-bugreport.txt"
+        ],
+        "primaryRootCause": "NullPointerException in com.sentinel.shop: java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.String com.sentinel.shop.CartModel.getCurrency()' on a null object reference",
+        "suggestedSolution": "Inspect the top Crash / Fatal Exception (NullPointerException) in com.sentinel.shop. Add defensive nullability/lifecycle guards at the top application frame in the captured stack trace. Validate the fix on a matching Android OS version and device profile before releasing an update to Google Play.",
+        "confirmedEvidence": [
+          "NullPointerException (sample-android-bugreport.txt:12): java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.String com.sentinel.shop.CartModel.getCurrency()' on a null obje",
+          "ANRTimeout (sample-android-bugreport.txt:17): Input dispatching timed out (Waiting to send non-key event because the touched window has not finished processing all of the input events th"
+        ],
+        "hypotheses": [
+          "Trigger observed in sample-android-bugreport.txt line 12",
+          "Crash / Fatal Exception (NullPointerException) raised across 1 occurrence(s)",
+          "Cascading/secondary issues detected (ANRTimeout)"
+        ],
+        "relevantTimestamps": [
+          "2026-12-05T18:35:57.867Z"
+        ],
+        "alternativeHypotheses": [],
+        "confidenceScore": 84,
+        "missingInformation": [],
+        "recommendedNextStep": "Inspect the top Crash / Fatal Exception (NullPointerException) in com.sentinel.shop.",
+        "analyzedAt": "2026-12-05T18:35:57.867Z",
+        "modelUsed": "deterministic (deterministic fallback)"
+      },
+      "debugging": null,
+      "repairId": null,
+      "similarHistoricalFixes": [],
+      "agentRuns": [
+        {
+          "runId": "run_a6e4ea3e",
+          "jobId": "dbg_232a6d",
+          "incidentId": "INC-AND-B6D4B2",
+          "agent": "ERROR_DETECTION_AGENT",
+          "responsibility": "ANDROID Application Debugger extraction & root cause triage",
+          "status": "COMPLETED",
+          "startedAt": "2026-12-05T18:35:57.867Z",
+          "completedAt": "2026-12-05T18:35:57.867Z",
+          "durationMs": 120,
+          "inputSummary": "com.sentinel.shop (sample-android-bugreport.txt)",
+          "outputSummary": "NullPointerException in com.sentinel.shop: java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.String com.sentinel.shop.CartModel.getCurrency()' on a null o",
+          "error": null,
+          "retryCount": 0
+        }
+      ],
+      "createdAt": "2026-12-05T18:35:57.867Z",
+      "updatedAt": "2026-12-05T18:35:57.867Z",
+      "learningRecommendation": {
+        "incidentId": "INC-AND-B6D4B2",
+        "generatedAt": "2026-12-05T18:35:57.874Z",
+        "learningEnabled": true,
+        "disabledNotice": null,
+        "hasHistoricalEvidence": true,
+        "similarIncidentsCount": 1,
+        "exactMatchesCount": 0,
+        "partialMatchesCount": 0,
+        "weakMatchesCount": 1,
+        "recommendedRecovery": null,
+        "alternativeStrategies": [],
+        "rationale": "Found 1 similar historical incident(s) in SQLite Operational Memory, but no verified recovery outcomes have been recorded for them yet. Rely on HAWKEYE current diagnostics and record verification feedback after recovery.",
+        "evidenceSummary": "Analyzed 1 similar incident(s) (0 exact, 0 partial, 1 weak). No recurring failed recovery methods flagged.",
+        "sampleSize": 0,
+        "historicalSuccessRatePct": null,
+        "uncertaintyNotice": "Only weak historical similarity matches (1) were found; confirm current root cause independently.",
+        "requiresHumanInvestigation": true,
+        "humanInvestigationReason": "Similar historical incidents exist, but none have verified recovery outcomes recorded yet.",
+        "previouslyFailedMethods": [],
+        "behaviorChangeNotes": [],
+        "safetyChecks": [
+          "Verify current root cause matches the historical incident conditions before applying recovery.",
+          "Confirm target service authorization and allowed repair operations.",
+          "Ensure reversible backup/rollback path exists before execution.",
+          "Verify actual post-recovery health indicators (HTTP status, error frequency, CPU/memory, service availability) rather than command exit status alone."
+        ],
+        "similarIncidents": [
+          {
+            "incidentId": "INC-AND-2DA2FC",
+            "incidentTimestamp": "12-05 18:09:50.411",
+            "serviceIdentifier": "com.sentinel.shop",
+            "incidentType": "ANRTimeout",
+            "errorCategory": "ANR (Application Not Responding)",
+            "errorSeverity": "CRITICAL",
+            "identifiedRootCause": "NullPointerException in com.sentinel.shop: java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.String com.sentinel.shop.CartModel.getCurrency()' on a null object reference",
+            "recoveryActionPerformed": null,
+            "recoveryOutcome": "NOT_ATTEMPTED",
+            "recoveryDurationSec": null,
+            "cpuUsage": null,
+            "memoryUsage": null,
+            "similarityScore": 31,
+            "matchTier": "WEAK",
+            "matchedSignals": [
+              "Same affected service (com.sentinel.shop)",
+              "Aligned root cause evidence (100% overlap)"
+            ],
+            "similarityExplanation": "Weak similarity (31%). Matched on: Same affected service (com.sentinel.shop); Aligned root cause evidence (100% overlap).",
+            "infrastructureDriftWarnings": []
+          }
+        ],
+        "retrievalNote": "Retrieval-based Operational Memory (SQLite). Historical incidents are analyzed as supporting evidence—not automatic guarantees—and no foundation model weights are retrained.",
+        "modelRefined": false
+      }
+    },
+    {
+      "id": "INC-WEB-CC9CB8",
+      "mode": "DEMO",
+      "fingerprint": "364f2a42d74e66f0",
+      "title": "[Web] TypeError: 2026-12-05T18:05:11Z ERROR TypeError: Cannot read properties of undefined (reading checkou",
+      "errorType": "TypeError",
+      "errorMessage": "2026-12-05T18:05:11Z ERROR TypeError: Cannot read properties of undefined (reading checkoutTotal)",
+      "service": "Frontend",
+      "severity": "HIGH",
+      "status": "ROOT_CAUSE_IDENTIFIED",
+      "occurrenceCount": 1,
+      "firstSeenAt": "2026-12-05T18:05:11Z",
+      "lastSeenAt": "2026-12-05T18:34:12.382Z",
+      "logIds": [
+        "log_c6f56c170c"
+      ],
+      "stackTrace": "2026-12-05T18:05:11Z ERROR TypeError: Cannot read properties of undefined (reading checkoutTotal)\n at checkout.ts:88:24",
+      "requestIds": [],
+      "rca": {
+        "incidentId": "INC-WEB-CC9CB8",
+        "errorSummary": "Identified 1 distinct Web diagnostic error signature(s), led by TypeError (Browser Console / Runtime).",
+        "severity": "HIGH",
+        "affectedService": "Frontend",
+        "affectedFiles": [
+          "pasted-logs.log"
+        ],
+        "primaryRootCause": "TypeError in pasted-logs.log: 2026-12-05T18:05:11Z ERROR TypeError: Cannot read properties of undefined (reading checkoutTotal)",
+        "suggestedSolution": "Isolate the Browser Console / Runtime (TypeError) occurring 1 time(s) in pasted-logs.log. Guard undefined object property reads, verify API response schemas, and confirm asset chunks load cleanly after deployment. Deploy the fix to staging and confirm zero repeat occurrences in Project Sentinel Live Monitoring.",
+        "confirmedEvidence": [
+          "TypeError (pasted-logs.log:1): 2026-12-05T18:05:11Z ERROR TypeError: Cannot read properties of undefined (reading checkoutTotal)"
+        ],
+        "hypotheses": [
+          "Trigger observed in pasted-logs.log line 1",
+          "Browser Console / Runtime (TypeError) raised across 1 occurrence(s)",
+          "Application request or user session interrupted by unhandled failure"
+        ],
+        "relevantTimestamps": [
+          "2026-12-05T18:34:12.382Z"
+        ],
+        "alternativeHypotheses": [],
+        "confidenceScore": 84,
+        "missingInformation": [],
+        "recommendedNextStep": "Isolate the Browser Console / Runtime (TypeError) occurring 1 time(s) in pasted-logs.log.",
+        "analyzedAt": "2026-12-05T18:34:12.382Z",
+        "modelUsed": "deterministic (deterministic fallback)"
+      },
+      "debugging": null,
+      "repairId": null,
+      "similarHistoricalFixes": [],
+      "agentRuns": [
+        {
+          "runId": "run_ad65dc2a",
+          "jobId": "dbg_483c52",
+          "incidentId": "INC-WEB-CC9CB8",
+          "agent": "ERROR_DETECTION_AGENT",
+          "responsibility": "WEB Application Debugger extraction & root cause triage",
+          "status": "COMPLETED",
+          "startedAt": "2026-12-05T18:34:12.382Z",
+          "completedAt": "2026-12-05T18:34:12.382Z",
+          "durationMs": 120,
+          "inputSummary": "Pasted Web Application Logs (pasted-logs.log)",
+          "outputSummary": "TypeError in pasted-logs.log: 2026-12-05T18:05:11Z ERROR TypeError: Cannot read properties of undefined (reading checkoutTotal)",
+          "error": null,
+          "retryCount": 0
+        }
+      ],
+      "createdAt": "2026-12-05T18:34:12.382Z",
+      "updatedAt": "2026-12-05T18:34:12.382Z",
+      "learningRecommendation": {
+        "incidentId": "INC-WEB-CC9CB8",
+        "generatedAt": "2026-12-05T18:34:12.388Z",
+        "learningEnabled": true,
+        "disabledNotice": null,
+        "hasHistoricalEvidence": true,
+        "similarIncidentsCount": 1,
+        "exactMatchesCount": 0,
+        "partialMatchesCount": 1,
+        "weakMatchesCount": 0,
+        "recommendedRecovery": null,
+        "alternativeStrategies": [],
+        "rationale": "Found 1 similar historical incident(s) in SQLite Operational Memory, but no verified recovery outcomes have been recorded for them yet. Rely on HAWKEYE current diagnostics and record verification feedback after recovery.",
+        "evidenceSummary": "Analyzed 1 similar incident(s) (0 exact, 1 partial, 0 weak). No recurring failed recovery methods flagged.",
+        "sampleSize": 0,
+        "historicalSuccessRatePct": null,
+        "uncertaintyNotice": null,
+        "requiresHumanInvestigation": true,
+        "humanInvestigationReason": "Similar historical incidents exist, but none have verified recovery outcomes recorded yet.",
+        "previouslyFailedMethods": [],
+        "behaviorChangeNotes": [],
+        "safetyChecks": [
+          "Verify current root cause matches the historical incident conditions before applying recovery.",
+          "Confirm target service authorization and allowed repair operations.",
+          "Ensure reversible backup/rollback path exists before execution.",
+          "Verify actual post-recovery health indicators (HTTP status, error frequency, CPU/memory, service availability) rather than command exit status alone."
+        ],
+        "similarIncidents": [
+          {
+            "incidentId": "INC-WEB-9D396D",
+            "incidentTimestamp": "2026-12-05T18:31:02.271Z",
+            "serviceIdentifier": "Pasted Web Application Logs",
+            "incidentType": "TypeError",
+            "errorCategory": "Browser Console / Runtime",
+            "errorSeverity": "HIGH",
+            "identifiedRootCause": "HTTP_502 in pasted-logs.log: 2026-12-05T18:05:12.400Z ERROR [nginx] 502 Bad Gateway upstream prematurely closed connection while reading response header from upstream",
+            "recoveryActionPerformed": null,
+            "recoveryOutcome": "NOT_ATTEMPTED",
+            "recoveryDurationSec": null,
+            "cpuUsage": null,
+            "memoryUsage": null,
+            "similarityScore": 75.7,
+            "matchTier": "PARTIAL",
+            "matchedSignals": [
+              "Identical incident type (TypeError)",
+              "Same error category (Browser Console / Runtime)",
+              "Same affected service (Pasted Web Application Logs)",
+              "Matching error log signatures (88% overlap)",
+              "Similar stack trace frames (54% overlap)"
+            ],
+            "similarityExplanation": "Partial similarity (75.7%). Matched on: Identical incident type (TypeError); Same error category (Browser Console / Runtime); Same affected service (Pasted Web Application Logs); Matching error log signatures (88% overlap).",
+            "infrastructureDriftWarnings": []
+          }
+        ],
+        "retrievalNote": "Retrieval-based Operational Memory (SQLite). Historical incidents are analyzed as supporting evidence—not automatic guarantees—and no foundation model weights are retrained.",
+        "modelRefined": false
+      }
+    },
+    {
+      "id": "INC-WEB-6EEE44",
+      "mode": "DEMO",
+      "fingerprint": "94e9ecd2fa524865",
+      "title": "[Web] ApplicationError: 2026-12-05T18:05:11.210Z ERROR [checkout-api] user=[REDACTED_EMAIL] Authorization: [REDACT",
+      "errorType": "ApplicationError",
+      "errorMessage": "2026-12-05T18:05:11.210Z ERROR [checkout-api] user=[REDACTED_EMAIL] Authorization: [REDACTED_HEADER]",
+      "service": "Backend",
+      "severity": "MEDIUM",
+      "status": "ROOT_CAUSE_IDENTIFIED",
+      "occurrenceCount": 3,
+      "firstSeenAt": "2026-12-05T18:05:11.210Z",
+      "lastSeenAt": "2026-12-05T18:35:33.820Z",
+      "logIds": [
+        "log_b4f82b24d0",
+        "log_fdeafc1adb",
+        "log_1b0e0df372"
+      ],
+      "stackTrace": null,
+      "requestIds": [],
+      "rca": {
+        "incidentId": "INC-WEB-6EEE44",
+        "errorSummary": "Identified 3 distinct Web diagnostic error signature(s), led by HTTP_502 (HTTP / Server Error).",
+        "severity": "CRITICAL",
+        "affectedService": "Backend",
+        "affectedFiles": [
+          "pasted-logs.log"
+        ],
+        "primaryRootCause": "HTTP_502 in pasted-logs.log: 2026-12-05T18:05:12.400Z ERROR [nginx] 502 Bad Gateway upstream prematurely closed connection while reading response header from upstream",
+        "suggestedSolution": "Isolate the HTTP / Server Error (HTTP_502) occurring 1 time(s) in pasted-logs.log. Check upstream dependency timeouts, error handling middleware, and recent deployment configuration changes. Deploy the fix to staging and confirm zero repeat occurrences in Project Sentinel Live Monitoring.",
+        "confirmedEvidence": [
+          "HTTP_502 (pasted-logs.log:5): 2026-12-05T18:05:12.400Z ERROR [nginx] 502 Bad Gateway upstream prematurely closed connection while reading response header from upstream",
+          "TypeError (pasted-logs.log:2): TypeError: Cannot read properties of undefined (reading 'checkoutTotal')",
+          "ApplicationError (pasted-logs.log:1): 2026-12-05T18:05:11.210Z ERROR [checkout-api] user=[REDACTED_EMAIL] Authorization: [REDACTED_HEADER]"
+        ],
+        "hypotheses": [
+          "Trigger observed in pasted-logs.log line 5",
+          "HTTP / Server Error (HTTP_502) raised across 1 occurrence(s)",
+          "Cascading/secondary issues detected (TypeError, ApplicationError)"
+        ],
+        "relevantTimestamps": [
+          "2026-12-05T18:31:02.271Z"
+        ],
+        "alternativeHypotheses": [],
+        "confidenceScore": 72,
+        "missingInformation": [],
+        "recommendedNextStep": "Isolate the HTTP / Server Error (HTTP_502) occurring 1 time(s) in pasted-logs.log.",
+        "analyzedAt": "2026-12-05T18:31:02.270Z",
+        "modelUsed": "deterministic (deterministic fallback)"
+      },
+      "debugging": null,
+      "repairId": null,
+      "similarHistoricalFixes": [],
+      "agentRuns": [
+        {
+          "runId": "run_a6ddbcc3",
+          "jobId": "dbg_b7c03d",
+          "incidentId": "INC-WEB-6EEE44",
+          "agent": "ERROR_DETECTION_AGENT",
+          "responsibility": "WEB Application Debugger extraction & root cause triage",
+          "status": "COMPLETED",
+          "startedAt": "2026-12-05T18:31:02.271Z",
+          "completedAt": "2026-12-05T18:31:02.271Z",
+          "durationMs": 120,
+          "inputSummary": "Pasted Web Application Logs (pasted-logs.log)",
+          "outputSummary": "HTTP_502 in pasted-logs.log: 2026-12-05T18:05:12.400Z ERROR [nginx] 502 Bad Gateway upstream prematurely closed connection while reading response header from upstream",
+          "error": null,
+          "retryCount": 0
+        }
+      ],
+      "createdAt": "2026-12-05T18:31:02.271Z",
+      "updatedAt": "2026-12-05T18:35:33.820Z"
+    },
+    {
+      "id": "INC-WEB-9D396D",
+      "mode": "DEMO",
+      "fingerprint": "fa942bb9e2829aff",
+      "title": "[Web] TypeError: TypeError: Cannot read properties of undefined (reading 'checkoutTotal')",
+      "errorType": "TypeError",
+      "errorMessage": "TypeError: Cannot read properties of undefined (reading 'checkoutTotal')",
+      "service": "Frontend",
+      "severity": "HIGH",
+      "status": "ROOT_CAUSE_IDENTIFIED",
+      "occurrenceCount": 3,
+      "firstSeenAt": "2026-12-05T18:31:02.271Z",
+      "lastSeenAt": "2026-12-05T18:35:33.820Z",
+      "logIds": [
+        "log_5bf4df984c",
+        "log_01bcc069b8",
+        "log_7d438fe526"
+      ],
+      "stackTrace": "TypeError: Cannot read properties of undefined (reading 'checkoutTotal')\n    at calculateOrderSummary (/app/src/routes/checkout.ts:88:24)\n    at processRequest (/app/src/middleware/handler.ts:41:12)",
+      "requestIds": [],
+      "rca": {
+        "incidentId": "INC-WEB-9D396D",
+        "errorSummary": "Identified 3 distinct Web diagnostic error signature(s), led by HTTP_502 (HTTP / Server Error).",
+        "severity": "CRITICAL",
+        "affectedService": "Frontend",
+        "affectedFiles": [
+          "pasted-logs.log"
+        ],
+        "primaryRootCause": "HTTP_502 in pasted-logs.log: 2026-12-05T18:05:12.400Z ERROR [nginx] 502 Bad Gateway upstream prematurely closed connection while reading response header from upstream",
+        "suggestedSolution": "Isolate the HTTP / Server Error (HTTP_502) occurring 1 time(s) in pasted-logs.log. Check upstream dependency timeouts, error handling middleware, and recent deployment configuration changes. Deploy the fix to staging and confirm zero repeat occurrences in Project Sentinel Live Monitoring.",
+        "confirmedEvidence": [
+          "HTTP_502 (pasted-logs.log:5): 2026-12-05T18:05:12.400Z ERROR [nginx] 502 Bad Gateway upstream prematurely closed connection while reading response header from upstream",
+          "TypeError (pasted-logs.log:2): TypeError: Cannot read properties of undefined (reading 'checkoutTotal')",
+          "ApplicationError (pasted-logs.log:1): 2026-12-05T18:05:11.210Z ERROR [checkout-api] user=[REDACTED_EMAIL] Authorization: [REDACTED_HEADER]"
+        ],
+        "hypotheses": [
+          "Trigger observed in pasted-logs.log line 5",
+          "HTTP / Server Error (HTTP_502) raised across 1 occurrence(s)",
+          "Cascading/secondary issues detected (TypeError, ApplicationError)"
+        ],
+        "relevantTimestamps": [
+          "2026-12-05T18:31:02.271Z"
+        ],
+        "alternativeHypotheses": [],
+        "confidenceScore": 72,
+        "missingInformation": [],
+        "recommendedNextStep": "Isolate the HTTP / Server Error (HTTP_502) occurring 1 time(s) in pasted-logs.log.",
+        "analyzedAt": "2026-12-05T18:31:02.270Z",
+        "modelUsed": "deterministic (deterministic fallback)"
+      },
+      "debugging": null,
+      "repairId": null,
+      "similarHistoricalFixes": [],
+      "agentRuns": [
+        {
+          "runId": "run_6b098bfc",
+          "jobId": "dbg_85dba4",
+          "incidentId": "INC-WEB-9D396D",
+          "agent": "ERROR_DETECTION_AGENT",
+          "responsibility": "WEB Application Debugger extraction & root cause triage",
+          "status": "COMPLETED",
+          "startedAt": "2026-12-05T18:31:02.271Z",
+          "completedAt": "2026-12-05T18:31:02.271Z",
+          "durationMs": 120,
+          "inputSummary": "Pasted Web Application Logs (pasted-logs.log)",
+          "outputSummary": "HTTP_502 in pasted-logs.log: 2026-12-05T18:05:12.400Z ERROR [nginx] 502 Bad Gateway upstream prematurely closed connection while reading response header from upstream",
+          "error": null,
+          "retryCount": 0
+        }
+      ],
+      "createdAt": "2026-12-05T18:31:02.271Z",
+      "updatedAt": "2026-12-05T18:35:33.820Z"
+    },
+    {
+      "id": "INC-WEB-FE78E7",
+      "mode": "DEMO",
+      "fingerprint": "02374d3750cbb69a",
+      "title": "[Web] HTTP_502: 2026-12-05T18:05:12.400Z ERROR [nginx] 502 Bad Gateway upstream prematurely closed connect",
+      "errorType": "HTTP_502",
+      "errorMessage": "2026-12-05T18:05:12.400Z ERROR [nginx] 502 Bad Gateway upstream prematurely closed connection while reading response header from upstream",
+      "service": "API",
+      "severity": "CRITICAL",
+      "status": "ROOT_CAUSE_IDENTIFIED",
+      "occurrenceCount": 3,
+      "firstSeenAt": "2026-12-05T18:05:12.400Z",
+      "lastSeenAt": "2026-12-05T18:35:33.820Z",
+      "logIds": [
+        "log_a3520f0794",
+        "log_cfd95b2e9a",
+        "log_917fc934ac"
+      ],
+      "stackTrace": null,
+      "requestIds": [],
+      "rca": {
+        "incidentId": "INC-WEB-FE78E7",
+        "errorSummary": "Identified 3 distinct Web diagnostic error signature(s), led by HTTP_502 (HTTP / Server Error).",
+        "severity": "CRITICAL",
+        "affectedService": "API",
+        "affectedFiles": [
+          "pasted-logs.log"
+        ],
+        "primaryRootCause": "HTTP_502 in pasted-logs.log: 2026-12-05T18:05:12.400Z ERROR [nginx] 502 Bad Gateway upstream prematurely closed connection while reading response header from upstream",
+        "suggestedSolution": "Isolate the HTTP / Server Error (HTTP_502) occurring 1 time(s) in pasted-logs.log. Check upstream dependency timeouts, error handling middleware, and recent deployment configuration changes. Deploy the fix to staging and confirm zero repeat occurrences in Project Sentinel Live Monitoring.",
+        "confirmedEvidence": [
+          "HTTP_502 (pasted-logs.log:5): 2026-12-05T18:05:12.400Z ERROR [nginx] 502 Bad Gateway upstream prematurely closed connection while reading response header from upstream",
+          "TypeError (pasted-logs.log:2): TypeError: Cannot read properties of undefined (reading 'checkoutTotal')",
+          "ApplicationError (pasted-logs.log:1): 2026-12-05T18:05:11.210Z ERROR [checkout-api] user=[REDACTED_EMAIL] Authorization: [REDACTED_HEADER]"
+        ],
+        "hypotheses": [
+          "Trigger observed in pasted-logs.log line 5",
+          "HTTP / Server Error (HTTP_502) raised across 1 occurrence(s)",
+          "Cascading/secondary issues detected (TypeError, ApplicationError)"
+        ],
+        "relevantTimestamps": [
+          "2026-12-05T18:31:02.271Z"
+        ],
+        "alternativeHypotheses": [],
+        "confidenceScore": 72,
+        "missingInformation": [],
+        "recommendedNextStep": "Isolate the HTTP / Server Error (HTTP_502) occurring 1 time(s) in pasted-logs.log.",
+        "analyzedAt": "2026-12-05T18:31:02.270Z",
+        "modelUsed": "deterministic (deterministic fallback)"
+      },
+      "debugging": null,
+      "repairId": null,
+      "similarHistoricalFixes": [],
+      "agentRuns": [
+        {
+          "runId": "run_7bba2112",
+          "jobId": "dbg_5aa9d5",
+          "incidentId": "INC-WEB-FE78E7",
+          "agent": "ERROR_DETECTION_AGENT",
+          "responsibility": "WEB Application Debugger extraction & root cause triage",
+          "status": "COMPLETED",
+          "startedAt": "2026-12-05T18:31:02.271Z",
+          "completedAt": "2026-12-05T18:31:02.271Z",
+          "durationMs": 120,
+          "inputSummary": "Pasted Web Application Logs (pasted-logs.log)",
+          "outputSummary": "HTTP_502 in pasted-logs.log: 2026-12-05T18:05:12.400Z ERROR [nginx] 502 Bad Gateway upstream prematurely closed connection while reading response header from upstream",
+          "error": null,
+          "retryCount": 0
+        }
+      ],
+      "createdAt": "2026-12-05T18:31:02.271Z",
+      "updatedAt": "2026-12-05T18:35:33.820Z",
+      "learningRecommendation": {
+        "incidentId": "INC-WEB-FE78E7",
+        "generatedAt": "2026-12-05T18:35:33.830Z",
+        "learningEnabled": true,
+        "disabledNotice": null,
+        "hasHistoricalEvidence": true,
+        "similarIncidentsCount": 2,
+        "exactMatchesCount": 0,
+        "partialMatchesCount": 0,
+        "weakMatchesCount": 2,
+        "recommendedRecovery": null,
+        "alternativeStrategies": [],
+        "rationale": "Found 2 similar historical incident(s) in SQLite Operational Memory, but no verified recovery outcomes have been recorded for them yet. Rely on HAWKEYE current diagnostics and record verification feedback after recovery.",
+        "evidenceSummary": "Analyzed 2 similar incident(s) (0 exact, 0 partial, 2 weak). No recurring failed recovery methods flagged.",
+        "sampleSize": 0,
+        "historicalSuccessRatePct": null,
+        "uncertaintyNotice": "Only weak historical similarity matches (2) were found; confirm current root cause independently.",
+        "requiresHumanInvestigation": true,
+        "humanInvestigationReason": "Similar historical incidents exist, but none have verified recovery outcomes recorded yet.",
+        "previouslyFailedMethods": [],
+        "behaviorChangeNotes": [],
+        "safetyChecks": [
+          "Verify current root cause matches the historical incident conditions before applying recovery.",
+          "Confirm target service authorization and allowed repair operations.",
+          "Ensure reversible backup/rollback path exists before execution.",
+          "Verify actual post-recovery health indicators (HTTP status, error frequency, CPU/memory, service availability) rather than command exit status alone."
+        ],
+        "similarIncidents": [
+          {
+            "incidentId": "INC-WEB-9D396D",
+            "incidentTimestamp": "2026-12-05T18:31:02.271Z",
+            "serviceIdentifier": "Pasted Web Application Logs",
+            "incidentType": "TypeError",
+            "errorCategory": "Browser Console / Runtime",
+            "errorSeverity": "HIGH",
+            "identifiedRootCause": "HTTP_502 in pasted-logs.log: 2026-12-05T18:05:12.400Z ERROR [nginx] 502 Bad Gateway upstream prematurely closed connection while reading response header from upstream",
+            "recoveryActionPerformed": null,
+            "recoveryOutcome": "NOT_ATTEMPTED",
+            "recoveryDurationSec": null,
+            "cpuUsage": null,
+            "memoryUsage": null,
+            "similarityScore": 36.3,
+            "matchTier": "WEAK",
+            "matchedSignals": [
+              "Same affected service (Pasted Web Application Logs)",
+              "Aligned root cause evidence (100% overlap)"
+            ],
+            "similarityExplanation": "Weak similarity (36.3%). Matched on: Same affected service (Pasted Web Application Logs); Aligned root cause evidence (100% overlap).",
+            "infrastructureDriftWarnings": []
+          },
+          {
+            "incidentId": "INC-WEB-6EEE44",
+            "incidentTimestamp": "2026-12-05T18:05:11.210Z",
+            "serviceIdentifier": "Pasted Web Application Logs",
+            "incidentType": "ApplicationError",
+            "errorCategory": "Application Error",
+            "errorSeverity": "MEDIUM",
+            "identifiedRootCause": "HTTP_502 in pasted-logs.log: 2026-12-05T18:05:12.400Z ERROR [nginx] 502 Bad Gateway upstream prematurely closed connection while reading response header from upstream",
+            "recoveryActionPerformed": null,
+            "recoveryOutcome": "NOT_ATTEMPTED",
+            "recoveryDurationSec": null,
+            "cpuUsage": null,
+            "memoryUsage": null,
+            "similarityScore": 35,
+            "matchTier": "WEAK",
+            "matchedSignals": [
+              "Same affected service (Pasted Web Application Logs)",
+              "Aligned root cause evidence (100% overlap)"
+            ],
+            "similarityExplanation": "Weak similarity (35%). Matched on: Same affected service (Pasted Web Application Logs); Aligned root cause evidence (100% overlap).",
+            "infrastructureDriftWarnings": []
+          }
+        ],
+        "retrievalNote": "Retrieval-based Operational Memory (SQLite). Historical incidents are analyzed as supporting evidence—not automatic guarantees—and no foundation model weights are retrained.",
+        "modelRefined": false
+      }
+    },
     {
       "id": "INC-DEMO-1001",
       "mode": "DEMO",
@@ -1561,6 +2452,61 @@
     }
   ],
   "auditLogs": [
+    {
+      "id": "aud_d3e9e2d1d0",
+      "timestamp": "2026-12-05T18:35:57.878Z",
+      "actor": "demo-admin@sentinel",
+      "role": "engineer",
+      "action": "ANDROID_BUG_REPORT_ANALYSIS",
+      "targetId": "dbg_and_ba42069d1e",
+      "mode": "DEMO",
+      "status": "SUCCESS",
+      "details": "Analyzed 1 Android diagnostic file(s); crashes=1, ANRs=1, OOMs=0, redactions=2."
+    },
+    {
+      "id": "aud_10fa7df1cf",
+      "timestamp": "2026-12-05T18:35:33.833Z",
+      "actor": "demo-admin@sentinel",
+      "role": "engineer",
+      "action": "WEB_APPLICATION_DEBUG_ANALYSIS",
+      "targetId": "dbg_web_ffc4f336b9",
+      "mode": "DEMO",
+      "status": "SUCCESS",
+      "details": "Analyzed 1 web diagnostic file(s); detected 3 error signature(s), 3 redaction(s)."
+    },
+    {
+      "id": "aud_6ecebe60a8",
+      "timestamp": "2026-12-05T18:34:12.396Z",
+      "actor": "demo-operator",
+      "role": "engineer",
+      "action": "WEB_APPLICATION_DEBUG_ANALYSIS",
+      "targetId": "dbg_web_0317e18727",
+      "mode": "DEMO",
+      "status": "SUCCESS",
+      "details": "Analyzed 1 web diagnostic file(s); detected 1 error signature(s), 0 redaction(s)."
+    },
+    {
+      "id": "aud_7c91966fe7",
+      "timestamp": "2026-12-05T18:33:53.929Z",
+      "actor": "demo-admin@sentinel",
+      "role": "engineer",
+      "action": "WEB_APPLICATION_DEBUG_ANALYSIS",
+      "targetId": "dbg_web_28865aa9e8",
+      "mode": "DEMO",
+      "status": "SUCCESS",
+      "details": "Analyzed 1 web diagnostic file(s); detected 3 error signature(s), 3 redaction(s)."
+    },
+    {
+      "id": "aud_df7fe126ff",
+      "timestamp": "2026-12-05T18:31:02.286Z",
+      "actor": "demo-admin@sentinel",
+      "role": "engineer",
+      "action": "WEB_APPLICATION_DEBUG_ANALYSIS",
+      "targetId": "dbg_web_0f0fa86c85",
+      "mode": "DEMO",
+      "status": "SUCCESS",
+      "details": "Analyzed 1 web diagnostic file(s); detected 3 error signature(s), 3 redaction(s)."
+    },
     {
       "id": "aud_0d282432a9",
       "timestamp": "2026-12-05T17:15:04.756Z",
@@ -4255,6 +5201,1171 @@
       "rollbackRecommended": false,
       "repairId": "REP-DEMO-2003",
       "error": null
+    }
+  ],
+  "debuggerSessions": [
+    {
+      "id": "dbg_and_ba42069d1e",
+      "mode": "DEMO",
+      "platform": "ANDROID",
+      "createdAt": "2026-12-05T18:35:57.878Z",
+      "updatedAt": "2026-12-05T18:35:57.878Z",
+      "status": "COMPLETED",
+      "targetLabel": "com.sentinel.shop (CPH2449)",
+      "websiteUrl": null,
+      "websiteReport": null,
+      "androidMetadata": {
+        "appName": "Sentinel Shop"
+      },
+      "files": [
+        {
+          "name": "sample-android-bugreport.txt",
+          "format": "TXT",
+          "sizeBytes": 1377,
+          "status": "PARSED"
+        }
+      ],
+      "androidSummary": {
+        "deviceModel": "CPH2449",
+        "manufacturer": "OPPO",
+        "androidVersion": "14",
+        "sdkLevel": "34",
+        "buildFingerprint": null,
+        "detectedPackages": [
+          "com.sentinel.shop"
+        ],
+        "extractedFiles": [
+          "sample-android-bugreport.txt"
+        ],
+        "skippedEntriesCount": 0,
+        "totalLogLinesScanned": 19,
+        "fatalCrashCount": 1,
+        "anrCount": 1,
+        "oomCount": 0,
+        "nativeCrashCount": 0,
+        "networkOrPermissionErrorCount": 0,
+        "redactionCount": 2,
+        "redactedCategories": [
+          "email",
+          "device_identifier"
+        ]
+      },
+      "webSummary": null,
+      "errors": [
+        {
+          "id": "err_5be29aa485",
+          "title": "NullPointerException in com.sentinel.shop",
+          "category": "Crash / Fatal Exception",
+          "severity": "CRITICAL",
+          "exceptionType": "NullPointerException",
+          "message": "java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.String com.sentinel.shop.CartModel.getCurrency()' on a null object reference",
+          "stackTrace": "12-05 18:09:45.102 14221 14221 E AndroidRuntime: FATAL EXCEPTION: main\n12-05 18:09:45.102 14221 14221 E AndroidRuntime: Process: com.sentinel.shop, PID: 14221\n12-05 18:09:45.102 14221 14221 E AndroidRuntime: java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.String com.sentinel.shop.CartModel.getCurrency()' on a null object reference\n12-05 18:09:45.102 14221 14221 E AndroidRuntime: \tat com.sentinel.shop.CheckoutActivity.onResume(CheckoutActivity.kt:142)\n12-05 18:09:45.102 14221 14221 E AndroidRuntime: \tat android.app.Instrumentation.callActivityOnResume(Instrumentation.java:1615)",
+          "processName": "com.sentinel.shop",
+          "packageName": "com.sentinel.shop",
+          "pid": "14221",
+          "timestamp": "12-05 18:09:45.102",
+          "sourceFile": "sample-android-bugreport.txt",
+          "lineNumber": 12,
+          "occurrences": 1
+        },
+        {
+          "id": "err_9f46a49b17",
+          "title": "ANR (Application Not Responding) in com.sentinel.shop",
+          "category": "ANR (Application Not Responding)",
+          "severity": "CRITICAL",
+          "exceptionType": "ANRTimeout",
+          "message": "Input dispatching timed out (Waiting to send non-key event because the touched window has not finished processing all of the input events that were previously delivered to it.)",
+          "stackTrace": "12-05 18:09:50.411  1890  1922 E ActivityManager: ANR in com.sentinel.shop (com.sentinel.shop/.CheckoutActivity)\n12-05 18:09:50.411  1890  1922 E ActivityManager: Reason: Input dispatching timed out (Waiting to send non-key event because the touched window has not finished processing all of the input events that were previously delivered to it.)",
+          "processName": "com.sentinel.shop",
+          "packageName": "com.sentinel.shop",
+          "pid": "1890",
+          "timestamp": "12-05 18:09:50.411",
+          "sourceFile": "sample-android-bugreport.txt",
+          "lineNumber": 17,
+          "occurrences": 1
+        }
+      ],
+      "rca": {
+        "summary": "Identified 2 distinct Android diagnostic error signature(s), led by NullPointerException (Crash / Fatal Exception).",
+        "primaryRootCause": "NullPointerException in com.sentinel.shop: java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.String com.sentinel.shop.CartModel.getCurrency()' on a null object reference",
+        "severity": "CRITICAL",
+        "confidenceScore": 84,
+        "affectedComponent": "com.sentinel.shop",
+        "evidenceLines": [
+          "NullPointerException (sample-android-bugreport.txt:12): java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.String com.sentinel.shop.CartModel.getCurrency()' on a null obje",
+          "ANRTimeout (sample-android-bugreport.txt:17): Input dispatching timed out (Waiting to send non-key event because the touched window has not finished processing all of the input events th"
+        ],
+        "likelyFailureChain": [
+          "Trigger observed in sample-android-bugreport.txt line 12",
+          "Crash / Fatal Exception (NullPointerException) raised across 1 occurrence(s)",
+          "Cascading/secondary issues detected (ANRTimeout)"
+        ],
+        "stepByStepFix": [
+          "Inspect the top Crash / Fatal Exception (NullPointerException) in com.sentinel.shop.",
+          "Add defensive nullability/lifecycle guards at the top application frame in the captured stack trace.",
+          "Validate the fix on a matching Android OS version and device profile before releasing an update to Google Play."
+        ],
+        "codeOrConfigRecommendation": "// Primary failure trace captured:\n12-05 18:09:45.102 14221 14221 E AndroidRuntime: FATAL EXCEPTION: main\n12-05 18:09:45.102 14221 14221 E AndroidRuntime: Process: com.sentinel.shop, PID: 14221\n12-05 18:09:45.102 14221 14221 E AndroidRuntime: java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.String com.sentinel.shop.CartModel.getCurrency()' on a null object reference\n12-05 18:09:45.102 14221 14221 E AndroidRuntime: \tat com.sentinel.shop.CheckoutActivity.onResume(CheckoutActivity.kt:142)\n12-05 18:09:45.102 14221 14221 E AndroidRuntime: \tat android.app.Instrumentation.callActivityOnResume(Instrumentation.java:1615)",
+        "verificationChecklist": [
+          "Confirm the exact exception signature no longer reproduces under test conditions.",
+          "Monitor Project Sentinel Dashboard and Real-Time Error Predictions after applying the fix."
+        ],
+        "privacyAndScopeNote": "2 sensitive field(s) (email, device_identifier) were redacted before analysis.",
+        "modelUsed": "deterministic (deterministic fallback)",
+        "analyzedAt": "2026-12-05T18:35:57.867Z"
+      },
+      "linkedIncidentIds": [
+        "INC-AND-B6D4B2",
+        "INC-AND-2DA2FC"
+      ],
+      "learningRecommendation": {
+        "incidentId": "INC-AND-B6D4B2",
+        "generatedAt": "2026-12-05T18:35:57.874Z",
+        "learningEnabled": true,
+        "disabledNotice": null,
+        "hasHistoricalEvidence": true,
+        "similarIncidentsCount": 1,
+        "exactMatchesCount": 0,
+        "partialMatchesCount": 0,
+        "weakMatchesCount": 1,
+        "recommendedRecovery": null,
+        "alternativeStrategies": [],
+        "rationale": "Found 1 similar historical incident(s) in SQLite Operational Memory, but no verified recovery outcomes have been recorded for them yet. Rely on HAWKEYE current diagnostics and record verification feedback after recovery.",
+        "evidenceSummary": "Analyzed 1 similar incident(s) (0 exact, 0 partial, 1 weak). No recurring failed recovery methods flagged.",
+        "sampleSize": 0,
+        "historicalSuccessRatePct": null,
+        "uncertaintyNotice": "Only weak historical similarity matches (1) were found; confirm current root cause independently.",
+        "requiresHumanInvestigation": true,
+        "humanInvestigationReason": "Similar historical incidents exist, but none have verified recovery outcomes recorded yet.",
+        "previouslyFailedMethods": [],
+        "behaviorChangeNotes": [],
+        "safetyChecks": [
+          "Verify current root cause matches the historical incident conditions before applying recovery.",
+          "Confirm target service authorization and allowed repair operations.",
+          "Ensure reversible backup/rollback path exists before execution.",
+          "Verify actual post-recovery health indicators (HTTP status, error frequency, CPU/memory, service availability) rather than command exit status alone."
+        ],
+        "similarIncidents": [
+          {
+            "incidentId": "INC-AND-2DA2FC",
+            "incidentTimestamp": "12-05 18:09:50.411",
+            "serviceIdentifier": "com.sentinel.shop",
+            "incidentType": "ANRTimeout",
+            "errorCategory": "ANR (Application Not Responding)",
+            "errorSeverity": "CRITICAL",
+            "identifiedRootCause": "NullPointerException in com.sentinel.shop: java.lang.NullPointerException: Attempt to invoke virtual method 'java.lang.String com.sentinel.shop.CartModel.getCurrency()' on a null object reference",
+            "recoveryActionPerformed": null,
+            "recoveryOutcome": "NOT_ATTEMPTED",
+            "recoveryDurationSec": null,
+            "cpuUsage": null,
+            "memoryUsage": null,
+            "similarityScore": 31,
+            "matchTier": "WEAK",
+            "matchedSignals": [
+              "Same affected service (com.sentinel.shop)",
+              "Aligned root cause evidence (100% overlap)"
+            ],
+            "similarityExplanation": "Weak similarity (31%). Matched on: Same affected service (com.sentinel.shop); Aligned root cause evidence (100% overlap).",
+            "infrastructureDriftWarnings": []
+          }
+        ],
+        "retrievalNote": "Retrieval-based Operational Memory (SQLite). Historical incidents are analyzed as supporting evidence—not automatic guarantees—and no foundation model weights are retrained.",
+        "modelRefined": false
+      },
+      "redactionCount": 2,
+      "redactedCategories": [
+        "email",
+        "device_identifier"
+      ]
+    },
+    {
+      "id": "dbg_web_ffc4f336b9",
+      "mode": "DEMO",
+      "platform": "WEB",
+      "createdAt": "2026-12-05T18:35:33.832Z",
+      "updatedAt": "2026-12-05T18:35:33.832Z",
+      "status": "COMPLETED",
+      "targetLabel": "Pasted Web Application Logs",
+      "websiteUrl": null,
+      "websiteReport": null,
+      "androidMetadata": null,
+      "files": [
+        {
+          "name": "pasted-logs.log",
+          "format": "LOG",
+          "sizeBytes": 459,
+          "status": "PARSED"
+        }
+      ],
+      "androidSummary": null,
+      "webSummary": {
+        "extractedFiles": [
+          "pasted-logs.log"
+        ],
+        "formatsDetected": [
+          "LOG"
+        ],
+        "totalLinesScanned": 5,
+        "httpErrorCount": 1,
+        "consoleErrorCount": 1,
+        "serverExceptionCount": 1,
+        "databaseOrNetworkErrorCount": 0,
+        "redactionCount": 3,
+        "redactedCategories": [
+          "bearer_token",
+          "email",
+          "auth_cookie_header"
+        ]
+      },
+      "errors": [
+        {
+          "id": "err_c456120895",
+          "title": "HTTP_502: 2026-12-05T18:05:12.400Z ERROR [nginx] 502 Bad Gateway upstream prematurely closed connect",
+          "category": "HTTP / Server Error",
+          "severity": "CRITICAL",
+          "exceptionType": "HTTP_502",
+          "message": "2026-12-05T18:05:12.400Z ERROR [nginx] 502 Bad Gateway upstream prematurely closed connection while reading response header from upstream",
+          "stackTrace": null,
+          "processName": null,
+          "packageName": null,
+          "pid": null,
+          "timestamp": "2026-12-05T18:05:12.400Z",
+          "sourceFile": "pasted-logs.log",
+          "lineNumber": 5,
+          "occurrences": 1
+        },
+        {
+          "id": "err_72024b20da",
+          "title": "TypeError: TypeError: Cannot read properties of undefined (reading 'checkoutTotal')",
+          "category": "Browser Console / Runtime",
+          "severity": "HIGH",
+          "exceptionType": "TypeError",
+          "message": "TypeError: Cannot read properties of undefined (reading 'checkoutTotal')",
+          "stackTrace": "TypeError: Cannot read properties of undefined (reading 'checkoutTotal')\n    at calculateOrderSummary (/app/src/routes/checkout.ts:88:24)\n    at processRequest (/app/src/middleware/handler.ts:41:12)",
+          "processName": null,
+          "packageName": null,
+          "pid": null,
+          "timestamp": null,
+          "sourceFile": "pasted-logs.log",
+          "lineNumber": 2,
+          "occurrences": 1
+        },
+        {
+          "id": "err_dc69a6bc83",
+          "title": "ApplicationError: 2026-12-05T18:05:11.210Z ERROR [checkout-api] user=[REDACTED_EMAIL] Authorization: [REDACT",
+          "category": "Application Error",
+          "severity": "MEDIUM",
+          "exceptionType": "ApplicationError",
+          "message": "2026-12-05T18:05:11.210Z ERROR [checkout-api] user=[REDACTED_EMAIL] Authorization: [REDACTED_HEADER]",
+          "stackTrace": null,
+          "processName": null,
+          "packageName": null,
+          "pid": null,
+          "timestamp": "2026-12-05T18:05:11.210Z",
+          "sourceFile": "pasted-logs.log",
+          "lineNumber": 1,
+          "occurrences": 1
+        }
+      ],
+      "rca": {
+        "summary": "Identified 3 distinct Web diagnostic error signature(s), led by HTTP_502 (HTTP / Server Error).",
+        "primaryRootCause": "HTTP_502 in pasted-logs.log: 2026-12-05T18:05:12.400Z ERROR [nginx] 502 Bad Gateway upstream prematurely closed connection while reading response header from upstream",
+        "severity": "CRITICAL",
+        "confidenceScore": 72,
+        "affectedComponent": "Pasted Web Application Logs",
+        "evidenceLines": [
+          "HTTP_502 (pasted-logs.log:5): 2026-12-05T18:05:12.400Z ERROR [nginx] 502 Bad Gateway upstream prematurely closed connection while reading response header from upstream",
+          "TypeError (pasted-logs.log:2): TypeError: Cannot read properties of undefined (reading 'checkoutTotal')",
+          "ApplicationError (pasted-logs.log:1): 2026-12-05T18:05:11.210Z ERROR [checkout-api] user=[REDACTED_EMAIL] Authorization: [REDACTED_HEADER]"
+        ],
+        "likelyFailureChain": [
+          "Trigger observed in pasted-logs.log line 5",
+          "HTTP / Server Error (HTTP_502) raised across 1 occurrence(s)",
+          "Cascading/secondary issues detected (TypeError, ApplicationError)"
+        ],
+        "stepByStepFix": [
+          "Isolate the HTTP / Server Error (HTTP_502) occurring 1 time(s) in pasted-logs.log.",
+          "Check upstream dependency timeouts, error handling middleware, and recent deployment configuration changes.",
+          "Deploy the fix to staging and confirm zero repeat occurrences in Project Sentinel Live Monitoring."
+        ],
+        "codeOrConfigRecommendation": "// Review error condition in pasted-logs.log:\n// 2026-12-05T18:05:12.400Z ERROR [nginx] 502 Bad Gateway upstream prematurely closed connection while reading response header from upstream",
+        "verificationChecklist": [
+          "Confirm the exact exception signature no longer reproduces under test conditions.",
+          "Monitor Project Sentinel Dashboard and Real-Time Error Predictions after applying the fix."
+        ],
+        "privacyAndScopeNote": "3 sensitive field(s) (bearer_token, email, auth_cookie_header) were redacted before analysis.",
+        "modelUsed": "deterministic (deterministic fallback)",
+        "analyzedAt": "2026-12-05T18:35:33.819Z"
+      },
+      "linkedIncidentIds": [
+        "INC-WEB-FE78E7",
+        "INC-WEB-9D396D",
+        "INC-WEB-6EEE44"
+      ],
+      "learningRecommendation": {
+        "incidentId": "INC-WEB-FE78E7",
+        "generatedAt": "2026-12-05T18:35:33.830Z",
+        "learningEnabled": true,
+        "disabledNotice": null,
+        "hasHistoricalEvidence": true,
+        "similarIncidentsCount": 2,
+        "exactMatchesCount": 0,
+        "partialMatchesCount": 0,
+        "weakMatchesCount": 2,
+        "recommendedRecovery": null,
+        "alternativeStrategies": [],
+        "rationale": "Found 2 similar historical incident(s) in SQLite Operational Memory, but no verified recovery outcomes have been recorded for them yet. Rely on HAWKEYE current diagnostics and record verification feedback after recovery.",
+        "evidenceSummary": "Analyzed 2 similar incident(s) (0 exact, 0 partial, 2 weak). No recurring failed recovery methods flagged.",
+        "sampleSize": 0,
+        "historicalSuccessRatePct": null,
+        "uncertaintyNotice": "Only weak historical similarity matches (2) were found; confirm current root cause independently.",
+        "requiresHumanInvestigation": true,
+        "humanInvestigationReason": "Similar historical incidents exist, but none have verified recovery outcomes recorded yet.",
+        "previouslyFailedMethods": [],
+        "behaviorChangeNotes": [],
+        "safetyChecks": [
+          "Verify current root cause matches the historical incident conditions before applying recovery.",
+          "Confirm target service authorization and allowed repair operations.",
+          "Ensure reversible backup/rollback path exists before execution.",
+          "Verify actual post-recovery health indicators (HTTP status, error frequency, CPU/memory, service availability) rather than command exit status alone."
+        ],
+        "similarIncidents": [
+          {
+            "incidentId": "INC-WEB-9D396D",
+            "incidentTimestamp": "2026-12-05T18:31:02.271Z",
+            "serviceIdentifier": "Pasted Web Application Logs",
+            "incidentType": "TypeError",
+            "errorCategory": "Browser Console / Runtime",
+            "errorSeverity": "HIGH",
+            "identifiedRootCause": "HTTP_502 in pasted-logs.log: 2026-12-05T18:05:12.400Z ERROR [nginx] 502 Bad Gateway upstream prematurely closed connection while reading response header from upstream",
+            "recoveryActionPerformed": null,
+            "recoveryOutcome": "NOT_ATTEMPTED",
+            "recoveryDurationSec": null,
+            "cpuUsage": null,
+            "memoryUsage": null,
+            "similarityScore": 36.3,
+            "matchTier": "WEAK",
+            "matchedSignals": [
+              "Same affected service (Pasted Web Application Logs)",
+              "Aligned root cause evidence (100% overlap)"
+            ],
+            "similarityExplanation": "Weak similarity (36.3%). Matched on: Same affected service (Pasted Web Application Logs); Aligned root cause evidence (100% overlap).",
+            "infrastructureDriftWarnings": []
+          },
+          {
+            "incidentId": "INC-WEB-6EEE44",
+            "incidentTimestamp": "2026-12-05T18:05:11.210Z",
+            "serviceIdentifier": "Pasted Web Application Logs",
+            "incidentType": "ApplicationError",
+            "errorCategory": "Application Error",
+            "errorSeverity": "MEDIUM",
+            "identifiedRootCause": "HTTP_502 in pasted-logs.log: 2026-12-05T18:05:12.400Z ERROR [nginx] 502 Bad Gateway upstream prematurely closed connection while reading response header from upstream",
+            "recoveryActionPerformed": null,
+            "recoveryOutcome": "NOT_ATTEMPTED",
+            "recoveryDurationSec": null,
+            "cpuUsage": null,
+            "memoryUsage": null,
+            "similarityScore": 35,
+            "matchTier": "WEAK",
+            "matchedSignals": [
+              "Same affected service (Pasted Web Application Logs)",
+              "Aligned root cause evidence (100% overlap)"
+            ],
+            "similarityExplanation": "Weak similarity (35%). Matched on: Same affected service (Pasted Web Application Logs); Aligned root cause evidence (100% overlap).",
+            "infrastructureDriftWarnings": []
+          }
+        ],
+        "retrievalNote": "Retrieval-based Operational Memory (SQLite). Historical incidents are analyzed as supporting evidence—not automatic guarantees—and no foundation model weights are retrained.",
+        "modelRefined": false
+      },
+      "redactionCount": 3,
+      "redactedCategories": [
+        "bearer_token",
+        "email",
+        "auth_cookie_header"
+      ]
+    },
+    {
+      "id": "dbg_web_0317e18727",
+      "mode": "DEMO",
+      "platform": "WEB",
+      "createdAt": "2026-12-05T18:34:12.396Z",
+      "updatedAt": "2026-12-05T18:34:12.396Z",
+      "status": "COMPLETED",
+      "targetLabel": "Pasted Web Application Logs",
+      "websiteUrl": null,
+      "websiteReport": null,
+      "androidMetadata": null,
+      "files": [
+        {
+          "name": "pasted-logs.log",
+          "format": "LOG",
+          "sizeBytes": 119,
+          "status": "PARSED"
+        }
+      ],
+      "androidSummary": null,
+      "webSummary": {
+        "extractedFiles": [
+          "pasted-logs.log"
+        ],
+        "formatsDetected": [
+          "LOG"
+        ],
+        "totalLinesScanned": 2,
+        "httpErrorCount": 0,
+        "consoleErrorCount": 1,
+        "serverExceptionCount": 0,
+        "databaseOrNetworkErrorCount": 0,
+        "redactionCount": 0,
+        "redactedCategories": []
+      },
+      "errors": [
+        {
+          "id": "err_1fdefc2659",
+          "title": "TypeError: 2026-12-05T18:05:11Z ERROR TypeError: Cannot read properties of undefined (reading checkou",
+          "category": "Browser Console / Runtime",
+          "severity": "HIGH",
+          "exceptionType": "TypeError",
+          "message": "2026-12-05T18:05:11Z ERROR TypeError: Cannot read properties of undefined (reading checkoutTotal)",
+          "stackTrace": "2026-12-05T18:05:11Z ERROR TypeError: Cannot read properties of undefined (reading checkoutTotal)\n at checkout.ts:88:24",
+          "processName": null,
+          "packageName": null,
+          "pid": null,
+          "timestamp": "2026-12-05T18:05:11Z",
+          "sourceFile": "pasted-logs.log",
+          "lineNumber": 1,
+          "occurrences": 1
+        }
+      ],
+      "rca": {
+        "summary": "Identified 1 distinct Web diagnostic error signature(s), led by TypeError (Browser Console / Runtime).",
+        "primaryRootCause": "TypeError in pasted-logs.log: 2026-12-05T18:05:11Z ERROR TypeError: Cannot read properties of undefined (reading checkoutTotal)",
+        "severity": "HIGH",
+        "confidenceScore": 84,
+        "affectedComponent": "Pasted Web Application Logs",
+        "evidenceLines": [
+          "TypeError (pasted-logs.log:1): 2026-12-05T18:05:11Z ERROR TypeError: Cannot read properties of undefined (reading checkoutTotal)"
+        ],
+        "likelyFailureChain": [
+          "Trigger observed in pasted-logs.log line 1",
+          "Browser Console / Runtime (TypeError) raised across 1 occurrence(s)",
+          "Application request or user session interrupted by unhandled failure"
+        ],
+        "stepByStepFix": [
+          "Isolate the Browser Console / Runtime (TypeError) occurring 1 time(s) in pasted-logs.log.",
+          "Guard undefined object property reads, verify API response schemas, and confirm asset chunks load cleanly after deployment.",
+          "Deploy the fix to staging and confirm zero repeat occurrences in Project Sentinel Live Monitoring."
+        ],
+        "codeOrConfigRecommendation": "// Primary failure trace captured:\n2026-12-05T18:05:11Z ERROR TypeError: Cannot read properties of undefined (reading checkoutTotal)\n at checkout.ts:88:24",
+        "verificationChecklist": [
+          "Confirm the exact exception signature no longer reproduces under test conditions.",
+          "Monitor Project Sentinel Dashboard and Real-Time Error Predictions after applying the fix."
+        ],
+        "privacyAndScopeNote": "All diagnostic files were scanned and sanitized locally before analysis.",
+        "modelUsed": "deterministic (deterministic fallback)",
+        "analyzedAt": "2026-12-05T18:34:12.382Z"
+      },
+      "linkedIncidentIds": [
+        "INC-WEB-CC9CB8"
+      ],
+      "learningRecommendation": {
+        "incidentId": "INC-WEB-CC9CB8",
+        "generatedAt": "2026-12-05T18:34:12.388Z",
+        "learningEnabled": true,
+        "disabledNotice": null,
+        "hasHistoricalEvidence": true,
+        "similarIncidentsCount": 1,
+        "exactMatchesCount": 0,
+        "partialMatchesCount": 1,
+        "weakMatchesCount": 0,
+        "recommendedRecovery": null,
+        "alternativeStrategies": [],
+        "rationale": "Found 1 similar historical incident(s) in SQLite Operational Memory, but no verified recovery outcomes have been recorded for them yet. Rely on HAWKEYE current diagnostics and record verification feedback after recovery.",
+        "evidenceSummary": "Analyzed 1 similar incident(s) (0 exact, 1 partial, 0 weak). No recurring failed recovery methods flagged.",
+        "sampleSize": 0,
+        "historicalSuccessRatePct": null,
+        "uncertaintyNotice": null,
+        "requiresHumanInvestigation": true,
+        "humanInvestigationReason": "Similar historical incidents exist, but none have verified recovery outcomes recorded yet.",
+        "previouslyFailedMethods": [],
+        "behaviorChangeNotes": [],
+        "safetyChecks": [
+          "Verify current root cause matches the historical incident conditions before applying recovery.",
+          "Confirm target service authorization and allowed repair operations.",
+          "Ensure reversible backup/rollback path exists before execution.",
+          "Verify actual post-recovery health indicators (HTTP status, error frequency, CPU/memory, service availability) rather than command exit status alone."
+        ],
+        "similarIncidents": [
+          {
+            "incidentId": "INC-WEB-9D396D",
+            "incidentTimestamp": "2026-12-05T18:31:02.271Z",
+            "serviceIdentifier": "Pasted Web Application Logs",
+            "incidentType": "TypeError",
+            "errorCategory": "Browser Console / Runtime",
+            "errorSeverity": "HIGH",
+            "identifiedRootCause": "HTTP_502 in pasted-logs.log: 2026-12-05T18:05:12.400Z ERROR [nginx] 502 Bad Gateway upstream prematurely closed connection while reading response header from upstream",
+            "recoveryActionPerformed": null,
+            "recoveryOutcome": "NOT_ATTEMPTED",
+            "recoveryDurationSec": null,
+            "cpuUsage": null,
+            "memoryUsage": null,
+            "similarityScore": 75.7,
+            "matchTier": "PARTIAL",
+            "matchedSignals": [
+              "Identical incident type (TypeError)",
+              "Same error category (Browser Console / Runtime)",
+              "Same affected service (Pasted Web Application Logs)",
+              "Matching error log signatures (88% overlap)",
+              "Similar stack trace frames (54% overlap)"
+            ],
+            "similarityExplanation": "Partial similarity (75.7%). Matched on: Identical incident type (TypeError); Same error category (Browser Console / Runtime); Same affected service (Pasted Web Application Logs); Matching error log signatures (88% overlap).",
+            "infrastructureDriftWarnings": []
+          }
+        ],
+        "retrievalNote": "Retrieval-based Operational Memory (SQLite). Historical incidents are analyzed as supporting evidence—not automatic guarantees—and no foundation model weights are retrained.",
+        "modelRefined": false
+      },
+      "redactionCount": 0,
+      "redactedCategories": []
+    },
+    {
+      "id": "dbg_web_28865aa9e8",
+      "mode": "DEMO",
+      "platform": "WEB",
+      "createdAt": "2026-12-05T18:33:53.929Z",
+      "updatedAt": "2026-12-05T18:33:53.929Z",
+      "status": "COMPLETED",
+      "targetLabel": "Pasted Web Application Logs",
+      "websiteUrl": null,
+      "websiteReport": null,
+      "androidMetadata": null,
+      "files": [
+        {
+          "name": "pasted-logs.log",
+          "format": "LOG",
+          "sizeBytes": 459,
+          "status": "PARSED"
+        }
+      ],
+      "androidSummary": null,
+      "webSummary": {
+        "extractedFiles": [
+          "pasted-logs.log"
+        ],
+        "formatsDetected": [
+          "LOG"
+        ],
+        "totalLinesScanned": 5,
+        "httpErrorCount": 1,
+        "consoleErrorCount": 1,
+        "serverExceptionCount": 1,
+        "databaseOrNetworkErrorCount": 0,
+        "redactionCount": 3,
+        "redactedCategories": [
+          "bearer_token",
+          "email",
+          "auth_cookie_header"
+        ]
+      },
+      "errors": [
+        {
+          "id": "err_c456120895",
+          "title": "HTTP_502: 2026-12-05T18:05:12.400Z ERROR [nginx] 502 Bad Gateway upstream prematurely closed connect",
+          "category": "HTTP / Server Error",
+          "severity": "CRITICAL",
+          "exceptionType": "HTTP_502",
+          "message": "2026-12-05T18:05:12.400Z ERROR [nginx] 502 Bad Gateway upstream prematurely closed connection while reading response header from upstream",
+          "stackTrace": null,
+          "processName": null,
+          "packageName": null,
+          "pid": null,
+          "timestamp": "2026-12-05T18:05:12.400Z",
+          "sourceFile": "pasted-logs.log",
+          "lineNumber": 5,
+          "occurrences": 1
+        },
+        {
+          "id": "err_72024b20da",
+          "title": "TypeError: TypeError: Cannot read properties of undefined (reading 'checkoutTotal')",
+          "category": "Browser Console / Runtime",
+          "severity": "HIGH",
+          "exceptionType": "TypeError",
+          "message": "TypeError: Cannot read properties of undefined (reading 'checkoutTotal')",
+          "stackTrace": "TypeError: Cannot read properties of undefined (reading 'checkoutTotal')\n    at calculateOrderSummary (/app/src/routes/checkout.ts:88:24)\n    at processRequest (/app/src/middleware/handler.ts:41:12)",
+          "processName": null,
+          "packageName": null,
+          "pid": null,
+          "timestamp": null,
+          "sourceFile": "pasted-logs.log",
+          "lineNumber": 2,
+          "occurrences": 1
+        },
+        {
+          "id": "err_dc69a6bc83",
+          "title": "ApplicationError: 2026-12-05T18:05:11.210Z ERROR [checkout-api] user=[REDACTED_EMAIL] Authorization: [REDACT",
+          "category": "Application Error",
+          "severity": "MEDIUM",
+          "exceptionType": "ApplicationError",
+          "message": "2026-12-05T18:05:11.210Z ERROR [checkout-api] user=[REDACTED_EMAIL] Authorization: [REDACTED_HEADER]",
+          "stackTrace": null,
+          "processName": null,
+          "packageName": null,
+          "pid": null,
+          "timestamp": "2026-12-05T18:05:11.210Z",
+          "sourceFile": "pasted-logs.log",
+          "lineNumber": 1,
+          "occurrences": 1
+        }
+      ],
+      "rca": {
+        "summary": "Identified 3 distinct Web diagnostic error signature(s), led by HTTP_502 (HTTP / Server Error).",
+        "primaryRootCause": "HTTP_502 in pasted-logs.log: 2026-12-05T18:05:12.400Z ERROR [nginx] 502 Bad Gateway upstream prematurely closed connection while reading response header from upstream",
+        "severity": "CRITICAL",
+        "confidenceScore": 72,
+        "affectedComponent": "Pasted Web Application Logs",
+        "evidenceLines": [
+          "HTTP_502 (pasted-logs.log:5): 2026-12-05T18:05:12.400Z ERROR [nginx] 502 Bad Gateway upstream prematurely closed connection while reading response header from upstream",
+          "TypeError (pasted-logs.log:2): TypeError: Cannot read properties of undefined (reading 'checkoutTotal')",
+          "ApplicationError (pasted-logs.log:1): 2026-12-05T18:05:11.210Z ERROR [checkout-api] user=[REDACTED_EMAIL] Authorization: [REDACTED_HEADER]"
+        ],
+        "likelyFailureChain": [
+          "Trigger observed in pasted-logs.log line 5",
+          "HTTP / Server Error (HTTP_502) raised across 1 occurrence(s)",
+          "Cascading/secondary issues detected (TypeError, ApplicationError)"
+        ],
+        "stepByStepFix": [
+          "Isolate the HTTP / Server Error (HTTP_502) occurring 1 time(s) in pasted-logs.log.",
+          "Check upstream dependency timeouts, error handling middleware, and recent deployment configuration changes.",
+          "Deploy the fix to staging and confirm zero repeat occurrences in Project Sentinel Live Monitoring."
+        ],
+        "codeOrConfigRecommendation": "// Review error condition in pasted-logs.log:\n// 2026-12-05T18:05:12.400Z ERROR [nginx] 502 Bad Gateway upstream prematurely closed connection while reading response header from upstream",
+        "verificationChecklist": [
+          "Confirm the exact exception signature no longer reproduces under test conditions.",
+          "Monitor Project Sentinel Dashboard and Real-Time Error Predictions after applying the fix."
+        ],
+        "privacyAndScopeNote": "3 sensitive field(s) (bearer_token, email, auth_cookie_header) were redacted before analysis.",
+        "modelUsed": "deterministic (deterministic fallback)",
+        "analyzedAt": "2026-12-05T18:33:53.916Z"
+      },
+      "linkedIncidentIds": [
+        "INC-WEB-FE78E7",
+        "INC-WEB-9D396D",
+        "INC-WEB-6EEE44"
+      ],
+      "learningRecommendation": {
+        "incidentId": "INC-WEB-FE78E7",
+        "generatedAt": "2026-12-05T18:33:53.926Z",
+        "learningEnabled": true,
+        "disabledNotice": null,
+        "hasHistoricalEvidence": true,
+        "similarIncidentsCount": 2,
+        "exactMatchesCount": 0,
+        "partialMatchesCount": 0,
+        "weakMatchesCount": 2,
+        "recommendedRecovery": null,
+        "alternativeStrategies": [],
+        "rationale": "Found 2 similar historical incident(s) in SQLite Operational Memory, but no verified recovery outcomes have been recorded for them yet. Rely on HAWKEYE current diagnostics and record verification feedback after recovery.",
+        "evidenceSummary": "Analyzed 2 similar incident(s) (0 exact, 0 partial, 2 weak). No recurring failed recovery methods flagged.",
+        "sampleSize": 0,
+        "historicalSuccessRatePct": null,
+        "uncertaintyNotice": "Only weak historical similarity matches (2) were found; confirm current root cause independently.",
+        "requiresHumanInvestigation": true,
+        "humanInvestigationReason": "Similar historical incidents exist, but none have verified recovery outcomes recorded yet.",
+        "previouslyFailedMethods": [],
+        "behaviorChangeNotes": [],
+        "safetyChecks": [
+          "Verify current root cause matches the historical incident conditions before applying recovery.",
+          "Confirm target service authorization and allowed repair operations.",
+          "Ensure reversible backup/rollback path exists before execution.",
+          "Verify actual post-recovery health indicators (HTTP status, error frequency, CPU/memory, service availability) rather than command exit status alone."
+        ],
+        "similarIncidents": [
+          {
+            "incidentId": "INC-WEB-9D396D",
+            "incidentTimestamp": "2026-12-05T18:31:02.271Z",
+            "serviceIdentifier": "Pasted Web Application Logs",
+            "incidentType": "TypeError",
+            "errorCategory": "Browser Console / Runtime",
+            "errorSeverity": "HIGH",
+            "identifiedRootCause": "HTTP_502 in pasted-logs.log: 2026-12-05T18:05:12.400Z ERROR [nginx] 502 Bad Gateway upstream prematurely closed connection while reading response header from upstream",
+            "recoveryActionPerformed": null,
+            "recoveryOutcome": "NOT_ATTEMPTED",
+            "recoveryDurationSec": null,
+            "cpuUsage": null,
+            "memoryUsage": null,
+            "similarityScore": 36.3,
+            "matchTier": "WEAK",
+            "matchedSignals": [
+              "Same affected service (Pasted Web Application Logs)",
+              "Aligned root cause evidence (100% overlap)"
+            ],
+            "similarityExplanation": "Weak similarity (36.3%). Matched on: Same affected service (Pasted Web Application Logs); Aligned root cause evidence (100% overlap).",
+            "infrastructureDriftWarnings": []
+          },
+          {
+            "incidentId": "INC-WEB-6EEE44",
+            "incidentTimestamp": "2026-12-05T18:05:11.210Z",
+            "serviceIdentifier": "Pasted Web Application Logs",
+            "incidentType": "ApplicationError",
+            "errorCategory": "Application Error",
+            "errorSeverity": "MEDIUM",
+            "identifiedRootCause": "HTTP_502 in pasted-logs.log: 2026-12-05T18:05:12.400Z ERROR [nginx] 502 Bad Gateway upstream prematurely closed connection while reading response header from upstream",
+            "recoveryActionPerformed": null,
+            "recoveryOutcome": "NOT_ATTEMPTED",
+            "recoveryDurationSec": null,
+            "cpuUsage": null,
+            "memoryUsage": null,
+            "similarityScore": 35,
+            "matchTier": "WEAK",
+            "matchedSignals": [
+              "Same affected service (Pasted Web Application Logs)",
+              "Aligned root cause evidence (100% overlap)"
+            ],
+            "similarityExplanation": "Weak similarity (35%). Matched on: Same affected service (Pasted Web Application Logs); Aligned root cause evidence (100% overlap).",
+            "infrastructureDriftWarnings": []
+          }
+        ],
+        "retrievalNote": "Retrieval-based Operational Memory (SQLite). Historical incidents are analyzed as supporting evidence—not automatic guarantees—and no foundation model weights are retrained.",
+        "modelRefined": false
+      },
+      "redactionCount": 3,
+      "redactedCategories": [
+        "bearer_token",
+        "email",
+        "auth_cookie_header"
+      ]
+    },
+    {
+      "id": "dbg_web_0f0fa86c85",
+      "mode": "DEMO",
+      "platform": "WEB",
+      "createdAt": "2026-12-05T18:31:02.286Z",
+      "updatedAt": "2026-12-05T18:31:02.286Z",
+      "status": "COMPLETED",
+      "targetLabel": "Pasted Web Application Logs",
+      "websiteUrl": null,
+      "websiteReport": null,
+      "androidMetadata": null,
+      "files": [
+        {
+          "name": "pasted-logs.log",
+          "format": "LOG",
+          "sizeBytes": 459,
+          "status": "PARSED"
+        }
+      ],
+      "androidSummary": null,
+      "webSummary": {
+        "extractedFiles": [
+          "pasted-logs.log"
+        ],
+        "formatsDetected": [
+          "LOG"
+        ],
+        "totalLinesScanned": 5,
+        "httpErrorCount": 1,
+        "consoleErrorCount": 1,
+        "serverExceptionCount": 1,
+        "databaseOrNetworkErrorCount": 0,
+        "redactionCount": 3,
+        "redactedCategories": [
+          "bearer_token",
+          "email",
+          "auth_cookie_header"
+        ]
+      },
+      "errors": [
+        {
+          "id": "err_c456120895",
+          "title": "HTTP_502: 2026-12-05T18:05:12.400Z ERROR [nginx] 502 Bad Gateway upstream prematurely closed connect",
+          "category": "HTTP / Server Error",
+          "severity": "CRITICAL",
+          "exceptionType": "HTTP_502",
+          "message": "2026-12-05T18:05:12.400Z ERROR [nginx] 502 Bad Gateway upstream prematurely closed connection while reading response header from upstream",
+          "stackTrace": null,
+          "processName": null,
+          "packageName": null,
+          "pid": null,
+          "timestamp": "2026-12-05T18:05:12.400Z",
+          "sourceFile": "pasted-logs.log",
+          "lineNumber": 5,
+          "occurrences": 1
+        },
+        {
+          "id": "err_72024b20da",
+          "title": "TypeError: TypeError: Cannot read properties of undefined (reading 'checkoutTotal')",
+          "category": "Browser Console / Runtime",
+          "severity": "HIGH",
+          "exceptionType": "TypeError",
+          "message": "TypeError: Cannot read properties of undefined (reading 'checkoutTotal')",
+          "stackTrace": "TypeError: Cannot read properties of undefined (reading 'checkoutTotal')\n    at calculateOrderSummary (/app/src/routes/checkout.ts:88:24)\n    at processRequest (/app/src/middleware/handler.ts:41:12)",
+          "processName": null,
+          "packageName": null,
+          "pid": null,
+          "timestamp": null,
+          "sourceFile": "pasted-logs.log",
+          "lineNumber": 2,
+          "occurrences": 1
+        },
+        {
+          "id": "err_dc69a6bc83",
+          "title": "ApplicationError: 2026-12-05T18:05:11.210Z ERROR [checkout-api] user=[REDACTED_EMAIL] Authorization: [REDACT",
+          "category": "Application Error",
+          "severity": "MEDIUM",
+          "exceptionType": "ApplicationError",
+          "message": "2026-12-05T18:05:11.210Z ERROR [checkout-api] user=[REDACTED_EMAIL] Authorization: [REDACTED_HEADER]",
+          "stackTrace": null,
+          "processName": null,
+          "packageName": null,
+          "pid": null,
+          "timestamp": "2026-12-05T18:05:11.210Z",
+          "sourceFile": "pasted-logs.log",
+          "lineNumber": 1,
+          "occurrences": 1
+        }
+      ],
+      "rca": {
+        "summary": "Identified 3 distinct Web diagnostic error signature(s), led by HTTP_502 (HTTP / Server Error).",
+        "primaryRootCause": "HTTP_502 in pasted-logs.log: 2026-12-05T18:05:12.400Z ERROR [nginx] 502 Bad Gateway upstream prematurely closed connection while reading response header from upstream",
+        "severity": "CRITICAL",
+        "confidenceScore": 72,
+        "affectedComponent": "Pasted Web Application Logs",
+        "evidenceLines": [
+          "HTTP_502 (pasted-logs.log:5): 2026-12-05T18:05:12.400Z ERROR [nginx] 502 Bad Gateway upstream prematurely closed connection while reading response header from upstream",
+          "TypeError (pasted-logs.log:2): TypeError: Cannot read properties of undefined (reading 'checkoutTotal')",
+          "ApplicationError (pasted-logs.log:1): 2026-12-05T18:05:11.210Z ERROR [checkout-api] user=[REDACTED_EMAIL] Authorization: [REDACTED_HEADER]"
+        ],
+        "likelyFailureChain": [
+          "Trigger observed in pasted-logs.log line 5",
+          "HTTP / Server Error (HTTP_502) raised across 1 occurrence(s)",
+          "Cascading/secondary issues detected (TypeError, ApplicationError)"
+        ],
+        "stepByStepFix": [
+          "Isolate the HTTP / Server Error (HTTP_502) occurring 1 time(s) in pasted-logs.log.",
+          "Check upstream dependency timeouts, error handling middleware, and recent deployment configuration changes.",
+          "Deploy the fix to staging and confirm zero repeat occurrences in Project Sentinel Live Monitoring."
+        ],
+        "codeOrConfigRecommendation": "// Review error condition in pasted-logs.log:\n// 2026-12-05T18:05:12.400Z ERROR [nginx] 502 Bad Gateway upstream prematurely closed connection while reading response header from upstream",
+        "verificationChecklist": [
+          "Confirm the exact exception signature no longer reproduces under test conditions.",
+          "Monitor Project Sentinel Dashboard and Real-Time Error Predictions after applying the fix."
+        ],
+        "privacyAndScopeNote": "3 sensitive field(s) (bearer_token, email, auth_cookie_header) were redacted before analysis.",
+        "modelUsed": "deterministic (deterministic fallback)",
+        "analyzedAt": "2026-12-05T18:31:02.270Z"
+      },
+      "linkedIncidentIds": [
+        "INC-WEB-FE78E7",
+        "INC-WEB-9D396D",
+        "INC-WEB-6EEE44"
+      ],
+      "learningRecommendation": {
+        "incidentId": "INC-WEB-FE78E7",
+        "generatedAt": "2026-12-05T18:31:02.283Z",
+        "learningEnabled": true,
+        "disabledNotice": null,
+        "hasHistoricalEvidence": true,
+        "similarIncidentsCount": 2,
+        "exactMatchesCount": 0,
+        "partialMatchesCount": 0,
+        "weakMatchesCount": 2,
+        "recommendedRecovery": null,
+        "alternativeStrategies": [],
+        "rationale": "Found 2 similar historical incident(s) in SQLite Operational Memory, but no verified recovery outcomes have been recorded for them yet. Rely on HAWKEYE current diagnostics and record verification feedback after recovery.",
+        "evidenceSummary": "Analyzed 2 similar incident(s) (0 exact, 0 partial, 2 weak). No recurring failed recovery methods flagged.",
+        "sampleSize": 0,
+        "historicalSuccessRatePct": null,
+        "uncertaintyNotice": "Only weak historical similarity matches (2) were found; confirm current root cause independently.",
+        "requiresHumanInvestigation": true,
+        "humanInvestigationReason": "Similar historical incidents exist, but none have verified recovery outcomes recorded yet.",
+        "previouslyFailedMethods": [],
+        "behaviorChangeNotes": [],
+        "safetyChecks": [
+          "Verify current root cause matches the historical incident conditions before applying recovery.",
+          "Confirm target service authorization and allowed repair operations.",
+          "Ensure reversible backup/rollback path exists before execution.",
+          "Verify actual post-recovery health indicators (HTTP status, error frequency, CPU/memory, service availability) rather than command exit status alone."
+        ],
+        "similarIncidents": [
+          {
+            "incidentId": "INC-WEB-9D396D",
+            "incidentTimestamp": "2026-12-05T18:31:02.271Z",
+            "serviceIdentifier": "Pasted Web Application Logs",
+            "incidentType": "TypeError",
+            "errorCategory": "Browser Console / Runtime",
+            "errorSeverity": "HIGH",
+            "identifiedRootCause": "HTTP_502 in pasted-logs.log: 2026-12-05T18:05:12.400Z ERROR [nginx] 502 Bad Gateway upstream prematurely closed connection while reading response header from upstream",
+            "recoveryActionPerformed": null,
+            "recoveryOutcome": "NOT_ATTEMPTED",
+            "recoveryDurationSec": null,
+            "cpuUsage": null,
+            "memoryUsage": null,
+            "similarityScore": 36.3,
+            "matchTier": "WEAK",
+            "matchedSignals": [
+              "Same affected service (Pasted Web Application Logs)",
+              "Aligned root cause evidence (100% overlap)"
+            ],
+            "similarityExplanation": "Weak similarity (36.3%). Matched on: Same affected service (Pasted Web Application Logs); Aligned root cause evidence (100% overlap).",
+            "infrastructureDriftWarnings": []
+          },
+          {
+            "incidentId": "INC-WEB-6EEE44",
+            "incidentTimestamp": "2026-12-05T18:05:11.210Z",
+            "serviceIdentifier": "Pasted Web Application Logs",
+            "incidentType": "ApplicationError",
+            "errorCategory": "Application Error",
+            "errorSeverity": "MEDIUM",
+            "identifiedRootCause": "HTTP_502 in pasted-logs.log: 2026-12-05T18:05:12.400Z ERROR [nginx] 502 Bad Gateway upstream prematurely closed connection while reading response header from upstream",
+            "recoveryActionPerformed": null,
+            "recoveryOutcome": "NOT_ATTEMPTED",
+            "recoveryDurationSec": null,
+            "cpuUsage": null,
+            "memoryUsage": null,
+            "similarityScore": 35,
+            "matchTier": "WEAK",
+            "matchedSignals": [
+              "Same affected service (Pasted Web Application Logs)",
+              "Aligned root cause evidence (100% overlap)"
+            ],
+            "similarityExplanation": "Weak similarity (35%). Matched on: Same affected service (Pasted Web Application Logs); Aligned root cause evidence (100% overlap).",
+            "infrastructureDriftWarnings": []
+          }
+        ],
+        "retrievalNote": "Retrieval-based Operational Memory (SQLite). Historical incidents are analyzed as supporting evidence—not automatic guarantees—and no foundation model weights are retrained.",
+        "modelRefined": false
+      },
+      "redactionCount": 3,
+      "redactedCategories": [
+        "bearer_token",
+        "email",
+        "auth_cookie_header"
+      ]
+    },
+    {
+      "id": "dbg_demo_web_01",
+      "mode": "DEMO",
+      "platform": "WEB",
+      "createdAt": "2026-12-05T17:05:52.169Z",
+      "updatedAt": "2026-12-05T17:05:52.169Z",
+      "status": "COMPLETED",
+      "targetLabel": "checkout-gateway.demo.sentinel",
+      "websiteUrl": "https://checkout-gateway.demo.sentinel",
+      "websiteReport": null,
+      "androidMetadata": null,
+      "files": [
+        {
+          "name": "nginx-upstream-errors.log",
+          "format": "LOG",
+          "sizeBytes": 18420,
+          "status": "PARSED"
+        }
+      ],
+      "androidSummary": null,
+      "webSummary": {
+        "extractedFiles": [
+          "nginx-upstream-errors.log"
+        ],
+        "formatsDetected": [
+          "LOG"
+        ],
+        "totalLinesScanned": 312,
+        "httpErrorCount": 14,
+        "consoleErrorCount": 2,
+        "serverExceptionCount": 5,
+        "databaseOrNetworkErrorCount": 6,
+        "redactionCount": 4,
+        "redactedCategories": [
+          "email",
+          "ip_address"
+        ]
+      },
+      "errors": [
+        {
+          "id": "err_demo_web_pool",
+          "title": "DatabaseError: PostgreSQL connection pool exhausted on checkout-service",
+          "category": "Database / Storage",
+          "severity": "CRITICAL",
+          "exceptionType": "DatabasePoolExhausted",
+          "message": "FATAL: remaining connection slots are reserved for non-replication superuser connections",
+          "stackTrace": "DatabasePoolExhausted: timeout acquiring client from pool (max=20, waiting=48)\n    at Pool.connect (src/db/pool.ts:64:15)\n    at createOrder (src/services/checkoutService.ts:118:22)",
+          "processName": "checkout-service",
+          "packageName": null,
+          "pid": "4120",
+          "timestamp": "2026-12-05T17:02:52.169Z",
+          "sourceFile": "nginx-upstream-errors.log",
+          "lineNumber": 87,
+          "occurrences": 14
+        }
+      ],
+      "rca": {
+        "summary": "Checkout requests fail with HTTP 502/504 after database connection pool exhaustion under concurrent cart load.",
+        "primaryRootCause": "Long-running checkout transactions hold PostgreSQL pool connections open without a statement timeout or pool release in error paths.",
+        "severity": "CRITICAL",
+        "confidenceScore": 91,
+        "affectedComponent": "Database / checkout-service",
+        "evidenceLines": [
+          "FATAL: remaining connection slots are reserved for non-replication superuser connections",
+          "at createOrder (src/services/checkoutService.ts:118:22)"
+        ],
+        "likelyFailureChain": [
+          "Traffic spike opens concurrent checkout transactions",
+          "Missing finally { client.release() } leaks connections on validation rejection",
+          "Pool saturates at max=20 causing upstream 502/504 errors"
+        ],
+        "stepByStepFix": [
+          "Wrap pool client acquisition in try/finally to guarantee client.release() on every exit path.",
+          "Configure statement_timeout (e.g., 5000ms) and connectionTimeoutMillis (3000ms) on the PostgreSQL pool.",
+          "Route read-only order status queries through a read replica or PgBouncer transaction pooling."
+        ],
+        "codeOrConfigRecommendation": "const client = await pool.connect();\ntry {\n  await client.query(\"SET LOCAL statement_timeout = 5000\");\n  // checkout transaction\n} finally {\n  client.release();\n}",
+        "verificationChecklist": [
+          "Verify active PostgreSQL connections stay below 60% of max_connections during load test.",
+          "Confirm HTTP 502/504 error rate drops below 0.1% in Live Monitoring."
+        ],
+        "privacyAndScopeNote": "4 sensitive fields (email, ip_address) were redacted automatically before AI root cause analysis.",
+        "modelUsed": "demo-seed",
+        "analyzedAt": "2026-12-05T17:05:52.169Z"
+      },
+      "linkedIncidentIds": [
+        "INC-DEMO-1001"
+      ],
+      "learningRecommendation": null,
+      "redactionCount": 4,
+      "redactedCategories": [
+        "email",
+        "ip_address"
+      ]
+    },
+    {
+      "id": "dbg_demo_android_01",
+      "mode": "DEMO",
+      "platform": "ANDROID",
+      "createdAt": "2026-12-05T16:17:52.169Z",
+      "updatedAt": "2026-12-05T16:17:52.169Z",
+      "status": "COMPLETED",
+      "targetLabel": "com.sentinel.shopmobile (OPPO CPH2449)",
+      "websiteUrl": null,
+      "websiteReport": null,
+      "androidMetadata": {
+        "appName": "ShopMobile",
+        "packageName": "com.sentinel.shopmobile",
+        "deviceModel": "OPPO CPH2449",
+        "androidVersion": "14",
+        "issueDescription": "App freezes for 6 seconds and crashes when opening order history after Play Store update."
+      },
+      "files": [
+        {
+          "name": "bugreport-CPH2449-2026-demo.zip",
+          "format": "ZIP",
+          "sizeBytes": 284900,
+          "extractedFilesCount": 3,
+          "status": "PARSED"
+        }
+      ],
+      "androidSummary": {
+        "deviceModel": "OPPO CPH2449",
+        "manufacturer": "OPPO",
+        "androidVersion": "14",
+        "sdkLevel": "34",
+        "buildFingerprint": "OPPO/CPH2449/OP594DL1:14/UKQ1.230924.001/S.189a:user/release-keys",
+        "detectedPackages": [
+          "com.sentinel.shopmobile"
+        ],
+        "extractedFiles": [
+          "bugreport-CPH2449-2026-demo.zip -> bugreport-CPH2449.txt",
+          "bugreport-CPH2449-2026-demo.zip -> FS/data/anr/anr_2026-12-05"
+        ],
+        "skippedEntriesCount": 11,
+        "totalLogLinesScanned": 1840,
+        "fatalCrashCount": 2,
+        "anrCount": 1,
+        "oomCount": 0,
+        "nativeCrashCount": 0,
+        "networkOrPermissionErrorCount": 1,
+        "redactionCount": 6,
+        "redactedCategories": [
+          "device_identifier",
+          "ip_address",
+          "email"
+        ]
+      },
+      "webSummary": null,
+      "errors": [
+        {
+          "id": "err_demo_android_anr",
+          "title": "ANR (Application Not Responding) in com.sentinel.shopmobile",
+          "category": "ANR (Application Not Responding)",
+          "severity": "CRITICAL",
+          "exceptionType": "ANRTimeout",
+          "message": "Input dispatching timed out (OrderHistoryActivity main thread blocked on SQLite read)",
+          "stackTrace": "ANR in com.sentinel.shopmobile (com.sentinel.shopmobile/.ui.OrderHistoryActivity)\nReason: Input dispatching timed out\n\"main\" prio=5 tid=1 Blocked\n  at android.database.sqlite.SQLiteConnection.nativeExecuteForCursorWindow(Native Method)\n  at com.sentinel.shopmobile.data.OrderDao.loadAllOrdersSync(OrderDao.kt:72)",
+          "processName": "com.sentinel.shopmobile",
+          "packageName": "com.sentinel.shopmobile",
+          "pid": "21409",
+          "timestamp": "2026-12-05T16:14:52.169Z",
+          "sourceFile": "bugreport-CPH2449-2026-demo.zip -> FS/data/anr/anr_2026-12-05",
+          "lineNumber": 14,
+          "occurrences": 1
+        },
+        {
+          "id": "err_demo_android_npe",
+          "title": "NullPointerException in com.sentinel.shopmobile",
+          "category": "Crash / Fatal Exception",
+          "severity": "CRITICAL",
+          "exceptionType": "NullPointerException",
+          "message": "java.lang.NullPointerException: Attempt to invoke virtual method on null OrderAdapter",
+          "stackTrace": "FATAL EXCEPTION: main\nProcess: com.sentinel.shopmobile, PID: 21409\njava.lang.NullPointerException: Attempt to invoke virtual method on null OrderAdapter\n  at com.sentinel.shopmobile.ui.OrderHistoryActivity.onResume(OrderHistoryActivity.kt:142)",
+          "processName": "com.sentinel.shopmobile",
+          "packageName": "com.sentinel.shopmobile",
+          "pid": "21409",
+          "timestamp": "2026-12-05T16:16:40.169Z",
+          "sourceFile": "bugreport-CPH2449-2026-demo.zip -> bugreport-CPH2449.txt",
+          "lineNumber": 612,
+          "occurrences": 2
+        }
+      ],
+      "rca": {
+        "summary": "Synchronous SQLite disk query on the Android UI thread triggers an ANR freeze followed by a lifecycle NullPointerException in OrderHistoryActivity.",
+        "primaryRootCause": "OrderDao.loadAllOrdersSync executes on the main thread during onCreate/onResume, blocking input dispatch past 5 seconds and leaving OrderAdapter uninitialized on process recreation.",
+        "severity": "CRITICAL",
+        "confidenceScore": 93,
+        "affectedComponent": "com.sentinel.shopmobile (.ui.OrderHistoryActivity)",
+        "evidenceLines": [
+          "ANR in com.sentinel.shopmobile: Input dispatching timed out",
+          "at com.sentinel.shopmobile.data.OrderDao.loadAllOrdersSync(OrderDao.kt:72)",
+          "at com.sentinel.shopmobile.ui.OrderHistoryActivity.onResume(OrderHistoryActivity.kt:142)"
+        ],
+        "likelyFailureChain": [
+          "User opens OrderHistoryActivity with large local order cache",
+          "Main thread blocks inside nativeExecuteForCursorWindow (>5s) triggering ANR",
+          "Lifecycle resume runs before adapter initialization completes, throwing NullPointerException"
+        ],
+        "stepByStepFix": [
+          "Convert OrderDao.loadAllOrdersSync into a suspend / Flow query executed on Dispatchers.IO via lifecycleScope.",
+          "Initialize OrderAdapter lazily or in onCreate before any observer callbacks trigger in onResume.",
+          "Add pagination (LIMIT/OFFSET or Paging 3) to avoid loading full order history into memory at once."
+        ],
+        "codeOrConfigRecommendation": "lifecycleScope.launch {\n  val orders = withContext(Dispatchers.IO) { orderDao.loadRecentOrders(limit = 50) }\n  orderAdapter.submitList(orders)\n}",
+        "verificationChecklist": [
+          "Enable StrictMode ThreadPolicy.detectDiskReads() in debug builds and confirm zero violations.",
+          "Test Activity recreation (\"Don't keep activities\" in Developer Options) across Android 14 devices."
+        ],
+        "privacyAndScopeNote": "6 sensitive fields (device identifiers, IP addresses, emails) were redacted automatically prior to AI analysis.",
+        "modelUsed": "demo-seed",
+        "analyzedAt": "2026-12-05T16:17:52.169Z"
+      },
+      "linkedIncidentIds": [
+        "INC-DEMO-1002"
+      ],
+      "learningRecommendation": null,
+      "redactionCount": 6,
+      "redactedCategories": [
+        "device_identifier",
+        "ip_address",
+        "email"
+      ]
     }
   ]
 }

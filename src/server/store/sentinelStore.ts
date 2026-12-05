@@ -7,6 +7,7 @@ import {
   type AgentRunRecord,
   type AuditEvent,
   type AuthorizedWebsiteConfig,
+  type DebuggerSessionRecord,
   type FixHistoryEntry,
   type HawkeyeConfig,
   type HawkeyeExecutionRecord,
@@ -44,6 +45,7 @@ export interface PersistedStoreState {
   authorizedWebsites: AuthorizedWebsiteConfig[];
   hawkeyeConfig: HawkeyeConfig;
   hawkeyeExecutions: HawkeyeExecutionRecord[];
+  debuggerSessions: DebuggerSessionRecord[];
   settings: SentinelSettings;
 }
 
@@ -1137,6 +1139,216 @@ if (!key) throw new Error('Unknown signing key');`,
     },
   ];
 
+  const debuggerSessions: DebuggerSessionRecord[] = [
+    {
+      id: 'dbg_demo_web_01',
+      mode: 'DEMO',
+      platform: 'WEB',
+      createdAt: hoursAgo(1.4),
+      updatedAt: hoursAgo(1.4),
+      status: 'COMPLETED',
+      targetLabel: 'checkout-gateway.demo.sentinel',
+      websiteUrl: 'https://checkout-gateway.demo.sentinel',
+      websiteReport: null,
+      androidMetadata: null,
+      files: [
+        {
+          name: 'nginx-upstream-errors.log',
+          format: 'LOG',
+          sizeBytes: 18420,
+          status: 'PARSED',
+        },
+      ],
+      androidSummary: null,
+      webSummary: {
+        extractedFiles: ['nginx-upstream-errors.log'],
+        formatsDetected: ['LOG'],
+        totalLinesScanned: 312,
+        httpErrorCount: 14,
+        consoleErrorCount: 2,
+        serverExceptionCount: 5,
+        databaseOrNetworkErrorCount: 6,
+        redactionCount: 4,
+        redactedCategories: ['email', 'ip_address'],
+      },
+      errors: [
+        {
+          id: 'err_demo_web_pool',
+          title: 'DatabaseError: PostgreSQL connection pool exhausted on checkout-service',
+          category: 'Database / Storage',
+          severity: 'CRITICAL',
+          exceptionType: 'DatabasePoolExhausted',
+          message: 'FATAL: remaining connection slots are reserved for non-replication superuser connections',
+          stackTrace:
+            'DatabasePoolExhausted: timeout acquiring client from pool (max=20, waiting=48)\n    at Pool.connect (src/db/pool.ts:64:15)\n    at createOrder (src/services/checkoutService.ts:118:22)',
+          processName: 'checkout-service',
+          packageName: null,
+          pid: '4120',
+          timestamp: hoursAgo(1.45),
+          sourceFile: 'nginx-upstream-errors.log',
+          lineNumber: 87,
+          occurrences: 14,
+        },
+      ],
+      rca: {
+        summary: 'Checkout requests fail with HTTP 502/504 after database connection pool exhaustion under concurrent cart load.',
+        primaryRootCause: 'Long-running checkout transactions hold PostgreSQL pool connections open without a statement timeout or pool release in error paths.',
+        severity: 'CRITICAL',
+        confidenceScore: 91,
+        affectedComponent: 'Database / checkout-service',
+        evidenceLines: [
+          'FATAL: remaining connection slots are reserved for non-replication superuser connections',
+          'at createOrder (src/services/checkoutService.ts:118:22)',
+        ],
+        likelyFailureChain: [
+          'Traffic spike opens concurrent checkout transactions',
+          'Missing finally { client.release() } leaks connections on validation rejection',
+          'Pool saturates at max=20 causing upstream 502/504 errors',
+        ],
+        stepByStepFix: [
+          'Wrap pool client acquisition in try/finally to guarantee client.release() on every exit path.',
+          'Configure statement_timeout (e.g., 5000ms) and connectionTimeoutMillis (3000ms) on the PostgreSQL pool.',
+          'Route read-only order status queries through a read replica or PgBouncer transaction pooling.',
+        ],
+        codeOrConfigRecommendation:
+          'const client = await pool.connect();\ntry {\n  await client.query("SET LOCAL statement_timeout = 5000");\n  // checkout transaction\n} finally {\n  client.release();\n}',
+        verificationChecklist: [
+          'Verify active PostgreSQL connections stay below 60% of max_connections during load test.',
+          'Confirm HTTP 502/504 error rate drops below 0.1% in Live Monitoring.',
+        ],
+        privacyAndScopeNote:
+          '4 sensitive fields (email, ip_address) were redacted automatically before AI root cause analysis.',
+        modelUsed: 'demo-seed',
+        analyzedAt: hoursAgo(1.4),
+      },
+      linkedIncidentIds: [inc1Id],
+      learningRecommendation: null,
+      redactionCount: 4,
+      redactedCategories: ['email', 'ip_address'],
+    },
+    {
+      id: 'dbg_demo_android_01',
+      mode: 'DEMO',
+      platform: 'ANDROID',
+      createdAt: hoursAgo(2.2),
+      updatedAt: hoursAgo(2.2),
+      status: 'COMPLETED',
+      targetLabel: 'com.sentinel.shopmobile (OPPO CPH2449)',
+      websiteUrl: null,
+      websiteReport: null,
+      androidMetadata: {
+        appName: 'ShopMobile',
+        packageName: 'com.sentinel.shopmobile',
+        deviceModel: 'OPPO CPH2449',
+        androidVersion: '14',
+        issueDescription: 'App freezes for 6 seconds and crashes when opening order history after Play Store update.',
+      },
+      files: [
+        {
+          name: 'bugreport-CPH2449-2026-demo.zip',
+          format: 'ZIP',
+          sizeBytes: 284900,
+          extractedFilesCount: 3,
+          status: 'PARSED',
+        },
+      ],
+      androidSummary: {
+        deviceModel: 'OPPO CPH2449',
+        manufacturer: 'OPPO',
+        androidVersion: '14',
+        sdkLevel: '34',
+        buildFingerprint: 'OPPO/CPH2449/OP594DL1:14/UKQ1.230924.001/S.189a:user/release-keys',
+        detectedPackages: ['com.sentinel.shopmobile'],
+        extractedFiles: [
+          'bugreport-CPH2449-2026-demo.zip -> bugreport-CPH2449.txt',
+          'bugreport-CPH2449-2026-demo.zip -> FS/data/anr/anr_2026-12-05',
+        ],
+        skippedEntriesCount: 11,
+        totalLogLinesScanned: 1840,
+        fatalCrashCount: 2,
+        anrCount: 1,
+        oomCount: 0,
+        nativeCrashCount: 0,
+        networkOrPermissionErrorCount: 1,
+        redactionCount: 6,
+        redactedCategories: ['device_identifier', 'ip_address', 'email'],
+      },
+      webSummary: null,
+      errors: [
+        {
+          id: 'err_demo_android_anr',
+          title: 'ANR (Application Not Responding) in com.sentinel.shopmobile',
+          category: 'ANR (Application Not Responding)',
+          severity: 'CRITICAL',
+          exceptionType: 'ANRTimeout',
+          message: 'Input dispatching timed out (OrderHistoryActivity main thread blocked on SQLite read)',
+          stackTrace:
+            'ANR in com.sentinel.shopmobile (com.sentinel.shopmobile/.ui.OrderHistoryActivity)\nReason: Input dispatching timed out\n"main" prio=5 tid=1 Blocked\n  at android.database.sqlite.SQLiteConnection.nativeExecuteForCursorWindow(Native Method)\n  at com.sentinel.shopmobile.data.OrderDao.loadAllOrdersSync(OrderDao.kt:72)',
+          processName: 'com.sentinel.shopmobile',
+          packageName: 'com.sentinel.shopmobile',
+          pid: '21409',
+          timestamp: hoursAgo(2.25),
+          sourceFile: 'bugreport-CPH2449-2026-demo.zip -> FS/data/anr/anr_2026-12-05',
+          lineNumber: 14,
+          occurrences: 1,
+        },
+        {
+          id: 'err_demo_android_npe',
+          title: 'NullPointerException in com.sentinel.shopmobile',
+          category: 'Crash / Fatal Exception',
+          severity: 'CRITICAL',
+          exceptionType: 'NullPointerException',
+          message: 'java.lang.NullPointerException: Attempt to invoke virtual method on null OrderAdapter',
+          stackTrace:
+            'FATAL EXCEPTION: main\nProcess: com.sentinel.shopmobile, PID: 21409\njava.lang.NullPointerException: Attempt to invoke virtual method on null OrderAdapter\n  at com.sentinel.shopmobile.ui.OrderHistoryActivity.onResume(OrderHistoryActivity.kt:142)',
+          processName: 'com.sentinel.shopmobile',
+          packageName: 'com.sentinel.shopmobile',
+          pid: '21409',
+          timestamp: hoursAgo(2.22),
+          sourceFile: 'bugreport-CPH2449-2026-demo.zip -> bugreport-CPH2449.txt',
+          lineNumber: 612,
+          occurrences: 2,
+        },
+      ],
+      rca: {
+        summary: 'Synchronous SQLite disk query on the Android UI thread triggers an ANR freeze followed by a lifecycle NullPointerException in OrderHistoryActivity.',
+        primaryRootCause: 'OrderDao.loadAllOrdersSync executes on the main thread during onCreate/onResume, blocking input dispatch past 5 seconds and leaving OrderAdapter uninitialized on process recreation.',
+        severity: 'CRITICAL',
+        confidenceScore: 93,
+        affectedComponent: 'com.sentinel.shopmobile (.ui.OrderHistoryActivity)',
+        evidenceLines: [
+          'ANR in com.sentinel.shopmobile: Input dispatching timed out',
+          'at com.sentinel.shopmobile.data.OrderDao.loadAllOrdersSync(OrderDao.kt:72)',
+          'at com.sentinel.shopmobile.ui.OrderHistoryActivity.onResume(OrderHistoryActivity.kt:142)',
+        ],
+        likelyFailureChain: [
+          'User opens OrderHistoryActivity with large local order cache',
+          'Main thread blocks inside nativeExecuteForCursorWindow (>5s) triggering ANR',
+          'Lifecycle resume runs before adapter initialization completes, throwing NullPointerException',
+        ],
+        stepByStepFix: [
+          'Convert OrderDao.loadAllOrdersSync into a suspend / Flow query executed on Dispatchers.IO via lifecycleScope.',
+          'Initialize OrderAdapter lazily or in onCreate before any observer callbacks trigger in onResume.',
+          'Add pagination (LIMIT/OFFSET or Paging 3) to avoid loading full order history into memory at once.',
+        ],
+        codeOrConfigRecommendation:
+          'lifecycleScope.launch {\n  val orders = withContext(Dispatchers.IO) { orderDao.loadRecentOrders(limit = 50) }\n  orderAdapter.submitList(orders)\n}',
+        verificationChecklist: [
+          'Enable StrictMode ThreadPolicy.detectDiskReads() in debug builds and confirm zero violations.',
+          'Test Activity recreation ("Don\'t keep activities" in Developer Options) across Android 14 devices.',
+        ],
+        privacyAndScopeNote:
+          '6 sensitive fields (device identifiers, IP addresses, emails) were redacted automatically prior to AI analysis.',
+        modelUsed: 'demo-seed',
+        analyzedAt: hoursAgo(2.2),
+      },
+      linkedIncidentIds: [inc2Id],
+      learningRecommendation: null,
+      redactionCount: 6,
+      redactedCategories: ['device_identifier', 'ip_address', 'email'],
+    },
+  ];
+
   return {
     logs,
     incidents,
@@ -1147,6 +1359,7 @@ if (!key) throw new Error('Unknown signing key');`,
     websiteScans: [],
     authorizedWebsites: [],
     hawkeyeExecutions,
+    debuggerSessions,
   };
 }
 
@@ -1242,6 +1455,9 @@ class SentinelStore {
               }
             }
           }
+          if (!Array.isArray(parsed.debuggerSessions)) {
+            parsed.debuggerSessions = createDemoDataset().debuggerSessions;
+          }
           return parsed;
         }
       }
@@ -1288,6 +1504,9 @@ class SentinelStore {
       if (stateToSave.hawkeyeExecutions.length > 100) {
         stateToSave.hawkeyeExecutions = stateToSave.hawkeyeExecutions.slice(0, 100);
       }
+      if (stateToSave.debuggerSessions.length > 100) {
+        stateToSave.debuggerSessions = stateToSave.debuggerSessions.slice(0, 100);
+      }
       fs.writeFileSync(STORE_PATH, JSON.stringify(stateToSave, null, 2), 'utf-8');
     } catch {
       // Non-fatal in read-only containers
@@ -1328,6 +1547,10 @@ class SentinelStore {
     this.state.hawkeyeExecutions = [
       ...demo.hawkeyeExecutions,
       ...this.state.hawkeyeExecutions.filter((e) => e.mode === 'LIVE'),
+    ];
+    this.state.debuggerSessions = [
+      ...demo.debuggerSessions,
+      ...this.state.debuggerSessions.filter((s) => s.mode === 'LIVE'),
     ];
     this.persist();
   }

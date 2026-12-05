@@ -1,20 +1,24 @@
 import React from 'react';
 import {
   Activity,
+  AlertTriangle,
   BrainCircuit,
+  Bug,
+  CheckCircle2,
   ChevronLeft,
   ChevronRight,
   Crosshair,
   FileWarning,
+  HelpCircle,
   History,
   LayoutDashboard,
   Plug,
   Settings,
-  Shield,
   Sparkles,
   X,
 } from 'lucide-react';
 import { type NavSection, useSentinel } from '../context/SentinelContext';
+import { SentinelLogo } from './SentinelLogo';
 
 export const NAV_ITEMS: Array<{
   id: NavSection;
@@ -24,6 +28,7 @@ export const NAV_ITEMS: Array<{
 }> = [
   { id: 'dashboard', label: 'Dashboard', breadcrumbGroup: 'Overview', icon: LayoutDashboard },
   { id: 'sentinel-ai', label: 'Sentinel AI', breadcrumbGroup: 'Assistant', icon: Sparkles },
+  { id: 'application-debugger', label: 'Application Debugger', breadcrumbGroup: 'Diagnostics', icon: Bug },
   { id: 'live-monitoring', label: 'Live Monitoring', breadcrumbGroup: 'Operations', icon: Activity },
   { id: 'error-logs', label: 'Error Logs', breadcrumbGroup: 'Operations', icon: FileWarning },
   { id: 'hawkeye', label: 'HAWKEYE', breadcrumbGroup: 'Autonomous Recovery', icon: Crosshair },
@@ -55,50 +60,43 @@ export const Sidebar: React.FC<SidebarProps> = ({
 
   const connectionLabel =
     sseStatus === 'CONNECTED'
-      ? 'Connected'
+      ? 'Operational'
       : sseStatus === 'RECONNECTING'
-        ? 'Connection issue'
-        : 'Disconnected';
-
-  const connectionDot =
-    sseStatus === 'CONNECTED'
-      ? 'bg-emerald-400'
-      : sseStatus === 'RECONNECTING'
-        ? 'bg-amber-400'
-        : 'bg-red-400';
+        ? 'Warning · Reconnecting'
+        : 'Unknown · Offline';
 
   const connectionTone =
     sseStatus === 'CONNECTED'
-      ? 'text-emerald-400'
+      ? 'text-[#22C55E]'
       : sseStatus === 'RECONNECTING'
-        ? 'text-amber-300'
-        : 'text-red-400';
+        ? 'text-[#F97316]'
+        : 'text-[#9CA3AF]';
+
+  const connectionIcon =
+    sseStatus === 'CONNECTED' ? (
+      <CheckCircle2 className="w-3.5 h-3.5 text-[#22C55E] shrink-0" aria-hidden="true" />
+    ) : sseStatus === 'RECONNECTING' ? (
+      <AlertTriangle className="w-3.5 h-3.5 text-[#F97316] shrink-0" aria-hidden="true" />
+    ) : (
+      <HelpCircle className="w-3.5 h-3.5 text-[#9CA3AF] shrink-0" aria-hidden="true" />
+    );
 
   const renderSidebarBody = (isCompact: boolean) => (
-    <div className="flex flex-col h-full bg-[#0D1524] border-r border-slate-800/75 select-none">
+    <div className="flex flex-col h-full bg-[#1C1C1C] border-r border-[#383838] select-none">
       {/* Brand Header */}
       <div
-        className={`h-16 flex items-center border-b border-slate-800/70 shrink-0 ${
+        className={`h-16 flex items-center border-b border-[#383838] shrink-0 ${
           isCompact ? 'justify-center px-2' : 'justify-between px-4'
         }`}
       >
         <button
           type="button"
           onClick={() => handleSelect('dashboard')}
-          className="flex items-center gap-3 text-left min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16B9F4] rounded-lg"
-          title="Project Sentinel"
+          className="flex items-center text-left min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] rounded-lg"
+          title="SENTINEL"
+          aria-label="SENTINEL Home"
         >
-          <div className="w-9 h-9 rounded-[10px] bg-gradient-to-b from-[#16B9F4]/20 to-[#16B9F4]/8 border border-[#16B9F4]/35 flex items-center justify-center shrink-0 shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]">
-            <Shield className="w-[18px] h-[18px] text-[#16B9F4]" />
-          </div>
-          {!isCompact && (
-            <div className="min-w-0">
-              <div className="text-[15px] font-semibold tracking-tight text-[#F1F5FA] truncate">
-                Project Sentinel
-              </div>
-              <div className="text-[12px] text-[#94A3B8] truncate">AI Operations Platform</div>
-            </div>
-          )}
+          <SentinelLogo variant={isCompact ? 'compact' : 'primary'} />
         </button>
 
         {mobileOpen && (
@@ -106,7 +104,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
             type="button"
             onClick={onCloseMobile}
             aria-label="Close navigation menu"
-            className="lg:hidden p-2 rounded-lg text-slate-400 hover:text-white hover:bg-slate-800/70 transition-colors"
+            className="lg:hidden p-2 rounded-lg text-[#B3B3B3] hover:text-[#F5F5F5] hover:bg-[#292929] transition-colors"
           >
             <X className="w-5 h-5" />
           </button>
@@ -134,52 +132,53 @@ export const Sidebar: React.FC<SidebarProps> = ({
               title={isCompact ? item.label : undefined}
               className={`group relative w-full flex items-center ${
                 isCompact ? 'justify-center px-0' : 'justify-between px-3.5'
-              } h-[42px] rounded-[10px] text-[14px] font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16B9F4] ${
+              } h-[42px] rounded-[10px] text-[14px] font-medium transition-colors duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316] ${
                 isActive
-                  ? 'bg-[#17243A] text-[#F1F5FA] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)] border border-slate-700/60'
-                  : 'text-[#94A3B8] hover:text-[#F1F5FA] hover:bg-[#121D30]/80 border border-transparent'
+                  ? 'bg-[#F97316]/14 text-[#F5F5F5] border border-[#F97316]/35'
+                  : 'text-[#B3B3B3] hover:text-[#F5F5F5] hover:bg-[#292929] border border-transparent'
               }`}
             >
               <span className="flex items-center gap-3 min-w-0">
                 <Icon
                   className={`w-[18px] h-[18px] shrink-0 transition-colors ${
                     isActive
-                      ? item.id === 'sentinel-ai' || item.id === 'learning-agent'
-                        ? 'text-[#8B7CFF]'
-                        : 'text-[#16B9F4]'
-                      : 'text-[#64748B] group-hover:text-slate-300'
+                      ? 'text-[#F97316]'
+                      : 'text-[#8A8A8A] group-hover:text-[#F5F5F5]'
                   }`}
                 />
                 {!isCompact && <span className="truncate">{item.label}</span>}
               </span>
 
               {!isCompact && isHawkeyeRunning && (
-                <span className="w-2 h-2 rounded-full bg-[#16B9F4] shrink-0" title="HAWKEYE running" />
+                <span className="text-[11px] font-medium text-[#3B82F6] shrink-0">Running</span>
               )}
               {!isCompact && isHawkeyeOff && (
-                <span className="text-[11px] font-mono text-amber-300/90 shrink-0">Paused</span>
+                <span className="inline-flex items-center gap-1 text-[11px] font-medium text-[#F97316] shrink-0">
+                  <AlertTriangle className="w-3 h-3" aria-hidden="true" />
+                  Paused
+                </span>
               )}
             </button>
           );
         })}
       </nav>
 
-      {/* Bottom Backend Connection Status + Desktop Collapse Toggle */}
-      <div className="p-3 border-t border-slate-800/70 space-y-2 shrink-0">
+      {/* Bottom Backend Event Stream Status + Desktop Collapse Toggle */}
+      <div className="p-3 border-t border-[#383838] space-y-2 shrink-0">
         <div
           className={`flex items-center ${
             isCompact ? 'justify-center py-2' : 'justify-between px-3 py-2.5'
-          } rounded-[10px] bg-[#09101D] border border-slate-800/80`}
-          title={`Backend status: ${connectionLabel}`}
+          } rounded-[10px] bg-[#111111] border border-[#383838]`}
+          title={`Event stream status: ${connectionLabel}`}
         >
           <div className="flex items-center gap-2.5 min-w-0">
-            <span className={`w-2 h-2 rounded-full shrink-0 ${connectionDot}`} aria-hidden="true" />
+            {connectionIcon}
             {!isCompact && (
               <div className="min-w-0">
-                <div className={`text-[13px] font-medium leading-tight truncate ${connectionTone}`}>
+                <div className={`text-[12.5px] font-medium leading-tight truncate ${connectionTone}`}>
                   {connectionLabel}
                 </div>
-                <div className="text-[11px] text-[#64748B] leading-tight mt-0.5 truncate">
+                <div className="text-[11px] text-[#8A8A8A] leading-tight mt-0.5 truncate">
                   Real-time event stream
                 </div>
               </div>
@@ -194,7 +193,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
           aria-label={collapsed ? 'Expand sidebar navigation' : 'Collapse sidebar navigation'}
           className={`hidden lg:flex w-full items-center ${
             isCompact ? 'justify-center' : 'justify-between px-3'
-          } h-9 rounded-[10px] text-[13px] text-[#94A3B8] hover:text-[#F1F5FA] hover:bg-[#121D30] transition-colors`}
+          } h-9 rounded-[10px] text-[13px] text-[#B3B3B3] hover:text-[#F5F5F5] hover:bg-[#292929] transition-colors`}
         >
           {!isCompact && <span>Collapse sidebar</span>}
           {collapsed ? <ChevronRight className="w-4 h-4" /> : <ChevronLeft className="w-4 h-4" />}
@@ -218,7 +217,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
       {mobileOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex" role="dialog" aria-modal="true" aria-label="Navigation menu">
           <div
-            className="fixed inset-0 bg-[#040710]/75 backdrop-blur-xs"
+            className="fixed inset-0 bg-black/75 backdrop-blur-xs"
             onClick={onCloseMobile}
             aria-hidden="true"
           />

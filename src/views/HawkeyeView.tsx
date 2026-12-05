@@ -70,19 +70,19 @@ const ALL_RECOVERY_OPERATIONS: Array<{ id: AuthorizedRecoveryOperation; label: s
 ];
 
 function WorkflowStateIcon({ state }: { state: WorkflowVisualState }) {
-  if (state === 'Completed') return <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />;
-  if (state === 'In Progress') return <Loader2 className="w-4 h-4 text-[#16B9F4] animate-spin shrink-0" />;
-  if (state === 'Failed') return <XCircle className="w-4 h-4 text-red-400 shrink-0" />;
-  if (state === 'Approval Required') return <AlertTriangle className="w-4 h-4 text-amber-300 shrink-0" />;
-  return <Clock className="w-4 h-4 text-[#64748B] shrink-0" />;
+  if (state === 'Completed') return <CheckCircle2 className="w-4 h-4 text-[#22C55E] shrink-0" />;
+  if (state === 'In Progress') return <Loader2 className="w-4 h-4 text-[#F97316] animate-spin shrink-0" />;
+  if (state === 'Failed') return <XCircle className="w-4 h-4 text-[#EF4444] shrink-0" />;
+  if (state === 'Approval Required') return <AlertTriangle className="w-4 h-4 text-[#F97316] shrink-0" />;
+  return <Clock className="w-4 h-4 text-[#8A8A8A] shrink-0" />;
 }
 
 function workflowStateTone(state: WorkflowVisualState): string {
-  if (state === 'Completed') return 'text-emerald-400';
-  if (state === 'In Progress') return 'text-[#16B9F4]';
-  if (state === 'Failed') return 'text-red-400';
-  if (state === 'Approval Required') return 'text-amber-300';
-  return 'text-[#64748B]';
+  if (state === 'Completed') return 'text-[#22C55E]';
+  if (state === 'In Progress') return 'text-[#F97316]';
+  if (state === 'Failed') return 'text-[#EF4444]';
+  if (state === 'Approval Required') return 'text-[#F97316]';
+  return 'text-[#8A8A8A]';
 }
 
 export const HawkeyeView: React.FC = () => {
@@ -610,34 +610,34 @@ export const HawkeyeView: React.FC = () => {
             <div
               className={`w-11 h-11 rounded-xl border flex items-center justify-center shrink-0 ${
                 enabled
-                  ? 'bg-[#16B9F4]/12 border-[#16B9F4]/30 text-[#16B9F4]'
-                  : 'bg-amber-400/10 border-amber-400/25 text-amber-300'
+                  ? 'bg-[#F97316]/12 border-[#F97316]/30 text-[#F97316]'
+                  : 'bg-[#F97316]/10 border-[#F97316]/25 text-[#F97316]'
               }`}
             >
               <Crosshair className="w-5 h-5" />
             </div>
             <div>
               <div className="flex items-center gap-3 flex-wrap">
-                <h1 className="text-[26px] sm:text-[28px] font-bold text-[#F1F5FA] tracking-tight leading-none">
+                <h1 className="text-[26px] sm:text-[28px] font-bold text-[#F5F5F5] tracking-tight leading-none">
                   HAWKEYE
                 </h1>
                 <span
                   data-testid="hawkeye-workspace-status"
                   className={`inline-flex items-center gap-1.5 text-[13px] font-medium ${
                     runtimeStatus === 'RUNNING'
-                      ? 'text-[#16B9F4]'
+                      ? 'text-[#F97316]'
                       : runtimeStatus === 'DISABLED'
-                        ? 'text-amber-300'
-                        : 'text-emerald-400'
+                        ? 'text-[#F97316]'
+                        : 'text-[#22C55E]'
                   }`}
                 >
                   <span
                     className={`w-2 h-2 rounded-full ${
                       runtimeStatus === 'RUNNING'
-                        ? 'bg-[#16B9F4] animate-pulse'
+                        ? 'bg-[#F97316] animate-pulse'
                         : runtimeStatus === 'DISABLED'
-                          ? 'bg-amber-300'
-                          : 'bg-emerald-400'
+                          ? 'bg-[#F97316]'
+                          : 'bg-[#22C55E]'
                     }`}
                   />
                   {runtimeStatus === 'RUNNING'
@@ -649,7 +649,7 @@ export const HawkeyeView: React.FC = () => {
                         : 'Ready'}
                 </span>
               </div>
-              <p className="text-[14px] text-[#94A3B8] mt-1.5">
+              <p className="text-[14px] text-[#B3B3B3] mt-1.5">
                 Autonomous root cause analysis, debugging, and safety-gated recovery.
               </p>
             </div>
@@ -661,7 +661,7 @@ export const HawkeyeView: React.FC = () => {
                 type="button"
                 onClick={handleCancelActive}
                 disabled={cancelling || userRole === 'viewer'}
-                className="h-10 inline-flex items-center gap-2 px-4 text-[13.5px] font-medium bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-500/35 rounded-xl transition-colors cursor-pointer disabled:opacity-45"
+                className="h-10 inline-flex items-center gap-2 px-4 text-[13.5px] font-medium bg-[#EF4444]/15 hover:bg-[#EF4444]/25 text-[#EF4444] border border-[#EF4444]/35 rounded-xl transition-colors cursor-pointer disabled:opacity-45"
               >
                 <Square className="w-3.5 h-3.5" />
                 {cancelling ? 'Cancelling...' : 'Cancel Active Run'}
@@ -669,7 +669,7 @@ export const HawkeyeView: React.FC = () => {
             )}
 
             <div className="surface-inset h-10 px-3.5 flex items-center gap-3">
-              <span className="text-[13px] font-medium text-[#CBD5E1]">
+              <span className="text-[13px] font-medium text-[#D4D4D4]">
                 {enabled ? 'Agent Enabled' : 'Agent Disabled'}
               </span>
               <button
@@ -680,8 +680,8 @@ export const HawkeyeView: React.FC = () => {
                 data-testid="hawkeye-workspace-toggle"
                 disabled={toggling || userRole === 'viewer'}
                 onClick={handleToggleHawkeye}
-                className={`tactile-switch relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full p-0.5 focus:outline-none focus:ring-2 focus:ring-[#16B9F4] disabled:opacity-45 ${
-                  enabled ? 'bg-emerald-500' : 'bg-slate-700'
+                className={`tactile-switch relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full p-0.5 focus:outline-none focus:ring-2 focus:ring-[#F97316] disabled:opacity-45 ${
+                  enabled ? 'bg-[#22C55E]' : 'bg-[#383838]'
                 }`}
               >
                 <span
@@ -698,26 +698,26 @@ export const HawkeyeView: React.FC = () => {
         {/* Compact Metrics Strip */}
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
           <div className="surface-inset px-4 py-3">
-            <div className="text-[12.5px] text-[#94A3B8]">Analyzed</div>
-            <div className="text-[22px] font-bold text-[#F1F5FA] tabular-nums mt-0.5">
+            <div className="text-[12.5px] text-[#B3B3B3]">Analyzed</div>
+            <div className="text-[22px] font-bold text-[#F5F5F5] tabular-nums mt-0.5">
               {metrics?.totalIncidentsAnalyzed ?? 0}
             </div>
           </div>
           <div className="surface-inset px-4 py-3">
-            <div className="text-[12.5px] text-[#94A3B8]">Successful Repairs</div>
-            <div className="text-[22px] font-bold text-emerald-400 tabular-nums mt-0.5">
+            <div className="text-[12.5px] text-[#B3B3B3]">Successful Repairs</div>
+            <div className="text-[22px] font-bold text-[#22C55E] tabular-nums mt-0.5">
               {metrics?.successfulRepairs ?? 0}
             </div>
           </div>
           <div className="surface-inset px-4 py-3">
-            <div className="text-[12.5px] text-[#94A3B8]">Failed Repairs</div>
-            <div className="text-[22px] font-bold text-red-400 tabular-nums mt-0.5">
+            <div className="text-[12.5px] text-[#B3B3B3]">Failed Repairs</div>
+            <div className="text-[22px] font-bold text-[#EF4444] tabular-nums mt-0.5">
               {metrics?.failedRepairs ?? 0}
             </div>
           </div>
           <div className="surface-inset px-4 py-3">
-            <div className="text-[12.5px] text-[#94A3B8]">Latest Activity</div>
-            <div className="text-[13.5px] font-medium text-[#E2E8F0] truncate mt-1.5" title={latestExecution?.resultSummary}>
+            <div className="text-[12.5px] text-[#B3B3B3]">Latest Activity</div>
+            <div className="text-[13.5px] font-medium text-[#F5F5F5] truncate mt-1.5" title={latestExecution?.resultSummary}>
               {latestExecution?.startedAt
                 ? new Date(latestExecution.startedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
                 : 'No runs yet'}
@@ -731,10 +731,10 @@ export const HawkeyeView: React.FC = () => {
         <div
           role="status"
           data-testid="hawkeye-disabled-banner"
-          className="bg-amber-950/30 border border-amber-400/30 rounded-xl px-5 py-3.5 text-[13.5px] text-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
+          className="bg-[#F97316]/12 border border-[#F97316]/30 rounded-xl px-5 py-3.5 text-[13.5px] text-[#F97316] flex flex-col sm:flex-row sm:items-center justify-between gap-3"
         >
           <div className="flex items-start gap-2.5">
-            <AlertTriangle className="w-4 h-4 text-amber-300 shrink-0 mt-0.5" />
+            <AlertTriangle className="w-4 h-4 text-[#F97316] shrink-0 mt-0.5" />
             <span>
               <strong className="font-semibold">HAWKEYE is disabled.</strong> Automated Root Cause Analysis, Debugging, and Auto-Repair are paused across the platform. Historical results remain visible below.
             </span>
@@ -765,11 +765,11 @@ export const HawkeyeView: React.FC = () => {
               onClick={() => setActiveTab('pipeline')}
               className={`inline-flex items-center gap-2 px-4 py-2 text-[13.5px] font-medium rounded-lg whitespace-nowrap transition-colors cursor-pointer ${
                 activeTab === 'pipeline'
-                  ? 'bg-[#17243A] text-[#F1F5FA] shadow-sm'
-                  : 'text-[#94A3B8] hover:text-[#F1F5FA]'
+                  ? 'bg-[#313131] text-[#F5F5F5] shadow-sm'
+                  : 'text-[#B3B3B3] hover:text-[#F5F5F5]'
               }`}
             >
-              <Sparkles className="w-4 h-4 text-[#16B9F4] shrink-0" />
+              <Sparkles className="w-4 h-4 text-[#F97316] shrink-0" />
               Investigation &amp; Recovery
             </button>
             <button
@@ -779,11 +779,11 @@ export const HawkeyeView: React.FC = () => {
               onClick={() => setActiveTab('authorized-websites')}
               className={`inline-flex items-center gap-2 px-4 py-2 text-[13.5px] font-medium rounded-lg whitespace-nowrap transition-colors cursor-pointer ${
                 activeTab === 'authorized-websites'
-                  ? 'bg-[#17243A] text-[#F1F5FA] shadow-sm'
-                  : 'text-[#94A3B8] hover:text-[#F1F5FA]'
+                  ? 'bg-[#313131] text-[#F5F5F5] shadow-sm'
+                  : 'text-[#B3B3B3] hover:text-[#F5F5F5]'
               }`}
             >
-              <Globe className="w-4 h-4 text-[#16B9F4] shrink-0" />
+              <Globe className="w-4 h-4 text-[#F97316] shrink-0" />
               Authorized Websites
             </button>
             <button
@@ -793,11 +793,11 @@ export const HawkeyeView: React.FC = () => {
               onClick={() => setActiveTab('configuration')}
               className={`inline-flex items-center gap-2 px-4 py-2 text-[13.5px] font-medium rounded-lg whitespace-nowrap transition-colors cursor-pointer ${
                 activeTab === 'configuration'
-                  ? 'bg-[#17243A] text-[#F1F5FA] shadow-sm'
-                  : 'text-[#94A3B8] hover:text-[#F1F5FA]'
+                  ? 'bg-[#313131] text-[#F5F5F5] shadow-sm'
+                  : 'text-[#B3B3B3] hover:text-[#F5F5F5]'
               }`}
             >
-              <Sliders className="w-4 h-4 text-[#16B9F4] shrink-0" />
+              <Sliders className="w-4 h-4 text-[#F97316] shrink-0" />
               Configuration
             </button>
           </div>
@@ -808,7 +808,7 @@ export const HawkeyeView: React.FC = () => {
                 value={currentIncident?.id ?? ''}
                 onChange={(e) => setSelectedIncidentId(e.target.value)}
                 aria-label="Select incident for HAWKEYE"
-                className="h-10 px-3.5 text-[13px] bg-[#121D30] border border-slate-700/70 rounded-xl text-[#F1F5FA] w-60 focus:outline-none focus:border-[#16B9F4]"
+                className="h-10 px-3.5 text-[13px] bg-[#292929] border border-[#383838] rounded-xl text-[#F5F5F5] w-60 focus:outline-none focus:border-[#F97316]"
               >
                 {incidents.length === 0 && <option value="">No incidents in {operatingMode}</option>}
                 {incidents.map((inc) => (
@@ -822,7 +822,7 @@ export const HawkeyeView: React.FC = () => {
                 value={activeRepairMode}
                 onChange={(e) => handleRepairModeChange(e.target.value as RepairMode)}
                 aria-label="Select repair execution mode"
-                className="h-10 px-3.5 text-[13px] bg-[#121D30] border border-slate-700/70 rounded-xl text-[#16B9F4] focus:outline-none focus:border-[#16B9F4]"
+                className="h-10 px-3.5 text-[13px] bg-[#292929] border border-[#383838] rounded-xl text-[#F97316] focus:outline-none focus:border-[#F97316]"
               >
                 <option value="SUGGEST_ONLY">Mode: Suggest Only</option>
                 <option value="SANDBOX_AUTO_REPAIR">Mode: Sandbox Auto Repair</option>
@@ -838,10 +838,10 @@ export const HawkeyeView: React.FC = () => {
       {busyAction && (
         <div
           role="status"
-          className="bg-[#16B9F4]/10 border border-[#16B9F4]/30 rounded-xl px-5 py-3.5 text-[13.5px] text-sky-100 flex items-center justify-between gap-3"
+          className="bg-[#F97316]/10 border border-[#F97316]/30 rounded-xl px-5 py-3.5 text-[13.5px] text-[#F5F5F5] flex items-center justify-between gap-3"
         >
           <div className="flex items-center gap-2.5">
-            <Loader2 className="w-4 h-4 text-[#16B9F4] animate-spin shrink-0" />
+            <Loader2 className="w-4 h-4 text-[#F97316] animate-spin shrink-0" />
             <span>
               {busyAction === 'hawkeye-pipeline'
                 ? 'HAWKEYE is executing Root Cause Analysis, AI Debugging, and Sandbox Verification...'
@@ -854,7 +854,7 @@ export const HawkeyeView: React.FC = () => {
                       : `Executing authorized ${busyAction} operation...`}
             </span>
           </div>
-          <span className="font-mono text-[12px] text-[#16B9F4] shrink-0">RUNNING</span>
+          <span className="font-mono text-[12px] text-[#F97316] shrink-0">RUNNING</span>
         </div>
       )}
 
@@ -863,10 +863,10 @@ export const HawkeyeView: React.FC = () => {
           role={actionBanner.type === 'error' ? 'alert' : 'status'}
           className={`rounded-xl px-5 py-3.5 text-[13.5px] flex items-center justify-between gap-3 border ${
             actionBanner.type === 'error'
-              ? 'bg-red-950/35 border-red-500/35 text-red-200'
+              ? 'bg-[#EF4444]/10 border-[#EF4444]/35 text-[#EF4444]'
               : actionBanner.type === 'success'
-                ? 'bg-emerald-950/35 border-emerald-500/35 text-emerald-200'
-                : 'bg-[#16B9F4]/10 border-[#16B9F4]/30 text-sky-100'
+                ? 'bg-[#22C55E]/10 border-[#22C55E]/35 text-[#22C55E]'
+                : 'bg-[#F97316]/10 border-[#F97316]/30 text-[#F5F5F5]'
           }`}
         >
           <span>{actionBanner.message}</span>
@@ -890,25 +890,25 @@ export const HawkeyeView: React.FC = () => {
           data-testid="hawkeye-config-form"
           className="surface-card p-6 sm:p-7 space-y-6"
         >
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-800/80">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-[#383838]">
             <div>
-              <h2 className="text-[18px] font-semibold text-[#F1F5FA] flex items-center gap-2">
-                <Settings2 className="w-4.5 h-4.5 text-[#16B9F4]" />
+              <h2 className="text-[18px] font-semibold text-[#F5F5F5] flex items-center gap-2">
+                <Settings2 className="w-4.5 h-4.5 text-[#F97316]" />
                 HAWKEYE Operational Configuration
               </h2>
-              <p className="text-[13.5px] text-[#94A3B8] mt-1">
+              <p className="text-[13.5px] text-[#B3B3B3] mt-1">
                 Persisted policies governing autonomous investigation, authorized website recovery, and safety timeouts.
               </p>
             </div>
             {hawkeyeStatus?.config.updatedAt && (
-              <span className="font-mono text-[12px] text-[#64748B]">
+              <span className="font-mono text-[12px] text-[#8A8A8A]">
                 Updated {new Date(hawkeyeStatus.config.updatedAt).toLocaleString()}
               </span>
             )}
           </div>
 
           {!configDraft ? (
-            <div className="text-[14px] text-[#94A3B8]">Loading HAWKEYE configuration...</div>
+            <div className="text-[14px] text-[#B3B3B3]">Loading HAWKEYE configuration...</div>
           ) : (
             <>
               {/* Tactile Toggle Grid */}
@@ -949,8 +949,8 @@ export const HawkeyeView: React.FC = () => {
                       }`}
                     >
                       <div>
-                        <div className="text-[14px] font-medium text-[#F1F5FA]">{item.title}</div>
-                        <p className="text-[13px] text-[#94A3B8] mt-0.5 leading-relaxed">{item.desc}</p>
+                        <div className="text-[14px] font-medium text-[#F5F5F5]">{item.title}</div>
+                        <p className="text-[13px] text-[#B3B3B3] mt-0.5 leading-relaxed">{item.desc}</p>
                       </div>
                       <button
                         type="button"
@@ -959,7 +959,7 @@ export const HawkeyeView: React.FC = () => {
                         aria-label={item.title}
                         onClick={() => setConfigDraft({ ...configDraft, [item.key]: !checked })}
                         className={`tactile-switch relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full p-0.5 mt-0.5 ${
-                          checked ? 'bg-[#16B9F4]' : 'bg-slate-700'
+                          checked ? 'bg-[#F97316]' : 'bg-[#383838]'
                         }`}
                       >
                         <span
@@ -977,8 +977,8 @@ export const HawkeyeView: React.FC = () => {
               {/* Allowed Repair Operations */}
               <div className="space-y-3">
                 <div>
-                  <div className="text-[14.5px] font-semibold text-[#F1F5FA]">Allowed Repair Operations</div>
-                  <p className="text-[13px] text-[#94A3B8] mt-0.5">
+                  <div className="text-[14.5px] font-semibold text-[#F5F5F5]">Allowed Repair Operations</div>
+                  <p className="text-[13px] text-[#B3B3B3] mt-0.5">
                     Intersected with each authorized website&apos;s per-site allowlist. Malware and spam findings remain detection-only.
                   </p>
                 </div>
@@ -990,15 +990,15 @@ export const HawkeyeView: React.FC = () => {
                         key={op.id}
                         className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border text-[13.5px] cursor-pointer transition-colors ${
                           checked
-                            ? 'bg-[#16B9F4]/12 border-[#16B9F4]/40 text-[#F1F5FA]'
-                            : 'bg-[#0B1220] border-slate-800/80 text-[#94A3B8] hover:text-[#E2E8F0]'
+                            ? 'bg-[#F97316]/12 border-[#F97316]/40 text-[#F5F5F5]'
+                            : 'bg-[#1A1A1A] border-[#383838] text-[#B3B3B3] hover:text-[#F5F5F5]'
                         }`}
                       >
                         <input
                           type="checkbox"
                           checked={checked}
                           onChange={() => toggleAllowedOp(op.id)}
-                          className="h-4 w-4 rounded border-slate-600 bg-[#0B1220] accent-[#16B9F4]"
+                          className="h-4 w-4 rounded border-[#383838] bg-[#1A1A1A] accent-[#F97316]"
                         />
                         <span>{op.label}</span>
                       </label>
@@ -1010,7 +1010,7 @@ export const HawkeyeView: React.FC = () => {
               {/* Limits & Integrations */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="hawkeye-max-attempts" className="block text-[13.5px] font-medium text-[#CBD5E1] mb-1.5">
+                  <label htmlFor="hawkeye-max-attempts" className="block text-[13.5px] font-medium text-[#D4D4D4] mb-1.5">
                     Maximum Repair Attempts (1–5)
                   </label>
                   <input
@@ -1025,12 +1025,12 @@ export const HawkeyeView: React.FC = () => {
                         maxRepairAttempts: Math.max(1, Math.min(5, Number(e.target.value) || 1)),
                       })
                     }
-                    className="w-full h-10 px-3.5 text-[13.5px] bg-[#0B1220] border border-slate-700/70 rounded-xl text-[#F1F5FA] font-mono focus:outline-none focus:border-[#16B9F4]"
+                    className="w-full h-10 px-3.5 text-[13.5px] bg-[#1A1A1A] border border-[#383838] rounded-xl text-[#F5F5F5] font-mono focus:outline-none focus:border-[#F97316]"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="hawkeye-timeout-sec" className="block text-[13.5px] font-medium text-[#CBD5E1] mb-1.5">
+                  <label htmlFor="hawkeye-timeout-sec" className="block text-[13.5px] font-medium text-[#D4D4D4] mb-1.5">
                     Repair Timeout Duration (10–300 seconds)
                   </label>
                   <input
@@ -1045,12 +1045,12 @@ export const HawkeyeView: React.FC = () => {
                         repairTimeoutSec: Math.max(10, Math.min(300, Number(e.target.value) || 45)),
                       })
                     }
-                    className="w-full h-10 px-3.5 text-[13.5px] bg-[#0B1220] border border-slate-700/70 rounded-xl text-[#F1F5FA] font-mono focus:outline-none focus:border-[#16B9F4]"
+                    className="w-full h-10 px-3.5 text-[13.5px] bg-[#1A1A1A] border border-[#383838] rounded-xl text-[#F5F5F5] font-mono focus:outline-none focus:border-[#F97316]"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="hawkeye-monitoring-integration" className="block text-[13.5px] font-medium text-[#CBD5E1] mb-1.5">
+                  <label htmlFor="hawkeye-monitoring-integration" className="block text-[13.5px] font-medium text-[#D4D4D4] mb-1.5">
                     Monitoring Integration
                   </label>
                   <input
@@ -1058,12 +1058,12 @@ export const HawkeyeView: React.FC = () => {
                     type="text"
                     value={configDraft.monitoringIntegration}
                     onChange={(e) => setConfigDraft({ ...configDraft, monitoringIntegration: e.target.value })}
-                    className="w-full h-10 px-3.5 text-[13.5px] bg-[#0B1220] border border-slate-700/70 rounded-xl text-[#F1F5FA] focus:outline-none focus:border-[#16B9F4]"
+                    className="w-full h-10 px-3.5 text-[13.5px] bg-[#1A1A1A] border border-[#383838] rounded-xl text-[#F5F5F5] focus:outline-none focus:border-[#F97316]"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="hawkeye-deployment-integration" className="block text-[13.5px] font-medium text-[#CBD5E1] mb-1.5">
+                  <label htmlFor="hawkeye-deployment-integration" className="block text-[13.5px] font-medium text-[#D4D4D4] mb-1.5">
                     Deployment / Infrastructure Integration
                   </label>
                   <input
@@ -1071,14 +1071,14 @@ export const HawkeyeView: React.FC = () => {
                     type="text"
                     value={configDraft.deploymentIntegration}
                     onChange={(e) => setConfigDraft({ ...configDraft, deploymentIntegration: e.target.value })}
-                    className="w-full h-10 px-3.5 text-[13.5px] bg-[#0B1220] border border-slate-700/70 rounded-xl text-[#F1F5FA] focus:outline-none focus:border-[#16B9F4]"
+                    className="w-full h-10 px-3.5 text-[13.5px] bg-[#1A1A1A] border border-[#383838] rounded-xl text-[#F5F5F5] focus:outline-none focus:border-[#F97316]"
                   />
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-3">
-                <span className="text-[13.5px] text-[#94A3B8]">
-                  Operator role: <strong className="font-mono text-[#16B9F4] uppercase">{userRole}</strong>
+              <div className="pt-4 border-t border-[#383838] flex flex-wrap items-center justify-between gap-3">
+                <span className="text-[13.5px] text-[#B3B3B3]">
+                  Operator role: <strong className="font-mono text-[#F97316] uppercase">{userRole}</strong>
                 </span>
                 <button
                   type="submit"
@@ -1103,8 +1103,8 @@ export const HawkeyeView: React.FC = () => {
             onSubmit={handleRunHawkeyeWebsite}
             className="surface-card p-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-3"
           >
-            <div className="flex items-center gap-2 text-[13.5px] font-medium text-[#CBD5E1] shrink-0 px-1">
-              <Globe className="w-4 h-4 text-[#16B9F4]" />
+            <div className="flex items-center gap-2 text-[13.5px] font-medium text-[#D4D4D4] shrink-0 px-1">
+              <Globe className="w-4 h-4 text-[#F97316]" />
               <span>Website URL Investigation</span>
             </div>
             <input
@@ -1113,14 +1113,14 @@ export const HawkeyeView: React.FC = () => {
               onChange={(e) => setWebsiteUrlInput(e.target.value)}
               placeholder="https://example.com — live DNS, TLS, HTTP & authorized recovery check"
               aria-label="Website URL for HAWKEYE investigation"
-              className="flex-1 h-10 px-3.5 text-[13.5px] bg-[#0B1220] border border-slate-700/70 rounded-xl text-[#F1F5FA] placeholder:text-[#64748B] focus:outline-none focus:border-[#16B9F4]"
+              className="flex-1 h-10 px-3.5 text-[13.5px] bg-[#1A1A1A] border border-[#383838] rounded-xl text-[#F5F5F5] placeholder:text-[#8A8A8A] focus:outline-none focus:border-[#F97316]"
             />
             <button
               type="submit"
               disabled={!enabled || busyAction !== null || userRole === 'viewer'}
               className="btn-secondary-tactile h-10 inline-flex items-center justify-center gap-2 px-4 text-[13.5px] font-medium rounded-xl whitespace-nowrap disabled:opacity-45 cursor-pointer"
             >
-              <Crosshair className="w-4 h-4 text-[#16B9F4]" />
+              <Crosshair className="w-4 h-4 text-[#F97316]" />
               {busyAction === 'hawkeye-url' ? 'Investigating...' : 'Investigate URL'}
             </button>
           </form>
@@ -1129,14 +1129,14 @@ export const HawkeyeView: React.FC = () => {
           <section className="surface-card p-6 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <div>
-                <h2 className="text-[17px] font-semibold text-[#F1F5FA]">Investigation Workflow</h2>
-                <p className="text-[13px] text-[#94A3B8] mt-0.5">
+                <h2 className="text-[17px] font-semibold text-[#F5F5F5]">Investigation Workflow</h2>
+                <p className="text-[13px] text-[#B3B3B3] mt-0.5">
                   Six-stage autonomous debugging and safety-gated recovery progress.
                 </p>
               </div>
               {latestExecution && (
-                <span className="font-mono text-[12.5px] text-[#94A3B8]">
-                  {latestExecution.executionId} · <span className="text-[#16B9F4]">{latestExecution.overallStatus}</span>
+                <span className="font-mono text-[12.5px] text-[#B3B3B3]">
+                  {latestExecution.executionId} · <span className="text-[#F97316]">{latestExecution.overallStatus}</span>
                 </span>
               )}
             </div>
@@ -1145,12 +1145,12 @@ export const HawkeyeView: React.FC = () => {
               {workflowSteps.map((step) => (
                 <div key={step.number} className="surface-inset p-3.5 space-y-2">
                   <div className="flex items-center justify-between gap-2">
-                    <span className="font-mono text-[12px] text-[#64748B]">0{step.number}</span>
+                    <span className="font-mono text-[12px] text-[#8A8A8A]">0{step.number}</span>
                     <WorkflowStateIcon state={step.state} />
                   </div>
-                  <div className="text-[13.5px] font-semibold text-[#F1F5FA] leading-snug">{step.title}</div>
+                  <div className="text-[13.5px] font-semibold text-[#F5F5F5] leading-snug">{step.title}</div>
                   <div className={`text-[12px] font-medium ${workflowStateTone(step.state)}`}>{step.state}</div>
-                  <p className="text-[12px] text-[#94A3B8] line-clamp-2 leading-relaxed" title={step.detail}>
+                  <p className="text-[12px] text-[#B3B3B3] line-clamp-2 leading-relaxed" title={step.detail}>
                     {step.detail}
                   </p>
                 </div>
@@ -1159,7 +1159,7 @@ export const HawkeyeView: React.FC = () => {
           </section>
 
           {!currentIncident ? (
-            <div className="surface-card p-10 text-center text-[14px] text-[#94A3B8]">
+            <div className="surface-card p-10 text-center text-[14px] text-[#B3B3B3]">
               No incidents available in {operatingMode} mode. Ingest logs on Error Logs or investigate a website URL above.
             </div>
           ) : (
@@ -1168,25 +1168,25 @@ export const HawkeyeView: React.FC = () => {
               <section className="surface-card p-6 space-y-5">
                 <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
                   <div className="space-y-2 min-w-0">
-                    <div className="flex flex-wrap items-center gap-2.5 text-[13px] text-[#94A3B8]">
-                      <span className="font-mono font-semibold text-[#16B9F4]">{currentIncident.id}</span>
-                      <span className="text-[#475569]">·</span>
+                    <div className="flex flex-wrap items-center gap-2.5 text-[13px] text-[#B3B3B3]">
+                      <span className="font-mono font-semibold text-[#F97316]">{currentIncident.id}</span>
+                      <span className="text-[#8A8A8A]">·</span>
                       <SeverityLabel severity={currentIncident.severity} />
-                      <span className="text-[#475569]">·</span>
-                      <span className="text-[#CBD5E1]">{currentIncident.service}</span>
-                      <span className="text-[#475569]">·</span>
+                      <span className="text-[#8A8A8A]">·</span>
+                      <span className="text-[#D4D4D4]">{currentIncident.service}</span>
+                      <span className="text-[#8A8A8A]">·</span>
                       <IncidentStatusLabel status={currentRepair?.status ?? currentIncident.status} />
                     </div>
-                    <h2 className="text-[19px] font-semibold text-[#F1F5FA] leading-snug">{currentIncident.title}</h2>
-                    <p className="text-[13.5px] font-mono text-red-300 break-words leading-relaxed">
+                    <h2 className="text-[19px] font-semibold text-[#F5F5F5] leading-snug">{currentIncident.title}</h2>
+                    <p className="text-[13.5px] font-mono text-[#EF4444] break-words leading-relaxed">
                       {currentIncident.errorMessage}
                     </p>
                   </div>
 
                   {currentIncident.rca && (
                     <div className="surface-inset px-4 py-3 shrink-0 md:text-right">
-                      <div className="text-[12px] text-[#94A3B8]">RCA Confidence</div>
-                      <div className="text-[24px] font-bold font-mono text-[#16B9F4] tabular-nums leading-tight mt-0.5">
+                      <div className="text-[12px] text-[#B3B3B3]">RCA Confidence</div>
+                      <div className="text-[24px] font-bold font-mono text-[#F97316] tabular-nums leading-tight mt-0.5">
                         {currentIncident.rca.confidenceScore}%
                       </div>
                     </div>
@@ -1194,7 +1194,7 @@ export const HawkeyeView: React.FC = () => {
                 </div>
 
                 {/* Primary & Gated Recovery Controls */}
-                <div className="pt-4 border-t border-slate-800/80 space-y-3">
+                <div className="pt-4 border-t border-[#383838] space-y-3">
                   <div className="flex flex-wrap items-center gap-2.5">
                     <button
                       type="button"
@@ -1213,7 +1213,7 @@ export const HawkeyeView: React.FC = () => {
                       disabled={!enabled || busyAction !== null || userRole === 'viewer'}
                       className="btn-secondary-tactile h-10 inline-flex items-center gap-2 px-3.5 text-[13.5px] font-medium rounded-xl whitespace-nowrap disabled:opacity-45 cursor-pointer"
                     >
-                      <Play className="w-3.5 h-3.5 text-[#16B9F4]" />
+                      <Play className="w-3.5 h-3.5 text-[#F97316]" />
                       Analyze RCA
                     </button>
 
@@ -1223,7 +1223,7 @@ export const HawkeyeView: React.FC = () => {
                       disabled={!enabled || busyAction !== null || userRole === 'viewer'}
                       className="btn-secondary-tactile h-10 inline-flex items-center gap-2 px-3.5 text-[13.5px] font-medium rounded-xl whitespace-nowrap disabled:opacity-45 cursor-pointer"
                     >
-                      <Code2 className="w-4 h-4 text-[#8B7CFF]" />
+                      <Code2 className="w-4 h-4 text-[#F97316]" />
                       Debug &amp; Generate Fix
                     </button>
 
@@ -1233,7 +1233,7 @@ export const HawkeyeView: React.FC = () => {
                       disabled={!currentRepair || busyAction !== null}
                       className="btn-secondary-tactile h-10 inline-flex items-center gap-2 px-3.5 text-[13.5px] font-medium rounded-xl whitespace-nowrap disabled:opacity-40 cursor-pointer"
                     >
-                      <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                      <CheckCircle2 className="w-4 h-4 text-[#22C55E]" />
                       Run Sandbox Tests
                     </button>
 
@@ -1243,7 +1243,7 @@ export const HawkeyeView: React.FC = () => {
                       disabled={!currentRepair}
                       className="btn-secondary-tactile h-10 inline-flex items-center gap-2 px-3.5 text-[13.5px] font-medium rounded-xl whitespace-nowrap disabled:opacity-40 cursor-pointer"
                     >
-                      <Code2 className="w-4 h-4 text-[#94A3B8]" />
+                      <Code2 className="w-4 h-4 text-[#B3B3B3]" />
                       Preview Diff
                     </button>
 
@@ -1253,7 +1253,7 @@ export const HawkeyeView: React.FC = () => {
                       disabled={!currentRepair}
                       className="btn-secondary-tactile h-10 inline-flex items-center gap-2 px-3.5 text-[13.5px] font-medium rounded-xl whitespace-nowrap disabled:opacity-40 cursor-pointer"
                     >
-                      <FileText className="w-4 h-4 text-[#94A3B8]" />
+                      <FileText className="w-4 h-4 text-[#B3B3B3]" />
                       Repair Report
                     </button>
                   </div>
@@ -1269,7 +1269,7 @@ export const HawkeyeView: React.FC = () => {
                         Boolean(currentRepair.approvedAt) ||
                         busyAction !== null
                       }
-                      className="h-9 inline-flex items-center gap-1.5 px-3.5 text-[13px] font-medium bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 rounded-xl transition-colors whitespace-nowrap disabled:opacity-35 cursor-pointer"
+                      className="h-9 inline-flex items-center gap-1.5 px-3.5 text-[13px] font-medium bg-[#22C55E]/15 hover:bg-[#22C55E]/25 text-[#22C55E] border border-[#22C55E]/35 rounded-xl transition-colors whitespace-nowrap disabled:opacity-35 cursor-pointer"
                     >
                       <ShieldCheck className="w-3.5 h-3.5" />
                       Approve Repair
@@ -1279,7 +1279,7 @@ export const HawkeyeView: React.FC = () => {
                       type="button"
                       onClick={() => currentRepair && setConfirmAction({ type: 'staging', repairId: currentRepair.id })}
                       disabled={!currentRepair || !currentRepair.approvedAt || activeRepairMode === 'SUGGEST_ONLY' || busyAction !== null}
-                      className="h-9 inline-flex items-center gap-1.5 px-3.5 text-[13px] font-medium bg-[#16B9F4]/15 hover:bg-[#16B9F4]/25 text-sky-200 border border-[#16B9F4]/35 rounded-xl transition-colors whitespace-nowrap disabled:opacity-35 cursor-pointer"
+                      className="h-9 inline-flex items-center gap-1.5 px-3.5 text-[13px] font-medium bg-[#F97316]/15 hover:bg-[#F97316]/25 text-[#F5F5F5] border border-[#F97316]/35 rounded-xl transition-colors whitespace-nowrap disabled:opacity-35 cursor-pointer"
                     >
                       <UploadCloud className="w-3.5 h-3.5" />
                       Apply to Staging
@@ -1289,7 +1289,7 @@ export const HawkeyeView: React.FC = () => {
                       type="button"
                       onClick={() => currentRepair && setConfirmAction({ type: 'production', repairId: currentRepair.id })}
                       disabled={!currentRepair || !currentRepair.approvedAt || activeRepairMode === 'SUGGEST_ONLY' || busyAction !== null}
-                      className="h-9 inline-flex items-center gap-1.5 px-3.5 text-[13px] font-medium bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 border border-amber-500/35 rounded-xl transition-colors whitespace-nowrap disabled:opacity-35 cursor-pointer"
+                      className="h-9 inline-flex items-center gap-1.5 px-3.5 text-[13px] font-medium bg-[#F97316]/15 hover:bg-[#F97316]/25 text-[#F97316] border border-[#F97316]/35 rounded-xl transition-colors whitespace-nowrap disabled:opacity-35 cursor-pointer"
                     >
                       <UploadCloud className="w-3.5 h-3.5" />
                       Deploy Production
@@ -1299,7 +1299,7 @@ export const HawkeyeView: React.FC = () => {
                       type="button"
                       onClick={handleCreateBranch}
                       disabled={!currentRepair || busyAction !== null}
-                      className="h-9 inline-flex items-center gap-1.5 px-3.5 text-[13px] font-medium bg-[#0B1220] hover:bg-[#17243A] text-[#CBD5E1] border border-slate-700/70 rounded-xl transition-colors whitespace-nowrap disabled:opacity-35 cursor-pointer"
+                      className="h-9 inline-flex items-center gap-1.5 px-3.5 text-[13px] font-medium bg-[#1A1A1A] hover:bg-[#313131] text-[#D4D4D4] border border-[#383838] rounded-xl transition-colors whitespace-nowrap disabled:opacity-35 cursor-pointer"
                     >
                       <GitBranch className="w-3.5 h-3.5" />
                       Create Branch
@@ -1309,7 +1309,7 @@ export const HawkeyeView: React.FC = () => {
                       type="button"
                       onClick={() => currentRepair && setConfirmAction({ type: 'rollback', repairId: currentRepair.id })}
                       disabled={!currentRepair || busyAction !== null}
-                      className="h-9 inline-flex items-center gap-1.5 px-3.5 text-[13px] font-medium bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-500/35 rounded-xl transition-colors whitespace-nowrap disabled:opacity-35 cursor-pointer"
+                      className="h-9 inline-flex items-center gap-1.5 px-3.5 text-[13px] font-medium bg-[#EF4444]/15 hover:bg-[#EF4444]/25 text-[#EF4444] border border-[#EF4444]/35 rounded-xl transition-colors whitespace-nowrap disabled:opacity-35 cursor-pointer"
                     >
                       <RotateCcw className="w-3.5 h-3.5" />
                       Roll Back
@@ -1324,50 +1324,50 @@ export const HawkeyeView: React.FC = () => {
                   type="button"
                   aria-expanded={rcaOpen}
                   onClick={() => setRcaOpen((v) => !v)}
-                  className="w-full px-6 py-4 flex items-center justify-between gap-3 text-left hover:bg-[#17243A]/45 transition-colors cursor-pointer"
+                  className="w-full px-6 py-4 flex items-center justify-between gap-3 text-left hover:bg-[#313131]/45 transition-colors cursor-pointer"
                 >
                   <div>
-                    <h3 className="text-[16px] font-semibold text-[#F1F5FA]">Root Cause Analysis &amp; Evidence</h3>
-                    <p className="text-[13px] text-[#94A3B8] mt-0.5">
+                    <h3 className="text-[16px] font-semibold text-[#F5F5F5]">Root Cause Analysis &amp; Evidence</h3>
+                    <p className="text-[13px] text-[#B3B3B3] mt-0.5">
                       {currentIncident.rca
                         ? `${currentIncident.rca.confidenceScore}% confidence · ${currentIncident.rca.modelUsed}`
                         : 'Not analyzed yet'}
                     </p>
                   </div>
                   {rcaOpen ? (
-                    <ChevronUp className="w-5 h-5 text-[#94A3B8] shrink-0" />
+                    <ChevronUp className="w-5 h-5 text-[#B3B3B3] shrink-0" />
                   ) : (
-                    <ChevronDown className="w-5 h-5 text-[#94A3B8] shrink-0" />
+                    <ChevronDown className="w-5 h-5 text-[#B3B3B3] shrink-0" />
                   )}
                 </button>
 
                 {rcaOpen && (
-                  <div className="px-6 pb-6 pt-2 border-t border-slate-800/70">
+                  <div className="px-6 pb-6 pt-2 border-t border-[#383838]">
                     {!currentIncident.rca ? (
-                      <p className="text-[14px] text-[#94A3B8]">
+                      <p className="text-[14px] text-[#B3B3B3]">
                         Run Root Cause Analysis or HAWKEYE End-to-End to inspect log evidence and affected components.
                       </p>
                     ) : (
                       <div className="space-y-5 pt-2">
                         <div className="space-y-2.5">
-                          <p className="text-[15px] text-[#F1F5FA] leading-relaxed font-medium">
+                          <p className="text-[15px] text-[#F5F5F5] leading-relaxed font-medium">
                             {currentIncident.rca.primaryRootCause}
                           </p>
-                          <p className="text-[13.5px] text-[#94A3B8] leading-relaxed">
-                            <strong className="text-[#CBD5E1]">Summary:</strong> {currentIncident.rca.errorSummary}
+                          <p className="text-[13.5px] text-[#B3B3B3] leading-relaxed">
+                            <strong className="text-[#D4D4D4]">Summary:</strong> {currentIncident.rca.errorSummary}
                           </p>
                           {currentIncident.rca.suggestedSolution && (
-                            <p className="text-[13.5px] text-[#CBD5E1] leading-relaxed">
-                              <strong className="text-emerald-400">Suggested solution:</strong> {currentIncident.rca.suggestedSolution}
+                            <p className="text-[13.5px] text-[#D4D4D4] leading-relaxed">
+                              <strong className="text-[#22C55E]">Suggested solution:</strong> {currentIncident.rca.suggestedSolution}
                             </p>
                           )}
                           {currentIncident.rca.affectedFiles && currentIncident.rca.affectedFiles.length > 0 && (
                             <div className="flex flex-wrap items-center gap-2 pt-1">
-                              <span className="text-[13px] font-medium text-[#94A3B8]">Affected files:</span>
+                              <span className="text-[13px] font-medium text-[#B3B3B3]">Affected files:</span>
                               {currentIncident.rca.affectedFiles.map((file) => (
                                 <code
                                   key={file}
-                                  className="px-2.5 py-1 bg-[#0B1220] border border-slate-700/70 rounded-lg font-mono text-[12px] text-[#16B9F4]"
+                                  className="px-2.5 py-1 bg-[#1A1A1A] border border-[#383838] rounded-lg font-mono text-[12px] text-[#F97316]"
                                 >
                                   {file}
                                 </code>
@@ -1378,11 +1378,11 @@ export const HawkeyeView: React.FC = () => {
 
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                           <div className="surface-inset p-4 space-y-2.5">
-                            <div className="flex items-center gap-2 text-emerald-400 text-[13.5px] font-semibold">
+                            <div className="flex items-center gap-2 text-[#22C55E] text-[13.5px] font-semibold">
                               <CheckCircle2 className="w-4 h-4" />
                               <span>Confirmed Log Evidence</span>
                             </div>
-                            <ul className="space-y-1.5 text-[13.5px] text-[#CBD5E1] list-disc pl-5 leading-relaxed">
+                            <ul className="space-y-1.5 text-[13.5px] text-[#D4D4D4] list-disc pl-5 leading-relaxed">
                               {currentIncident.rca.confirmedEvidence.map((item, idx) => (
                                 <li key={idx}>{item}</li>
                               ))}
@@ -1390,16 +1390,16 @@ export const HawkeyeView: React.FC = () => {
                           </div>
 
                           <div className="surface-inset p-4 space-y-2.5">
-                            <div className="flex items-center gap-2 text-amber-300 text-[13.5px] font-semibold">
+                            <div className="flex items-center gap-2 text-[#F97316] text-[13.5px] font-semibold">
                               <HelpCircle className="w-4 h-4" />
                               <span>Hypotheses &amp; Alternatives</span>
                             </div>
-                            <ul className="space-y-1.5 text-[13.5px] text-[#CBD5E1] list-disc pl-5 leading-relaxed">
+                            <ul className="space-y-1.5 text-[13.5px] text-[#D4D4D4] list-disc pl-5 leading-relaxed">
                               {currentIncident.rca.hypotheses.map((item, idx) => (
                                 <li key={`h-${idx}`}>{item}</li>
                               ))}
                               {currentIncident.rca.alternativeHypotheses.map((item, idx) => (
-                                <li key={`a-${idx}`} className="text-[#94A3B8]">{item}</li>
+                                <li key={`a-${idx}`} className="text-[#B3B3B3]">{item}</li>
                               ))}
                             </ul>
                           </div>
@@ -1416,22 +1416,22 @@ export const HawkeyeView: React.FC = () => {
                   type="button"
                   aria-expanded={learningOpen}
                   onClick={() => setLearningOpen((v) => !v)}
-                  className="w-full px-6 py-4 flex items-center justify-between gap-3 text-left hover:bg-[#17243A]/45 transition-colors cursor-pointer"
+                  className="w-full px-6 py-4 flex items-center justify-between gap-3 text-left hover:bg-[#313131]/45 transition-colors cursor-pointer"
                 >
                   <div>
-                    <h3 className="text-[16px] font-semibold text-[#F1F5FA]">Historical Operational Memory &amp; Adaptive Guidance</h3>
-                    <p className="text-[13px] text-[#94A3B8] mt-0.5">
+                    <h3 className="text-[16px] font-semibold text-[#F5F5F5]">Historical Operational Memory &amp; Adaptive Guidance</h3>
+                    <p className="text-[13px] text-[#B3B3B3] mt-0.5">
                       Compare this incident against verified SQLite incident history before authorizing recovery.
                     </p>
                   </div>
                   {learningOpen ? (
-                    <ChevronUp className="w-5 h-5 text-[#94A3B8] shrink-0" />
+                    <ChevronUp className="w-5 h-5 text-[#B3B3B3] shrink-0" />
                   ) : (
-                    <ChevronDown className="w-5 h-5 text-[#94A3B8] shrink-0" />
+                    <ChevronDown className="w-5 h-5 text-[#B3B3B3] shrink-0" />
                   )}
                 </button>
                 {learningOpen && (
-                  <div className="px-6 pb-6 pt-3 border-t border-slate-800/70">
+                  <div className="px-6 pb-6 pt-3 border-t border-[#383838]">
                     <HistoricalIncidentComparison incidentId={currentIncident.id} compact />
                   </div>
                 )}
@@ -1443,56 +1443,56 @@ export const HawkeyeView: React.FC = () => {
                   type="button"
                   aria-expanded={debugOpen}
                   onClick={() => setDebugOpen((v) => !v)}
-                  className="w-full px-6 py-4 flex items-center justify-between gap-3 text-left hover:bg-[#17243A]/45 transition-colors cursor-pointer"
+                  className="w-full px-6 py-4 flex items-center justify-between gap-3 text-left hover:bg-[#313131]/45 transition-colors cursor-pointer"
                 >
                   <div>
-                    <h3 className="text-[16px] font-semibold text-[#F1F5FA]">AI Debugging, Patch Diff &amp; Commands</h3>
-                    <p className="text-[13px] text-[#94A3B8] mt-0.5">
+                    <h3 className="text-[16px] font-semibold text-[#F5F5F5]">AI Debugging, Patch Diff &amp; Commands</h3>
+                    <p className="text-[13px] text-[#B3B3B3] mt-0.5">
                       {currentIncident.debugging
                         ? currentIncident.debugging.problematicCodeLocation
                         : 'Generate a fix to inspect code diffs and verification commands'}
                     </p>
                   </div>
                   {debugOpen ? (
-                    <ChevronUp className="w-5 h-5 text-[#94A3B8] shrink-0" />
+                    <ChevronUp className="w-5 h-5 text-[#B3B3B3] shrink-0" />
                   ) : (
-                    <ChevronDown className="w-5 h-5 text-[#94A3B8] shrink-0" />
+                    <ChevronDown className="w-5 h-5 text-[#B3B3B3] shrink-0" />
                   )}
                 </button>
 
                 {debugOpen && (
-                  <div className="px-6 pb-6 pt-4 border-t border-slate-800/70 space-y-5">
+                  <div className="px-6 pb-6 pt-4 border-t border-[#383838] space-y-5">
                     {!currentIncident.debugging ? (
-                      <p className="text-[14px] text-[#94A3B8]">
+                      <p className="text-[14px] text-[#B3B3B3]">
                         Stage 2 AI Debugging has not generated a patch for {currentIncident.id} yet.
                       </p>
                     ) : (
                       <>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-[13.5px]">
                           <div className="surface-inset p-4">
-                            <div className="text-[12.5px] font-semibold text-[#94A3B8]">Why the Error Occurs</div>
-                            <p className="text-[#E2E8F0] mt-1.5 leading-relaxed">{currentIncident.debugging.whyErrorOccurs}</p>
+                            <div className="text-[12.5px] font-semibold text-[#B3B3B3]">Why the Error Occurs</div>
+                            <p className="text-[#F5F5F5] mt-1.5 leading-relaxed">{currentIncident.debugging.whyErrorOccurs}</p>
                           </div>
                           <div className="surface-inset p-4">
-                            <div className="text-[12.5px] font-semibold text-[#94A3B8]">Expected Result</div>
-                            <p className="text-emerald-300 mt-1.5 leading-relaxed">{currentIncident.debugging.expectedResult}</p>
+                            <div className="text-[12.5px] font-semibold text-[#B3B3B3]">Expected Result</div>
+                            <p className="text-[#22C55E] mt-1.5 leading-relaxed">{currentIncident.debugging.expectedResult}</p>
                           </div>
                         </div>
 
                         <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
                           <div className="surface-inset overflow-hidden">
-                            <div className="px-4 py-2.5 border-b border-slate-800/80 text-[12.5px] font-semibold text-red-300">
+                            <div className="px-4 py-2.5 border-b border-[#383838] text-[12.5px] font-semibold text-[#EF4444]">
                               Original Code
                             </div>
-                            <pre className="p-4 text-[12.5px] font-mono text-[#CBD5E1] overflow-x-auto leading-relaxed">
+                            <pre className="p-4 text-[12.5px] font-mono text-[#D4D4D4] overflow-x-auto leading-relaxed">
                               {currentIncident.debugging.beforeSnippet}
                             </pre>
                           </div>
                           <div className="surface-inset overflow-hidden">
-                            <div className="px-4 py-2.5 border-b border-slate-800/80 text-[12.5px] font-semibold text-emerald-400">
+                            <div className="px-4 py-2.5 border-b border-[#383838] text-[12.5px] font-semibold text-[#22C55E]">
                               Suggested Corrected Code
                             </div>
-                            <pre className="p-4 text-[12.5px] font-mono text-emerald-200 overflow-x-auto leading-relaxed">
+                            <pre className="p-4 text-[12.5px] font-mono text-[#22C55E] overflow-x-auto leading-relaxed">
                               {currentIncident.debugging.suggestedCode}
                             </pre>
                           </div>
@@ -1500,25 +1500,25 @@ export const HawkeyeView: React.FC = () => {
 
                         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
                           <div className="surface-inset p-4 space-y-2.5">
-                            <div className="flex items-center gap-2 text-[13.5px] font-semibold text-[#F1F5FA]">
-                              <Terminal className="w-4 h-4 text-[#16B9F4]" />
+                            <div className="flex items-center gap-2 text-[13.5px] font-semibold text-[#F5F5F5]">
+                              <Terminal className="w-4 h-4 text-[#F97316]" />
                               <span>Debugging Commands</span>
                             </div>
                             <div className="space-y-2">
                               {currentIncident.debugging.debuggingCommands.map((cmd, idx) => (
                                 <div
                                   key={idx}
-                                  className="flex items-center justify-between gap-2 bg-[#080D18] border border-slate-800 rounded-lg px-3.5 py-2 font-mono text-[12.5px] text-[#E2E8F0]"
+                                  className="flex items-center justify-between gap-2 bg-[#111111] border border-[#383838] rounded-lg px-3.5 py-2 font-mono text-[12.5px] text-[#F5F5F5]"
                                 >
                                   <code className="truncate">{cmd}</code>
                                   <button
                                     type="button"
                                     onClick={() => copyCommand(cmd, idx)}
                                     aria-label={`Copy debugging command ${idx + 1}`}
-                                    className="text-[#94A3B8] hover:text-[#16B9F4] shrink-0 cursor-pointer"
+                                    className="text-[#B3B3B3] hover:text-[#F97316] shrink-0 cursor-pointer"
                                   >
                                     {copiedIdx === idx ? (
-                                      <Check className="w-4 h-4 text-emerald-400" />
+                                      <Check className="w-4 h-4 text-[#22C55E]" />
                                     ) : (
                                       <Copy className="w-4 h-4" />
                                     )}
@@ -1529,16 +1529,16 @@ export const HawkeyeView: React.FC = () => {
                           </div>
 
                           <div className="surface-inset p-4 space-y-3">
-                            <div className="text-[13.5px] font-semibold text-[#F1F5FA]">Verification Checklist</div>
-                            <ul className="space-y-1.5 text-[13px] text-[#CBD5E1] list-disc pl-5 leading-relaxed">
+                            <div className="text-[13.5px] font-semibold text-[#F5F5F5]">Verification Checklist</div>
+                            <ul className="space-y-1.5 text-[13px] text-[#D4D4D4] list-disc pl-5 leading-relaxed">
                               {currentIncident.debugging.verificationChecklist.map((item, idx) => (
                                 <li key={idx}>{item}</li>
                               ))}
                             </ul>
                             {currentIncident.debugging.possibleSideEffects.length > 0 && (
-                              <div className="pt-2.5 border-t border-slate-800/80">
-                                <div className="text-[12.5px] font-semibold text-amber-300 mb-1">Possible Side Effects</div>
-                                <ul className="space-y-1 text-[13px] text-[#94A3B8] list-disc pl-5">
+                              <div className="pt-2.5 border-t border-[#383838]">
+                                <div className="text-[12.5px] font-semibold text-[#F97316] mb-1">Possible Side Effects</div>
+                                <ul className="space-y-1 text-[13px] text-[#B3B3B3] list-disc pl-5">
                                   {currentIncident.debugging.possibleSideEffects.map((s, i) => (
                                     <li key={i}>{s}</li>
                                   ))}
@@ -1559,57 +1559,57 @@ export const HawkeyeView: React.FC = () => {
                   type="button"
                   aria-expanded={sandboxOpen}
                   onClick={() => setSandboxOpen((v) => !v)}
-                  className="w-full px-6 py-4 flex items-center justify-between gap-3 text-left hover:bg-[#17243A]/45 transition-colors cursor-pointer"
+                  className="w-full px-6 py-4 flex items-center justify-between gap-3 text-left hover:bg-[#313131]/45 transition-colors cursor-pointer"
                 >
                   <div>
-                    <h3 className="text-[16px] font-semibold text-[#F1F5FA]">Sandbox Verification &amp; 13-Step Safety Audit</h3>
-                    <p className="text-[13px] text-[#94A3B8] mt-0.5">
+                    <h3 className="text-[16px] font-semibold text-[#F5F5F5]">Sandbox Verification &amp; 13-Step Safety Audit</h3>
+                    <p className="text-[13px] text-[#B3B3B3] mt-0.5">
                       {currentRepair
                         ? `${currentRepair.id} · Test status: ${currentRepair.testResult?.overallStatus ?? 'Not run'}`
                         : 'Initialize a repair candidate to inspect isolated sandbox checks'}
                     </p>
                   </div>
                   {sandboxOpen ? (
-                    <ChevronUp className="w-5 h-5 text-[#94A3B8] shrink-0" />
+                    <ChevronUp className="w-5 h-5 text-[#B3B3B3] shrink-0" />
                   ) : (
-                    <ChevronDown className="w-5 h-5 text-[#94A3B8] shrink-0" />
+                    <ChevronDown className="w-5 h-5 text-[#B3B3B3] shrink-0" />
                   )}
                 </button>
 
                 {sandboxOpen && (
-                  <div className="px-6 pb-6 pt-4 border-t border-slate-800/70 space-y-5">
+                  <div className="px-6 pb-6 pt-4 border-t border-[#383838] space-y-5">
                     {!currentRepair ? (
-                      <p className="text-[14px] text-[#94A3B8]">
+                      <p className="text-[14px] text-[#B3B3B3]">
                         Run &quot;Debug &amp; Generate Fix&quot; or &quot;Run HAWKEYE End-to-End&quot; to create a sandboxed repair candidate.
                       </p>
                     ) : (
                       <>
                         <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
                           <div className="surface-inset p-4">
-                            <div className="text-[12px] text-[#94A3B8]">Repair Eligibility</div>
-                            <div className={`mt-1 text-[14px] font-semibold font-mono ${currentRepair.eligible ? 'text-emerald-400' : 'text-red-400'}`}>
+                            <div className="text-[12px] text-[#B3B3B3]">Repair Eligibility</div>
+                            <div className={`mt-1 text-[14px] font-semibold font-mono ${currentRepair.eligible ? 'text-[#22C55E]' : 'text-[#EF4444]'}`}>
                               {currentRepair.eligible ? 'ELIGIBLE' : 'BLOCKED'}
                             </div>
-                            <p className="text-[12.5px] text-[#94A3B8] mt-1">{currentRepair.eligibilityReason}</p>
+                            <p className="text-[12.5px] text-[#B3B3B3] mt-1">{currentRepair.eligibilityReason}</p>
                           </div>
                           <div className="surface-inset p-4">
-                            <div className="text-[12px] text-[#94A3B8]">Backup Snapshot</div>
-                            <div className="mt-1 text-[14px] font-semibold font-mono text-[#16B9F4]">{currentRepair.backupStatus}</div>
-                            <p className="text-[12px] text-[#94A3B8] mt-1 font-mono truncate">{currentRepair.backupId ?? 'None'}</p>
+                            <div className="text-[12px] text-[#B3B3B3]">Backup Snapshot</div>
+                            <div className="mt-1 text-[14px] font-semibold font-mono text-[#F97316]">{currentRepair.backupStatus}</div>
+                            <p className="text-[12px] text-[#B3B3B3] mt-1 font-mono truncate">{currentRepair.backupId ?? 'None'}</p>
                           </div>
                           <div className="surface-inset p-4">
-                            <div className="text-[12px] text-[#94A3B8]">Branch</div>
-                            <div className="mt-1 text-[14px] font-semibold font-mono text-[#F1F5FA] truncate">
+                            <div className="text-[12px] text-[#B3B3B3]">Branch</div>
+                            <div className="mt-1 text-[14px] font-semibold font-mono text-[#F5F5F5] truncate">
                               {currentRepair.branchName ?? 'Isolated Sandbox'}
                             </div>
-                            <p className="text-[12.5px] text-[#94A3B8] mt-1">
+                            <p className="text-[12.5px] text-[#B3B3B3] mt-1">
                               {currentRepair.repositoryConnected ? (
                                 'GitHub Connected'
                               ) : (
                                 <button
                                   type="button"
                                   onClick={() => setActiveNav('integrations')}
-                                  className="text-[#16B9F4] hover:underline cursor-pointer"
+                                  className="text-[#F97316] hover:underline cursor-pointer"
                                 >
                                   Connect GitHub
                                 </button>
@@ -1617,19 +1617,19 @@ export const HawkeyeView: React.FC = () => {
                             </p>
                           </div>
                           <div className="surface-inset p-4">
-                            <div className="text-[12px] text-[#94A3B8]">Sandbox Test Result</div>
+                            <div className="text-[12px] text-[#B3B3B3]">Sandbox Test Result</div>
                             <div
                               className={`mt-1 text-[14px] font-semibold font-mono ${
                                 currentRepair.testResult?.overallStatus === 'PASSED'
-                                  ? 'text-emerald-400'
+                                  ? 'text-[#22C55E]'
                                   : currentRepair.testResult?.overallStatus === 'FAILED'
-                                    ? 'text-red-400'
-                                    : 'text-amber-300'
+                                    ? 'text-[#EF4444]'
+                                    : 'text-[#F97316]'
                               }`}
                             >
                               {currentRepair.testResult?.overallStatus ?? 'NOT RUN'}
                             </div>
-                            <p className="text-[12.5px] text-[#94A3B8] mt-1">
+                            <p className="text-[12.5px] text-[#B3B3B3] mt-1">
                               {currentRepair.approvedBy ? `Approved by ${currentRepair.approvedBy}` : 'Approval pending'}
                             </p>
                           </div>
@@ -1637,27 +1637,27 @@ export const HawkeyeView: React.FC = () => {
 
                         <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
                           <div className="surface-inset p-4 space-y-3">
-                            <h4 className="text-[14px] font-semibold text-[#F1F5FA]">Sandbox Checks</h4>
+                            <h4 className="text-[14px] font-semibold text-[#F5F5F5]">Sandbox Checks</h4>
                             {!currentRepair.testResult ? (
-                              <p className="text-[13.5px] text-[#94A3B8]">
+                              <p className="text-[13.5px] text-[#B3B3B3]">
                                 Click &quot;Run Sandbox Tests&quot; above to run syntax, build, and safety verification checks.
                               </p>
                             ) : (
                               <div className="space-y-2.5">
                                 {currentRepair.testResult.checks.map((chk, idx) => (
-                                  <div key={idx} className="p-3 bg-[#080D18] border border-slate-800/80 rounded-lg flex items-start justify-between gap-3">
+                                  <div key={idx} className="p-3 bg-[#111111] border border-[#383838] rounded-lg flex items-start justify-between gap-3">
                                     <div className="space-y-0.5">
-                                      <div className="text-[13.5px] font-medium text-[#F1F5FA] flex items-center gap-2">
+                                      <div className="text-[13.5px] font-medium text-[#F5F5F5] flex items-center gap-2">
                                         {chk.status === 'PASSED' ? (
-                                          <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                                          <CheckCircle2 className="w-4 h-4 text-[#22C55E] shrink-0" />
                                         ) : (
-                                          <XCircle className="w-4 h-4 text-red-400 shrink-0" />
+                                          <XCircle className="w-4 h-4 text-[#EF4444] shrink-0" />
                                         )}
                                         <span>{chk.name}</span>
                                       </div>
-                                      <p className="text-[12.5px] text-[#94A3B8]">{chk.details}</p>
+                                      <p className="text-[12.5px] text-[#B3B3B3]">{chk.details}</p>
                                     </div>
-                                    <span className="font-mono text-[12px] text-[#64748B] whitespace-nowrap">{chk.durationMs}ms</span>
+                                    <span className="font-mono text-[12px] text-[#8A8A8A] whitespace-nowrap">{chk.durationMs}ms</span>
                                   </div>
                                 ))}
                               </div>
@@ -1665,31 +1665,31 @@ export const HawkeyeView: React.FC = () => {
                           </div>
 
                           <div className="surface-inset p-4 space-y-2.5">
-                            <h4 className="text-[14px] font-semibold text-[#F1F5FA]">13-Step Controlled Workflow</h4>
+                            <h4 className="text-[14px] font-semibold text-[#F5F5F5]">13-Step Controlled Workflow</h4>
                             <ol className="space-y-2">
                               {currentRepair.workflowSteps.map((st) => (
                                 <li
                                   key={st.step}
-                                  className="flex items-start justify-between gap-3 py-1.5 border-b border-slate-800/60 last:border-b-0 text-[13px]"
+                                  className="flex items-start justify-between gap-3 py-1.5 border-b border-[#383838] last:border-b-0 text-[13px]"
                                 >
                                   <div className="flex items-start gap-2.5 min-w-0">
-                                    <span className="font-mono text-[#64748B] w-5 shrink-0 tabular-nums">
+                                    <span className="font-mono text-[#8A8A8A] w-5 shrink-0 tabular-nums">
                                       {String(st.step).padStart(2, '0')}
                                     </span>
                                     <div className="min-w-0">
-                                      <div className="font-medium text-[#E2E8F0]">{st.title}</div>
-                                      <div className="text-[#94A3B8] text-[12px]">{st.details}</div>
+                                      <div className="font-medium text-[#F5F5F5]">{st.title}</div>
+                                      <div className="text-[#B3B3B3] text-[12px]">{st.details}</div>
                                     </div>
                                   </div>
                                   <span
                                     className={`font-mono text-[11.5px] font-medium whitespace-nowrap shrink-0 ${
                                       st.status === 'COMPLETED'
-                                        ? 'text-emerald-400'
+                                        ? 'text-[#22C55E]'
                                         : st.status === 'IN_PROGRESS'
-                                          ? 'text-[#16B9F4]'
+                                          ? 'text-[#F97316]'
                                           : st.status === 'FAILED' || st.status === 'BLOCKED'
-                                            ? 'text-red-400'
-                                            : 'text-[#64748B]'
+                                            ? 'text-[#EF4444]'
+                                            : 'text-[#8A8A8A]'
                                     }`}
                                   >
                                     {st.status}
@@ -1714,26 +1714,26 @@ export const HawkeyeView: React.FC = () => {
                 type="button"
                 aria-expanded={historyOpen}
                 onClick={() => setHistoryOpen((v) => !v)}
-                className="w-full px-6 py-4 flex items-center justify-between gap-3 text-left hover:bg-[#17243A]/45 transition-colors cursor-pointer"
+                className="w-full px-6 py-4 flex items-center justify-between gap-3 text-left hover:bg-[#313131]/45 transition-colors cursor-pointer"
               >
                 <div>
-                  <h3 className="text-[16px] font-semibold text-[#F1F5FA]">Execution History</h3>
-                  <p className="text-[13px] text-[#94A3B8] mt-0.5">
+                  <h3 className="text-[16px] font-semibold text-[#F5F5F5]">Execution History</h3>
+                  <p className="text-[13px] text-[#B3B3B3] mt-0.5">
                     {hawkeyeStatus.history.length} recorded HAWKEYE pipeline run{hawkeyeStatus.history.length === 1 ? '' : 's'}
                   </p>
                 </div>
                 {historyOpen ? (
-                  <ChevronUp className="w-5 h-5 text-[#94A3B8] shrink-0" />
+                  <ChevronUp className="w-5 h-5 text-[#B3B3B3] shrink-0" />
                 ) : (
-                  <ChevronDown className="w-5 h-5 text-[#94A3B8] shrink-0" />
+                  <ChevronDown className="w-5 h-5 text-[#B3B3B3] shrink-0" />
                 )}
               </button>
 
               {historyOpen && (
-                <div className="overflow-x-auto border-t border-slate-800/80">
+                <div className="overflow-x-auto border-t border-[#383838]">
                   <table className="w-full text-left border-collapse text-[13px]">
                     <thead>
-                      <tr className="bg-[#0B1220]/70 border-b border-slate-800/80 text-[#94A3B8]">
+                      <tr className="bg-[#1A1A1A]/70 border-b border-[#383838] text-[#B3B3B3]">
                         <th className="py-3 px-4 font-medium">Execution ID</th>
                         <th className="py-3 px-4 font-medium">Target</th>
                         <th className="py-3 px-4 font-medium">Trigger</th>
@@ -1742,31 +1742,31 @@ export const HawkeyeView: React.FC = () => {
                         <th className="py-3 px-4 font-medium">Started</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-800/60">
+                    <tbody className="divide-y divide-[#383838]">
                       {hawkeyeStatus.history.slice(0, 12).map((run) => (
-                        <tr key={run.executionId} className="hover:bg-[#17243A]/50">
-                          <td className="py-3 px-4 font-mono text-[#16B9F4] whitespace-nowrap">{run.executionId}</td>
-                          <td className="py-3 px-4 font-mono text-[#E2E8F0] max-w-xs truncate">
+                        <tr key={run.executionId} className="hover:bg-[#313131]/50">
+                          <td className="py-3 px-4 font-mono text-[#F97316] whitespace-nowrap">{run.executionId}</td>
+                          <td className="py-3 px-4 font-mono text-[#F5F5F5] max-w-xs truncate">
                             {run.websiteUrl || run.incidentId || '—'}
                           </td>
-                          <td className="py-3 px-4 font-mono text-[#94A3B8] whitespace-nowrap">{run.triggerSource}</td>
+                          <td className="py-3 px-4 font-mono text-[#B3B3B3] whitespace-nowrap">{run.triggerSource}</td>
                           <td className="py-3 px-4 font-mono font-medium whitespace-nowrap">
                             <span
                               className={
                                 run.overallStatus === 'COMPLETED'
-                                  ? 'text-emerald-400'
+                                  ? 'text-[#22C55E]'
                                   : run.overallStatus === 'FAILED'
-                                    ? 'text-red-400'
-                                    : 'text-amber-300'
+                                    ? 'text-[#EF4444]'
+                                    : 'text-[#F97316]'
                               }
                             >
                               {run.overallStatus}
                             </span>
                           </td>
-                          <td className="py-3 px-4 text-[#CBD5E1] max-w-md truncate" title={run.resultSummary}>
+                          <td className="py-3 px-4 text-[#D4D4D4] max-w-md truncate" title={run.resultSummary}>
                             {run.resultSummary}
                           </td>
-                          <td className="py-3 px-4 font-mono text-[#94A3B8] whitespace-nowrap tabular-nums">
+                          <td className="py-3 px-4 font-mono text-[#B3B3B3] whitespace-nowrap tabular-nums">
                             {new Date(run.startedAt).toLocaleString()}
                           </td>
                         </tr>
@@ -1795,10 +1795,10 @@ export const HawkeyeView: React.FC = () => {
           >
             <div className="flex items-start justify-between gap-4">
               <div>
-                <h2 className="text-[18px] font-semibold text-[#F1F5FA]">
+                <h2 className="text-[18px] font-semibold text-[#F5F5F5]">
                   Code Changes Preview — {currentRepair.filesAffected.join(', ')}
                 </h2>
-                <p className="text-[13.5px] text-[#94A3B8] mt-1">
+                <p className="text-[13.5px] text-[#B3B3B3] mt-1">
                   Isolated workspace preview. Source files are never modified without explicit approval.
                 </p>
               </div>
@@ -1806,32 +1806,32 @@ export const HawkeyeView: React.FC = () => {
                 type="button"
                 onClick={() => setPreviewOpen(false)}
                 aria-label="Close code diff preview"
-                className="p-2 rounded-lg text-[#94A3B8] hover:text-[#F1F5FA] hover:bg-slate-800/60 cursor-pointer"
+                className="p-2 rounded-lg text-[#B3B3B3] hover:text-[#F5F5F5] hover:bg-[#292929]/60 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
               <div className="surface-inset overflow-hidden">
-                <div className="px-4 py-2.5 text-[12.5px] font-semibold text-red-300 border-b border-slate-800/80">
+                <div className="px-4 py-2.5 text-[12.5px] font-semibold text-[#EF4444] border-b border-[#383838]">
                   Original Snapshot ({currentRepair.backupId})
                 </div>
-                <pre className="p-4 text-[12.5px] font-mono text-[#CBD5E1] overflow-x-auto whitespace-pre-wrap leading-relaxed">
+                <pre className="p-4 text-[12.5px] font-mono text-[#D4D4D4] overflow-x-auto whitespace-pre-wrap leading-relaxed">
                   {currentRepair.originalCodeSnapshot}
                 </pre>
               </div>
               <div className="surface-inset overflow-hidden">
-                <div className="px-4 py-2.5 text-[12.5px] font-semibold text-emerald-400 border-b border-slate-800/80">
+                <div className="px-4 py-2.5 text-[12.5px] font-semibold text-[#22C55E] border-b border-[#383838]">
                   Proposed Modified Code
                 </div>
-                <pre className="p-4 text-[12.5px] font-mono text-emerald-200 overflow-x-auto whitespace-pre-wrap leading-relaxed">
+                <pre className="p-4 text-[12.5px] font-mono text-[#22C55E] overflow-x-auto whitespace-pre-wrap leading-relaxed">
                   {currentRepair.proposedCode}
                 </pre>
               </div>
             </div>
             <div>
-              <div className="text-[13px] font-semibold text-[#94A3B8] mb-2">Unified Patch Diff</div>
-              <pre className="surface-inset p-4 text-[12.5px] font-mono text-[#E2E8F0] overflow-x-auto whitespace-pre-wrap leading-relaxed">
+              <div className="text-[13px] font-semibold text-[#B3B3B3] mb-2">Unified Patch Diff</div>
+              <pre className="surface-inset p-4 text-[12.5px] font-mono text-[#F5F5F5] overflow-x-auto whitespace-pre-wrap leading-relaxed">
                 {currentRepair.diffPreview}
               </pre>
             </div>
@@ -1853,19 +1853,19 @@ export const HawkeyeView: React.FC = () => {
             className="surface-elevated animate-modal-enter w-full max-w-2xl p-6 sm:p-7 space-y-5"
           >
             <div className="flex items-start justify-between gap-4">
-              <h2 className="text-[18px] font-semibold text-[#F1F5FA]">
+              <h2 className="text-[18px] font-semibold text-[#F5F5F5]">
                 HAWKEYE Repair Report — {currentRepair.id}
               </h2>
               <button
                 type="button"
                 onClick={() => setReportOpen(false)}
                 aria-label="Close repair report"
-                className="p-2 rounded-lg text-[#94A3B8] hover:text-[#F1F5FA] hover:bg-slate-800/60 cursor-pointer"
+                className="p-2 rounded-lg text-[#B3B3B3] hover:text-[#F5F5F5] hover:bg-[#292929]/60 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <div className="surface-inset p-4 space-y-2 text-[13px] text-[#CBD5E1] font-mono">
+            <div className="surface-inset p-4 space-y-2 text-[13px] text-[#D4D4D4] font-mono">
               <div>Incident: {currentRepair.incidentId}</div>
               <div>Status: {currentRepair.status}</div>
               <div>Backup: {currentRepair.backupId} ({currentRepair.backupStatus})</div>
@@ -1878,7 +1878,7 @@ export const HawkeyeView: React.FC = () => {
                 </div>
               )}
             </div>
-            <p className="text-[14.5px] text-[#E2E8F0] leading-relaxed">
+            <p className="text-[14.5px] text-[#F5F5F5] leading-relaxed">
               {currentRepair.repairReport ?? 'Run sandbox tests to generate a full verification report.'}
             </p>
           </div>

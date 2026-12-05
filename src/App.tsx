@@ -14,7 +14,9 @@ import {
 } from 'lucide-react';
 import { SentinelProvider, useSentinel } from './context/SentinelContext';
 import { NAV_ITEMS, Sidebar } from './components/Sidebar';
+import { SentinelLogo } from './components/SentinelLogo';
 import { DashboardView } from './views/DashboardView';
+import { ApplicationDebuggerView } from './views/ApplicationDebuggerView';
 import { LiveMonitoringView } from './views/LiveMonitoringView';
 import { ErrorLogsView } from './views/ErrorLogsView';
 import { HawkeyeView } from './views/HawkeyeView';
@@ -59,7 +61,7 @@ const SentinelShell: React.FC = () => {
   }, [accountMenuOpen]);
 
   return (
-    <div className="min-h-screen bg-[#080D18] text-[#F1F5FA] flex">
+    <div className="min-h-screen bg-[#111111] text-[#F5F5F5] flex">
       <Sidebar
         collapsed={sidebarCollapsed}
         onToggleCollapse={() => setSidebarCollapsed((c) => !c)}
@@ -68,25 +70,39 @@ const SentinelShell: React.FC = () => {
       />
 
       <div className="flex-1 flex flex-col min-w-0 min-h-screen">
-        {/* Clean Minimal Top Navigation Bar */}
-        <header className="sticky top-0 z-30 h-16 bg-[#080D18]/90 backdrop-blur-md border-b border-slate-800/70 px-4 sm:px-7 lg:px-8 flex items-center justify-between gap-4">
-          {/* Left: Mobile Drawer Toggle + Breadcrumb & Page Name */}
+        {/* Clean Minimal Graphite Top Navigation Bar */}
+        <header className="sticky top-0 z-30 h-16 bg-[#1C1C1C]/95 backdrop-blur-md border-b border-[#383838] px-4 sm:px-7 lg:px-8 flex items-center justify-between gap-4">
+          {/* Left: Mobile Drawer Toggle + SENTINEL Brand & Breadcrumb */}
           <div className="flex items-center gap-3 min-w-0">
             <button
               type="button"
               onClick={() => setMobileMenuOpen(true)}
               aria-label="Open navigation menu"
-              className="lg:hidden p-2 -ml-1 rounded-[10px] text-slate-300 hover:text-white hover:bg-[#121D30] transition-colors"
+              className="lg:hidden p-2 -ml-1 rounded-[10px] text-[#B3B3B3] hover:text-[#F5F5F5] hover:bg-[#292929] transition-colors"
             >
               <Menu className="w-5 h-5" />
             </button>
 
-            <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[14px] min-w-0">
-              <span className="hidden sm:inline text-[#64748B] truncate">
-                {currentNavMeta.breadcrumbGroup}
+            <button
+              type="button"
+              onClick={() => setActiveNav('dashboard')}
+              className="lg:hidden inline-flex items-center gap-2 shrink-0"
+              aria-label="SENTINEL Dashboard"
+            >
+              <SentinelLogo variant="mark" size={26} />
+              <span className="text-[13.5px] font-bold tracking-[0.09em] text-[#F5F5F5]">
+                SENTINEL
               </span>
-              <ChevronRight className="hidden sm:inline w-3.5 h-3.5 text-slate-600 shrink-0" />
-              <span className="font-semibold text-[#F1F5FA] truncate">{currentNavMeta.label}</span>
+            </button>
+
+            <nav aria-label="Breadcrumb" className="hidden sm:flex items-center gap-2 text-[14px] min-w-0">
+              <span className="hidden lg:inline text-[12px] font-bold tracking-[0.09em] text-[#B3B3B3]">
+                SENTINEL
+              </span>
+              <ChevronRight className="hidden lg:inline w-3.5 h-3.5 text-[#8A8A8A] shrink-0" />
+              <span className="text-[#8A8A8A] truncate">{currentNavMeta.breadcrumbGroup}</span>
+              <ChevronRight className="w-3.5 h-3.5 text-[#8A8A8A] shrink-0" />
+              <span className="font-semibold text-[#F5F5F5] truncate">{currentNavMeta.label}</span>
             </nav>
           </div>
 
@@ -102,8 +118,8 @@ const SentinelShell: React.FC = () => {
                 onClick={() => void setOperatingMode('DEMO')}
                 className={`px-3 h-7 text-[12.5px] font-medium rounded-[7px] transition-colors whitespace-nowrap ${
                   operatingMode === 'DEMO'
-                    ? 'bg-[#17243A] text-amber-300 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]'
-                    : 'text-[#94A3B8] hover:text-[#F1F5FA]'
+                    ? 'bg-[#292929] text-[#F97316] border border-[#383838]'
+                    : 'text-[#B3B3B3] hover:text-[#F5F5F5]'
                 }`}
               >
                 Demo
@@ -113,8 +129,8 @@ const SentinelShell: React.FC = () => {
                 onClick={() => void setOperatingMode('LIVE')}
                 className={`px-3 h-7 text-[12.5px] font-medium rounded-[7px] transition-colors whitespace-nowrap ${
                   operatingMode === 'LIVE'
-                    ? 'bg-[#17243A] text-emerald-400 shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]'
-                    : 'text-[#94A3B8] hover:text-[#F1F5FA]'
+                    ? 'bg-[#292929] text-[#22C55E] border border-[#383838]'
+                    : 'text-[#B3B3B3] hover:text-[#F5F5F5]'
                 }`}
               >
                 Live
@@ -129,16 +145,16 @@ const SentinelShell: React.FC = () => {
                 aria-expanded={accountMenuOpen}
                 aria-haspopup="menu"
                 aria-label="Account menu"
-                className="flex items-center gap-2.5 h-9 pl-2 pr-3 rounded-[10px] bg-[#121D30] hover:bg-[#17243A] border border-slate-800/80 transition-colors"
+                className="flex items-center gap-2.5 h-9 pl-2 pr-3 rounded-[10px] bg-[#292929] hover:bg-[#313131] border border-[#383838] transition-colors"
               >
-                <span className="w-6 h-6 rounded-full bg-[#16B9F4]/15 border border-[#16B9F4]/30 flex items-center justify-center text-[#16B9F4] text-[12px] font-semibold">
+                <span className="w-6 h-6 rounded-full bg-[#F97316]/15 border border-[#F97316]/40 flex items-center justify-center text-[#F97316] text-[12px] font-semibold">
                   {user?.displayName?.[0]?.toUpperCase() ??
                     user?.email?.[0]?.toUpperCase() ?? <UserIcon className="w-3.5 h-3.5" />}
                 </span>
-                <span className="hidden sm:inline text-[13px] font-medium text-[#F1F5FA] max-w-[128px] truncate">
+                <span className="hidden sm:inline text-[13px] font-medium text-[#F5F5F5] max-w-[128px] truncate">
                   {user ? user.displayName ?? user.email : 'Operator'}
                 </span>
-                <ChevronDown className="w-3.5 h-3.5 text-[#94A3B8]" />
+                <ChevronDown className="w-3.5 h-3.5 text-[#B3B3B3]" />
               </button>
 
               {accountMenuOpen && (
@@ -146,13 +162,13 @@ const SentinelShell: React.FC = () => {
                   role="menu"
                   className="absolute right-0 mt-2 w-64 surface-elevated p-2 z-50 animate-modal-enter"
                 >
-                  <div className="px-3 py-2.5 border-b border-slate-800/80">
-                    <div className="text-[13.5px] font-semibold text-[#F1F5FA] truncate">
-                      {user ? user.displayName ?? user.email : 'Demo Workspace Operator'}
+                  <div className="px-3 py-2.5 border-b border-[#383838]">
+                    <div className="text-[13.5px] font-semibold text-[#F5F5F5] truncate">
+                      {user ? user.displayName ?? user.email : 'SENTINEL Demo Operator'}
                     </div>
-                    <div className="text-[12px] text-[#94A3B8] mt-0.5 flex items-center gap-1.5">
+                    <div className="text-[12px] text-[#B3B3B3] mt-0.5 flex items-center gap-1.5">
                       <span>Role:</span>
-                      <span className="font-mono text-[#16B9F4] capitalize">{userRole}</span>
+                      <span className="font-mono text-[#F97316] capitalize">{userRole}</span>
                       <span>·</span>
                       <span>{operatingMode === 'DEMO' ? 'Demo' : 'Live'}</span>
                     </div>
@@ -166,9 +182,9 @@ const SentinelShell: React.FC = () => {
                         setAccountMenuOpen(false);
                         setActiveNav('settings');
                       }}
-                      className="w-full flex items-center gap-2.5 px-3 py-2 text-[13.5px] text-slate-200 hover:bg-[#17243A] rounded-[8px] transition-colors"
+                      className="w-full flex items-center gap-2.5 px-3 py-2 text-[13.5px] text-[#F5F5F5] hover:bg-[#313131] rounded-[8px] transition-colors"
                     >
-                      <Settings className="w-4 h-4 text-[#94A3B8]" />
+                      <Settings className="w-4 h-4 text-[#B3B3B3]" />
                       <span>Workspace Settings</span>
                     </button>
 
@@ -180,7 +196,7 @@ const SentinelShell: React.FC = () => {
                           setAccountMenuOpen(false);
                           void signOutUser();
                         }}
-                        className="w-full flex items-center gap-2.5 px-3 py-2 text-[13.5px] text-red-300 hover:bg-red-950/40 rounded-[8px] transition-colors"
+                        className="w-full flex items-center gap-2.5 px-3 py-2 text-[13.5px] text-[#EF4444] hover:bg-[#EF4444]/10 rounded-[8px] transition-colors"
                       >
                         <LogOut className="w-4 h-4" />
                         <span>Sign Out</span>
@@ -193,7 +209,7 @@ const SentinelShell: React.FC = () => {
                           setAccountMenuOpen(false);
                           void signInWithGoogle();
                         }}
-                        className="w-full flex items-center gap-2.5 px-3 py-2 text-[13.5px] text-[#16B9F4] hover:bg-[#17243A] rounded-[8px] transition-colors"
+                        className="w-full flex items-center gap-2.5 px-3 py-2 text-[13.5px] text-[#F97316] hover:bg-[#313131] rounded-[8px] transition-colors"
                       >
                         <LogIn className="w-4 h-4" />
                         <span>Sign in with Google</span>
@@ -217,6 +233,7 @@ const SentinelShell: React.FC = () => {
           <div key={activeNav} className="animate-page-enter">
             {activeNav === 'dashboard' && <DashboardView />}
             {activeNav === 'sentinel-ai' && <SentinelAssistant variant="page" />}
+            {activeNav === 'application-debugger' && <ApplicationDebuggerView />}
             {activeNav === 'live-monitoring' && <LiveMonitoringView />}
             {activeNav === 'error-logs' && <ErrorLogsView />}
             {activeNav === 'hawkeye' && <HawkeyeView />}
@@ -244,7 +261,7 @@ const SentinelShell: React.FC = () => {
       {/* Slide-Over Sentinel AI Assistant Drawer */}
       {activeNav !== 'sentinel-ai' && assistantOpen && (
         <div
-          className="fixed inset-0 z-50 flex justify-end bg-[#040710]/60 backdrop-blur-xs"
+          className="fixed inset-0 z-50 flex justify-end bg-black/65 backdrop-blur-xs"
           role="dialog"
           aria-modal="true"
           aria-label="Sentinel AI Assistant"
@@ -273,25 +290,25 @@ const SentinelShell: React.FC = () => {
         </div>
       )}
 
-      {/* Clean Toast Feedback */}
+      {/* Clean Semantic Toast Feedback */}
       {toast && (
         <div
           role="status"
           aria-live="polite"
           className={`fixed bottom-5 left-5 z-50 max-w-md px-4 py-3 rounded-[12px] border text-[13.5px] shadow-xl flex items-center gap-2.5 animate-modal-enter ${
             toast.type === 'success'
-              ? 'bg-[#0F2421] border-emerald-500/40 text-emerald-100'
+              ? 'bg-[#1C1C1C] border-[#22C55E]/45 text-[#F5F5F5]'
               : toast.type === 'error'
-                ? 'bg-[#261219] border-red-500/40 text-red-100'
-                : 'bg-[#121D30] border-[#16B9F4]/40 text-[#F1F5FA]'
+                ? 'bg-[#1C1C1C] border-[#EF4444]/45 text-[#F5F5F5]'
+                : 'bg-[#1C1C1C] border-[#3B82F6]/45 text-[#F5F5F5]'
           }`}
         >
           {toast.type === 'success' ? (
-            <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+            <CheckCircle2 className="w-4 h-4 text-[#22C55E] shrink-0" aria-hidden="true" />
           ) : toast.type === 'error' ? (
-            <AlertCircle className="w-4 h-4 text-red-400 shrink-0" />
+            <AlertCircle className="w-4 h-4 text-[#EF4444] shrink-0" aria-hidden="true" />
           ) : (
-            <Info className="w-4 h-4 text-[#16B9F4] shrink-0" />
+            <Info className="w-4 h-4 text-[#3B82F6] shrink-0" aria-hidden="true" />
           )}
           <span className="leading-snug">{toast.message}</span>
         </div>

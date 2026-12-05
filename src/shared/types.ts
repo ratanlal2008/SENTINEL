@@ -406,7 +406,11 @@ export interface SentinelStreamEvent {
     | 'website_health_alert'
     | 'hawkeye_state_updated'
     | 'hawkeye_execution_progress'
-    | 'learning_agent_updated';
+    | 'learning_agent_updated'
+    | 'debugger_analysis_started'
+    | 'debugger_analysis_progress'
+    | 'debugger_analysis_completed'
+    | 'error_prediction_updated';
   timestamp: string;
   mode: OperatingMode;
   payload: Record<string, unknown>;
@@ -1099,6 +1103,164 @@ export interface IncidentComparisonPayload {
   attempts: RecoveryAttemptRecord[];
   feedback: AgentFeedbackRecord[];
 }
+
+// ---------------------------------------------------------------------------
+// Application Debugger (Web & Android) & Real-Time Error Prediction Types
+// ---------------------------------------------------------------------------
+
+export type DebuggerPlatform = 'WEB' | 'ANDROID';
+
+export interface AndroidAppMetadata {
+  appName?: string;
+  packageName?: string;
+  deviceModel?: string;
+  androidVersion?: string;
+  approxErrorTime?: string;
+  issueDescription?: string;
+}
+
+export interface DebuggerUploadedFileMeta {
+  name: string;
+  format: string;
+  sizeBytes: number;
+  extractedFilesCount?: number;
+  status: 'PARSED' | 'PARTIAL' | 'SKIPPED';
+  warning?: string;
+}
+
+export interface ParsedDiagnosticError {
+  id: string;
+  title: string;
+  category:
+    | 'Crash / Fatal Exception'
+    | 'ANR (Application Not Responding)'
+    | 'Memory / OOM'
+    | 'Native Crash / Tombstone'
+    | 'HTTP / Server Error'
+    | 'Browser Console / Runtime'
+    | 'Network / Connectivity'
+    | 'Database / Storage'
+    | 'Authentication / Permission'
+    | 'Configuration / Build'
+    | 'Application Error';
+  severity: Severity;
+  exceptionType: string;
+  message: string;
+  stackTrace: string | null;
+  processName: string | null;
+  packageName: string | null;
+  pid: string | null;
+  timestamp: string | null;
+  sourceFile: string;
+  lineNumber: number | null;
+  occurrences: number;
+}
+
+export interface AndroidBugReportSummary {
+  deviceModel: string | null;
+  manufacturer: string | null;
+  androidVersion: string | null;
+  sdkLevel: string | null;
+  buildFingerprint: string | null;
+  detectedPackages: string[];
+  extractedFiles: string[];
+  skippedEntriesCount: number;
+  totalLogLinesScanned: number;
+  fatalCrashCount: number;
+  anrCount: number;
+  oomCount: number;
+  nativeCrashCount: number;
+  networkOrPermissionErrorCount: number;
+  redactionCount: number;
+  redactedCategories: string[];
+}
+
+export interface WebDiagnosticSummary {
+  extractedFiles: string[];
+  formatsDetected: string[];
+  totalLinesScanned: number;
+  httpErrorCount: number;
+  consoleErrorCount: number;
+  serverExceptionCount: number;
+  databaseOrNetworkErrorCount: number;
+  redactionCount: number;
+  redactedCategories: string[];
+}
+
+export interface DebuggerRootCauseAnalysis {
+  summary: string;
+  primaryRootCause: string;
+  severity: Severity;
+  confidenceScore: number;
+  affectedComponent: string;
+  evidenceLines: string[];
+  likelyFailureChain: string[];
+  stepByStepFix: string[];
+  codeOrConfigRecommendation: string;
+  verificationChecklist: string[];
+  privacyAndScopeNote: string;
+  modelUsed: string;
+  analyzedAt: string;
+}
+
+export interface ErrorPredictionItem {
+  id: string;
+  platform: 'WEB' | 'ANDROID' | 'PLATFORM';
+  riskLevel: 'CRITICAL' | 'HIGH' | 'MEDIUM' | 'LOW';
+  title: string;
+  predictedErrorType: string;
+  affectedTarget: string;
+  likelihoodPct: number;
+  timeHorizon: string;
+  basedOnSampleSize: number;
+  rationale: string;
+  earlyWarningSignals: string[];
+  preventiveActions: string[];
+  relatedIncidentIds: string[];
+  updatedAt: string;
+}
+
+export interface RealTimePredictionSnapshot {
+  mode: OperatingMode;
+  overallRiskLevel: 'CRITICAL' | 'HIGH' | 'MODERATE' | 'LOW' | 'BASELINE';
+  riskScore: number;
+  activeIncidentVelocityPerHour: number;
+  analyzedIncidentsCount: number;
+  debuggerSessionsCount: number;
+  predictions: ErrorPredictionItem[];
+  connectedSourcesSummary: {
+    incidentsTracked: number;
+    sqliteMemoryRecords: number;
+    webDebuggerSessions: number;
+    androidDebuggerSessions: number;
+    websiteScansTracked: number;
+  };
+  honestyNotice: string;
+  generatedAt: string;
+}
+
+export interface DebuggerSessionRecord {
+  id: string;
+  mode: OperatingMode;
+  platform: DebuggerPlatform;
+  createdAt: string;
+  updatedAt: string;
+  status: 'COMPLETED' | 'NO_ERRORS_FOUND' | 'FAILED';
+  targetLabel: string;
+  websiteUrl: string | null;
+  websiteReport: WebsiteInvestigationReport | null;
+  androidMetadata: AndroidAppMetadata | null;
+  files: DebuggerUploadedFileMeta[];
+  androidSummary: AndroidBugReportSummary | null;
+  webSummary: WebDiagnosticSummary | null;
+  errors: ParsedDiagnosticError[];
+  rca: DebuggerRootCauseAnalysis;
+  linkedIncidentIds: string[];
+  learningRecommendation: AdaptiveRecommendation | null;
+  redactionCount: number;
+  redactedCategories: string[];
+}
+
 
 
 

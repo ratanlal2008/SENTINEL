@@ -1,6 +1,20 @@
 {
   "conversations": [
     {
+      "id": "chat_a2f3f251cfae",
+      "ownerId": "session:ses_2atpwjuwmxas6ow8",
+      "mode": "DEMO",
+      "title": "New Operations Chat",
+      "preferredLanguage": "auto",
+      "activeLanguage": "en",
+      "activeIncidentId": "INC-AND-2DA2FC",
+      "activeWebsiteUrl": null,
+      "activeScanId": null,
+      "messages": [],
+      "createdAt": "2026-12-05T19:03:50.482Z",
+      "updatedAt": "2026-12-05T19:03:50.482Z"
+    },
+    {
       "id": "chat_edc4d559dc60",
       "ownerId": "session:ses_0pv57fmjmxapslke",
       "mode": "DEMO",

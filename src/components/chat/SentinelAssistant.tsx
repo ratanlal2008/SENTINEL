@@ -48,6 +48,7 @@ import type {
 import type { WebsiteInvestigationReport, WebsiteScanProgressStep } from '../../shared/types';
 import { MarkdownMessage } from './MarkdownMessage';
 import { WebsiteReportCard } from './WebsiteReportCard';
+import { SentinelLogo } from '../SentinelLogo';
 
 const DEFAULT_LANGUAGES: LanguageMetadata[] = [
   {
@@ -683,25 +684,25 @@ export const SentinelAssistant: React.FC<SentinelAssistantProps> = ({
     const isOpen = expandedActivityIds[messageId] ?? defaultOpen;
 
     return (
-      <div className="mb-3 rounded-[10px] border border-slate-800/80 bg-[#0D1524]/90 overflow-hidden">
+      <div className="mb-3 rounded-[10px] border border-[#383838] bg-[#1C1C1C]/90 overflow-hidden">
         <button
           type="button"
           onClick={() =>
             setExpandedActivityIds((prev) => ({ ...prev, [messageId]: !isOpen }))
           }
-          className="w-full px-3.5 py-2.5 flex items-center justify-between gap-2 text-[12.5px] font-medium text-[#94A3B8] hover:text-[#F1F5FA] transition-colors"
+          className="w-full px-3.5 py-2.5 flex items-center justify-between gap-2 text-[12.5px] font-medium text-[#B3B3B3] hover:text-[#F5F5F5] transition-colors"
         >
           <span className="inline-flex items-center gap-2">
             {isOpen ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronRight className="w-3.5 h-3.5" />}
             <span>Technical execution details ({acts.length} step{acts.length === 1 ? '' : 's'})</span>
           </span>
-          <span className="font-mono text-[11.5px] text-[#64748B]">
+          <span className="font-mono text-[11.5px] text-[#8A8A8A]">
             {acts.every((a) => a.status === 'COMPLETED') ? 'Completed' : 'In progress'}
           </span>
         </button>
 
         {isOpen && (
-          <div className="px-3.5 pb-3 pt-1 space-y-2 border-t border-slate-800/70">
+          <div className="px-3.5 pb-3 pt-1 space-y-2 border-t border-[#383838]">
             {acts.map((act) => (
               <div
                 key={act.id}
@@ -709,22 +710,22 @@ export const SentinelAssistant: React.FC<SentinelAssistantProps> = ({
               >
                 <div className="flex items-start gap-2 min-w-0">
                   {act.status === 'RUNNING' ? (
-                    <Loader2 className="w-3.5 h-3.5 animate-spin shrink-0 mt-1 text-[#16B9F4]" />
+                    <Loader2 className="w-3.5 h-3.5 animate-spin shrink-0 mt-1 text-[#F97316]" />
                   ) : act.status === 'COMPLETED' ? (
-                    <CheckCircle2 className="w-3.5 h-3.5 shrink-0 mt-1 text-emerald-400" />
+                    <CheckCircle2 className="w-3.5 h-3.5 shrink-0 mt-1 text-[#22C55E]" />
                   ) : act.status === 'AWAITING_APPROVAL' ? (
-                    <ShieldAlert className="w-3.5 h-3.5 shrink-0 mt-1 text-amber-300" />
+                    <ShieldAlert className="w-3.5 h-3.5 shrink-0 mt-1 text-[#F97316]" />
                   ) : (
-                    <AlertTriangle className="w-3.5 h-3.5 shrink-0 mt-1 text-red-400" />
+                    <AlertTriangle className="w-3.5 h-3.5 shrink-0 mt-1 text-[#EF4444]" />
                   )}
                   <div className="min-w-0">
-                    <span className="font-medium text-[#F1F5FA]">{act.label}</span>
-                    <span className="text-slate-600 mx-1.5">·</span>
-                    <span className="text-[#94A3B8]">{act.summary}</span>
+                    <span className="font-medium text-[#F5F5F5]">{act.label}</span>
+                    <span className="text-[#8A8A8A] mx-1.5">·</span>
+                    <span className="text-[#B3B3B3]">{act.summary}</span>
                   </div>
                 </div>
                 {typeof act.durationMs === 'number' && (
-                  <span className="font-mono text-[11.5px] text-[#64748B] shrink-0 tabular-nums">
+                  <span className="font-mono text-[11.5px] text-[#8A8A8A] shrink-0 tabular-nums">
                     {act.durationMs}ms
                   </span>
                 )}
@@ -737,20 +738,20 @@ export const SentinelAssistant: React.FC<SentinelAssistantProps> = ({
   };
 
   const renderPendingActionCard = (msg: ChatMessage, action: ChatPendingAction) => (
-    <div className="mt-4 p-4 rounded-[12px] border border-amber-500/35 bg-amber-950/20 space-y-3">
+    <div className="mt-4 p-4 rounded-[12px] border border-[#F97316]/35 bg-[#F97316]/12 space-y-3">
       <div className="space-y-1">
-        <div className="flex items-center gap-2 text-[13.5px] font-semibold text-amber-300">
+        <div className="flex items-center gap-2 text-[13.5px] font-semibold text-[#F97316]">
           <ShieldCheck className="w-4 h-4 shrink-0" />
           <span>Authorization Required</span>
           {action.requiresAdmin && (
-            <span className="font-mono text-[11.5px] text-red-300">· Admin only</span>
+            <span className="font-mono text-[11.5px] text-[#EF4444]">· Admin only</span>
           )}
         </div>
-        <p className="text-[13.5px] text-slate-300 leading-relaxed">{action.description}</p>
+        <p className="text-[13.5px] text-[#B3B3B3] leading-relaxed">{action.description}</p>
       </div>
 
       {action.executed ? (
-        <div className="flex items-center gap-2 text-[13px] text-emerald-400 font-medium">
+        <div className="flex items-center gap-2 text-[13px] text-[#22C55E] font-medium">
           <CheckCircle2 className="w-4 h-4 shrink-0" />
           <span>{action.executionNote || 'Authorized action executed.'}</span>
         </div>
@@ -760,7 +761,7 @@ export const SentinelAssistant: React.FC<SentinelAssistantProps> = ({
             type="button"
             disabled={executingActionId === msg.id}
             onClick={() => void handleExecuteAuthorizedAction(msg, action)}
-            className="inline-flex items-center gap-2 px-4 h-9 rounded-[10px] text-[13px] font-semibold bg-amber-400 hover:bg-amber-300 text-slate-950 disabled:opacity-45 transition-colors"
+            className="inline-flex items-center gap-2 px-4 h-9 rounded-[10px] text-[13px] font-semibold bg-[#F97316] hover:bg-[#F97316] text-[#111111] disabled:opacity-45 transition-colors"
           >
             {executingActionId === msg.id ? (
               <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -789,11 +790,11 @@ export const SentinelAssistant: React.FC<SentinelAssistantProps> = ({
 
   return (
     <div
-      className={`flex flex-col bg-[#0A111F] border border-slate-800/80 rounded-[16px] overflow-hidden ${containerHeightClass}`}
+      className={`flex flex-col bg-[#161616] border border-[#383838] rounded-[14px] overflow-hidden ${containerHeightClass}`}
       data-testid="sentinel-ai-assistant"
     >
       {/* Subtle Minimal Top Bar */}
-      <div className="px-4 sm:px-6 h-14 bg-[#0D1524]/95 border-b border-slate-800/75 flex items-center justify-between gap-3 shrink-0">
+      <div className="px-4 sm:px-6 h-14 bg-[#1C1C1C] border-b border-[#383838] flex items-center justify-between gap-3 shrink-0">
         <div className="flex items-center gap-3 min-w-0">
           <button
             type="button"
@@ -802,20 +803,20 @@ export const SentinelAssistant: React.FC<SentinelAssistantProps> = ({
             title="Conversation History"
             className={`p-2 rounded-[9px] transition-colors ${
               historyOpen
-                ? 'bg-[#17243A] text-[#16B9F4]'
-                : 'text-[#94A3B8] hover:text-[#F1F5FA] hover:bg-[#121D30]'
+                ? 'bg-[#313131] text-[#F97316]'
+                : 'text-[#B3B3B3] hover:text-[#F5F5F5] hover:bg-[#292929]'
             }`}
           >
             <History className="w-[18px] h-[18px]" />
           </button>
 
           <div className="flex items-center gap-2.5 min-w-0">
-            <Sparkles className="w-[18px] h-[18px] text-[#8B7CFF] shrink-0" />
+            <SentinelLogo variant="mark" size={26} />
             <div className="min-w-0 flex items-baseline gap-2.5">
-              <h2 className="text-[15.5px] font-semibold text-[#F1F5FA] truncate">Sentinel AI</h2>
+              <h2 className="text-[15.5px] font-semibold text-[#F5F5F5] truncate">SENTINEL AI</h2>
               {variant === 'page' && (
-                <span className="hidden md:inline text-[13px] text-[#64748B] truncate">
-                  Your intelligent website operations assistant
+                <span className="hidden md:inline text-[13px] text-[#B3B3B3] truncate">
+                  Intelligent security &amp; operations assistant
                 </span>
               )}
             </div>
@@ -830,12 +831,12 @@ export const SentinelAssistant: React.FC<SentinelAssistantProps> = ({
               setActiveNav('hawkeye');
               onCloseDrawer?.();
             }}
-            className="hidden sm:inline-flex items-center gap-2 px-2.5 h-8 rounded-[8px] text-[12.5px] font-medium text-[#94A3B8] hover:text-[#F1F5FA] hover:bg-[#121D30] transition-colors"
+            className="hidden sm:inline-flex items-center gap-2 px-2.5 h-8 rounded-[8px] text-[12.5px] font-medium text-[#B3B3B3] hover:text-[#F5F5F5] hover:bg-[#292929] transition-colors"
             title="Open HAWKEYE recovery workspace"
           >
             <span
               className={`w-1.5 h-1.5 rounded-full ${
-                hawkeyeStatus?.enabled === false ? 'bg-amber-400' : 'bg-emerald-400'
+                hawkeyeStatus?.enabled === false ? 'bg-[#F97316]' : 'bg-[#22C55E]'
               }`}
             />
             <span>HAWKEYE {hawkeyeStatus?.enabled === false ? 'Paused' : 'Ready'}</span>
@@ -848,8 +849,8 @@ export const SentinelAssistant: React.FC<SentinelAssistantProps> = ({
             aria-label={voice.voiceModeAutoSpeak ? 'Turn off voice auto-speak' : 'Turn on voice auto-speak'}
             className={`p-2 rounded-[9px] transition-colors ${
               voice.voiceModeAutoSpeak
-                ? 'bg-[#17243A] text-[#16B9F4]'
-                : 'text-[#94A3B8] hover:text-[#F1F5FA] hover:bg-[#121D30]'
+                ? 'bg-[#313131] text-[#F97316]'
+                : 'text-[#B3B3B3] hover:text-[#F5F5F5] hover:bg-[#292929]'
             }`}
           >
             <Headphones className="w-4 h-4" />
@@ -862,8 +863,8 @@ export const SentinelAssistant: React.FC<SentinelAssistantProps> = ({
             title={voice.muted ? 'Unmute Audio' : 'Mute Audio'}
             className={`p-2 rounded-[9px] transition-colors ${
               voice.muted
-                ? 'text-red-400 bg-red-950/30'
-                : 'text-[#94A3B8] hover:text-[#F1F5FA] hover:bg-[#121D30]'
+                ? 'text-[#EF4444] bg-[#EF4444]/10'
+                : 'text-[#B3B3B3] hover:text-[#F5F5F5] hover:bg-[#292929]'
             }`}
           >
             {voice.muted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
@@ -876,7 +877,7 @@ export const SentinelAssistant: React.FC<SentinelAssistantProps> = ({
             title="New Chat"
             className="btn-secondary-tactile inline-flex items-center gap-1.5 px-3 h-8 rounded-[9px] text-[13px] font-medium whitespace-nowrap"
           >
-            <MessageSquarePlus className="w-3.5 h-3.5 text-[#16B9F4]" />
+            <MessageSquarePlus className="w-3.5 h-3.5 text-[#F97316]" />
             <span className="hidden sm:inline">New Chat</span>
           </button>
 
@@ -886,7 +887,7 @@ export const SentinelAssistant: React.FC<SentinelAssistantProps> = ({
               onClick={() => void handleClearConversation()}
               aria-label="Clear conversation"
               title="Clear Conversation"
-              className="p-2 rounded-[9px] text-[#94A3B8] hover:text-[#F1F5FA] hover:bg-[#121D30] transition-colors"
+              className="p-2 rounded-[9px] text-[#B3B3B3] hover:text-[#F5F5F5] hover:bg-[#292929] transition-colors"
             >
               <Eraser className="w-4 h-4" />
             </button>
@@ -897,7 +898,7 @@ export const SentinelAssistant: React.FC<SentinelAssistantProps> = ({
               type="button"
               onClick={onToggleExpand}
               aria-label={expanded ? 'Compact chat drawer' : 'Expand chat drawer'}
-              className="p-2 rounded-[9px] text-[#94A3B8] hover:text-[#F1F5FA] hover:bg-[#121D30] transition-colors"
+              className="p-2 rounded-[9px] text-[#B3B3B3] hover:text-[#F5F5F5] hover:bg-[#292929] transition-colors"
             >
               {expanded ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
             </button>
@@ -907,7 +908,7 @@ export const SentinelAssistant: React.FC<SentinelAssistantProps> = ({
             <button
               type="button"
               onClick={onOpenFullPage}
-              className="px-2.5 h-8 rounded-[8px] text-[12.5px] font-medium text-[#16B9F4] hover:bg-[#17243A] transition-colors whitespace-nowrap"
+              className="px-2.5 h-8 rounded-[8px] text-[12.5px] font-medium text-[#F97316] hover:bg-[#313131] transition-colors whitespace-nowrap"
             >
               Full View
             </button>
@@ -918,7 +919,7 @@ export const SentinelAssistant: React.FC<SentinelAssistantProps> = ({
               type="button"
               onClick={onCloseDrawer}
               aria-label="Close Sentinel AI assistant"
-              className="p-2 rounded-[9px] text-[#94A3B8] hover:text-[#F1F5FA] hover:bg-[#121D30] transition-colors"
+              className="p-2 rounded-[9px] text-[#B3B3B3] hover:text-[#F5F5F5] hover:bg-[#292929] transition-colors"
             >
               <X className="w-4 h-4" />
             </button>
@@ -932,17 +933,17 @@ export const SentinelAssistant: React.FC<SentinelAssistantProps> = ({
         {historyOpen && (
           <aside
             aria-label="Conversation history"
-            className="absolute inset-y-0 left-0 z-20 md:static w-72 max-w-[84%] shrink-0 bg-[#0D1524] border-r border-slate-800/80 flex flex-col min-h-0 shadow-2xl md:shadow-none"
+            className="absolute inset-y-0 left-0 z-20 md:static w-72 max-w-[84%] shrink-0 bg-[#1C1C1C] border-r border-[#383838] flex flex-col min-h-0 shadow-2xl md:shadow-none"
           >
-            <div className="px-4 py-3 border-b border-slate-800/75 flex items-center justify-between">
-              <span className="text-[13px] font-semibold text-[#F1F5FA]">
+            <div className="px-4 py-3 border-b border-[#383838] flex items-center justify-between">
+              <span className="text-[13px] font-semibold text-[#F5F5F5]">
                 Recent Chats ({conversations.length})
               </span>
               <button
                 type="button"
                 onClick={() => setHistoryOpen(false)}
                 aria-label="Close conversation history"
-                className="p-1 text-[#94A3B8] hover:text-white rounded"
+                className="p-1 text-[#B3B3B3] hover:text-white rounded"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -955,8 +956,8 @@ export const SentinelAssistant: React.FC<SentinelAssistantProps> = ({
                     key={conv.id}
                     className={`group flex items-start justify-between gap-2 px-3 py-2.5 rounded-[10px] transition-colors ${
                       isSelected
-                        ? 'bg-[#17243A] text-[#F1F5FA]'
-                        : 'text-[#94A3B8] hover:bg-[#121D30] hover:text-[#F1F5FA]'
+                        ? 'bg-[#313131] text-[#F5F5F5]'
+                        : 'text-[#B3B3B3] hover:bg-[#292929] hover:text-[#F5F5F5]'
                     }`}
                   >
                     <button
@@ -965,7 +966,7 @@ export const SentinelAssistant: React.FC<SentinelAssistantProps> = ({
                       className="flex-1 text-left min-w-0"
                     >
                       <div className="text-[13.5px] font-medium truncate">{conv.title}</div>
-                      <div className="text-[12px] text-[#64748B] mt-0.5">
+                      <div className="text-[12px] text-[#8A8A8A] mt-0.5">
                         {conv.messageCount} messages · {conv.activeLanguage.toUpperCase()}
                       </div>
                     </button>
@@ -973,7 +974,7 @@ export const SentinelAssistant: React.FC<SentinelAssistantProps> = ({
                       type="button"
                       onClick={(e) => void handleDeleteConversation(conv.id, e)}
                       aria-label={`Delete conversation ${conv.title}`}
-                      className="opacity-0 group-hover:opacity-100 focus:opacity-100 p-1 text-slate-500 hover:text-red-400 rounded transition-opacity"
+                      className="opacity-0 group-hover:opacity-100 focus:opacity-100 p-1 text-[#8A8A8A] hover:text-[#EF4444] rounded transition-opacity"
                     >
                       <Trash2 className="w-3.5 h-3.5" />
                     </button>
@@ -988,30 +989,30 @@ export const SentinelAssistant: React.FC<SentinelAssistantProps> = ({
         <div className="flex-1 flex flex-col min-w-0 min-h-0">
           {/* Active Voice Pipeline Banner (shown ONLY when voice is actively listening/speaking) */}
           {voice.phase !== 'idle' && (
-            <div className="px-5 py-2.5 bg-[#0D1524] border-b border-slate-800/80 flex items-center justify-between gap-3 text-[13px] shrink-0">
+            <div className="px-5 py-2.5 bg-[#1C1C1C] border-b border-[#383838] flex items-center justify-between gap-3 text-[13px] shrink-0">
               <div className="flex items-center gap-2.5">
                 {voice.phase === 'listening' && (
                   <>
-                    <span className="w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse" />
-                    <span className="text-red-300 font-medium">Listening for speech...</span>
+                    <span className="w-2.5 h-2.5 rounded-full bg-[#EF4444] animate-pulse" />
+                    <span className="text-[#EF4444] font-medium">Listening for speech...</span>
                   </>
                 )}
                 {voice.phase === 'transcribing' && (
                   <>
-                    <Loader2 className="w-4 h-4 animate-spin text-[#16B9F4]" />
-                    <span className="text-[#16B9F4] font-medium">Transcribing speech...</span>
+                    <Loader2 className="w-4 h-4 animate-spin text-[#F97316]" />
+                    <span className="text-[#F97316] font-medium">Transcribing speech...</span>
                   </>
                 )}
                 {voice.phase === 'synthesizing' && (
                   <>
-                    <Loader2 className="w-4 h-4 animate-spin text-[#16B9F4]" />
-                    <span className="text-[#16B9F4] font-medium">Preparing voice response...</span>
+                    <Loader2 className="w-4 h-4 animate-spin text-[#F97316]" />
+                    <span className="text-[#F97316] font-medium">Preparing voice response...</span>
                   </>
                 )}
                 {voice.phase === 'speaking' && (
                   <>
-                    <Volume2 className="w-4 h-4 text-emerald-400" />
-                    <span className="text-emerald-300 font-medium">
+                    <Volume2 className="w-4 h-4 text-[#22C55E]" />
+                    <span className="text-[#22C55E] font-medium">
                       Speaking ({currentLangMeta.nativeName})
                     </span>
                   </>
@@ -1022,7 +1023,7 @@ export const SentinelAssistant: React.FC<SentinelAssistantProps> = ({
                 <button
                   type="button"
                   onClick={voice.stopSpeaking}
-                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[8px] bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 text-[12.5px] font-medium transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[8px] bg-[#F97316]/15 hover:bg-[#F97316]/25 text-[#F97316] text-[12.5px] font-medium transition-colors"
                 >
                   <Square className="w-3 h-3 fill-current" />
                   <span>Stop Audio</span>
@@ -1037,9 +1038,9 @@ export const SentinelAssistant: React.FC<SentinelAssistantProps> = ({
               role="alert"
               className="mx-auto w-full max-w-3xl px-4 sm:px-6 pt-4 shrink-0"
             >
-              <div className="px-4 py-3 rounded-[12px] bg-red-950/45 border border-red-500/35 text-[13.5px] text-red-200 flex items-start justify-between gap-3">
+              <div className="px-4 py-3 rounded-[12px] bg-[#EF4444]/10 border border-[#EF4444]/35 text-[13.5px] text-[#EF4444] flex items-start justify-between gap-3">
                 <div className="flex items-start gap-2.5">
-                  <AlertTriangle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
+                  <AlertTriangle className="w-4 h-4 text-[#EF4444] shrink-0 mt-0.5" />
                   <span>{chatError || voice.voiceError}</span>
                 </div>
                 <button
@@ -1049,7 +1050,7 @@ export const SentinelAssistant: React.FC<SentinelAssistantProps> = ({
                     setChatError(null);
                     voice.clearVoiceError();
                   }}
-                  className="text-red-300 hover:text-white"
+                  className="text-[#EF4444] hover:text-white"
                 >
                   <X className="w-4 h-4" />
                 </button>
@@ -1064,13 +1065,13 @@ export const SentinelAssistant: React.FC<SentinelAssistantProps> = ({
               {messages.length === 0 && !isStreaming && (
                 <div className="py-8 sm:py-14 space-y-10">
                   <div className="space-y-3 text-center">
-                    <div className="w-12 h-12 mx-auto rounded-2xl bg-gradient-to-br from-[#16B9F4]/20 to-[#8B7CFF]/20 border border-[#8B7CFF]/30 flex items-center justify-center shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]">
-                      <Sparkles className="w-6 h-6 text-[#16B9F4]" />
+                    <div className="w-12 h-12 mx-auto rounded-2xl bg-gradient-to-br from-[#F97316]/20 to-[#F97316]/20 border border-[#F97316]/30 flex items-center justify-center shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]">
+                      <Sparkles className="w-6 h-6 text-[#F97316]" />
                     </div>
-                    <h1 className="text-[28px] sm:text-[34px] font-semibold tracking-tight text-[#F1F5FA]">
+                    <h1 className="text-[28px] sm:text-[34px] font-semibold tracking-tight text-[#F5F5F5]">
                       How can I help you today?
                     </h1>
-                    <p className="text-[15px] text-[#94A3B8] max-w-xl mx-auto leading-relaxed">
+                    <p className="text-[15px] text-[#B3B3B3] max-w-xl mx-auto leading-relaxed">
                       Monitor websites, investigate incidents, analyze errors, and manage recovery operations.
                     </p>
                   </div>
@@ -1085,15 +1086,15 @@ export const SentinelAssistant: React.FC<SentinelAssistantProps> = ({
                           key={meta.title}
                           type="button"
                           onClick={() => void executeStreamTurn({ text: prompt, inputMode: 'text' })}
-                          className="group surface-card p-5 text-left hover:bg-[#17243A] hover:border-slate-700/90 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16B9F4]"
+                          className="group surface-card p-5 text-left hover:bg-[#313131] hover:border-[#383838] transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]"
                         >
                           <div className="flex items-center gap-2.5">
-                            <Icon className="w-[18px] h-[18px] text-[#16B9F4] shrink-0" />
-                            <span className="text-[15px] font-semibold text-[#F1F5FA] group-hover:text-white">
+                            <Icon className="w-[18px] h-[18px] text-[#F97316] shrink-0" />
+                            <span className="text-[15px] font-semibold text-[#F5F5F5] group-hover:text-white">
                               {meta.title}
                             </span>
                           </div>
-                          <p className="mt-2 text-[13.5px] text-[#94A3B8] leading-relaxed line-clamp-2">
+                          <p className="mt-2 text-[13.5px] text-[#B3B3B3] leading-relaxed line-clamp-2">
                             {preferredLanguage === 'auto' || preferredLanguage === 'en' ? meta.hint : prompt}
                           </p>
                         </button>
@@ -1113,17 +1114,17 @@ export const SentinelAssistant: React.FC<SentinelAssistantProps> = ({
                 if (isUser) {
                   return (
                     <div key={msg.id} className="flex justify-end animate-page-enter">
-                      <div className="max-w-[85%] sm:max-w-[78%] rounded-[18px] rounded-tr-[6px] bg-[#17243A] border border-slate-700/60 px-4.5 py-3.5 text-[#F1F5FA] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
+                      <div className="max-w-[85%] sm:max-w-[78%] rounded-[18px] rounded-tr-[6px] bg-[#313131] border border-[#383838] px-4.5 py-3.5 text-[#F5F5F5] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
                         {msg.attachments && msg.attachments.length > 0 && (
                           <div className="mb-2 flex flex-wrap gap-2">
                             {msg.attachments.map((att) => (
                               <div
                                 key={att.id}
-                                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[8px] bg-[#0D1524] border border-slate-700/70 text-[12px] text-slate-300"
+                                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[8px] bg-[#1C1C1C] border border-[#383838] text-[12px] text-[#B3B3B3]"
                               >
-                                <FileText className="w-3.5 h-3.5 text-[#16B9F4]" />
+                                <FileText className="w-3.5 h-3.5 text-[#F97316]" />
                                 <span>{att.filename}</span>
-                                <span className="font-mono text-[#64748B]">({att.lineCount} lines)</span>
+                                <span className="font-mono text-[#8A8A8A]">({att.lineCount} lines)</span>
                               </div>
                             ))}
                           </div>
@@ -1138,13 +1139,13 @@ export const SentinelAssistant: React.FC<SentinelAssistantProps> = ({
 
                 return (
                   <div key={msg.id} className="flex items-start gap-3.5 animate-page-enter">
-                    <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#16B9F4]/20 to-[#8B7CFF]/20 border border-[#8B7CFF]/30 flex items-center justify-center shrink-0 mt-0.5">
-                      <Sparkles className="w-4 h-4 text-[#16B9F4]" />
+                    <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#F97316]/20 to-[#F97316]/20 border border-[#F97316]/30 flex items-center justify-center shrink-0 mt-0.5">
+                      <Sparkles className="w-4 h-4 text-[#F97316]" />
                     </div>
 
                     <div className="flex-1 min-w-0 space-y-2">
-                      <div className="flex items-center justify-between gap-2 text-[12.5px] text-[#64748B]">
-                        <span className="font-semibold text-[#CBD5E1]">Sentinel AI</span>
+                      <div className="flex items-center justify-between gap-2 text-[12.5px] text-[#8A8A8A]">
+                        <span className="font-semibold text-[#D4D4D4]">Sentinel AI</span>
                         <span className="font-mono tabular-nums">
                           {new Date(msg.timestamp).toLocaleTimeString([], {
                             hour: '2-digit',
@@ -1186,15 +1187,15 @@ export const SentinelAssistant: React.FC<SentinelAssistantProps> = ({
                       {msg.pendingAction && renderPendingActionCard(msg, msg.pendingAction)}
 
                       {/* Subtle Assistant Message Actions */}
-                      <div className="pt-2 flex flex-wrap items-center gap-1 text-[#94A3B8]">
+                      <div className="pt-2 flex flex-wrap items-center gap-1 text-[#B3B3B3]">
                         <button
                           type="button"
                           onClick={() => void handleCopyMessage(msg)}
                           aria-label="Copy response"
-                          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[8px] text-[12.5px] hover:text-[#F1F5FA] hover:bg-[#121D30] transition-colors"
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[8px] text-[12.5px] hover:text-[#F5F5F5] hover:bg-[#292929] transition-colors"
                         >
                           {copiedMsgId === msg.id ? (
-                            <Check className="w-3.5 h-3.5 text-emerald-400" />
+                            <Check className="w-3.5 h-3.5 text-[#22C55E]" />
                           ) : (
                             <Copy className="w-3.5 h-3.5" />
                           )}
@@ -1207,8 +1208,8 @@ export const SentinelAssistant: React.FC<SentinelAssistantProps> = ({
                           aria-label={isSpeakingThis ? 'Stop reading response' : 'Read response aloud'}
                           className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[8px] text-[12.5px] transition-colors ${
                             isSpeakingThis
-                              ? 'text-emerald-300 bg-emerald-950/40'
-                              : 'hover:text-[#F1F5FA] hover:bg-[#121D30]'
+                              ? 'text-[#22C55E] bg-[#22C55E]/10'
+                              : 'hover:text-[#F5F5F5] hover:bg-[#292929]'
                           }`}
                         >
                           {isSpeakingThis ? (
@@ -1226,7 +1227,7 @@ export const SentinelAssistant: React.FC<SentinelAssistantProps> = ({
                               void executeStreamTurn({ text: '', inputMode: 'text', regenerate: true })
                             }
                             aria-label="Regenerate response"
-                            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[8px] text-[12.5px] hover:text-[#F1F5FA] hover:bg-[#121D30] transition-colors"
+                            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[8px] text-[12.5px] hover:text-[#F5F5F5] hover:bg-[#292929] transition-colors"
                           >
                             <RefreshCw className="w-3.5 h-3.5" />
                             <span>Regenerate</span>
@@ -1241,32 +1242,32 @@ export const SentinelAssistant: React.FC<SentinelAssistantProps> = ({
               {/* Live Streaming Assistant Response */}
               {isStreaming && (
                 <div className="flex items-start gap-3.5">
-                  <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#16B9F4]/25 to-[#8B7CFF]/25 border border-[#16B9F4]/40 flex items-center justify-center shrink-0 mt-0.5">
-                    <Loader2 className="w-4 h-4 text-[#16B9F4] animate-spin" />
+                  <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#F97316]/25 to-[#F97316]/25 border border-[#F97316]/40 flex items-center justify-center shrink-0 mt-0.5">
+                    <Loader2 className="w-4 h-4 text-[#F97316] animate-spin" />
                   </div>
 
                   <div className="flex-1 min-w-0 space-y-3">
-                    <div className="text-[12.5px] font-medium text-[#16B9F4]">
+                    <div className="text-[12.5px] font-medium text-[#F97316]">
                       Sentinel AI is investigating...
                     </div>
 
                     {renderAgentActivityCollapsible(streamingActivities, 'streaming', true)}
 
                     {streamingUrlProgress.length > 0 && (
-                      <div className="p-3.5 rounded-[12px] bg-[#0D1524] border border-slate-800 space-y-2">
-                        <div className="text-[12.5px] font-medium text-[#16B9F4]">
+                      <div className="p-3.5 rounded-[12px] bg-[#1C1C1C] border border-[#383838] space-y-2">
+                        <div className="text-[12.5px] font-medium text-[#F97316]">
                           Website Investigation Progress
                         </div>
                         {streamingUrlProgress.map((st, idx) => (
                           <div key={`${st.step}-${idx}`} className="flex items-start gap-2 text-[13px]">
                             {st.status === 'RUNNING' ? (
-                              <Loader2 className="w-3.5 h-3.5 animate-spin text-[#16B9F4] shrink-0 mt-0.5" />
+                              <Loader2 className="w-3.5 h-3.5 animate-spin text-[#F97316] shrink-0 mt-0.5" />
                             ) : st.status === 'COMPLETED' ? (
-                              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                              <CheckCircle2 className="w-3.5 h-3.5 text-[#22C55E] shrink-0 mt-0.5" />
                             ) : (
-                              <AlertTriangle className="w-3.5 h-3.5 text-amber-300 shrink-0 mt-0.5" />
+                              <AlertTriangle className="w-3.5 h-3.5 text-[#F97316] shrink-0 mt-0.5" />
                             )}
-                            <span className="text-slate-200">{st.message}</span>
+                            <span className="text-[#F5F5F5]">{st.message}</span>
                           </div>
                         ))}
                       </div>
@@ -1301,20 +1302,20 @@ export const SentinelAssistant: React.FC<SentinelAssistantProps> = ({
                       />
                     ) : (
                       <div className="inline-flex items-center gap-1.5 py-2" aria-label="Thinking">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#16B9F4] typing-dot" />
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#F97316] typing-dot" />
                         <span
-                          className="w-1.5 h-1.5 rounded-full bg-[#16B9F4] typing-dot"
+                          className="w-1.5 h-1.5 rounded-full bg-[#F97316] typing-dot"
                           style={{ animationDelay: '150ms' }}
                         />
                         <span
-                          className="w-1.5 h-1.5 rounded-full bg-[#16B9F4] typing-dot"
+                          className="w-1.5 h-1.5 rounded-full bg-[#F97316] typing-dot"
                           style={{ animationDelay: '300ms' }}
                         />
                       </div>
                     )}
 
                     {streamingPendingAction && (
-                      <div className="text-[13px] text-amber-300">
+                      <div className="text-[13px] text-[#F97316]">
                         Preparing authorization gate: {streamingPendingAction.label}...
                       </div>
                     )}
@@ -1330,11 +1331,11 @@ export const SentinelAssistant: React.FC<SentinelAssistantProps> = ({
           <div className="px-4 sm:px-6 pb-4 sm:pb-6 pt-2 shrink-0">
             <div className="max-w-3xl mx-auto space-y-2.5">
               {pendingFile && (
-                <div className="px-4 py-2.5 rounded-[12px] bg-[#121D30] border border-[#16B9F4]/35 flex items-center justify-between gap-2 text-[13px]">
+                <div className="px-4 py-2.5 rounded-[12px] bg-[#292929] border border-[#F97316]/35 flex items-center justify-between gap-2 text-[13px]">
                   <div className="flex items-center gap-2 min-w-0">
-                    <FileText className="w-4 h-4 text-[#16B9F4] shrink-0" />
-                    <span className="text-[#F1F5FA] font-medium truncate">{pendingFile.filename}</span>
-                    <span className="font-mono text-[12px] text-[#94A3B8]">
+                    <FileText className="w-4 h-4 text-[#F97316] shrink-0" />
+                    <span className="text-[#F5F5F5] font-medium truncate">{pendingFile.filename}</span>
+                    <span className="font-mono text-[12px] text-[#B3B3B3]">
                       ({Math.max(1, Math.round(pendingFile.sizeBytes / 1024))} KB · secrets redacted)
                     </span>
                   </div>
@@ -1342,7 +1343,7 @@ export const SentinelAssistant: React.FC<SentinelAssistantProps> = ({
                     type="button"
                     aria-label="Remove attached log file"
                     onClick={() => setPendingFile(null)}
-                    className="text-[#94A3B8] hover:text-white p-1"
+                    className="text-[#B3B3B3] hover:text-white p-1"
                   >
                     <X className="w-4 h-4" />
                   </button>
@@ -1376,10 +1377,10 @@ export const SentinelAssistant: React.FC<SentinelAssistantProps> = ({
                       : 'Ask Sentinel AI or paste a website URL to investigate...'
                   }
                   aria-label="Message Sentinel AI"
-                  className="w-full resize-none bg-transparent text-[15px] leading-relaxed text-[#F1F5FA] placeholder:text-[#64748B] focus:outline-none min-h-[28px] max-h-36 px-1"
+                  className="w-full resize-none bg-transparent text-[15px] leading-relaxed text-[#F5F5F5] placeholder:text-[#8A8A8A] focus:outline-none min-h-[28px] max-h-36 px-1"
                 />
 
-                <div className="mt-2.5 pt-2 border-t border-slate-800/60 flex items-center justify-between gap-2">
+                <div className="mt-2.5 pt-2 border-t border-[#383838] flex items-center justify-between gap-2">
                   {/* Left Composer Tools: Attach, Voice, Language */}
                   <div className="flex items-center gap-1.5 flex-wrap">
                     <button
@@ -1388,7 +1389,7 @@ export const SentinelAssistant: React.FC<SentinelAssistantProps> = ({
                       onClick={() => fileInputRef.current?.click()}
                       aria-label="Upload error log file"
                       title="Attach Log File (.log, .txt, .json, .csv)"
-                      className="p-2 rounded-full text-[#94A3B8] hover:text-[#F1F5FA] hover:bg-[#1E2E47]/70 disabled:opacity-45 transition-colors"
+                      className="p-2 rounded-full text-[#B3B3B3] hover:text-[#F5F5F5] hover:bg-[#383838]/70 disabled:opacity-45 transition-colors"
                     >
                       <Paperclip className="w-[18px] h-[18px]" />
                     </button>
@@ -1407,8 +1408,8 @@ export const SentinelAssistant: React.FC<SentinelAssistantProps> = ({
                       title={voice.phase === 'listening' ? 'Stop Listening & Send' : 'Voice Input'}
                       className={`p-2 rounded-full transition-colors ${
                         voice.phase === 'listening'
-                          ? 'bg-red-500 text-white'
-                          : 'text-[#94A3B8] hover:text-[#F1F5FA] hover:bg-[#1E2E47]/70 disabled:opacity-45'
+                          ? 'bg-[#EF4444] text-white'
+                          : 'text-[#B3B3B3] hover:text-[#F5F5F5] hover:bg-[#383838]/70 disabled:opacity-45'
                       }`}
                     >
                       {voice.phase === 'listening' ? (
@@ -1419,14 +1420,14 @@ export const SentinelAssistant: React.FC<SentinelAssistantProps> = ({
                     </button>
 
                     <div className="relative flex items-center ml-1">
-                      <Globe className="w-3.5 h-3.5 text-[#64748B] absolute left-2.5 pointer-events-none" />
+                      <Globe className="w-3.5 h-3.5 text-[#8A8A8A] absolute left-2.5 pointer-events-none" />
                       <select
                         aria-label="Select assistant language"
                         value={preferredLanguage}
                         onChange={(e) =>
                           void handleLanguageChange(e.target.value as SupportedLanguageCode)
                         }
-                        className="pl-8 pr-2.5 h-8 text-[12.5px] bg-[#0D1524] text-[#CBD5E1] border border-slate-800 hover:border-slate-700 rounded-full focus:outline-none focus:border-[#16B9F4] transition-colors"
+                        className="pl-8 pr-2.5 h-8 text-[12.5px] bg-[#1C1C1C] text-[#D4D4D4] border border-[#383838] hover:border-[#383838] rounded-full focus:outline-none focus:border-[#F97316] transition-colors"
                       >
                         <option value="auto">Auto-Detect</option>
                         {languages.map((lang) => (
@@ -1440,7 +1441,7 @@ export const SentinelAssistant: React.FC<SentinelAssistantProps> = ({
 
                   {/* Right: Connection hint + Send / Stop Button */}
                   <div className="flex items-center gap-3 shrink-0">
-                    <span className="hidden sm:inline text-[12px] text-[#64748B]">
+                    <span className="hidden sm:inline text-[12px] text-[#8A8A8A]">
                       {sseStatus === 'CONNECTED' ? 'Connected' : 'Reconnecting'}
                     </span>
 
@@ -1449,7 +1450,7 @@ export const SentinelAssistant: React.FC<SentinelAssistantProps> = ({
                         type="button"
                         onClick={handleStopGenerating}
                         aria-label="Stop generating"
-                        className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-red-500 hover:bg-red-400 text-slate-950 transition-colors"
+                        className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-[#EF4444] hover:bg-[#EF4444] text-[#111111] transition-colors"
                       >
                         <Square className="w-3.5 h-3.5 fill-current" />
                       </button>

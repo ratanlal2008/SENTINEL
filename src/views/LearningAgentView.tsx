@@ -28,26 +28,26 @@ import { HistoricalIncidentComparison } from '../components/HistoricalIncidentCo
 import type { LearningAgentStatusState } from '../shared/types';
 
 const OUTCOME_COLORS: Record<string, string> = {
-  Successful: '#34D399',
-  'Partially Successful': '#FBBF24',
-  Failed: '#F87171',
-  Inconclusive: '#64748B',
+  Successful: '#22C55E',
+  'Partially Successful': '#F97316',
+  Failed: '#EF4444',
+  Inconclusive: '#8A8A8A',
 };
 
 function statusTone(status: LearningAgentStatusState): string {
   switch (status) {
     case 'Active':
-      return 'text-emerald-400';
+      return 'text-[#22C55E]';
     case 'Learning':
     case 'Analyzing History':
     case 'Generating Recommendations':
-      return 'text-[#16B9F4]';
+      return 'text-[#F97316]';
     case 'Idle':
-      return 'text-slate-300';
+      return 'text-[#B3B3B3]';
     case 'Disabled':
-      return 'text-amber-300';
+      return 'text-[#F97316]';
     case 'Error':
-      return 'text-red-400';
+      return 'text-[#EF4444]';
   }
 }
 
@@ -147,25 +147,25 @@ export const LearningAgentView: React.FC = () => {
       label: 'Historical Incidents',
       value: metrics ? String(metrics.totalHistoricalIncidents) : '0',
       sub: 'Stored in SQLite',
-      tone: 'text-[#F1F5FA]',
+      tone: 'text-[#F5F5F5]',
     },
     {
       label: 'Similar Incidents Found',
       value: metrics ? String(metrics.similarIncidentsFound) : '0',
       sub: 'Indexed matches',
-      tone: 'text-[#16B9F4]',
+      tone: 'text-[#F97316]',
     },
     {
       label: 'Successful Patterns',
       value: metrics ? String(metrics.successfulRecoveryPatterns) : '0',
       sub: 'Verified recovery methods',
-      tone: 'text-emerald-400',
+      tone: 'text-[#22C55E]',
     },
     {
       label: 'Failed Patterns',
       value: metrics ? String(metrics.failedRecoveryPatterns) : '0',
       sub: 'Flagged for caution',
-      tone: 'text-red-400',
+      tone: 'text-[#EF4444]',
     },
     {
       label: 'Recovery Success Rate',
@@ -180,11 +180,11 @@ export const LearningAgentView: React.FC = () => {
       tone:
         metrics && metrics.recoverySuccessRatePct !== null
           ? metrics.recoverySuccessRatePct >= 70
-            ? 'text-emerald-400'
+            ? 'text-[#22C55E]'
             : metrics.recoverySuccessRatePct >= 40
-              ? 'text-amber-300'
-              : 'text-red-400'
-          : 'text-slate-400',
+              ? 'text-[#F97316]'
+              : 'text-[#EF4444]'
+          : 'text-[#B3B3B3]',
     },
   ];
 
@@ -196,7 +196,7 @@ export const LearningAgentView: React.FC = () => {
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
         <div className="space-y-1.5">
           <div className="flex items-center gap-3 flex-wrap">
-            <h1 className="text-[26px] sm:text-[28px] font-semibold tracking-tight text-[#F1F5FA]">
+            <h1 className="text-[26px] sm:text-[28px] font-semibold tracking-tight text-[#F5F5F5]">
               Learning Agent
             </h1>
             <span
@@ -205,21 +205,21 @@ export const LearningAgentView: React.FC = () => {
             >
               <span
                 className={`w-2 h-2 rounded-full ${
-                  enabled ? 'bg-emerald-400' : 'bg-amber-400'
+                  enabled ? 'bg-[#22C55E]' : 'bg-[#F97316]'
                 }`}
                 aria-hidden="true"
               />
               {status}
             </span>
           </div>
-          <p className="text-[14px] sm:text-[15px] text-[#94A3B8] max-w-2xl">
+          <p className="text-[14px] sm:text-[15px] text-[#B3B3B3] max-w-2xl">
             Learns continuously from verified SQLite incident history to guide HAWKEYE with evidence-based recovery recommendations.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-3 shrink-0">
-          <div className="flex items-center gap-3 px-3.5 h-10 rounded-[10px] bg-[#121D30] border border-slate-800/80">
-            <span className="text-[13px] font-medium text-slate-300 whitespace-nowrap">
+          <div className="flex items-center gap-3 px-3.5 h-10 rounded-[10px] bg-[#292929] border border-[#383838]">
+            <span className="text-[13px] font-medium text-[#B3B3B3] whitespace-nowrap">
               {enabled ? 'Enabled' : 'Disabled'}
             </span>
             <button
@@ -230,8 +230,8 @@ export const LearningAgentView: React.FC = () => {
               data-testid="learning-agent-toggle"
               onClick={handleToggle}
               disabled={toggling || userRole === 'viewer'}
-              className={`tactile-switch relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent focus:outline-none focus:ring-2 focus:ring-[#16B9F4] disabled:opacity-45 ${
-                enabled ? 'bg-emerald-500' : 'bg-slate-700'
+              className={`tactile-switch relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent focus:outline-none focus:ring-2 focus:ring-[#F97316] disabled:opacity-45 ${
+                enabled ? 'bg-[#22C55E]' : 'bg-[#383838]'
               }`}
             >
               <span
@@ -250,7 +250,7 @@ export const LearningAgentView: React.FC = () => {
             disabled={backingUp || userRole === 'viewer'}
             className="btn-secondary-tactile inline-flex items-center gap-2 px-4 h-10 rounded-[10px] text-[13.5px] font-medium whitespace-nowrap disabled:opacity-45"
           >
-            <Download className="w-4 h-4 text-[#16B9F4]" />
+            <Download className="w-4 h-4 text-[#F97316]" />
             <span>{backingUp ? 'Backing Up...' : 'SQLite Backup'}</span>
           </button>
 
@@ -269,11 +269,11 @@ export const LearningAgentView: React.FC = () => {
       {!enabled && (
         <div
           data-testid="learning-disabled-banner"
-          className="surface-card border-amber-500/35 bg-amber-950/20 px-5 py-4 flex items-start gap-3 text-[14px] text-amber-200"
+          className="surface-card border-[#F97316]/35 bg-[#F97316]/12 px-5 py-4 flex items-start gap-3 text-[14px] text-[#F97316]"
         >
-          <AlertTriangle className="w-5 h-5 text-amber-400 shrink-0 mt-0.5" />
+          <AlertTriangle className="w-5 h-5 text-[#F97316] shrink-0 mt-0.5" />
           <div>
-            <span className="font-semibold text-amber-100">Adaptive recommendations paused.</span>{' '}
+            <span className="font-semibold text-[#F97316]">Adaptive recommendations paused.</span>{' '}
             Existing SQLite operational records remain preserved, and HAWKEYE continues operating on live diagnostics.
           </div>
         </div>
@@ -283,11 +283,11 @@ export const LearningAgentView: React.FC = () => {
       <section aria-label="Learning Agent Key Metrics" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
         {keyMetrics.map((m) => (
           <div key={m.label} className="surface-elevated p-5 flex flex-col justify-between gap-3">
-            <span className="text-[13px] font-medium text-[#94A3B8]">{m.label}</span>
+            <span className="text-[13px] font-medium text-[#B3B3B3]">{m.label}</span>
             <div className={`text-[28px] sm:text-[30px] font-semibold font-mono tabular-nums leading-none ${m.tone}`}>
               {m.value}
             </div>
-            <span className="text-[12.5px] text-[#64748B] truncate" title={m.sub}>
+            <span className="text-[12.5px] text-[#8A8A8A] truncate" title={m.sub}>
               {m.sub}
             </span>
           </div>
@@ -298,37 +298,37 @@ export const LearningAgentView: React.FC = () => {
       <section className="surface-card p-5 sm:p-6 space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
-            <BrainCircuit className="w-5 h-5 text-[#8B7CFF]" />
-            <h2 className="text-[18px] font-semibold text-[#F1F5FA]">Learning Activity</h2>
+            <BrainCircuit className="w-5 h-5 text-[#F97316]" />
+            <h2 className="text-[18px] font-semibold text-[#F5F5F5]">Learning Activity</h2>
           </div>
-          <span className="text-[13px] font-mono text-[#94A3B8]">
+          <span className="text-[13px] font-mono text-[#B3B3B3]">
             SQLite WAL · {backups.length} backup{backups.length === 1 ? '' : 's'}
           </span>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-1">
           <div className="surface-inset p-4 space-y-1">
-            <div className="text-[12.5px] text-[#94A3B8]">Incidents Analyzed</div>
-            <div className="text-[20px] font-semibold font-mono tabular-nums text-[#F1F5FA]">
+            <div className="text-[12.5px] text-[#B3B3B3]">Incidents Analyzed</div>
+            <div className="text-[20px] font-semibold font-mono tabular-nums text-[#F5F5F5]">
               {metrics?.historicalIncidentsAnalyzed ?? 0}
             </div>
           </div>
           <div className="surface-inset p-4 space-y-1">
-            <div className="text-[12.5px] text-[#94A3B8]">Repeated Root Causes</div>
-            <div className="text-[20px] font-semibold font-mono tabular-nums text-amber-300">
+            <div className="text-[12.5px] text-[#B3B3B3]">Repeated Root Causes</div>
+            <div className="text-[20px] font-semibold font-mono tabular-nums text-[#F97316]">
               {metrics?.repeatedRootCauses ?? 0}
             </div>
           </div>
           <div className="surface-inset p-4 space-y-1">
-            <div className="text-[12.5px] text-[#94A3B8]">Recommendations Generated</div>
-            <div className="text-[20px] font-semibold font-mono tabular-nums text-[#16B9F4]">
+            <div className="text-[12.5px] text-[#B3B3B3]">Recommendations Generated</div>
+            <div className="text-[20px] font-semibold font-mono tabular-nums text-[#F97316]">
               {metrics?.recommendationsGenerated ?? 0}
             </div>
           </div>
           <div className="surface-inset p-4 space-y-1">
-            <div className="text-[12.5px] text-[#94A3B8]">Latest Activity</div>
+            <div className="text-[12.5px] text-[#B3B3B3]">Latest Activity</div>
             <div
-              className="text-[13.5px] text-slate-200 truncate"
+              className="text-[13.5px] text-[#F5F5F5] truncate"
               title={learningDashboard?.currentActivity}
             >
               {learningDashboard?.currentActivity ?? 'Operational memory ready'}
@@ -341,8 +341,8 @@ export const LearningAgentView: React.FC = () => {
       <section className="surface-card p-5 sm:p-6 space-y-5">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h2 className="text-[18px] font-semibold text-[#F1F5FA]">Recovery Effectiveness</h2>
-            <p className="text-[13px] text-[#94A3B8] mt-0.5">
+            <h2 className="text-[18px] font-semibold text-[#F5F5F5]">Recovery Effectiveness</h2>
+            <p className="text-[13px] text-[#B3B3B3] mt-0.5">
               Verified successful versus failed recovery attempts grouped by method.
             </p>
           </div>
@@ -357,7 +357,7 @@ export const LearningAgentView: React.FC = () => {
         </div>
 
         {effectivenessChartData.length === 0 ? (
-          <div className="h-60 flex items-center justify-center text-[14px] text-[#94A3B8] border border-dashed border-slate-800 rounded-[12px] px-4 text-center">
+          <div className="h-60 flex items-center justify-center text-[14px] text-[#B3B3B3] border border-dashed border-[#383838] rounded-[12px] px-4 text-center">
             Record verified recovery outcomes in HAWKEYE or below to compare method effectiveness.
           </div>
         ) : (
@@ -368,27 +368,27 @@ export const LearningAgentView: React.FC = () => {
                 layout="vertical"
                 margin={{ top: 4, right: 20, left: 8, bottom: 4 }}
               >
-                <CartesianGrid strokeDasharray="3 3" stroke="#1E2E47" />
-                <XAxis type="number" allowDecimals={false} tick={{ fill: '#94A3B8', fontSize: 12 }} stroke="#263854" />
+                <CartesianGrid strokeDasharray="3 3" stroke="#383838" />
+                <XAxis type="number" allowDecimals={false} tick={{ fill: '#B3B3B3', fontSize: 12 }} stroke="#383838" />
                 <YAxis
                   type="category"
                   dataKey="shortMethod"
                   width={185}
-                  tick={{ fill: '#CBD5E1', fontSize: 12 }}
-                  stroke="#263854"
+                  tick={{ fill: '#D4D4D4', fontSize: 12 }}
+                  stroke="#383838"
                 />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: '#0D1524',
-                    borderColor: '#263854',
+                    backgroundColor: '#1C1C1C',
+                    borderColor: '#383838',
                     borderRadius: '10px',
                     fontSize: '13px',
-                    color: '#F1F5FA',
+                    color: '#F5F5F5',
                   }}
                 />
                 <Legend wrapperStyle={{ fontSize: '12px' }} />
-                <Bar dataKey="successes" name="Successful" stackId="a" fill="#34D399" radius={[0, 4, 4, 0]} barSize={20} isAnimationActive={false} />
-                <Bar dataKey="failures" name="Failed" stackId="a" fill="#F87171" radius={[0, 4, 4, 0]} barSize={20} isAnimationActive={false} />
+                <Bar dataKey="successes" name="Successful" stackId="a" fill="#22C55E" radius={[0, 4, 4, 0]} barSize={20} isAnimationActive={false} />
+                <Bar dataKey="failures" name="Failed" stackId="a" fill="#EF4444" radius={[0, 4, 4, 0]} barSize={20} isAnimationActive={false} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -396,32 +396,32 @@ export const LearningAgentView: React.FC = () => {
 
         {/* Optional Expanded SQLite Analytics */}
         {showMoreCharts && (
-          <div className="pt-5 border-t border-slate-800/80 grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <div className="pt-5 border-t border-[#383838] grid grid-cols-1 lg:grid-cols-2 gap-5">
             <div className="surface-inset p-4 space-y-3">
-              <h3 className="text-[15px] font-semibold text-[#F1F5FA]">Incident History Trend</h3>
+              <h3 className="text-[15px] font-semibold text-[#F5F5F5]">Incident History Trend</h3>
               {(charts?.incidentTrends ?? []).length === 0 ? (
-                <div className="h-52 flex items-center justify-center text-[13px] text-[#64748B]">
+                <div className="h-52 flex items-center justify-center text-[13px] text-[#8A8A8A]">
                   No historical trend records yet.
                 </div>
               ) : (
                 <div className="h-52">
                   <ResponsiveContainer width="100%" height="100%">
                     <AreaChart data={charts?.incidentTrends ?? []}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#1E2E47" />
-                      <XAxis dataKey="date" tick={{ fill: '#94A3B8', fontSize: 11 }} />
-                      <YAxis allowDecimals={false} tick={{ fill: '#94A3B8', fontSize: 11 }} />
+                      <CartesianGrid strokeDasharray="3 3" stroke="#383838" />
+                      <XAxis dataKey="date" tick={{ fill: '#B3B3B3', fontSize: 11 }} />
+                      <YAxis allowDecimals={false} tick={{ fill: '#B3B3B3', fontSize: 11 }} />
                       <Tooltip
                         contentStyle={{
-                          backgroundColor: '#0D1524',
-                          borderColor: '#263854',
+                          backgroundColor: '#1C1C1C',
+                          borderColor: '#383838',
                           borderRadius: '10px',
                           fontSize: '12px',
                         }}
                       />
                       <Legend wrapperStyle={{ fontSize: '12px' }} />
-                      <Area type="monotone" dataKey="total" name="Total" stroke="#16B9F4" fill="#16B9F4" fillOpacity={0.18} isAnimationActive={false} />
-                      <Area type="monotone" dataKey="successful" name="Successful" stroke="#34D399" fill="#34D399" fillOpacity={0.18} isAnimationActive={false} />
-                      <Area type="monotone" dataKey="failed" name="Failed" stroke="#F87171" fill="#F87171" fillOpacity={0.14} isAnimationActive={false} />
+                      <Area type="monotone" dataKey="total" name="Total" stroke="#3B82F6" fill="#3B82F6" fillOpacity={0.18} isAnimationActive={false} />
+                      <Area type="monotone" dataKey="successful" name="Successful" stroke="#22C55E" fill="#22C55E" fillOpacity={0.18} isAnimationActive={false} />
+                      <Area type="monotone" dataKey="failed" name="Failed" stroke="#EF4444" fill="#EF4444" fillOpacity={0.14} isAnimationActive={false} />
                     </AreaChart>
                   </ResponsiveContainer>
                 </div>
@@ -429,29 +429,29 @@ export const LearningAgentView: React.FC = () => {
             </div>
 
             <div className="surface-inset p-4 space-y-3">
-              <h3 className="text-[15px] font-semibold text-[#F1F5FA]">Verified Recovery Outcomes</h3>
+              <h3 className="text-[15px] font-semibold text-[#F5F5F5]">Verified Recovery Outcomes</h3>
               {!hasOutcomeData ? (
-                <div className="h-52 flex items-center justify-center text-[13px] text-[#64748B]">
+                <div className="h-52 flex items-center justify-center text-[13px] text-[#8A8A8A]">
                   No verified outcomes recorded yet.
                 </div>
               ) : (
                 <div className="h-52">
                   <ResponsiveContainer width="100%" height="100%">
                     <BarChart data={charts?.recoveryOutcomes ?? []}>
-                      <CartesianGrid strokeDasharray="3 3" stroke="#1E2E47" />
-                      <XAxis dataKey="outcome" tick={{ fill: '#94A3B8', fontSize: 11 }} />
-                      <YAxis allowDecimals={false} tick={{ fill: '#94A3B8', fontSize: 11 }} />
+                      <CartesianGrid strokeDasharray="3 3" stroke="#383838" />
+                      <XAxis dataKey="outcome" tick={{ fill: '#B3B3B3', fontSize: 11 }} />
+                      <YAxis allowDecimals={false} tick={{ fill: '#B3B3B3', fontSize: 11 }} />
                       <Tooltip
                         contentStyle={{
-                          backgroundColor: '#0D1524',
-                          borderColor: '#263854',
+                          backgroundColor: '#1C1C1C',
+                          borderColor: '#383838',
                           borderRadius: '10px',
                           fontSize: '12px',
                         }}
                       />
                       <Bar dataKey="count" name="Attempts" radius={[6, 6, 0, 0]} maxBarSize={48} isAnimationActive={false}>
                         {(charts?.recoveryOutcomes ?? []).map((entry) => (
-                          <Cell key={entry.outcome} fill={OUTCOME_COLORS[entry.outcome] ?? '#16B9F4'} />
+                          <Cell key={entry.outcome} fill={OUTCOME_COLORS[entry.outcome] ?? '#F97316'} />
                         ))}
                       </Bar>
                     </BarChart>
@@ -467,8 +467,8 @@ export const LearningAgentView: React.FC = () => {
       {insights.length > 0 && (
         <section className="space-y-4">
           <div className="flex items-center gap-2">
-            <Sparkles className="w-4 h-4 text-[#8B7CFF]" />
-            <h2 className="text-[18px] font-semibold text-[#F1F5FA]">Derived Operational Insights</h2>
+            <Sparkles className="w-4 h-4 text-[#F97316]" />
+            <h2 className="text-[18px] font-semibold text-[#F5F5F5]">Derived Operational Insights</h2>
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {insights.slice(0, 6).map((ins) => (
@@ -477,21 +477,21 @@ export const LearningAgentView: React.FC = () => {
                   <span
                     className={`font-medium ${
                       ins.insightType === 'SUCCESSFUL_RECOVERY_PATTERN'
-                        ? 'text-emerald-400'
+                        ? 'text-[#22C55E]'
                         : ins.insightType === 'FAILED_RECOVERY_WARNING'
-                          ? 'text-red-400'
-                          : 'text-amber-300'
+                          ? 'text-[#EF4444]'
+                          : 'text-[#F97316]'
                     }`}
                   >
                     {ins.insightType.replace(/_/g, ' ').toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase())}
                   </span>
-                  <span className="font-mono text-[#94A3B8] tabular-nums">
+                  <span className="font-mono text-[#B3B3B3] tabular-nums">
                     n = {ins.sampleSize}
                     {ins.successRatePct !== null ? ` · ${ins.successRatePct}%` : ''}
                   </span>
                 </div>
-                <h3 className="text-[15px] font-semibold text-[#F1F5FA]">{ins.title}</h3>
-                <p className="text-[13.5px] text-[#94A3B8] leading-relaxed">{ins.summary}</p>
+                <h3 className="text-[15px] font-semibold text-[#F5F5F5]">{ins.title}</h3>
+                <p className="text-[13.5px] text-[#B3B3B3] leading-relaxed">{ins.summary}</p>
               </div>
             ))}
           </div>
@@ -500,22 +500,22 @@ export const LearningAgentView: React.FC = () => {
 
       {/* Searchable Historical Comparison Table */}
       <section className="surface-card overflow-hidden">
-        <div className="p-5 sm:p-6 border-b border-slate-800/75 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div className="p-5 sm:p-6 border-b border-[#383838] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div>
-            <h2 className="text-[18px] font-semibold text-[#F1F5FA]">Historical Operational Memory</h2>
-            <p className="text-[13px] text-[#94A3B8] mt-0.5">
+            <h2 className="text-[18px] font-semibold text-[#F5F5F5]">Historical Operational Memory</h2>
+            <p className="text-[13px] text-[#B3B3B3] mt-0.5">
               Select any incident row to inspect similarity comparisons and adaptive recommendations below.
             </p>
           </div>
           <div className="relative w-full sm:w-72">
-            <Search className="w-4 h-4 text-slate-500 absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-[#8A8A8A] absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="search"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               placeholder="Search incidents, root cause..."
               aria-label="Search historical incidents"
-              className="w-full pl-10 pr-3.5 h-10 text-[13.5px] bg-[#0B1220] border border-slate-700/80 rounded-[10px] text-[#F1F5FA] placeholder:text-slate-500 focus:outline-none focus:border-[#16B9F4]"
+              className="w-full pl-10 pr-3.5 h-10 text-[13.5px] bg-[#1A1A1A] border border-[#383838] rounded-[10px] text-[#F5F5F5] placeholder:text-[#8A8A8A] focus:outline-none focus:border-[#F97316]"
             />
           </div>
         </div>
@@ -523,7 +523,7 @@ export const LearningAgentView: React.FC = () => {
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-slate-800/80 text-[12.5px] font-medium text-[#94A3B8] bg-[#0D1524]">
+              <tr className="border-b border-[#383838] text-[12.5px] font-medium text-[#B3B3B3] bg-[#1C1C1C]">
                 <th className="py-3.5 px-5">Incident ID</th>
                 <th className="py-3.5 px-5">Incident Type</th>
                 <th className="py-3.5 px-5">Root Cause</th>
@@ -532,10 +532,10 @@ export const LearningAgentView: React.FC = () => {
                 <th className="py-3.5 px-5 text-right">Details</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/60 text-[14px]">
+            <tbody className="divide-y divide-[#383838] text-[14px]">
               {filteredMemory.length === 0 ? (
                 <tr>
-                  <td colSpan={6} className="py-10 px-5 text-center text-[#94A3B8]">
+                  <td colSpan={6} className="py-10 px-5 text-center text-[#B3B3B3]">
                     No historical incidents found in SQLite for {operatingMode} mode.
                   </td>
                 </tr>
@@ -547,24 +547,24 @@ export const LearningAgentView: React.FC = () => {
                       key={row.incidentId}
                       onClick={() => setSelectedIncidentId(row.incidentId)}
                       className={`cursor-pointer transition-colors ${
-                        isSelected ? 'bg-[#17243A]' : 'hover:bg-[#17243A]/60'
+                        isSelected ? 'bg-[#313131]' : 'hover:bg-[#313131]/60'
                       }`}
                     >
-                      <td className="py-3.5 px-5 font-mono text-[13px] text-[#16B9F4] whitespace-nowrap">
+                      <td className="py-3.5 px-5 font-mono text-[13px] text-[#F97316] whitespace-nowrap">
                         {row.incidentId}
                       </td>
-                      <td className="py-3.5 px-5 text-[#F1F5FA] whitespace-nowrap">
+                      <td className="py-3.5 px-5 text-[#F5F5F5] whitespace-nowrap">
                         <div>{row.incidentType}</div>
-                        <div className="text-[12px] text-[#64748B] font-mono">{row.serviceIdentifier}</div>
+                        <div className="text-[12px] text-[#8A8A8A] font-mono">{row.serviceIdentifier}</div>
                       </td>
                       <td
-                        className="py-3.5 px-5 text-[#CBD5E1] max-w-xs truncate"
+                        className="py-3.5 px-5 text-[#D4D4D4] max-w-xs truncate"
                         title={row.identifiedRootCause ?? ''}
                       >
                         {row.identifiedRootCause ?? 'Pending RCA'}
                       </td>
                       <td
-                        className="py-3.5 px-5 text-[#94A3B8] max-w-[220px] truncate"
+                        className="py-3.5 px-5 text-[#B3B3B3] max-w-[220px] truncate"
                         title={row.recoveryActionPerformed ?? ''}
                       >
                         {row.recoveryActionPerformed ?? 'Not applied yet'}
@@ -573,12 +573,12 @@ export const LearningAgentView: React.FC = () => {
                         <span
                           className={
                             row.recoveryOutcome === 'SUCCESSFUL'
-                              ? 'text-emerald-400'
+                              ? 'text-[#22C55E]'
                               : row.recoveryOutcome === 'FAILED'
-                                ? 'text-red-400'
+                                ? 'text-[#EF4444]'
                                 : row.recoveryOutcome === 'PARTIALLY_SUCCESSFUL'
-                                  ? 'text-amber-300'
-                                  : 'text-slate-400'
+                                  ? 'text-[#F97316]'
+                                  : 'text-[#B3B3B3]'
                           }
                         >
                           {row.recoveryOutcome
@@ -594,7 +594,7 @@ export const LearningAgentView: React.FC = () => {
                             e.stopPropagation();
                             setSelectedIncidentId(row.incidentId);
                           }}
-                          className="text-[13px] font-medium text-[#16B9F4] hover:text-sky-300"
+                          className="text-[13px] font-medium text-[#F97316] hover:text-[#FB923C]"
                         >
                           Compare
                         </button>

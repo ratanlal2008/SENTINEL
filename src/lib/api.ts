@@ -2,11 +2,13 @@ import { auth } from '../firebase';
 import type {
   AdaptiveRecommendation,
   AgentFeedbackRecord,
+  AndroidAppMetadata,
   AuditEvent,
   AuthorizedRecoveryOperation,
   AuthorizedWebsiteConfig,
   DashboardCharts,
   DashboardMetrics,
+  DebuggerSessionRecord,
   DebuggingOutput,
   FixHistoryEntry,
   HawkeyeConfig,
@@ -22,6 +24,7 @@ import type {
   LearningAgentDashboardSnapshot,
   NormalizedLog,
   OperatingMode,
+  RealTimePredictionSnapshot,
   RecoveryAttemptRecord,
   RecoveryEffectivenessRecord,
   RepairMode,
@@ -705,6 +708,70 @@ export const sentinelApi = {
     }>('/api/learning/retention', {
       method: 'POST',
       body: JSON.stringify({ retentionMaxDays, retentionMaxRecords, mode }),
+    });
+  },
+
+  // -------------------------------------------------------------------------
+  // Application Debugger (Web & Android) & Real-Time Error Predictions
+  // -------------------------------------------------------------------------
+  getDebuggerSessions(mode: OperatingMode) {
+    return requestJson<{
+      sessions: DebuggerSessionRecord[];
+      predictions: RealTimePredictionSnapshot;
+      total: number;
+    }>(`/api/debugger/sessions?mode=${mode}`);
+  },
+
+  getRealTimePredictions(mode: OperatingMode) {
+    return requestJson<{ predictions: RealTimePredictionSnapshot }>(
+      `/api/debugger/predictions?mode=${mode}`
+    );
+  },
+
+  analyzeWebApplication(payload: {
+    mode: OperatingMode;
+    websiteUrl?: string;
+    pastedLogs?: string;
+    files: Array<{
+      name: string;
+      content: string;
+      encoding: 'utf8' | 'base64';
+      sizeBytes?: number;
+    }>;
+  }) {
+    return requestJson<{
+      session: DebuggerSessionRecord;
+      predictions: RealTimePredictionSnapshot;
+    }>('/api/debugger/web/analyze', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+      timeoutMs: AI_AGENT_TIMEOUT_MS,
+    });
+  },
+
+  analyzeAndroidBugReport(payload: {
+    mode: OperatingMode;
+    metadata?: AndroidAppMetadata;
+    files: Array<{
+      name: string;
+      content: string;
+      encoding: 'utf8' | 'base64';
+      sizeBytes?: number;
+    }>;
+  }) {
+    return requestJson<{
+      session: DebuggerSessionRecord;
+      predictions: RealTimePredictionSnapshot;
+    }>('/api/debugger/android/analyze', {
+      method: 'POST',
+      body: JSON.stringify(payload),
+      timeoutMs: AI_AGENT_TIMEOUT_MS,
+    });
+  },
+
+  deleteDebuggerSession(id: string) {
+    return requestJson<{ deleted: boolean }>(`/api/debugger/sessions/${encodeURIComponent(id)}`, {
+      method: 'DELETE',
     });
   },
 };

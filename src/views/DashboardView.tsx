@@ -9,6 +9,8 @@ import {
   Crosshair,
   FileSearch,
   Globe,
+  HelpCircle,
+  Info,
   Radio,
   RefreshCw,
   ShieldAlert,
@@ -28,7 +30,9 @@ import {
 import { type NavSection, useSentinel } from '../context/SentinelContext';
 import { sentinelApi } from '../lib/api';
 import type { AgentName, DashboardCharts, DashboardMetrics, Incident } from '../shared/types';
-import { IncidentStatusLabel, SeverityLabel } from '../components/StatusText';
+import { IncidentStatusLabel, SemanticStatusBadge, SeverityLabel } from '../components/StatusText';
+import { RealTimePredictionsPanel } from '../components/debugger/RealTimePredictionsPanel';
+import { SENTINEL_CHART_THEME, type SemanticStatusKey } from '../theme/sentinelTheme';
 
 type TrendRange = 'day' | 'week' | 'month';
 
@@ -48,6 +52,8 @@ export const DashboardView: React.FC = () => {
     activeAgents,
     hawkeyeStatus,
     learningDashboard,
+    realTimePredictions,
+    refreshRealTimePredictions,
     showToast,
   } = useSentinel();
 
@@ -87,31 +93,54 @@ export const DashboardView: React.FC = () => {
     {
       label: 'Total Incidents',
       value: totalIncidents !== null ? totalIncidents.toLocaleString() : '—',
-      sub: metrics ? `${metrics.totalErrors.toLocaleString()} logged events` : 'Loading telemetry',
+      sub: metrics ? `${metrics.totalErrors.toLocaleString()} logged events` : 'No telemetry yet',
       icon: Activity,
-      tone: 'text-[#F1F5FA]',
-      iconColor: 'text-[#16B9F4]',
+      tone: 'text-[#F5F5F5]',
+      iconColor: 'text-[#F97316]',
       action: () => setActiveNav('error-logs'),
     },
     {
       label: 'Critical Errors',
       value: metrics ? metrics.criticalErrors.toLocaleString() : '—',
-      sub: metrics && metrics.criticalErrors > 0 ? 'Critical log events' : 'No critical alerts',
+      sub:
+        !metrics
+          ? 'Unknown · Loading'
+          : metrics.criticalErrors > 0
+            ? 'Critical log events'
+            : 'No critical alerts',
       icon: ShieldAlert,
-      tone: (metrics?.criticalErrors ?? 0) > 0 ? 'text-red-400' : 'text-emerald-400',
-      iconColor: (metrics?.criticalErrors ?? 0) > 0 ? 'text-red-400' : 'text-emerald-400',
+      tone: !metrics
+        ? 'text-[#9CA3AF]'
+        : metrics.criticalErrors > 0
+          ? 'text-[#EF4444]'
+          : 'text-[#22C55E]',
+      iconColor: !metrics
+        ? 'text-[#9CA3AF]'
+        : metrics.criticalErrors > 0
+          ? 'text-[#EF4444]'
+          : 'text-[#22C55E]',
       action: () => setActiveNav('error-logs'),
     },
     {
       label: 'Active Incidents',
       value: metrics ? metrics.activeIncidents.toLocaleString() : '—',
       sub:
-        metrics && metrics.pendingRepairs > 0
-          ? `${metrics.pendingRepairs} pending approval`
-          : 'Open investigations',
+        !metrics
+          ? 'Unknown · Loading'
+          : metrics.pendingRepairs > 0
+            ? `${metrics.pendingRepairs} pending approval`
+            : 'Open investigations',
       icon: AlertTriangle,
-      tone: (metrics?.activeIncidents ?? 0) > 0 ? 'text-amber-300' : 'text-emerald-400',
-      iconColor: (metrics?.activeIncidents ?? 0) > 0 ? 'text-amber-300' : 'text-emerald-400',
+      tone: !metrics
+        ? 'text-[#9CA3AF]'
+        : metrics.activeIncidents > 0
+          ? 'text-[#F97316]'
+          : 'text-[#22C55E]',
+      iconColor: !metrics
+        ? 'text-[#9CA3AF]'
+        : metrics.activeIncidents > 0
+          ? 'text-[#F97316]'
+          : 'text-[#22C55E]',
       action: () => setActiveNav('hawkeye'),
     },
     {
@@ -119,31 +148,27 @@ export const DashboardView: React.FC = () => {
       value: metrics ? metrics.successfulRepairs.toLocaleString() : '—',
       sub:
         metrics && metrics.resolvedIncidents > 0
-          ? `${metrics.resolvedIncidents} resolved total`
+          ? `${metrics.resolvedIncidents} verified total`
           : 'Verified repairs',
       icon: CheckCircle2,
-      tone: 'text-emerald-400',
-      iconColor: 'text-emerald-400',
+      tone: !metrics ? 'text-[#9CA3AF]' : 'text-[#22C55E]',
+      iconColor: !metrics ? 'text-[#9CA3AF]' : 'text-[#22C55E]',
       action: () => setActiveNav('fix-history'),
     },
   ];
 
-  // Overall website status derived strictly from real metrics
-  const websiteHealthSummary = useMemo(() => {
+  // Overall website status derived strictly from verified telemetry — never assume Operational without data
+  const websiteHealthSummary = useMemo((): { status: SemanticStatusKey; label: string } => {
     if (metrics?.websiteUptimePct === null || metrics?.websiteUptimePct === undefined) {
-      return {
-        label: 'No telemetry connected',
-        tone: 'text-slate-400',
-        dot: 'bg-slate-500',
-      };
+      return { status: 'unknown', label: 'No Data' };
     }
     if (metrics.websiteUptimePct >= 99.5 && (metrics.criticalErrors ?? 0) === 0) {
-      return { label: 'Healthy', tone: 'text-emerald-400', dot: 'bg-emerald-400' };
+      return { status: 'operational', label: 'Operational' };
     }
     if (metrics.websiteUptimePct >= 97) {
-      return { label: 'Degraded', tone: 'text-amber-300', dot: 'bg-amber-400' };
+      return { status: 'warning', label: 'Warning · Degraded' };
     }
-    return { label: 'Critical', tone: 'text-red-400', dot: 'bg-red-400' };
+    return { status: 'critical', label: 'Critical' };
   }, [metrics]);
 
   const monitoringActive = settings?.monitoringActive ?? false;
@@ -151,61 +176,71 @@ export const DashboardView: React.FC = () => {
   const agentOverviewList: Array<{
     id: AgentName;
     name: string;
-    status: string;
-    tone: string;
-    dot: string;
+    semanticStatus: SemanticStatusKey;
+    statusLabel: string;
     targetNav: NavSection;
     icon: React.ComponentType<{ className?: string }>;
   }> = useMemo(() => {
-    const getRunStatus = (agentId: AgentName, fallback: string) => {
+    const getRunStatus = (
+      agentId: AgentName,
+      verifiedOperational: boolean,
+      pausedLabel?: string
+    ): { semanticStatus: SemanticStatusKey; statusLabel: string } => {
       const latest = activeAgents.find((a) => a.agent === agentId);
       if (latest?.status === 'RUNNING') {
-        return { status: 'Running', tone: 'text-[#16B9F4]', dot: 'bg-[#16B9F4]' };
+        return { semanticStatus: 'information', statusLabel: 'Running' };
       }
       if (latest?.status === 'FAILED') {
-        return { status: 'Error', tone: 'text-red-400', dot: 'bg-red-400' };
+        return { semanticStatus: 'critical', statusLabel: 'Critical' };
       }
-      if (fallback === 'Paused') {
-        return { status: 'Paused', tone: 'text-amber-300', dot: 'bg-amber-400' };
+      if (pausedLabel) {
+        return { semanticStatus: 'warning', statusLabel: pausedLabel };
       }
-      return { status: fallback, tone: 'text-emerald-400', dot: 'bg-emerald-400' };
+      if (verifiedOperational || latest?.status === 'COMPLETED' || latest?.status === 'READY') {
+        return { semanticStatus: 'operational', statusLabel: 'Operational' };
+      }
+      return { semanticStatus: 'unknown', statusLabel: 'Unknown' };
     };
 
-    const hawkeyeState =
+    const hawkeyeState: { semanticStatus: SemanticStatusKey; statusLabel: string } =
       hawkeyeStatus?.runtimeStatus === 'RUNNING'
-        ? { status: 'Running', tone: 'text-[#16B9F4]', dot: 'bg-[#16B9F4]' }
+        ? { semanticStatus: 'information', statusLabel: 'Running' }
         : hawkeyeStatus?.enabled === false
-          ? { status: 'Disabled', tone: 'text-amber-300', dot: 'bg-amber-400' }
-          : { status: 'Ready', tone: 'text-emerald-400', dot: 'bg-emerald-400' };
+          ? { semanticStatus: 'warning', statusLabel: 'Warning · Paused' }
+          : hawkeyeStatus
+            ? { semanticStatus: 'operational', statusLabel: 'Operational' }
+            : { semanticStatus: 'unknown', statusLabel: 'Unknown' };
 
-    const learningState =
+    const learningState: { semanticStatus: SemanticStatusKey; statusLabel: string } =
       learningDashboard?.enabled === false
-        ? { status: 'Disabled', tone: 'text-amber-300', dot: 'bg-amber-400' }
-        : {
-            status: learningDashboard?.status ?? 'Active',
-            tone: 'text-emerald-400',
-            dot: 'bg-emerald-400',
-          };
+        ? { semanticStatus: 'warning', statusLabel: 'Warning · Paused' }
+        : learningDashboard
+          ? { semanticStatus: 'operational', statusLabel: 'Operational' }
+          : { semanticStatus: 'unknown', statusLabel: 'Unknown' };
 
     return [
       {
         id: 'MONITORING_AGENT',
         name: 'Monitoring Agent',
-        ...getRunStatus('MONITORING_AGENT', monitoringActive ? 'Active' : 'Paused'),
+        ...getRunStatus(
+          'MONITORING_AGENT',
+          monitoringActive,
+          !monitoringActive ? 'Warning · Paused' : undefined
+        ),
         targetNav: 'live-monitoring',
         icon: Radio,
       },
       {
         id: 'ERROR_DETECTION_AGENT',
         name: 'Error Detection Agent',
-        ...getRunStatus('ERROR_DETECTION_AGENT', 'Ready'),
+        ...getRunStatus('ERROR_DETECTION_AGENT', metrics !== null),
         targetNav: 'error-logs',
         icon: FileSearch,
       },
       {
         id: 'WEBSITE_CRASH_DETECTION_AGENT',
         name: 'Website Crash Detection',
-        ...getRunStatus('WEBSITE_CRASH_DETECTION_AGENT', 'Ready'),
+        ...getRunStatus('WEBSITE_CRASH_DETECTION_AGENT', metrics !== null),
         targetNav: 'sentinel-ai',
         icon: Globe,
       },
@@ -226,26 +261,26 @@ export const DashboardView: React.FC = () => {
       {
         id: 'MALWARE_DETECTION_AGENT',
         name: 'Malware Detection',
-        ...getRunStatus('MALWARE_DETECTION_AGENT', 'Ready'),
+        ...getRunStatus('MALWARE_DETECTION_AGENT', metrics !== null),
         targetNav: 'sentinel-ai',
         icon: ShieldAlert,
       },
       {
         id: 'SPAM_DETECTION_AGENT',
         name: 'Spam Detection',
-        ...getRunStatus('SPAM_DETECTION_AGENT', 'Ready'),
+        ...getRunStatus('SPAM_DETECTION_AGENT', metrics !== null),
         targetNav: 'sentinel-ai',
         icon: AlertOctagon,
       },
       {
         id: 'RECOVERY_VERIFICATION_AGENT',
         name: 'Recovery Verification',
-        ...getRunStatus('RECOVERY_VERIFICATION_AGENT', 'Ready'),
+        ...getRunStatus('RECOVERY_VERIFICATION_AGENT', metrics !== null),
         targetNav: 'hawkeye',
         icon: ShieldCheck,
       },
     ];
-  }, [activeAgents, hawkeyeStatus, learningDashboard, monitoringActive]);
+  }, [activeAgents, hawkeyeStatus, learningDashboard, monitoringActive, metrics]);
 
   const topFiveIncidents = recentIncidents.slice(0, 5);
 
@@ -255,22 +290,29 @@ export const DashboardView: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div className="space-y-1.5">
           <div className="flex items-center gap-3 flex-wrap">
-            <h1 className="text-[26px] sm:text-[28px] font-semibold tracking-tight text-[#F1F5FA]">
-              Reliability Overview
+            <h1 className="text-[26px] sm:text-[28px] font-semibold tracking-tight text-[#F5F5F5]">
+              SENTINEL Operations Overview
             </h1>
-            <span className="text-[13px] font-medium text-[#94A3B8]">
+            <span className="text-[13px] font-medium text-[#B3B3B3]">
               ·{' '}
-              <span className={operatingMode === 'LIVE' ? 'text-emerald-400' : 'text-amber-300'}>
+              <span className={operatingMode === 'LIVE' ? 'text-[#22C55E]' : 'text-[#F97316]'}>
                 {operatingMode === 'LIVE' ? 'Live Mode' : 'Demo Mode'}
               </span>
             </span>
           </div>
-          <p className="text-[14px] sm:text-[15px] text-[#94A3B8]">
-            Monitor website health, active incidents, and automated recovery operations.
+          <p className="text-[14px] sm:text-[15px] text-[#B3B3B3]">
+            Monitor system health, security diagnostics, active incidents, and autonomous recovery operations.
           </p>
         </div>
 
         <div className="flex items-center gap-2.5 shrink-0">
+          <button
+            type="button"
+            onClick={() => setActiveNav('application-debugger')}
+            className="btn-secondary-tactile px-4 h-10 rounded-[10px] text-[13.5px] whitespace-nowrap"
+          >
+            Application Debugger
+          </button>
           <button
             type="button"
             onClick={() => setActiveNav('error-logs')}
@@ -293,12 +335,12 @@ export const DashboardView: React.FC = () => {
       {operatingMode === 'LIVE' && (metrics?.totalErrors ?? 0) === 0 && !loading && (
         <div className="surface-card p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
-            <h2 className="text-[16px] font-semibold text-[#F1F5FA]">
+            <h2 className="text-[16px] font-semibold text-[#F5F5F5]">
               No live incidents recorded yet
             </h2>
-            <p className="text-[14px] text-[#94A3B8]">
+            <p className="text-[14px] text-[#B3B3B3]">
               Connected sources: {connectedSources}. Upload logs, send a webhook to{' '}
-              <code className="font-mono text-[13px] text-[#16B9F4]">/api/webhooks/logs</code>, or
+              <code className="font-mono text-[13px] text-[#F97316]">/api/webhooks/logs</code>, or
               configure integrations.
             </p>
           </div>
@@ -333,20 +375,20 @@ export const DashboardView: React.FC = () => {
               key={card.label}
               type="button"
               onClick={card.action}
-              className="group surface-elevated p-5 sm:p-6 text-left hover:border-slate-700/90 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16B9F4]"
+              className="group surface-elevated p-5 sm:p-6 text-left hover:border-[#4A4A4A] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]"
             >
               <div className="flex items-center justify-between gap-3">
-                <span className="text-[13.5px] font-medium text-[#94A3B8]">{card.label}</span>
-                <Icon className={`w-[18px] h-[18px] shrink-0 ${card.iconColor}`} />
+                <span className="text-[13.5px] font-medium text-[#B3B3B3]">{card.label}</span>
+                <Icon className={`w-[18px] h-[18px] shrink-0 ${card.iconColor}`} aria-hidden="true" />
               </div>
               <div
-                className={`mt-3.5 text-[30px] sm:text-[32px] font-semibold font-mono tabular-nums leading-none ${card.tone}`}
+                className={`mt-3.5 text-[28px] sm:text-[32px] font-semibold font-mono tabular-nums leading-none ${card.tone}`}
               >
                 {card.value}
               </div>
-              <div className="mt-3 flex items-center justify-between text-[13px] text-[#64748B]">
+              <div className="mt-3 flex items-center justify-between text-[13px] text-[#8A8A8A]">
                 <span className="truncate">{card.sub}</span>
-                <ArrowRight className="w-3.5 h-3.5 text-slate-600 group-hover:text-[#16B9F4] group-hover:translate-x-0.5 transition-all shrink-0" />
+                <ArrowRight className="w-3.5 h-3.5 text-[#8A8A8A] group-hover:text-[#F97316] group-hover:translate-x-0.5 transition-all shrink-0" />
               </div>
             </button>
           );
@@ -360,34 +402,29 @@ export const DashboardView: React.FC = () => {
           <div className="space-y-4">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <h2 className="text-[18px] font-semibold text-[#F1F5FA]">Website Health</h2>
-                <p className="text-[13px] text-[#94A3B8] mt-0.5">
+                <h2 className="text-[18px] font-semibold text-[#F5F5F5]">Website Health</h2>
+                <p className="text-[13px] text-[#B3B3B3] mt-0.5">
                   Availability and response latency
                 </p>
               </div>
-              <span
-                className={`inline-flex items-center gap-2 text-[13px] font-medium whitespace-nowrap ${websiteHealthSummary.tone}`}
-              >
-                <span
-                  className={`w-2 h-2 rounded-full ${websiteHealthSummary.dot}`}
-                  aria-hidden="true"
-                />
-                {websiteHealthSummary.label}
-              </span>
+              <SemanticStatusBadge
+                status={websiteHealthSummary.status}
+                label={websiteHealthSummary.label}
+              />
             </div>
 
             <div className="grid grid-cols-2 gap-4 pt-1">
               <div className="surface-inset p-4">
-                <div className="text-[12.5px] text-[#94A3B8]">Availability</div>
-                <div className="mt-1.5 text-[24px] font-semibold font-mono tabular-nums text-[#F1F5FA]">
+                <div className="text-[12.5px] text-[#B3B3B3]">Availability</div>
+                <div className="mt-1.5 text-[24px] font-semibold font-mono tabular-nums text-[#F5F5F5]">
                   {metrics?.websiteUptimePct !== null && metrics?.websiteUptimePct !== undefined
                     ? `${metrics.websiteUptimePct}%`
                     : '—'}
                 </div>
               </div>
               <div className="surface-inset p-4">
-                <div className="text-[12.5px] text-[#94A3B8]">Response Time</div>
-                <div className="mt-1.5 text-[24px] font-semibold font-mono tabular-nums text-[#16B9F4]">
+                <div className="text-[12.5px] text-[#B3B3B3]">Response Time</div>
+                <div className="mt-1.5 text-[24px] font-semibold font-mono tabular-nums text-[#F97316]">
                   {metrics?.avgResponseTimeMs !== null && metrics?.avgResponseTimeMs !== undefined
                     ? `${metrics.avgResponseTimeMs} ms`
                     : '—'}
@@ -398,12 +435,12 @@ export const DashboardView: React.FC = () => {
 
           {/* Clean compact latency visualization */}
           <div className="space-y-2">
-            <div className="flex items-center justify-between text-[12.5px] text-[#64748B]">
+            <div className="flex items-center justify-between text-[12.5px] text-[#8A8A8A]">
               <span>Response latency trend</span>
               <button
                 type="button"
                 onClick={() => setActiveNav('live-monitoring')}
-                className="text-[#16B9F4] hover:text-sky-300 font-medium"
+                className="text-[#F97316] hover:text-[#FB923C] font-medium"
               >
                 Live telemetry
               </button>
@@ -417,26 +454,36 @@ export const DashboardView: React.FC = () => {
                   >
                     <defs>
                       <linearGradient id="healthLatencyGrad" x1="0" y1="0" x2="0" y2="1">
-                        <stop offset="5%" stopColor="#16B9F4" stopOpacity={0.28} />
-                        <stop offset="95%" stopColor="#16B9F4" stopOpacity={0} />
+                        <stop offset="5%" stopColor={SENTINEL_CHART_THEME.series.primary} stopOpacity={0.28} />
+                        <stop offset="95%" stopColor={SENTINEL_CHART_THEME.series.primary} stopOpacity={0} />
                       </linearGradient>
                     </defs>
-                    <CartesianGrid strokeDasharray="3 3" stroke="#1E2E47" vertical={false} />
-                    <XAxis dataKey="time" tick={{ fill: '#64748B', fontSize: 11 }} axisLine={false} tickLine={false} />
-                    <YAxis tick={{ fill: '#64748B', fontSize: 11 }} axisLine={false} tickLine={false} />
+                    <CartesianGrid strokeDasharray="3 3" stroke={SENTINEL_CHART_THEME.gridStroke} vertical={false} />
+                    <XAxis
+                      dataKey="time"
+                      tick={{ fill: SENTINEL_CHART_THEME.axisTick, fontSize: 11 }}
+                      axisLine={false}
+                      tickLine={false}
+                    />
+                    <YAxis
+                      tick={{ fill: SENTINEL_CHART_THEME.axisTick, fontSize: 11 }}
+                      axisLine={false}
+                      tickLine={false}
+                    />
                     <Tooltip
                       contentStyle={{
-                        backgroundColor: '#0D1524',
-                        borderColor: '#263854',
+                        backgroundColor: SENTINEL_CHART_THEME.tooltipBg,
+                        borderColor: SENTINEL_CHART_THEME.tooltipBorder,
                         borderRadius: '10px',
                         fontSize: '12.5px',
+                        color: SENTINEL_CHART_THEME.tooltipText,
                       }}
                     />
                     <Area
                       type="monotone"
                       dataKey="responseTimeMs"
                       name="Response (ms)"
-                      stroke="#16B9F4"
+                      stroke={SENTINEL_CHART_THEME.series.primary}
                       strokeWidth={2}
                       fill="url(#healthLatencyGrad)"
                       isAnimationActive={false}
@@ -444,8 +491,9 @@ export const DashboardView: React.FC = () => {
                   </AreaChart>
                 </ResponsiveContainer>
               ) : (
-                <div className="h-full flex items-center justify-center text-[13px] text-[#64748B] border border-dashed border-slate-800 rounded-[10px]">
-                  No response latency snapshots yet
+                <div className="h-full flex items-center justify-center gap-2 text-[13px] text-[#9CA3AF] border border-dashed border-[#383838] rounded-[10px]">
+                  <HelpCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                  <span>No response latency snapshots yet</span>
                 </div>
               )}
             </div>
@@ -456,8 +504,8 @@ export const DashboardView: React.FC = () => {
         <div className="xl:col-span-7 surface-card p-5 sm:p-6 flex flex-col justify-between gap-5">
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
-              <h2 className="text-[18px] font-semibold text-[#F1F5FA]">Incident Trends</h2>
-              <p className="text-[13px] text-[#94A3B8] mt-0.5">
+              <h2 className="text-[18px] font-semibold text-[#F5F5F5]">Incident Trends</h2>
+              <p className="text-[13px] text-[#B3B3B3] mt-0.5">
                 Critical, warning, and informational volume over time
               </p>
             </div>
@@ -473,8 +521,8 @@ export const DashboardView: React.FC = () => {
                   onClick={() => setTimeframe(opt.id)}
                   className={`px-3 h-7 text-[12.5px] font-medium rounded-[7px] transition-colors whitespace-nowrap ${
                     timeframe === opt.id
-                      ? 'bg-[#17243A] text-[#F1F5FA] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]'
-                      : 'text-[#94A3B8] hover:text-[#F1F5FA]'
+                      ? 'bg-[#F97316] text-[#111111] font-semibold'
+                      : 'text-[#B3B3B3] hover:text-[#F5F5F5]'
                   }`}
                 >
                   {opt.label}
@@ -483,40 +531,55 @@ export const DashboardView: React.FC = () => {
             </div>
           </div>
 
-          <div className="h-64 w-full">
+          <div className="flex items-center gap-5 text-[12.5px]">
+            <span className="inline-flex items-center gap-1.5 text-[#EF4444]">
+              <ShieldAlert className="w-3.5 h-3.5" aria-hidden="true" />
+              Critical
+            </span>
+            <span className="inline-flex items-center gap-1.5 text-[#F97316]">
+              <AlertTriangle className="w-3.5 h-3.5" aria-hidden="true" />
+              Warning
+            </span>
+            <span className="inline-flex items-center gap-1.5 text-[#3B82F6]">
+              <Info className="w-3.5 h-3.5" aria-hidden="true" />
+              Information
+            </span>
+          </div>
+
+          <div className="h-56 w-full">
             {(charts?.errorTrends.length ?? 0) > 0 ? (
               <ResponsiveContainer width="100%" height="100%">
                 <LineChart
                   data={charts?.errorTrends ?? []}
                   margin={{ top: 8, right: 12, left: -18, bottom: 0 }}
                 >
-                  <CartesianGrid strokeDasharray="3 3" stroke="#1E2E47" vertical={false} />
+                  <CartesianGrid strokeDasharray="3 3" stroke={SENTINEL_CHART_THEME.gridStroke} vertical={false} />
                   <XAxis
                     dataKey="bucket"
-                    tick={{ fill: '#94A3B8', fontSize: 12 }}
+                    tick={{ fill: SENTINEL_CHART_THEME.axisTick, fontSize: 12 }}
                     axisLine={false}
                     tickLine={false}
                   />
                   <YAxis
                     allowDecimals={false}
-                    tick={{ fill: '#94A3B8', fontSize: 12 }}
+                    tick={{ fill: SENTINEL_CHART_THEME.axisTick, fontSize: 12 }}
                     axisLine={false}
                     tickLine={false}
                   />
                   <Tooltip
                     contentStyle={{
-                      backgroundColor: '#0D1524',
-                      borderColor: '#263854',
+                      backgroundColor: SENTINEL_CHART_THEME.tooltipBg,
+                      borderColor: SENTINEL_CHART_THEME.tooltipBorder,
                       borderRadius: '10px',
                       fontSize: '12.5px',
-                      color: '#F1F5FA',
+                      color: SENTINEL_CHART_THEME.tooltipText,
                     }}
                   />
                   <Line
                     type="monotone"
                     dataKey="critical"
                     name="Critical"
-                    stroke="#F87171"
+                    stroke={SENTINEL_CHART_THEME.series.critical}
                     strokeWidth={2}
                     dot={{ r: 3 }}
                     isAnimationActive={false}
@@ -525,7 +588,7 @@ export const DashboardView: React.FC = () => {
                     type="monotone"
                     dataKey="warning"
                     name="Warning"
-                    stroke="#FBBF24"
+                    stroke={SENTINEL_CHART_THEME.series.warning}
                     strokeWidth={2}
                     dot={{ r: 3 }}
                     isAnimationActive={false}
@@ -533,8 +596,8 @@ export const DashboardView: React.FC = () => {
                   <Line
                     type="monotone"
                     dataKey="informational"
-                    name="Info"
-                    stroke="#16B9F4"
+                    name="Information"
+                    stroke={SENTINEL_CHART_THEME.series.information}
                     strokeWidth={2}
                     dot={{ r: 3 }}
                     isAnimationActive={false}
@@ -542,8 +605,9 @@ export const DashboardView: React.FC = () => {
                 </LineChart>
               </ResponsiveContainer>
             ) : (
-              <div className="h-full flex items-center justify-center text-[14px] text-[#64748B] border border-dashed border-slate-800 rounded-[12px]">
-                No incident trend data recorded in this timeframe.
+              <div className="h-full flex items-center justify-center gap-2 text-[14px] text-[#9CA3AF] border border-dashed border-[#383838] rounded-[12px]">
+                <HelpCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>No incident trend data recorded in this timeframe.</span>
               </div>
             )}
           </div>
@@ -552,17 +616,17 @@ export const DashboardView: React.FC = () => {
 
       {/* Compact Recent Incidents Table (Max 5 Rows) */}
       <section className="surface-card overflow-hidden">
-        <div className="px-5 sm:px-6 py-4 sm:py-5 border-b border-slate-800/75 flex items-center justify-between gap-4">
+        <div className="px-5 sm:px-6 py-4 sm:py-5 border-b border-[#383838] flex items-center justify-between gap-4">
           <div>
-            <h2 className="text-[18px] font-semibold text-[#F1F5FA]">Recent Incidents</h2>
-            <p className="text-[13px] text-[#94A3B8] mt-0.5">
+            <h2 className="text-[18px] font-semibold text-[#F5F5F5]">Recent Incidents</h2>
+            <p className="text-[13px] text-[#B3B3B3] mt-0.5">
               Latest detected errors and recovery status
             </p>
           </div>
           <button
             type="button"
             onClick={() => setActiveNav('error-logs')}
-            className="text-[13.5px] font-medium text-[#16B9F4] hover:text-sky-300 whitespace-nowrap"
+            className="text-[13.5px] font-medium text-[#F97316] hover:text-[#FB923C] whitespace-nowrap"
           >
             View All
           </button>
@@ -571,7 +635,7 @@ export const DashboardView: React.FC = () => {
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-slate-800/80 text-[12.5px] font-medium text-[#94A3B8] bg-[#0D1524]">
+              <tr className="border-b border-[#383838] text-[12.5px] font-medium text-[#B3B3B3] bg-[#1C1C1C]">
                 <th className="py-3 px-5 sm:px-6">Incident ID</th>
                 <th className="py-3 px-5">Error Type</th>
                 <th className="py-3 px-5">Severity</th>
@@ -579,10 +643,10 @@ export const DashboardView: React.FC = () => {
                 <th className="py-3 px-5 sm:px-6 text-right">Action</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/60 text-[14px]">
+            <tbody className="divide-y divide-[#383838] text-[14px]">
               {topFiveIncidents.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="py-10 px-6 text-center text-[#94A3B8]">
+                  <td colSpan={5} className="py-10 px-6 text-center text-[#B3B3B3]">
                     No incidents recorded in {operatingMode === 'DEMO' ? 'Demo' : 'Live'} mode.
                   </td>
                 </tr>
@@ -591,14 +655,14 @@ export const DashboardView: React.FC = () => {
                   <tr
                     key={inc.id}
                     onClick={() => navigateToIncident('hawkeye', inc.id)}
-                    className="hover:bg-[#17243A]/65 transition-colors cursor-pointer"
+                    className="hover:bg-[#313131] transition-colors cursor-pointer"
                   >
-                    <td className="py-3.5 px-5 sm:px-6 font-mono text-[13px] text-[#16B9F4] whitespace-nowrap">
+                    <td className="py-3.5 px-5 sm:px-6 font-mono text-[13px] text-[#F97316] whitespace-nowrap">
                       {inc.id}
                     </td>
                     <td className="py-3.5 px-5 max-w-md">
-                      <div className="text-[#F1F5FA] font-medium truncate">{inc.errorType}</div>
-                      <div className="text-[12.5px] text-[#94A3B8] truncate">{inc.service}</div>
+                      <div className="text-[#F5F5F5] font-medium truncate">{inc.errorType}</div>
+                      <div className="text-[12.5px] text-[#B3B3B3] truncate">{inc.service}</div>
                     </td>
                     <td className="py-3.5 px-5">
                       <SeverityLabel severity={inc.severity} />
@@ -613,7 +677,7 @@ export const DashboardView: React.FC = () => {
                           e.stopPropagation();
                           navigateToIncident('hawkeye', inc.id);
                         }}
-                        className="text-[13.5px] font-medium text-[#16B9F4] hover:text-sky-300"
+                        className="text-[13.5px] font-medium text-[#F97316] hover:text-[#FB923C]"
                       >
                         Investigate
                       </button>
@@ -626,25 +690,33 @@ export const DashboardView: React.FC = () => {
         </div>
       </section>
 
+      {/* Real-Time Cross-Platform Error Predictions */}
+      <RealTimePredictionsPanel
+        predictions={realTimePredictions}
+        compact
+        onRefresh={() => void refreshRealTimePredictions()}
+        onOpenDebugger={() => setActiveNav('application-debugger')}
+      />
+
       {/* Compact Agent Status Overview (All 8 Agents) */}
       <section className="space-y-4">
         <div className="flex items-center justify-between gap-4">
           <div>
-            <h2 className="text-[18px] font-semibold text-[#F1F5FA]">Agent Status</h2>
-            <p className="text-[13px] text-[#94A3B8] mt-0.5">
+            <h2 className="text-[18px] font-semibold text-[#F5F5F5]">Agent Status</h2>
+            <p className="text-[13px] text-[#B3B3B3] mt-0.5">
               Autonomous monitoring, detection, recovery, and learning agents
             </p>
           </div>
           <button
             type="button"
             onClick={() => setActiveNav('live-monitoring')}
-            className="text-[13.5px] font-medium text-[#16B9F4] hover:text-sky-300 whitespace-nowrap"
+            className="text-[13.5px] font-medium text-[#F97316] hover:text-[#FB923C] whitespace-nowrap"
           >
             Open Live Monitoring
           </button>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           {agentOverviewList.map((agent) => {
             const Icon = agent.icon;
             return (
@@ -652,24 +724,19 @@ export const DashboardView: React.FC = () => {
                 key={agent.id}
                 type="button"
                 onClick={() => setActiveNav(agent.targetNav)}
-                className="surface-card px-4 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-[#17243A] hover:border-slate-700/80 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16B9F4]"
+                className="surface-card px-4 py-3.5 flex items-center justify-between gap-3 text-left hover:bg-[#313131] hover:border-[#4A4A4A] transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#F97316]"
               >
                 <div className="flex items-center gap-3 min-w-0">
-                  <Icon
-                    className={`w-[18px] h-[18px] shrink-0 ${
-                      agent.id === 'LEARNING_AGENT' ? 'text-[#8B7CFF]' : 'text-[#16B9F4]'
-                    }`}
-                  />
-                  <span className="text-[14px] font-medium text-[#F1F5FA] truncate">
+                  <Icon className="w-[18px] h-[18px] shrink-0 text-[#B3B3B3]" aria-hidden="true" />
+                  <span className="text-[14px] font-medium text-[#F5F5F5] truncate">
                     {agent.name}
                   </span>
                 </div>
-                <span
-                  className={`inline-flex items-center gap-1.5 text-[12.5px] font-medium shrink-0 ${agent.tone}`}
-                >
-                  <span className={`w-1.5 h-1.5 rounded-full ${agent.dot}`} aria-hidden="true" />
-                  {agent.status}
-                </span>
+                <SemanticStatusBadge
+                  status={agent.semanticStatus}
+                  label={agent.statusLabel}
+                  compact
+                />
               </button>
             );
           })}

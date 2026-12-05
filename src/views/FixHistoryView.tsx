@@ -149,7 +149,7 @@ export const FixHistoryView: React.FC = () => {
     }
     const doc = new jsPDF();
     doc.setFontSize(16);
-    doc.text(`Project Sentinel — Fix History Report (${operatingMode} MODE)`, 14, 18);
+    doc.text(`SENTINEL — Fix History Report (${operatingMode} MODE)`, 14, 18);
     doc.setFontSize(9);
     doc.text(`Generated: ${new Date().toLocaleString()} | Total Records: ${entries.length}`, 14, 25);
 
@@ -198,10 +198,10 @@ export const FixHistoryView: React.FC = () => {
       {/* Header */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div>
-          <h1 className="text-[26px] sm:text-[28px] font-bold text-[#F1F5FA] tracking-tight leading-tight">
+          <h1 className="text-[26px] sm:text-[28px] font-bold text-[#F5F5F5] tracking-tight leading-tight">
             Fix History
           </h1>
-          <p className="text-[14.5px] text-[#94A3B8] mt-1.5">
+          <p className="text-[14.5px] text-[#B3B3B3] mt-1.5">
             Review previous debugging, autonomous recovery, and website investigation records.
           </p>
         </div>
@@ -211,7 +211,7 @@ export const FixHistoryView: React.FC = () => {
             onClick={handleExportCsv}
             className="btn-secondary-tactile h-10 inline-flex items-center gap-2 px-4 text-[13.5px] font-medium rounded-xl whitespace-nowrap cursor-pointer"
           >
-            <Download className="w-4 h-4 text-[#94A3B8]" />
+            <Download className="w-4 h-4 text-[#B3B3B3]" />
             Export CSV
           </button>
           <button
@@ -228,32 +228,32 @@ export const FixHistoryView: React.FC = () => {
       {/* 4 Summary Metric Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
         <div className="surface-elevated p-5 space-y-2">
-          <div className="flex items-center justify-between text-[13px] text-[#94A3B8]">
+          <div className="flex items-center justify-between text-[13px] text-[#B3B3B3]">
             <span>Total Repairs</span>
-            <Wrench className="w-4 h-4 text-[#16B9F4]" />
+            <Wrench className="w-4 h-4 text-[#F97316]" />
           </div>
-          <div className="text-[28px] font-bold text-[#F1F5FA] tabular-nums leading-none">{totalRepairs}</div>
+          <div className="text-[28px] font-bold text-[#F5F5F5] tabular-nums leading-none">{totalRepairs}</div>
         </div>
         <div className="surface-elevated p-5 space-y-2">
-          <div className="flex items-center justify-between text-[13px] text-[#94A3B8]">
+          <div className="flex items-center justify-between text-[13px] text-[#B3B3B3]">
             <span>Successful</span>
-            <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+            <CheckCircle2 className="w-4 h-4 text-[#22C55E]" />
           </div>
-          <div className="text-[28px] font-bold text-emerald-400 tabular-nums leading-none">{successfulCount}</div>
+          <div className="text-[28px] font-bold text-[#22C55E] tabular-nums leading-none">{successfulCount}</div>
         </div>
         <div className="surface-elevated p-5 space-y-2">
-          <div className="flex items-center justify-between text-[13px] text-[#94A3B8]">
+          <div className="flex items-center justify-between text-[13px] text-[#B3B3B3]">
             <span>Failed</span>
-            <XCircle className="w-4 h-4 text-red-400" />
+            <XCircle className="w-4 h-4 text-[#EF4444]" />
           </div>
-          <div className="text-[28px] font-bold text-red-400 tabular-nums leading-none">{failedCount}</div>
+          <div className="text-[28px] font-bold text-[#EF4444] tabular-nums leading-none">{failedCount}</div>
         </div>
         <div className="surface-elevated p-5 space-y-2">
-          <div className="flex items-center justify-between text-[13px] text-[#94A3B8]">
+          <div className="flex items-center justify-between text-[13px] text-[#B3B3B3]">
             <span>Rolled Back</span>
-            <RotateCcw className="w-4 h-4 text-amber-300" />
+            <RotateCcw className="w-4 h-4 text-[#F97316]" />
           </div>
-          <div className="text-[28px] font-bold text-amber-300 tabular-nums leading-none">{rolledBackCount}</div>
+          <div className="text-[28px] font-bold text-[#F97316] tabular-nums leading-none">{rolledBackCount}</div>
         </div>
       </div>
 
@@ -264,11 +264,11 @@ export const FixHistoryView: React.FC = () => {
           onClick={() => setActiveTab('code-history')}
           className={`inline-flex items-center gap-2 px-4 py-2 text-[13.5px] font-medium rounded-lg transition-colors cursor-pointer ${
             activeTab === 'code-history'
-              ? 'bg-[#17243A] text-[#F1F5FA] shadow-sm'
-              : 'text-[#94A3B8] hover:text-[#F1F5FA]'
+              ? 'bg-[#313131] text-[#F5F5F5] shadow-sm'
+              : 'text-[#B3B3B3] hover:text-[#F5F5F5]'
           }`}
         >
-          <History className="w-4 h-4 text-[#16B9F4]" />
+          <History className="w-4 h-4 text-[#F97316]" />
           Code Repair History ({entries.length})
         </button>
         <button
@@ -276,11 +276,11 @@ export const FixHistoryView: React.FC = () => {
           onClick={() => setActiveTab('website-scans')}
           className={`inline-flex items-center gap-2 px-4 py-2 text-[13.5px] font-medium rounded-lg transition-colors cursor-pointer ${
             activeTab === 'website-scans'
-              ? 'bg-[#17243A] text-[#F1F5FA] shadow-sm'
-              : 'text-[#94A3B8] hover:text-[#F1F5FA]'
+              ? 'bg-[#313131] text-[#F5F5F5] shadow-sm'
+              : 'text-[#B3B3B3] hover:text-[#F5F5F5]'
           }`}
         >
-          <Globe className="w-4 h-4 text-[#16B9F4]" />
+          <Globe className="w-4 h-4 text-[#F97316]" />
           Website Investigation History ({websiteScans.length})
         </button>
       </div>
@@ -290,14 +290,14 @@ export const FixHistoryView: React.FC = () => {
           {/* Scan Filters & Compare Bar */}
           <div className="surface-card p-4 grid grid-cols-1 md:grid-cols-3 gap-3">
             <div className="relative">
-              <Search className="w-4 h-4 text-[#64748B] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="w-4 h-4 text-[#8A8A8A] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="search"
                 value={scanSearch}
                 onChange={(e) => setScanSearch(e.target.value)}
                 placeholder="Search website URL or scan ID..."
                 aria-label="Search website scans"
-                className="w-full h-10 pl-10 pr-3.5 text-[13.5px] bg-[#0B1220] border border-slate-700/60 rounded-xl text-[#F1F5FA] placeholder:text-[#64748B] focus:outline-none focus:border-[#16B9F4]"
+                className="w-full h-10 pl-10 pr-3.5 text-[13.5px] bg-[#1A1A1A] border border-[#383838] rounded-xl text-[#F5F5F5] placeholder:text-[#8A8A8A] focus:outline-none focus:border-[#F97316]"
               />
             </div>
 
@@ -305,7 +305,7 @@ export const FixHistoryView: React.FC = () => {
               value={scanStatusFilter}
               onChange={(e) => setScanStatusFilter(e.target.value)}
               aria-label="Filter website scans by status"
-              className="h-10 px-3.5 text-[13.5px] bg-[#0B1220] border border-slate-700/60 rounded-xl text-[#E2E8F0] focus:outline-none focus:border-[#16B9F4]"
+              className="h-10 px-3.5 text-[13.5px] bg-[#1A1A1A] border border-[#383838] rounded-xl text-[#F5F5F5] focus:outline-none focus:border-[#F97316]"
             >
               <option value="ALL">All Website Statuses</option>
               <option value="Healthy">Healthy</option>
@@ -335,44 +335,44 @@ export const FixHistoryView: React.FC = () => {
 
           {/* Scan Comparison Diff Panel */}
           {comparisonResult && (
-            <div className="surface-card p-5 space-y-4 border-[#16B9F4]/35">
+            <div className="surface-card p-5 space-y-4 border-[#F97316]/35">
               <div className="flex items-center justify-between">
-                <div className="text-[15px] font-semibold text-[#16B9F4]">Scan Comparison Summary</div>
+                <div className="text-[15px] font-semibold text-[#F97316]">Scan Comparison Summary</div>
                 <button
                   type="button"
                   onClick={() => setComparisonResult(null)}
-                  className="p-1.5 rounded-lg text-[#94A3B8] hover:text-[#F1F5FA] hover:bg-slate-800/60 cursor-pointer"
+                  className="p-1.5 rounded-lg text-[#B3B3B3] hover:text-[#F5F5F5] hover:bg-[#292929]/60 cursor-pointer"
                   aria-label="Close scan comparison"
                 >
                   <X className="w-4 h-4" />
                 </button>
               </div>
-              <p className="text-[14px] text-[#E2E8F0] leading-relaxed">{comparisonResult.diff.summary}</p>
+              <p className="text-[14px] text-[#F5F5F5] leading-relaxed">{comparisonResult.diff.summary}</p>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 font-mono text-[12.5px]">
                 <div className="surface-inset p-4 space-y-1.5">
-                  <div className="text-[#94A3B8]">Baseline: {comparisonResult.previous.scanId}</div>
-                  <div className="text-[#F1F5FA]">Status: {comparisonResult.previous.overallStatus}</div>
-                  <div className="text-[#CBD5E1]">
+                  <div className="text-[#B3B3B3]">Baseline: {comparisonResult.previous.scanId}</div>
+                  <div className="text-[#F5F5F5]">Status: {comparisonResult.previous.overallStatus}</div>
+                  <div className="text-[#D4D4D4]">
                     HTTP: {comparisonResult.previous.http.statusCode ?? 'N/A'} · Latency:{' '}
                     {comparisonResult.previous.http.responseTimeMs}ms
                   </div>
-                  <div className="text-[#94A3B8]">
+                  <div className="text-[#B3B3B3]">
                     Malware: {comparisonResult.previous.malwareReport.findings.length} · Spam:{' '}
                     {comparisonResult.previous.spamReport.findings.length}
                   </div>
                 </div>
                 <div className="surface-inset p-4 space-y-1.5">
-                  <div className="text-[#94A3B8]">Comparison: {comparisonResult.current.scanId}</div>
-                  <div className="text-[#F1F5FA]">
+                  <div className="text-[#B3B3B3]">Comparison: {comparisonResult.current.scanId}</div>
+                  <div className="text-[#F5F5F5]">
                     Status: {comparisonResult.current.overallStatus} ({comparisonResult.diff.statusTransition})
                   </div>
-                  <div className="text-[#CBD5E1]">
+                  <div className="text-[#D4D4D4]">
                     HTTP: {comparisonResult.current.http.statusCode ?? 'N/A'} · Latency:{' '}
                     {comparisonResult.current.http.responseTimeMs}ms (
                     {comparisonResult.diff.latencyDeltaMs >= 0 ? '+' : ''}
                     {comparisonResult.diff.latencyDeltaMs}ms)
                   </div>
-                  <div className="text-[#94A3B8]">
+                  <div className="text-[#B3B3B3]">
                     Malware: {comparisonResult.current.malwareReport.findings.length} · Spam:{' '}
                     {comparisonResult.current.spamReport.findings.length}
                   </div>
@@ -386,7 +386,7 @@ export const FixHistoryView: React.FC = () => {
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-slate-800/80 text-[12.5px] text-[#94A3B8] bg-[#0B1220]/70">
+                  <tr className="border-b border-[#383838] text-[12.5px] text-[#B3B3B3] bg-[#1A1A1A]/70">
                     <th className="py-3.5 px-4 font-medium">Compare</th>
                     <th className="py-3.5 px-4 font-medium">Website URL</th>
                     <th className="py-3.5 px-4 font-medium">Status</th>
@@ -397,16 +397,16 @@ export const FixHistoryView: React.FC = () => {
                     <th className="py-3.5 px-4 font-medium text-right">Details</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-800/60 text-[13.5px]">
+                <tbody className="divide-y divide-[#383838] text-[13.5px]">
                   {scansLoading ? (
                     <tr>
-                      <td colSpan={8} className="py-12 text-center text-[#94A3B8]">
+                      <td colSpan={8} className="py-12 text-center text-[#B3B3B3]">
                         Loading website investigation history...
                       </td>
                     </tr>
                   ) : websiteScans.length === 0 ? (
                     <tr>
-                      <td colSpan={8} className="py-12 text-center text-[#94A3B8]">
+                      <td colSpan={8} className="py-12 text-center text-[#B3B3B3]">
                         No website URL scans recorded yet. Paste a website URL in Sentinel AI to run a live investigation.
                       </td>
                     </tr>
@@ -415,39 +415,39 @@ export const FixHistoryView: React.FC = () => {
                       const st = getWebsiteStatusStyle(scan.overallStatus);
                       const checked = compareIds.includes(scan.scanId);
                       return (
-                        <tr key={scan.scanId} className="hover:bg-[#17243A]/60 transition-colors">
+                        <tr key={scan.scanId} className="hover:bg-[#313131]/60 transition-colors">
                           <td className="py-3.5 px-4">
                             <input
                               type="checkbox"
                               checked={checked}
                               onChange={() => toggleCompareSelection(scan.scanId)}
                               aria-label={`Select scan ${scan.scanId} for comparison`}
-                              className="w-4 h-4 rounded border-slate-600 bg-[#0B1220] accent-[#16B9F4] cursor-pointer"
+                              className="w-4 h-4 rounded border-[#383838] bg-[#1A1A1A] accent-[#F97316] cursor-pointer"
                             />
                           </td>
-                          <td className="py-3.5 px-4 font-mono text-[13px] text-[#16B9F4] max-w-xs truncate" title={scan.websiteUrl}>
+                          <td className="py-3.5 px-4 font-mono text-[13px] text-[#F97316] max-w-xs truncate" title={scan.websiteUrl}>
                             {scan.websiteUrl}
                           </td>
                           <td className="py-3.5 px-4 whitespace-nowrap">
                             <span className={`text-[13px] font-medium ${st.text}`}>{scan.overallStatus}</span>
                           </td>
-                          <td className="py-3.5 px-4 font-mono text-[13px] text-[#CBD5E1] whitespace-nowrap tabular-nums">
+                          <td className="py-3.5 px-4 font-mono text-[13px] text-[#D4D4D4] whitespace-nowrap tabular-nums">
                             {scan.http.statusCode ?? 'ERR'} · {scan.http.responseTimeMs}ms
                           </td>
-                          <td className="py-3.5 px-4 text-[13px] text-[#CBD5E1] whitespace-nowrap">
+                          <td className="py-3.5 px-4 text-[13px] text-[#D4D4D4] whitespace-nowrap">
                             {scan.malwareReport.status} ({scan.malwareReport.findings.length})
                           </td>
-                          <td className="py-3.5 px-4 text-[13px] text-[#CBD5E1] whitespace-nowrap">
+                          <td className="py-3.5 px-4 text-[13px] text-[#D4D4D4] whitespace-nowrap">
                             {scan.spamReport.status} ({scan.spamReport.findings.length})
                           </td>
-                          <td className="py-3.5 px-4 font-mono text-[12.5px] text-[#94A3B8] whitespace-nowrap tabular-nums">
+                          <td className="py-3.5 px-4 font-mono text-[12.5px] text-[#B3B3B3] whitespace-nowrap tabular-nums">
                             {new Date(scan.completedAt).toLocaleString()}
                           </td>
                           <td className="py-3.5 px-4 text-right whitespace-nowrap">
                             <button
                               type="button"
                               onClick={() => setSelectedScanModal(scan)}
-                              className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#16B9F4] hover:text-sky-300 cursor-pointer"
+                              className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#F97316] hover:text-[#FB923C] cursor-pointer"
                             >
                               <Eye className="w-3.5 h-3.5" />
                               Inspect
@@ -467,21 +467,21 @@ export const FixHistoryView: React.FC = () => {
           {/* Code History Filters */}
           <div className="surface-card p-4 grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div className="relative">
-              <Search className="w-4 h-4 text-[#64748B] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+              <Search className="w-4 h-4 text-[#8A8A8A] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="search"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Search incident ID, error type, root cause..."
                 aria-label="Search fix history"
-                className="w-full h-10 pl-10 pr-3.5 text-[13.5px] bg-[#0B1220] border border-slate-700/60 rounded-xl text-[#F1F5FA] placeholder:text-[#64748B] focus:outline-none focus:border-[#16B9F4]"
+                className="w-full h-10 pl-10 pr-3.5 text-[13.5px] bg-[#1A1A1A] border border-[#383838] rounded-xl text-[#F5F5F5] placeholder:text-[#8A8A8A] focus:outline-none focus:border-[#F97316]"
               />
             </div>
             <select
               value={outcome}
               onChange={(e) => setOutcome(e.target.value)}
               aria-label="Filter by outcome"
-              className="h-10 px-3.5 text-[13.5px] bg-[#0B1220] border border-slate-700/60 rounded-xl text-[#E2E8F0] focus:outline-none focus:border-[#16B9F4]"
+              className="h-10 px-3.5 text-[13.5px] bg-[#1A1A1A] border border-[#383838] rounded-xl text-[#F5F5F5] focus:outline-none focus:border-[#F97316]"
             >
               <option value="ALL">All Outcomes</option>
               <option value="VERIFIED">Verified</option>
@@ -494,7 +494,7 @@ export const FixHistoryView: React.FC = () => {
               value={service}
               onChange={(e) => setService(e.target.value)}
               aria-label="Filter history by service"
-              className="h-10 px-3.5 text-[13.5px] bg-[#0B1220] border border-slate-700/60 rounded-xl text-[#E2E8F0] focus:outline-none focus:border-[#16B9F4]"
+              className="h-10 px-3.5 text-[13.5px] bg-[#1A1A1A] border border-[#383838] rounded-xl text-[#F5F5F5] focus:outline-none focus:border-[#F97316]"
             >
               <option value="ALL">All Services</option>
               <option value="Frontend">Frontend</option>
@@ -511,7 +511,7 @@ export const FixHistoryView: React.FC = () => {
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-slate-800/80 text-[12px] text-[#94A3B8] bg-[#0B1220]/70">
+                  <tr className="border-b border-[#383838] text-[12px] text-[#B3B3B3] bg-[#1A1A1A]/70">
                     <th className="py-3.5 pl-4 pr-2.5 font-medium whitespace-nowrap">Incident ID</th>
                     <th className="py-3.5 px-2.5 font-medium whitespace-nowrap">Error Type</th>
                     <th className="py-3.5 px-2.5 font-medium">Root Cause</th>
@@ -521,16 +521,16 @@ export const FixHistoryView: React.FC = () => {
                     <th className="py-3.5 pl-2.5 pr-4 font-medium text-right whitespace-nowrap">Details</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-slate-800/60 text-[13px]">
+                <tbody className="divide-y divide-[#383838] text-[13px]">
                   {loading ? (
                     <tr>
-                      <td colSpan={7} className="py-12 text-center text-[#94A3B8]">
+                      <td colSpan={7} className="py-12 text-center text-[#B3B3B3]">
                         Loading fix history...
                       </td>
                     </tr>
                   ) : entries.length === 0 ? (
                     <tr>
-                      <td colSpan={7} className="py-12 text-center text-[#94A3B8]">
+                      <td colSpan={7} className="py-12 text-center text-[#B3B3B3]">
                         No repair history records match your filters in {operatingMode} mode.
                       </td>
                     </tr>
@@ -539,21 +539,21 @@ export const FixHistoryView: React.FC = () => {
                       <tr
                         key={entry.id}
                         onClick={() => openModal(entry, 'details')}
-                        className="hover:bg-[#17243A]/60 transition-colors cursor-pointer"
+                        className="hover:bg-[#313131]/60 transition-colors cursor-pointer"
                       >
-                        <td className="py-3.5 pl-4 pr-2.5 font-mono text-[12.5px] text-[#16B9F4] whitespace-nowrap">
+                        <td className="py-3.5 pl-4 pr-2.5 font-mono text-[12.5px] text-[#F97316] whitespace-nowrap">
                           {entry.incidentId}
                         </td>
-                        <td className="py-3.5 px-2.5 text-[#F1F5FA] font-medium max-w-[155px] truncate" title={entry.errorType}>
+                        <td className="py-3.5 px-2.5 text-[#F5F5F5] font-medium max-w-[155px] truncate" title={entry.errorType}>
                           {entry.errorType}
                         </td>
-                        <td className="py-3.5 px-2.5 text-[#CBD5E1] max-w-[180px] truncate" title={entry.rootCause}>
+                        <td className="py-3.5 px-2.5 text-[#D4D4D4] max-w-[180px] truncate" title={entry.rootCause}>
                           {entry.rootCause}
                         </td>
-                        <td className="py-3.5 px-2.5 font-mono text-[12px] text-[#94A3B8] whitespace-nowrap tabular-nums">
+                        <td className="py-3.5 px-2.5 font-mono text-[12px] text-[#B3B3B3] whitespace-nowrap tabular-nums">
                           {new Date(entry.updatedAt).toLocaleDateString()}
                         </td>
-                        <td className="py-3.5 px-2.5 text-[#CBD5E1] max-w-[180px] truncate" title={entry.repairAction}>
+                        <td className="py-3.5 px-2.5 text-[#D4D4D4] max-w-[180px] truncate" title={entry.repairAction}>
                           {entry.repairAction}
                         </td>
                         <td className="py-3.5 px-2.5 whitespace-nowrap">
@@ -567,7 +567,7 @@ export const FixHistoryView: React.FC = () => {
                             type="button"
                             onClick={() => openModal(entry, 'details')}
                             aria-label={`View details for ${entry.incidentId}`}
-                            className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#16B9F4] hover:text-sky-300 cursor-pointer"
+                            className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#F97316] hover:text-[#FB923C] cursor-pointer"
                           >
                             <Eye className="w-3.5 h-3.5" />
                             View Report
@@ -596,15 +596,15 @@ export const FixHistoryView: React.FC = () => {
             onClick={(e) => e.stopPropagation()}
             className="surface-elevated animate-modal-enter w-full max-w-4xl p-6 space-y-4 max-h-[88vh] overflow-y-auto"
           >
-            <div className="flex items-center justify-between border-b border-slate-800/80 pb-4">
-              <h2 className="text-[18px] font-semibold text-[#F1F5FA]">
+            <div className="flex items-center justify-between border-b border-[#383838] pb-4">
+              <h2 className="text-[18px] font-semibold text-[#F5F5F5]">
                 Website Investigation Report — {selectedScanModal.hostname}
               </h2>
               <button
                 type="button"
                 onClick={() => setSelectedScanModal(null)}
                 aria-label="Close website scan report"
-                className="p-2 rounded-lg text-[#94A3B8] hover:text-[#F1F5FA] hover:bg-slate-800/60 cursor-pointer"
+                className="p-2 rounded-lg text-[#B3B3B3] hover:text-[#F5F5F5] hover:bg-[#292929]/60 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -637,12 +637,12 @@ export const FixHistoryView: React.FC = () => {
             onClick={(e) => e.stopPropagation()}
             className="surface-elevated animate-modal-enter w-full max-w-3xl p-6 sm:p-7 space-y-5 max-h-[88vh] overflow-y-auto"
           >
-            <div className="flex items-start justify-between gap-4 border-b border-slate-800/80 pb-4">
+            <div className="flex items-start justify-between gap-4 border-b border-[#383838] pb-4">
               <div>
-                <h2 className="text-[18px] font-semibold text-[#F1F5FA]">
+                <h2 className="text-[18px] font-semibold text-[#F5F5F5]">
                   {modalEntry.incidentId} · {modalEntry.errorType}
                 </h2>
-                <div className="text-[13px] text-[#94A3B8] mt-1">
+                <div className="text-[13px] text-[#B3B3B3] mt-1">
                   {modalEntry.service} · Agent: {modalEntry.agentResponsible} · {modalEntry.approvalInfo}
                 </div>
               </div>
@@ -650,7 +650,7 @@ export const FixHistoryView: React.FC = () => {
                 type="button"
                 onClick={() => setModalEntry(null)}
                 aria-label="Close history modal"
-                className="p-2 rounded-lg text-[#94A3B8] hover:text-[#F1F5FA] hover:bg-slate-800/60 cursor-pointer"
+                className="p-2 rounded-lg text-[#B3B3B3] hover:text-[#F5F5F5] hover:bg-[#292929]/60 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -663,7 +663,7 @@ export const FixHistoryView: React.FC = () => {
                   type="button"
                   onClick={() => setModalTab(tab)}
                   className={`px-3.5 py-1.5 text-[13px] font-medium rounded-lg transition-colors cursor-pointer ${
-                    modalTab === tab ? 'bg-[#17243A] text-[#F1F5FA]' : 'text-[#94A3B8] hover:text-[#F1F5FA]'
+                    modalTab === tab ? 'bg-[#313131] text-[#F5F5F5]' : 'text-[#B3B3B3] hover:text-[#F5F5F5]'
                   }`}
                 >
                   {tab === 'code' ? 'Code Diff' : tab === 'timeline' ? 'Agent Timeline' : 'Recovery Report'}
@@ -672,58 +672,58 @@ export const FixHistoryView: React.FC = () => {
             </div>
 
             {modalTab === 'details' && (
-              <div className="space-y-4 text-[14px] text-[#CBD5E1]">
+              <div className="space-y-4 text-[14px] text-[#D4D4D4]">
                 <div className="surface-inset p-4 space-y-1.5">
-                  <div className="text-[12.5px] font-semibold text-[#94A3B8]">Original Error</div>
-                  <div className="font-mono text-[13px] text-red-300 break-words">{modalEntry.originalError}</div>
+                  <div className="text-[12.5px] font-semibold text-[#B3B3B3]">Original Error</div>
+                  <div className="font-mono text-[13px] text-[#EF4444] break-words">{modalEntry.originalError}</div>
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <div className="surface-inset p-4 space-y-1.5">
-                    <div className="text-[12.5px] font-semibold text-[#94A3B8]">Root Cause</div>
-                    <p className="text-[13.5px] text-[#F1F5FA] leading-relaxed">{modalEntry.rootCause}</p>
+                    <div className="text-[12.5px] font-semibold text-[#B3B3B3]">Root Cause</div>
+                    <p className="text-[13.5px] text-[#F5F5F5] leading-relaxed">{modalEntry.rootCause}</p>
                   </div>
                   <div className="surface-inset p-4 space-y-1.5">
-                    <div className="text-[12.5px] font-semibold text-[#94A3B8]">Recovery Solution</div>
-                    <p className="text-[13.5px] text-[#F1F5FA] leading-relaxed">{modalEntry.aiSolution}</p>
+                    <div className="text-[12.5px] font-semibold text-[#B3B3B3]">Recovery Solution</div>
+                    <p className="text-[13.5px] text-[#F5F5F5] leading-relaxed">{modalEntry.aiSolution}</p>
                   </div>
                 </div>
                 <div className="surface-inset p-4 grid grid-cols-1 sm:grid-cols-2 gap-3 text-[13px]">
                   <div>
-                    <span className="text-[#94A3B8]">Test Result: </span>
+                    <span className="text-[#B3B3B3]">Test Result: </span>
                     <span
                       className={`font-mono font-medium ${
                         modalEntry.testResult === 'PASSED'
-                          ? 'text-emerald-400'
+                          ? 'text-[#22C55E]'
                           : modalEntry.testResult === 'FAILED'
-                            ? 'text-red-400'
-                            : 'text-amber-300'
+                            ? 'text-[#EF4444]'
+                            : 'text-[#F97316]'
                       }`}
                     >
                       {modalEntry.testResult}
                     </span>
                   </div>
                   <div>
-                    <span className="text-[#94A3B8]">Deployment: </span>
-                    <span className="font-mono text-[#F1F5FA]">{modalEntry.deploymentStatus}</span>
+                    <span className="text-[#B3B3B3]">Deployment: </span>
+                    <span className="font-mono text-[#F5F5F5]">{modalEntry.deploymentStatus}</span>
                   </div>
                   <div>
-                    <span className="text-[#94A3B8]">Modified Files: </span>
-                    <span className="font-mono text-[#16B9F4]">{modalEntry.modifiedFiles.join(', ') || 'None'}</span>
+                    <span className="text-[#B3B3B3]">Modified Files: </span>
+                    <span className="font-mono text-[#F97316]">{modalEntry.modifiedFiles.join(', ') || 'None'}</span>
                   </div>
                   <div>
-                    <span className="text-[#94A3B8]">Rollback Status: </span>
-                    <span className="font-mono text-[#F1F5FA]">{modalEntry.rollbackStatus}</span>
+                    <span className="text-[#B3B3B3]">Rollback Status: </span>
+                    <span className="font-mono text-[#F5F5F5]">{modalEntry.rollbackStatus}</span>
                   </div>
                 </div>
                 <div className="surface-inset p-4 space-y-1">
-                  <div className="text-[12.5px] font-semibold text-[#94A3B8]">Recovery Verification</div>
-                  <p className="text-[13.5px] text-emerald-300 leading-relaxed">{modalEntry.performanceAfterRepair}</p>
+                  <div className="text-[12.5px] font-semibold text-[#B3B3B3]">Recovery Verification</div>
+                  <p className="text-[13.5px] text-[#22C55E] leading-relaxed">{modalEntry.performanceAfterRepair}</p>
                 </div>
               </div>
             )}
 
             {modalTab === 'code' && (
-              <pre className="surface-inset p-4 text-[12.5px] font-mono text-[#E2E8F0] overflow-x-auto whitespace-pre-wrap leading-relaxed">
+              <pre className="surface-inset p-4 text-[12.5px] font-mono text-[#F5F5F5] overflow-x-auto whitespace-pre-wrap leading-relaxed">
                 {modalEntry.diffPreview || 'No code diff recorded for this entry.'}
               </pre>
             )}
@@ -731,18 +731,18 @@ export const FixHistoryView: React.FC = () => {
             {modalTab === 'timeline' && (
               <div className="space-y-3">
                 {modalEntry.agentTimeline.length === 0 ? (
-                  <p className="text-[13.5px] text-[#94A3B8]">No agent execution timeline recorded.</p>
+                  <p className="text-[13.5px] text-[#B3B3B3]">No agent execution timeline recorded.</p>
                 ) : (
                   modalEntry.agentTimeline.map((run) => (
                     <div key={run.runId} className="surface-inset p-4 text-[13px] space-y-1.5">
                       <div className="flex items-center justify-between font-mono">
-                        <span className="text-[#16B9F4] font-semibold">{run.agent}</span>
-                        <span className={run.status === 'COMPLETED' ? 'text-emerald-400' : 'text-red-400'}>
+                        <span className="text-[#F97316] font-semibold">{run.agent}</span>
+                        <span className={run.status === 'COMPLETED' ? 'text-[#22C55E]' : 'text-[#EF4444]'}>
                           {run.status} ({run.durationMs ?? 0}ms)
                         </span>
                       </div>
-                      <div className="text-[#94A3B8]">{run.responsibility}</div>
-                      {run.outputSummary && <div className="text-[#E2E8F0]">{run.outputSummary}</div>}
+                      <div className="text-[#B3B3B3]">{run.responsibility}</div>
+                      {run.outputSummary && <div className="text-[#F5F5F5]">{run.outputSummary}</div>}
                     </div>
                   ))
                 )}

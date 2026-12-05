@@ -92,10 +92,10 @@ export const IntegrationsView: React.FC = () => {
   return (
     <div className="space-y-6 pb-12">
       <div>
-        <h1 className="text-[26px] sm:text-[28px] font-bold text-[#F1F5FA] tracking-tight leading-tight">
+        <h1 className="text-[26px] sm:text-[28px] font-bold text-[#F5F5F5] tracking-tight leading-tight">
           Integrations
         </h1>
-        <p className="text-[14.5px] text-[#94A3B8] mt-1.5">
+        <p className="text-[14.5px] text-[#B3B3B3] mt-1.5">
           Connect repositories, error trackers, and cloud observability sources. Credentials are stored strictly server-side.
         </p>
       </div>
@@ -106,38 +106,38 @@ export const IntegrationsView: React.FC = () => {
             <div className="space-y-3">
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <h2 className="text-[17px] font-semibold text-[#F1F5FA]">{item.name}</h2>
-                  <div className="text-[13px] text-[#94A3B8] mt-0.5">
+                  <h2 className="text-[17px] font-semibold text-[#F5F5F5]">{item.name}</h2>
+                  <div className="text-[13px] text-[#B3B3B3] mt-0.5">
                     {item.category} · {item.hasSecretSaved ? 'Server credential stored' : 'Not configured'}
                   </div>
                 </div>
                 <ConnectionStatusLabel status={item.status} />
               </div>
 
-              <p className="text-[14px] text-[#CBD5E1] leading-relaxed">{item.description}</p>
+              <p className="text-[14px] text-[#D4D4D4] leading-relaxed">{item.description}</p>
 
               {(item.projectOrRepo || item.endpointUrl) && (
-                <div className="surface-inset px-4 py-3 text-[12.5px] font-mono text-[#94A3B8] space-y-1">
-                  {item.projectOrRepo && <div className="text-[#E2E8F0]">Target: {item.projectOrRepo}</div>}
+                <div className="surface-inset px-4 py-3 text-[12.5px] font-mono text-[#B3B3B3] space-y-1">
+                  {item.projectOrRepo && <div className="text-[#F5F5F5]">Target: {item.projectOrRepo}</div>}
                   {item.endpointUrl && <div className="truncate">Endpoint: {item.endpointUrl}</div>}
                   {item.lastTestedAt && <div>Last verified: {new Date(item.lastTestedAt).toLocaleString()}</div>}
                 </div>
               )}
 
               {item.lastError && (
-                <div className="text-[13px] text-red-300 bg-red-950/35 border border-red-500/30 rounded-xl px-4 py-2.5">
+                <div className="text-[13px] text-[#EF4444] bg-[#EF4444]/10 border border-[#EF4444]/30 rounded-xl px-4 py-2.5">
                   {item.lastError}
                 </div>
               )}
             </div>
 
-            <div className="flex flex-wrap items-center gap-2.5 pt-4 border-t border-slate-800/80">
+            <div className="flex flex-wrap items-center gap-2.5 pt-4 border-t border-[#383838]">
               <button
                 type="button"
                 onClick={() => openConfigModal(item)}
                 className="btn-secondary-tactile h-9.5 inline-flex items-center gap-2 px-4 text-[13px] font-medium rounded-xl whitespace-nowrap cursor-pointer"
               >
-                <Settings2 className="w-3.5 h-3.5 text-[#94A3B8]" />
+                <Settings2 className="w-3.5 h-3.5 text-[#B3B3B3]" />
                 Configure
               </button>
 
@@ -165,7 +165,7 @@ export const IntegrationsView: React.FC = () => {
                   type="button"
                   onClick={() => handleDisconnect(item)}
                   disabled={busyProvider === item.provider}
-                  className="h-9.5 inline-flex items-center gap-1.5 px-3.5 text-[13px] font-medium bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-500/35 rounded-xl whitespace-nowrap cursor-pointer"
+                  className="h-9.5 inline-flex items-center gap-1.5 px-3.5 text-[13px] font-medium bg-[#EF4444]/15 hover:bg-[#EF4444]/25 text-[#EF4444] border border-[#EF4444]/35 rounded-xl whitespace-nowrap cursor-pointer"
                 >
                   <Unplug className="w-3.5 h-3.5" />
                   Disconnect
@@ -192,24 +192,24 @@ export const IntegrationsView: React.FC = () => {
           >
             <div className="flex items-start justify-between gap-4">
               <div>
-                <h2 id="config-int-title" className="text-[18px] font-semibold text-[#F1F5FA]">
+                <h2 id="config-int-title" className="text-[18px] font-semibold text-[#F5F5F5]">
                   Configure {editing.name}
                 </h2>
-                <p className="text-[13px] text-[#94A3B8] mt-0.5">{editing.category}</p>
+                <p className="text-[13px] text-[#B3B3B3] mt-0.5">{editing.category}</p>
               </div>
               <button
                 type="button"
                 onClick={() => setEditing(null)}
                 aria-label="Close integration configuration"
-                className="p-2 rounded-lg text-[#94A3B8] hover:text-[#F1F5FA] hover:bg-slate-800/60 cursor-pointer"
+                className="p-2 rounded-lg text-[#B3B3B3] hover:text-[#F5F5F5] hover:bg-[#292929]/60 cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             <div className="surface-inset p-4 space-y-2">
-              <div className="text-[13px] font-semibold text-[#16B9F4]">Setup Instructions</div>
-              <ol className="list-decimal pl-5 space-y-1.5 text-[13px] text-[#CBD5E1] leading-relaxed">
+              <div className="text-[13px] font-semibold text-[#F97316]">Setup Instructions</div>
+              <ol className="list-decimal pl-5 space-y-1.5 text-[13px] text-[#D4D4D4] leading-relaxed">
                 {editing.setupInstructions.map((step, i) => (
                   <li key={i}>{step}</li>
                 ))}
@@ -221,7 +221,7 @@ export const IntegrationsView: React.FC = () => {
                 if (field.key === 'endpointUrl') {
                   return (
                     <div key={field.key}>
-                      <label htmlFor={`field-${field.key}`} className="block text-[13px] font-medium text-[#CBD5E1] mb-1.5">
+                      <label htmlFor={`field-${field.key}`} className="block text-[13px] font-medium text-[#D4D4D4] mb-1.5">
                         {field.label}
                       </label>
                       <input
@@ -231,7 +231,7 @@ export const IntegrationsView: React.FC = () => {
                         value={endpointUrl}
                         onChange={(e) => setEndpointUrl(e.target.value)}
                         placeholder={field.placeholder}
-                        className="w-full h-10 px-3.5 text-[13.5px] bg-[#0B1220] border border-slate-700/70 rounded-xl text-[#F1F5FA] placeholder:text-[#64748B] focus:outline-none focus:border-[#16B9F4]"
+                        className="w-full h-10 px-3.5 text-[13.5px] bg-[#1A1A1A] border border-[#383838] rounded-xl text-[#F5F5F5] placeholder:text-[#8A8A8A] focus:outline-none focus:border-[#F97316]"
                       />
                     </div>
                   );
@@ -239,7 +239,7 @@ export const IntegrationsView: React.FC = () => {
                 if (field.key === 'projectOrRepo') {
                   return (
                     <div key={field.key}>
-                      <label htmlFor={`field-${field.key}`} className="block text-[13px] font-medium text-[#CBD5E1] mb-1.5">
+                      <label htmlFor={`field-${field.key}`} className="block text-[13px] font-medium text-[#D4D4D4] mb-1.5">
                         {field.label}
                       </label>
                       <input
@@ -249,14 +249,14 @@ export const IntegrationsView: React.FC = () => {
                         value={projectOrRepo}
                         onChange={(e) => setProjectOrRepo(e.target.value)}
                         placeholder={field.placeholder}
-                        className="w-full h-10 px-3.5 text-[13.5px] bg-[#0B1220] border border-slate-700/70 rounded-xl text-[#F1F5FA] placeholder:text-[#64748B] focus:outline-none focus:border-[#16B9F4]"
+                        className="w-full h-10 px-3.5 text-[13.5px] bg-[#1A1A1A] border border-[#383838] rounded-xl text-[#F5F5F5] placeholder:text-[#8A8A8A] focus:outline-none focus:border-[#F97316]"
                       />
                     </div>
                   );
                 }
                 return (
                   <div key={field.key}>
-                    <label htmlFor={`field-${field.key}`} className="block text-[13px] font-medium text-[#CBD5E1] mb-1.5">
+                    <label htmlFor={`field-${field.key}`} className="block text-[13px] font-medium text-[#D4D4D4] mb-1.5">
                       {field.label} (stored server-side only)
                     </label>
                     <input
@@ -266,7 +266,7 @@ export const IntegrationsView: React.FC = () => {
                       value={secretValues[field.key] ?? ''}
                       onChange={(e) => setSecretValues((prev) => ({ ...prev, [field.key]: e.target.value }))}
                       placeholder={editing.hasSecretSaved ? '•••••••• (leave blank to keep saved secret)' : field.placeholder}
-                      className="w-full h-10 px-3.5 text-[13.5px] bg-[#0B1220] border border-slate-700/70 rounded-xl text-[#F1F5FA] placeholder:text-[#64748B] font-mono focus:outline-none focus:border-[#16B9F4]"
+                      className="w-full h-10 px-3.5 text-[13.5px] bg-[#1A1A1A] border border-[#383838] rounded-xl text-[#F5F5F5] placeholder:text-[#8A8A8A] font-mono focus:outline-none focus:border-[#F97316]"
                     />
                   </div>
                 );

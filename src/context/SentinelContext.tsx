@@ -8,12 +8,14 @@ import {
   type HawkeyeStatusSnapshot,
   type LearningAgentDashboardSnapshot,
   type OperatingMode,
+  type RealTimePredictionSnapshot,
   type SentinelStreamEvent,
 } from '../shared/types';
 
 export type NavSection =
   | 'dashboard'
   | 'sentinel-ai'
+  | 'application-debugger'
   | 'live-monitoring'
   | 'error-logs'
   | 'hawkeye'
@@ -70,6 +72,9 @@ interface SentinelContextValue {
   learningDashboard: LearningAgentDashboardSnapshot | null;
   refreshLearningDashboard: () => Promise<void>;
   toggleLearningAgentEnabled: (enabled: boolean) => Promise<void>;
+  // Real-Time Error Predictions (connected across Web, Android, HAWKEYE & Learning Agent)
+  realTimePredictions: RealTimePredictionSnapshot | null;
+  refreshRealTimePredictions: () => Promise<void>;
   // Auth & RBAC
   user: User | null;
   authReady: boolean;
@@ -101,6 +106,8 @@ export const SentinelProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const [hawkeyeStatus, setHawkeyeStatus] = useState<HawkeyeStatusSnapshot | null>(null);
   const [learningDashboard, setLearningDashboard] =
     useState<LearningAgentDashboardSnapshot | null>(null);
+  const [realTimePredictions, setRealTimePredictions] =
+    useState<RealTimePredictionSnapshot | null>(null);
   const [user, setUser] = useState<User | null>(null);
   const [authReady, setAuthReady] = useState(false);
   const [demoRole, setDemoRoleState] = useState<'admin' | 'engineer' | 'viewer'>('admin');
@@ -217,6 +224,15 @@ export const SentinelProvider: React.FC<{ children: React.ReactNode }> = ({ chil
     [operatingMode, bumpRevision, showToast]
   );
 
+  const refreshRealTimePredictions = useCallback(async () => {
+    try {
+      const res = await sentinelApi.getRealTimePredictions(operatingMode);
+      setRealTimePredictions(res.predictions);
+    } catch {
+      // Ignore transient startup errors
+    }
+  }, [operatingMode]);
+
   useEffect(() => {
     refreshSettings();
   }, [refreshSettings]);
@@ -224,7 +240,8 @@ export const SentinelProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   useEffect(() => {
     refreshHawkeyeStatus();
     refreshLearningDashboard();
-  }, [refreshHawkeyeStatus, refreshLearningDashboard, dataRevision]);
+    refreshRealTimePredictions();
+  }, [refreshHawkeyeStatus, refreshLearningDashboard, refreshRealTimePredictions, dataRevision]);
 
   const setOperatingMode = useCallback(
     async (mode: OperatingMode) => {
@@ -321,7 +338,9 @@ export const SentinelProvider: React.FC<{ children: React.ReactNode }> = ({ chil
           parsed.type === 'website_health_alert' ||
           parsed.type === 'hawkeye_state_updated' ||
           parsed.type === 'hawkeye_execution_progress' ||
-          parsed.type === 'learning_agent_updated'
+          parsed.type === 'learning_agent_updated' ||
+          parsed.type === 'debugger_analysis_completed' ||
+          parsed.type === 'error_prediction_updated'
         ) {
           bumpRevision();
         }
@@ -346,6 +365,10 @@ export const SentinelProvider: React.FC<{ children: React.ReactNode }> = ({ chil
       'hawkeye_state_updated',
       'hawkeye_execution_progress',
       'learning_agent_updated',
+      'debugger_analysis_started',
+      'debugger_analysis_progress',
+      'debugger_analysis_completed',
+      'error_prediction_updated',
     ];
 
     const connect = () => {
@@ -451,6 +474,8 @@ export const SentinelProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         learningDashboard,
         refreshLearningDashboard,
         toggleLearningAgentEnabled,
+        realTimePredictions,
+        refreshRealTimePredictions,
         user,
         authReady,
         userRole,

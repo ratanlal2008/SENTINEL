@@ -70,6 +70,14 @@ import {
   SUPPORTED_LANGUAGES,
 } from './src/server/core/assistantLanguage.ts';
 import { learningAgent } from './src/server/agents/learningAgent.ts';
+import {
+  deleteDebuggerSessionById,
+  getDebuggerSessionById,
+  getRealTimePredictionsSnapshot,
+  listDebuggerSessions,
+  runAndroidApplicationDebugAnalysis,
+  runWebApplicationDebugAnalysis,
+} from './src/server/agents/applicationDebuggerOrchestrator.ts';
 import { sanitizeProjectId } from './src/server/store/operationalMemoryDb.ts';
 import type { ResolvedLanguageCode, SupportedLanguageCode } from './src/shared/chatTypes.ts';
 
@@ -379,6 +387,7 @@ async function createApp() {
     })
   );
 
+  app.use('/api/debugger', express.json({ limit: '25mb' }));
   app.use(express.json({ limit: '10mb' }));
   app.use(express.text({ type: ['text/plain', 'text/csv'], limit: '1mb' }));
 
@@ -1734,6 +1743,149 @@ async function createApp() {
         error: err instanceof Error ? err.message : 'Failed to apply retention policy.',
       });
     }
+  });
+
+  // --- APPLICATION DEBUGGER (WEB & ANDROID) + REAL-TIME ERROR PREDICTION ---
+  const DebuggerFileInputSchema = z.object({
+    name: z.string().min(1).max(240),
+    content: z.string().min(1).max(16_000_000),
+    encoding: z.enum(['utf8', 'base64']).optional().default('utf8'),
+    sizeBytes: z.number().int().min(0).max(20_000_000).optional(),
+  });
+
+  const WebDebuggerAnalyzeSchema = z.object({
+    mode: z.enum(['DEMO', 'LIVE']).optional(),
+    websiteUrl: z.string().max(2048).optional(),
+    pastedLogs: z.string().max(4_000_000).optional(),
+    files: z.array(DebuggerFileInputSchema).max(6).optional().default([]),
+  });
+
+  const AndroidDebuggerAnalyzeSchema = z.object({
+    mode: z.enum(['DEMO', 'LIVE']).optional(),
+    metadata: z
+      .object({
+        appName: z.string().max(160).optional(),
+        packageName: z.string().max(200).optional(),
+        deviceModel: z.string().max(140).optional(),
+        androidVersion: z.string().max(40).optional(),
+        approxErrorTime: z.string().max(80).optional(),
+        issueDescription: z.string().max(2000).optional(),
+      })
+      .optional(),
+    files: z.array(DebuggerFileInputSchema).min(1, 'Upload at least one Android diagnostic file or bug report.').max(6),
+  });
+
+  app.get('/api/debugger/sessions', (req: Request, res: Response) => {
+    const mode = getModeParam(req);
+    const projectId = getProjectIdParam(req);
+    const sessions = listDebuggerSessions(mode);
+    const predictions = getRealTimePredictionsSnapshot(mode, projectId);
+    return res.json({ sessions, predictions, total: sessions.length });
+  });
+
+  app.get('/api/debugger/predictions', (req: Request, res: Response) => {
+    const mode = getModeParam(req);
+    const projectId = getProjectIdParam(req);
+    const predictions = getRealTimePredictionsSnapshot(mode, projectId);
+    return res.json({ predictions });
+  });
+
+  app.get('/api/debugger/sessions/:id', (req: Request, res: Response) => {
+    const session = getDebuggerSessionById(String(req.params.id));
+    if (!session) {
+      return res.status(404).json({ error: `Debugger session ${req.params.id} not found.` });
+    }
+    return res.json({ session });
+  });
+
+  app.post('/api/debugger/web/analyze', async (req: Request, res: Response) => {
+    const parsed = WebDebuggerAnalyzeSchema.safeParse(req.body ?? {});
+    if (!parsed.success) {
+      return res.status(400).json({
+        error: 'Invalid Web Application Debugger payload.',
+        details: parsed.error.flatten(),
+      });
+    }
+    const hasFiles = parsed.data.files.length > 0;
+    const hasPasted = Boolean(parsed.data.pastedLogs && parsed.data.pastedLogs.trim().length > 0);
+    const hasUrl = Boolean(parsed.data.websiteUrl && parsed.data.websiteUrl.trim().length > 0);
+    if (!hasFiles && !hasPasted && !hasUrl) {
+      return res.status(400).json({
+        error: 'Upload at least one log file, paste error logs, or enter a website URL to analyze.',
+      });
+    }
+
+    const mode = parsed.data.mode ?? getModeParam(req);
+    const projectId = getProjectIdParam(req);
+    const actor = resolveActor(req, mode);
+    if (mode === 'LIVE' && actor.role === 'viewer') {
+      return res.status(403).json({
+        error: 'Sign in with an Engineer or Administrator account to run Web Application Debugger analyses in Live mode.',
+      });
+    }
+
+    try {
+      const result = await runWebApplicationDebugAnalysis({
+        mode,
+        actor: actor.actor,
+        projectId,
+        websiteUrl: parsed.data.websiteUrl,
+        pastedLogs: parsed.data.pastedLogs,
+        files: parsed.data.files,
+      });
+      return res.status(201).json(result);
+    } catch (err) {
+      return res.status(500).json({
+        error: err instanceof Error ? err.message : 'Web Application Debugger analysis failed.',
+      });
+    }
+  });
+
+  app.post('/api/debugger/android/analyze', async (req: Request, res: Response) => {
+    const parsed = AndroidDebuggerAnalyzeSchema.safeParse(req.body ?? {});
+    if (!parsed.success) {
+      return res.status(400).json({
+        error: 'Invalid Android Bug Report analysis payload.',
+        details: parsed.error.flatten(),
+      });
+    }
+
+    const mode = parsed.data.mode ?? getModeParam(req);
+    const projectId = getProjectIdParam(req);
+    const actor = resolveActor(req, mode);
+    if (mode === 'LIVE' && actor.role === 'viewer') {
+      return res.status(403).json({
+        error: 'Sign in with an Engineer or Administrator account to run Android Bug Report analyses in Live mode.',
+      });
+    }
+
+    try {
+      const result = await runAndroidApplicationDebugAnalysis({
+        mode,
+        actor: actor.actor,
+        projectId,
+        metadata: parsed.data.metadata,
+        files: parsed.data.files,
+      });
+      return res.status(201).json(result);
+    } catch (err) {
+      return res.status(500).json({
+        error: err instanceof Error ? err.message : 'Android Bug Report analysis failed.',
+      });
+    }
+  });
+
+  app.delete('/api/debugger/sessions/:id', (req: Request, res: Response) => {
+    const mode = getModeParam(req);
+    const actor = resolveActor(req, mode);
+    if (mode === 'LIVE' && actor.role === 'viewer') {
+      return res.status(403).json({ error: 'Authorization denied.' });
+    }
+    const deleted = deleteDebuggerSessionById(String(req.params.id));
+    if (!deleted) {
+      return res.status(404).json({ error: 'Debugger session not found.' });
+    }
+    return res.json({ deleted: true });
   });
 
   // Return JSON 404 for any unmatched /api/* route (prevents SPA HTML fallback in dev)

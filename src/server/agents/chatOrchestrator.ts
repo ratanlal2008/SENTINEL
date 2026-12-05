@@ -537,7 +537,7 @@ export async function streamSentinelAssistantTurn(params: {
   } else {
     const hawkeyeSnap = getHawkeyeStatus(mode);
     const plannerSystemInstruction =
-      'You are the Agent Orchestrator for SENTINEL AI – Intelligent Operations Assistant inside Project Sentinel.\n' +
+      'You are the Agent Orchestrator for SENTINEL AI – Intelligent Operations Assistant inside SENTINEL.\n' +
       `Current operating mode: ${mode}. Active incident in conversation memory: ${activeIncidentId ?? 'none'}. ` +
       `Active scanned website in conversation memory: ${activeWebsiteUrl ?? 'none'} (scanId: ${activeScanId ?? 'none'}).\n` +
       `HAWKEYE Unified Agent Status: ${hawkeyeSnap.enabled ? `ENABLED (${hawkeyeSnap.runtimeStatus})` : 'DISABLED'} — ${hawkeyeSnap.currentActivity}\n` +
@@ -554,7 +554,7 @@ export async function streamSentinelAssistantTurn(params: {
       '  * "Hawkeye, repair my website" -> call hawkeye_agent_execute (stage=FULL_PIPELINE, runFresh=true) or website_url_analyzer_inspect (runFreshScan=true if URL is active).\n' +
       '- If HAWKEYE is DISABLED, do NOT pretend to run HAWKEYE repairs; call hawkeye_agent_status / monitoring / error_detection for diagnostics and clearly explain that HAWKEYE must be enabled in the AI Agent Control Center to start automated repair workflows.\n' +
       '- If the user asks to approve, deploy to staging/production, or roll back a repair, call hawkeye_agent_execute with stage=REQUEST_APPROVAL | REQUEST_STAGING_DEPLOY | REQUEST_PRODUCTION_DEPLOY | REQUEST_ROLLBACK so the UI presents an explicit authorization gate.\n' +
-      '- Only skip tool calls for pure greetings or general conceptual questions unrelated to live Project Sentinel telemetry.';
+      '- Only skip tool calls for pure greetings or general conceptual questions unrelated to live SENTINEL telemetry.';
 
     // Step 1: Gemini Function-Calling Tool Planning Pass
     try {
@@ -635,7 +635,7 @@ export async function streamSentinelAssistantTurn(params: {
   // Step 2: Real-Time Streaming Grounded Multilingual Synthesis
   const langPolicy = buildMultilingualSystemPolicy(detectedLang);
   const synthesisSystemInstruction =
-    'You are **SENTINEL AI – Intelligent Operations Assistant** for Project Sentinel.\n' +
+    'You are **SENTINEL AI – Intelligent Operations Assistant** for SENTINEL.\n' +
     `${langPolicy}\n` +
     'GROUNDING & ACCURACY RULES (CRITICAL):\n' +
     '1. Base every operational claim STRICTLY on the VERIFIED BACKEND AGENT OBSERVATIONS provided below or earlier verified messages in this conversation. NEVER invent metrics, stack traces, file paths, or claim an agent completed an action unless confirmed in the tool results.\n' +

@@ -25,11 +25,11 @@ function tierDisplay(tier: SimilarityMatchTier): {
 } {
   switch (tier) {
     case 'EXACT':
-      return { label: 'Exact match', tone: 'text-emerald-400' };
+      return { label: 'Exact match', tone: 'text-[#22C55E]' };
     case 'PARTIAL':
-      return { label: 'Partial match', tone: 'text-[#16B9F4]' };
+      return { label: 'Partial match', tone: 'text-[#F97316]' };
     case 'WEAK':
-      return { label: 'Weak match', tone: 'text-amber-300' };
+      return { label: 'Weak match', tone: 'text-[#F97316]' };
   }
 }
 
@@ -185,15 +185,15 @@ export const HistoricalIncidentComparison: React.FC<HistoricalIncidentComparison
   return (
     <section data-testid="historical-incident-comparison" className="surface-card overflow-hidden">
       {/* Header */}
-      <div className="p-5 sm:p-6 border-b border-slate-800/75 flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+      <div className="p-5 sm:p-6 border-b border-[#383838] flex flex-col lg:flex-row lg:items-center justify-between gap-4">
         <div className="space-y-1">
           <div className="flex items-center gap-2.5">
-            <GitCompare className="w-[18px] h-[18px] text-[#8B7CFF]" />
-            <h2 className="text-[17px] font-semibold text-[#F1F5FA]">
+            <GitCompare className="w-[18px] h-[18px] text-[#F97316]" />
+            <h2 className="text-[17px] font-semibold text-[#F5F5F5]">
               Historical Comparison &amp; Adaptive Recommendation
             </h2>
           </div>
-          <p className="text-[13.5px] text-[#94A3B8]">
+          <p className="text-[13.5px] text-[#B3B3B3]">
             Compares the selected incident against verified SQLite history to surface reliable recovery evidence.
           </p>
         </div>
@@ -204,7 +204,7 @@ export const HistoricalIncidentComparison: React.FC<HistoricalIncidentComparison
               aria-label="Select incident to compare against SQLite history"
               value={selectedId}
               onChange={(e) => setSelectedId(e.target.value)}
-              className="px-3 h-10 text-[13px] bg-[#0B1220] border border-slate-700/80 rounded-[10px] text-[#F1F5FA] font-mono max-w-[260px]"
+              className="px-3 h-10 text-[13px] bg-[#1A1A1A] border border-[#383838] rounded-[10px] text-[#F5F5F5] font-mono max-w-[260px]"
             >
               {memoryRecords.length === 0 ? (
                 <option value="">No SQLite incidents yet</option>
@@ -237,7 +237,7 @@ export const HistoricalIncidentComparison: React.FC<HistoricalIncidentComparison
               disabled={userRole === 'viewer'}
               className="btn-secondary-tactile inline-flex items-center gap-2 px-4 h-10 rounded-[10px] text-[13.5px] font-medium whitespace-nowrap disabled:opacity-45"
             >
-              <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+              <CheckCircle2 className="w-4 h-4 text-[#22C55E]" />
               <span>{showFeedbackForm ? 'Close Verification' : 'Verify Recovery Outcome'}</span>
             </button>
           )}
@@ -248,57 +248,57 @@ export const HistoricalIncidentComparison: React.FC<HistoricalIncidentComparison
       {showFeedbackForm && selectedId && (
         <form
           onSubmit={handleSubmitFeedback}
-          className="p-5 sm:p-6 bg-[#0D1524] border-b border-slate-800/80 space-y-4"
+          className="p-5 sm:p-6 bg-[#1C1C1C] border-b border-[#383838] space-y-4"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h3 className="text-[15px] font-semibold text-[#F1F5FA]">
+            <h3 className="text-[15px] font-semibold text-[#F5F5F5]">
               Record Before vs. After Recovery Verification ({selectedId})
             </h3>
-            <span className="text-[12.5px] text-[#94A3B8]">
+            <span className="text-[12.5px] text-[#B3B3B3]">
               Calculated from measured before/after health deltas
             </span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 text-[13px]">
             <label className="space-y-1.5">
-              <span className="text-[#94A3B8]">Recovery Action Performed</span>
+              <span className="text-[#B3B3B3]">Recovery Action Performed</span>
               <input
                 type="text"
                 required
                 value={recoveryMethod}
                 onChange={(e) => setRecoveryMethod(e.target.value)}
-                className="w-full px-3 h-10 bg-[#0B1220] border border-slate-700/80 rounded-[10px] text-[#F1F5FA]"
+                className="w-full px-3 h-10 bg-[#1A1A1A] border border-[#383838] rounded-[10px] text-[#F5F5F5]"
               />
             </label>
             <label className="space-y-1.5">
-              <span className="text-[#94A3B8]">Duration (sec)</span>
+              <span className="text-[#B3B3B3]">Duration (sec)</span>
               <input
                 type="number"
                 min={0}
                 value={durationSec}
                 onChange={(e) => setDurationSec(e.target.value)}
-                className="w-full px-3 h-10 bg-[#0B1220] border border-slate-700/80 rounded-[10px] text-[#F1F5FA] font-mono"
+                className="w-full px-3 h-10 bg-[#1A1A1A] border border-[#383838] rounded-[10px] text-[#F5F5F5] font-mono"
               />
             </label>
             <label className="space-y-1.5">
-              <span className="text-[#94A3B8]">HTTP Status (Before → After)</span>
+              <span className="text-[#B3B3B3]">HTTP Status (Before → After)</span>
               <div className="flex items-center gap-2">
                 <input
                   type="number"
                   value={preHttpStatus}
                   onChange={(e) => setPreHttpStatus(e.target.value)}
-                  className="w-1/2 px-3 h-10 bg-[#0B1220] border border-slate-700/80 rounded-[10px] text-[#F1F5FA] font-mono"
+                  className="w-1/2 px-3 h-10 bg-[#1A1A1A] border border-[#383838] rounded-[10px] text-[#F5F5F5] font-mono"
                 />
                 <input
                   type="number"
                   value={postHttpStatus}
                   onChange={(e) => setPostHttpStatus(e.target.value)}
-                  className="w-1/2 px-3 h-10 bg-[#0B1220] border border-slate-700/80 rounded-[10px] text-[#F1F5FA] font-mono"
+                  className="w-1/2 px-3 h-10 bg-[#1A1A1A] border border-[#383838] rounded-[10px] text-[#F5F5F5] font-mono"
                 />
               </div>
             </label>
             <label className="space-y-1.5">
-              <span className="text-[#94A3B8]">CPU % (Before → After)</span>
+              <span className="text-[#B3B3B3]">CPU % (Before → After)</span>
               <div className="flex items-center gap-2">
                 <input
                   type="number"
@@ -306,7 +306,7 @@ export const HistoricalIncidentComparison: React.FC<HistoricalIncidentComparison
                   max={100}
                   value={preCpu}
                   onChange={(e) => setPreCpu(e.target.value)}
-                  className="w-1/2 px-3 h-10 bg-[#0B1220] border border-slate-700/80 rounded-[10px] text-[#F1F5FA] font-mono"
+                  className="w-1/2 px-3 h-10 bg-[#1A1A1A] border border-[#383838] rounded-[10px] text-[#F5F5F5] font-mono"
                 />
                 <input
                   type="number"
@@ -314,35 +314,35 @@ export const HistoricalIncidentComparison: React.FC<HistoricalIncidentComparison
                   max={100}
                   value={postCpu}
                   onChange={(e) => setPostCpu(e.target.value)}
-                  className="w-1/2 px-3 h-10 bg-[#0B1220] border border-slate-700/80 rounded-[10px] text-[#F1F5FA] font-mono"
+                  className="w-1/2 px-3 h-10 bg-[#1A1A1A] border border-[#383838] rounded-[10px] text-[#F5F5F5] font-mono"
                 />
               </div>
             </label>
             <label className="space-y-1.5">
-              <span className="text-[#94A3B8]">Errors/min (Before → After)</span>
+              <span className="text-[#B3B3B3]">Errors/min (Before → After)</span>
               <div className="flex items-center gap-2">
                 <input
                   type="number"
                   min={0}
                   value={preErrFreq}
                   onChange={(e) => setPreErrFreq(e.target.value)}
-                  className="w-1/2 px-3 h-10 bg-[#0B1220] border border-slate-700/80 rounded-[10px] text-[#F1F5FA] font-mono"
+                  className="w-1/2 px-3 h-10 bg-[#1A1A1A] border border-[#383838] rounded-[10px] text-[#F5F5F5] font-mono"
                 />
                 <input
                   type="number"
                   min={0}
                   value={postErrFreq}
                   onChange={(e) => setPostErrFreq(e.target.value)}
-                  className="w-1/2 px-3 h-10 bg-[#0B1220] border border-slate-700/80 rounded-[10px] text-[#F1F5FA] font-mono"
+                  className="w-1/2 px-3 h-10 bg-[#1A1A1A] border border-[#383838] rounded-[10px] text-[#F5F5F5] font-mono"
                 />
               </div>
             </label>
-            <label className="flex items-center gap-2.5 pt-6 text-slate-200 cursor-pointer">
+            <label className="flex items-center gap-2.5 pt-6 text-[#F5F5F5] cursor-pointer">
               <input
                 type="checkbox"
                 checked={executionSucceeded}
                 onChange={(e) => setExecutionSucceeded(e.target.checked)}
-                className="w-4 h-4 rounded border-slate-600 bg-[#0B1220]"
+                className="w-4 h-4 rounded border-[#383838] bg-[#1A1A1A]"
               />
               <span>Execution command succeeded</span>
             </label>
@@ -361,9 +361,9 @@ export const HistoricalIncidentComparison: React.FC<HistoricalIncidentComparison
 
       {/* Body */}
       {loading ? (
-        <div className="p-6 text-[14px] text-[#94A3B8]">Loading historical comparison...</div>
+        <div className="p-6 text-[14px] text-[#B3B3B3]">Loading historical comparison...</div>
       ) : !curr ? (
-        <div className="p-6 text-[14px] text-[#94A3B8]">
+        <div className="p-6 text-[14px] text-[#B3B3B3]">
           {selectedId
             ? `Incident ${selectedId} is not yet in SQLite Operational Memory. Run Root Cause Analysis or click "Analyze with Learning Agent".`
             : 'No historical incidents available yet.'}
@@ -372,37 +372,37 @@ export const HistoricalIncidentComparison: React.FC<HistoricalIncidentComparison
         <div className="p-5 sm:p-6 grid grid-cols-1 xl:grid-cols-12 gap-6">
           {/* Left Column: Current Incident & Recommendation */}
           <div className="xl:col-span-5 surface-inset p-5 space-y-5">
-            <div className="flex items-center justify-between gap-2 pb-3 border-b border-slate-800/80">
-              <span className="text-[15px] font-semibold text-[#F1F5FA]">Current Incident</span>
-              <span className="font-mono text-[13px] text-[#16B9F4]">{curr.incidentId}</span>
+            <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#383838]">
+              <span className="text-[15px] font-semibold text-[#F5F5F5]">Current Incident</span>
+              <span className="font-mono text-[13px] text-[#F97316]">{curr.incidentId}</span>
             </div>
 
             <dl className="grid grid-cols-2 gap-4 text-[13.5px]">
               <div>
-                <dt className="text-[12px] text-[#64748B]">Error Type</dt>
-                <dd className="text-[#F1F5FA] font-medium mt-1">{curr.incidentType}</dd>
+                <dt className="text-[12px] text-[#8A8A8A]">Error Type</dt>
+                <dd className="text-[#F5F5F5] font-medium mt-1">{curr.incidentType}</dd>
               </div>
               <div>
-                <dt className="text-[12px] text-[#64748B]">Service</dt>
-                <dd className="text-slate-200 font-mono text-[12.5px] mt-1 truncate" title={curr.serviceIdentifier}>
+                <dt className="text-[12px] text-[#8A8A8A]">Service</dt>
+                <dd className="text-[#F5F5F5] font-mono text-[12.5px] mt-1 truncate" title={curr.serviceIdentifier}>
                   {curr.serviceIdentifier}
                 </dd>
               </div>
               <div>
-                <dt className="text-[12px] text-[#64748B]">CPU Usage</dt>
-                <dd className="text-slate-200 font-mono tabular-nums mt-1">
+                <dt className="text-[12px] text-[#8A8A8A]">CPU Usage</dt>
+                <dd className="text-[#F5F5F5] font-mono tabular-nums mt-1">
                   {curr.cpuUsage !== null ? `${curr.cpuUsage}%` : 'Not reported'}
                 </dd>
               </div>
               <div>
-                <dt className="text-[12px] text-[#64748B]">Memory Usage</dt>
-                <dd className="text-slate-200 font-mono tabular-nums mt-1">
+                <dt className="text-[12px] text-[#8A8A8A]">Memory Usage</dt>
+                <dd className="text-[#F5F5F5] font-mono tabular-nums mt-1">
                   {curr.memoryUsage !== null ? `${curr.memoryUsage}%` : 'Not reported'}
                 </dd>
               </div>
               <div className="col-span-2">
-                <dt className="text-[12px] text-[#64748B]">Root Cause</dt>
-                <dd className="text-slate-200 mt-1 leading-relaxed">
+                <dt className="text-[12px] text-[#8A8A8A]">Root Cause</dt>
+                <dd className="text-[#F5F5F5] mt-1 leading-relaxed">
                   {curr.identifiedRootCause || 'Pending HAWKEYE Root Cause Analysis'}
                 </dd>
               </div>
@@ -410,42 +410,42 @@ export const HistoricalIncidentComparison: React.FC<HistoricalIncidentComparison
 
             {/* Adaptive Recommendation */}
             {rec && (
-              <div className="pt-4 border-t border-slate-800/80 space-y-3">
+              <div className="pt-4 border-t border-[#383838] space-y-3">
                 <div className="flex items-center justify-between gap-2">
-                  <div className="flex items-center gap-2 text-[14px] font-semibold text-[#16B9F4]">
-                    <BrainCircuit className="w-4 h-4 text-[#8B7CFF]" />
+                  <div className="flex items-center gap-2 text-[14px] font-semibold text-[#F97316]">
+                    <BrainCircuit className="w-4 h-4 text-[#F97316]" />
                     <span>Adaptive Recommendation</span>
                   </div>
                   {rec.historicalSuccessRatePct !== null && (
-                    <span className="font-mono text-[12.5px] text-emerald-400 tabular-nums">
+                    <span className="font-mono text-[12.5px] text-[#22C55E] tabular-nums">
                       {rec.historicalSuccessRatePct}% (n={rec.sampleSize})
                     </span>
                   )}
                 </div>
 
                 {!rec.learningEnabled ? (
-                  <div className="text-[13px] text-amber-300 bg-amber-950/25 border border-amber-500/30 rounded-[10px] p-3.5">
+                  <div className="text-[13px] text-[#F97316] bg-[#F97316]/12 border border-[#F97316]/30 rounded-[10px] p-3.5">
                     {rec.disabledNotice}
                   </div>
                 ) : (
                   <div className="space-y-3">
-                    <div className="text-[14px] font-semibold text-[#F1F5FA]">
+                    <div className="text-[14px] font-semibold text-[#F5F5F5]">
                       {rec.recommendedRecovery
                         ? rec.recommendedRecovery
                         : 'No automatic historical recovery recommended — rely on live diagnostics'}
                     </div>
-                    <p className="text-[13.5px] text-[#94A3B8] leading-relaxed">{rec.rationale}</p>
+                    <p className="text-[13.5px] text-[#B3B3B3] leading-relaxed">{rec.rationale}</p>
 
                     {rec.uncertaintyNotice && (
-                      <div className="flex items-start gap-2.5 text-[13px] text-amber-200 bg-amber-950/25 border border-amber-500/30 rounded-[10px] p-3">
-                        <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+                      <div className="flex items-start gap-2.5 text-[13px] text-[#F97316] bg-[#F97316]/12 border border-[#F97316]/30 rounded-[10px] p-3">
+                        <AlertTriangle className="w-4 h-4 text-[#F97316] shrink-0 mt-0.5" />
                         <span>{rec.uncertaintyNotice}</span>
                       </div>
                     )}
 
                     {rec.requiresHumanInvestigation && rec.humanInvestigationReason && (
-                      <div className="flex items-start gap-2.5 text-[13px] text-red-200 bg-red-950/25 border border-red-500/35 rounded-[10px] p-3">
-                        <ShieldAlert className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
+                      <div className="flex items-start gap-2.5 text-[13px] text-[#EF4444] bg-[#EF4444]/10 border border-[#EF4444]/35 rounded-[10px] p-3">
+                        <ShieldAlert className="w-4 h-4 text-[#EF4444] shrink-0 mt-0.5" />
                         <span>
                           <strong>Human review recommended:</strong> {rec.humanInvestigationReason}
                         </span>
@@ -454,18 +454,18 @@ export const HistoricalIncidentComparison: React.FC<HistoricalIncidentComparison
 
                     {rec.previouslyFailedMethods.length > 0 && (
                       <div className="space-y-2 pt-1">
-                        <div className="text-[12.5px] font-semibold text-red-300">
+                        <div className="text-[12.5px] font-semibold text-[#EF4444]">
                           Previously Failed Approaches
                         </div>
                         {rec.previouslyFailedMethods.map((fm) => (
                           <div
                             key={fm.recoveryMethod}
-                            className="text-[13px] text-red-200/90 bg-red-950/20 border border-red-500/25 rounded-[10px] p-3"
+                            className="text-[13px] text-[#EF4444]/90 bg-[#EF4444]/10 border border-[#EF4444]/25 rounded-[10px] p-3"
                           >
                             <div className="font-medium">
                               {fm.recoveryMethod} ({fm.failedCount}/{fm.totalAttempts} failed)
                             </div>
-                            <div className="text-[#94A3B8] text-[12.5px] mt-0.5">{fm.cautionNote}</div>
+                            <div className="text-[#B3B3B3] text-[12.5px] mt-0.5">{fm.cautionNote}</div>
                           </div>
                         ))}
                       </div>
@@ -473,10 +473,10 @@ export const HistoricalIncidentComparison: React.FC<HistoricalIncidentComparison
 
                     {rec.alternativeStrategies.length > 0 && (
                       <div className="space-y-1.5 pt-1">
-                        <div className="text-[12.5px] font-semibold text-slate-300">
+                        <div className="text-[12.5px] font-semibold text-[#B3B3B3]">
                           Alternative Strategies
                         </div>
-                        <ul className="list-disc pl-5 text-[13px] text-[#94A3B8] space-y-1">
+                        <ul className="list-disc pl-5 text-[13px] text-[#B3B3B3] space-y-1">
                           {rec.alternativeStrategies.map((alt) => (
                             <li key={alt}>{alt}</li>
                           ))}
@@ -489,28 +489,28 @@ export const HistoricalIncidentComparison: React.FC<HistoricalIncidentComparison
             )}
 
             {attempts.length > 0 && (
-              <div className="pt-4 border-t border-slate-800/80 space-y-2">
-                <div className="text-[13px] font-semibold text-slate-300">
+              <div className="pt-4 border-t border-[#383838] space-y-2">
+                <div className="text-[13px] font-semibold text-[#B3B3B3]">
                   Recorded Recovery Attempts ({attempts.length})
                 </div>
                 {attempts.map((a) => (
                   <div
                     key={a.id}
-                    className="p-3 rounded-[10px] bg-[#121D30] border border-slate-800 flex items-start justify-between gap-2 text-[13px]"
+                    className="p-3 rounded-[10px] bg-[#292929] border border-[#383838] flex items-start justify-between gap-2 text-[13px]"
                   >
                     <div className="min-w-0">
-                      <div className="text-[#F1F5FA] font-medium truncate">
+                      <div className="text-[#F5F5F5] font-medium truncate">
                         #{a.attemptNumber} · {a.recoveryMethod}
                       </div>
-                      <div className="text-[#94A3B8] text-[12.5px] mt-0.5">{a.verificationSummary}</div>
+                      <div className="text-[#B3B3B3] text-[12.5px] mt-0.5">{a.verificationSummary}</div>
                     </div>
                     <span
                       className={`font-medium shrink-0 ${
                         a.verificationOutcome === 'SUCCESSFUL'
-                          ? 'text-emerald-400'
+                          ? 'text-[#22C55E]'
                           : a.verificationOutcome === 'FAILED'
-                            ? 'text-red-400'
-                            : 'text-amber-300'
+                            ? 'text-[#EF4444]'
+                            : 'text-[#F97316]'
                       }`}
                     >
                       {a.verificationOutcome}
@@ -524,26 +524,26 @@ export const HistoricalIncidentComparison: React.FC<HistoricalIncidentComparison
           {/* Right Column: Similar Historical Incidents */}
           <div className="xl:col-span-7 space-y-4">
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <div className="flex items-center gap-2 text-[15px] font-semibold text-[#F1F5FA]">
-                <History className="w-4 h-4 text-[#16B9F4]" />
+              <div className="flex items-center gap-2 text-[15px] font-semibold text-[#F5F5F5]">
+                <History className="w-4 h-4 text-[#F97316]" />
                 <span>Similar Historical Incidents ({rec?.similarIncidents.length ?? 0})</span>
               </div>
               {rec && rec.similarIncidentsCount > 0 && (
-                <div className="flex items-center gap-3 text-[12.5px] font-mono text-[#94A3B8]">
-                  <span className="text-emerald-400">{rec.exactMatchesCount} exact</span>
-                  <span className="text-[#16B9F4]">{rec.partialMatchesCount} partial</span>
-                  <span className="text-amber-300">{rec.weakMatchesCount} weak</span>
+                <div className="flex items-center gap-3 text-[12.5px] font-mono text-[#B3B3B3]">
+                  <span className="text-[#22C55E]">{rec.exactMatchesCount} exact</span>
+                  <span className="text-[#F97316]">{rec.partialMatchesCount} partial</span>
+                  <span className="text-[#F97316]">{rec.weakMatchesCount} weak</span>
                 </div>
               )}
             </div>
 
             {!rec || !rec.learningEnabled ? (
-              <div className="surface-inset p-6 text-[14px] text-[#94A3B8]">
+              <div className="surface-inset p-6 text-[14px] text-[#B3B3B3]">
                 Historical similarity comparison is paused while the Learning Agent is disabled.
               </div>
             ) : rec.similarIncidents.length === 0 ? (
-              <div className="surface-inset p-6 text-[14px] text-[#94A3B8] space-y-1.5">
-                <div className="font-semibold text-[#F1F5FA]">No similar historical incidents found</div>
+              <div className="surface-inset p-6 text-[14px] text-[#B3B3B3] space-y-1.5">
+                <div className="font-semibold text-[#F5F5F5]">No similar historical incidents found</div>
                 <p>
                   This incident does not match prior records above the similarity threshold. HAWKEYE will rely on live diagnostics and store verified outcomes here.
                 </p>
@@ -556,34 +556,34 @@ export const HistoricalIncidentComparison: React.FC<HistoricalIncidentComparison
                     <div key={m.incidentId} className="surface-inset p-4 space-y-3">
                       <div className="flex flex-wrap items-center justify-between gap-2">
                         <div className="flex flex-wrap items-center gap-2.5 text-[13px]">
-                          <span className="font-mono font-semibold text-[#16B9F4]">
+                          <span className="font-mono font-semibold text-[#F97316]">
                             {m.incidentId}
                           </span>
-                          <span className="text-slate-600">·</span>
+                          <span className="text-[#8A8A8A]">·</span>
                           <span className={`font-medium ${tier.tone}`}>
                             {tier.label} ({m.similarityScore}%)
                           </span>
-                          <span className="text-slate-600">·</span>
-                          <span className="text-[#64748B] font-mono text-[12px]">
+                          <span className="text-[#8A8A8A]">·</span>
+                          <span className="text-[#8A8A8A] font-mono text-[12px]">
                             {new Date(m.incidentTimestamp).toLocaleDateString()}
                           </span>
                         </div>
 
                         <div className="flex items-center gap-1.5 text-[13px] font-medium">
                           {m.recoveryOutcome === 'SUCCESSFUL' ? (
-                            <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                            <CheckCircle2 className="w-4 h-4 text-[#22C55E]" />
                           ) : m.recoveryOutcome === 'FAILED' ? (
-                            <XCircle className="w-4 h-4 text-red-400" />
+                            <XCircle className="w-4 h-4 text-[#EF4444]" />
                           ) : (
-                            <Clock className="w-4 h-4 text-slate-400" />
+                            <Clock className="w-4 h-4 text-[#B3B3B3]" />
                           )}
                           <span
                             className={
                               m.recoveryOutcome === 'SUCCESSFUL'
-                                ? 'text-emerald-400'
+                                ? 'text-[#22C55E]'
                                 : m.recoveryOutcome === 'FAILED'
-                                  ? 'text-red-400'
-                                  : 'text-amber-300'
+                                  ? 'text-[#EF4444]'
+                                  : 'text-[#F97316]'
                             }
                           >
                             {m.recoveryOutcome
@@ -592,7 +592,7 @@ export const HistoricalIncidentComparison: React.FC<HistoricalIncidentComparison
                               .replace(/\b\w/g, (c) => c.toUpperCase())}
                           </span>
                           {m.recoveryDurationSec !== null && (
-                            <span className="text-[#64748B] font-mono text-[12px] tabular-nums">
+                            <span className="text-[#8A8A8A] font-mono text-[12px] tabular-nums">
                               · {m.recoveryDurationSec}s
                             </span>
                           )}
@@ -601,29 +601,29 @@ export const HistoricalIncidentComparison: React.FC<HistoricalIncidentComparison
 
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-[13.5px]">
                         <div>
-                          <span className="text-[#64748B]">Error type: </span>
-                          <span className="text-[#F1F5FA] font-medium">{m.incidentType}</span>
+                          <span className="text-[#8A8A8A]">Error type: </span>
+                          <span className="text-[#F5F5F5] font-medium">{m.incidentType}</span>
                         </div>
                         <div>
-                          <span className="text-[#64748B]">Recovery: </span>
-                          <span className="text-slate-200">
+                          <span className="text-[#8A8A8A]">Recovery: </span>
+                          <span className="text-[#F5F5F5]">
                             {m.recoveryActionPerformed || 'Not recorded'}
                           </span>
                         </div>
                         <div className="sm:col-span-2">
-                          <span className="text-[#64748B]">Root cause: </span>
-                          <span className="text-[#CBD5E1]">
+                          <span className="text-[#8A8A8A]">Root cause: </span>
+                          <span className="text-[#D4D4D4]">
                             {m.identifiedRootCause || 'Not recorded'}
                           </span>
                         </div>
                       </div>
 
-                      <p className="text-[13px] text-[#94A3B8] leading-relaxed pt-2.5 border-t border-slate-800/75">
+                      <p className="text-[13px] text-[#B3B3B3] leading-relaxed pt-2.5 border-t border-[#383838]">
                         {m.similarityExplanation}
                       </p>
 
                       {m.infrastructureDriftWarnings.length > 0 && (
-                        <div className="text-[12.5px] text-amber-300 bg-amber-950/25 border border-amber-500/30 rounded-[8px] px-3 py-2">
+                        <div className="text-[12.5px] text-[#F97316] bg-[#F97316]/12 border border-[#F97316]/30 rounded-[8px] px-3 py-2">
                           {m.infrastructureDriftWarnings.join(' ')}
                         </div>
                       )}

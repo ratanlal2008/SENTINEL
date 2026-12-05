@@ -185,10 +185,10 @@ export const ErrorLogsView: React.FC = () => {
       {/* Page Header */}
       <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-5">
         <div>
-          <h1 className="text-[26px] sm:text-[28px] font-bold text-[#F1F5FA] tracking-tight leading-tight">
+          <h1 className="text-[26px] sm:text-[28px] font-bold text-[#F5F5F5] tracking-tight leading-tight">
             Error Logs
           </h1>
-          <p className="text-[14.5px] text-[#94A3B8] mt-1.5">
+          <p className="text-[14.5px] text-[#B3B3B3] mt-1.5">
             Search, filter, and investigate application errors with automatic secret redaction.
           </p>
         </div>
@@ -207,7 +207,7 @@ export const ErrorLogsView: React.FC = () => {
             onClick={() => fileInputRef.current?.click()}
             className="btn-secondary-tactile h-10 inline-flex items-center gap-2 px-4 text-[13.5px] font-medium rounded-xl whitespace-nowrap cursor-pointer"
           >
-            <Upload className="w-4 h-4 text-[#94A3B8]" />
+            <Upload className="w-4 h-4 text-[#B3B3B3]" />
             Upload Log
           </button>
           <button
@@ -215,7 +215,7 @@ export const ErrorLogsView: React.FC = () => {
             onClick={() => setPasteOpen(true)}
             className="btn-secondary-tactile h-10 inline-flex items-center gap-2 px-4 text-[13.5px] font-medium rounded-xl whitespace-nowrap cursor-pointer"
           >
-            <ClipboardPaste className="w-4 h-4 text-[#94A3B8]" />
+            <ClipboardPaste className="w-4 h-4 text-[#B3B3B3]" />
             Paste Logs
           </button>
           <button
@@ -223,7 +223,7 @@ export const ErrorLogsView: React.FC = () => {
             onClick={() => setActiveNav('integrations')}
             className="btn-secondary-tactile h-10 inline-flex items-center gap-2 px-4 text-[13.5px] font-medium rounded-xl whitespace-nowrap cursor-pointer"
           >
-            <Plug className="w-4 h-4 text-[#94A3B8]" />
+            <Plug className="w-4 h-4 text-[#B3B3B3]" />
             Connect Source
           </button>
           <button
@@ -246,21 +246,21 @@ export const ErrorLogsView: React.FC = () => {
       <div className="surface-card p-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
           <div className="relative">
-            <Search className="w-4 h-4 text-[#64748B] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+            <Search className="w-4 h-4 text-[#8A8A8A] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
             <input
               type="search"
               value={search}
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search message, error type, ID..."
               aria-label="Search error logs"
-              className="w-full h-10 pl-10 pr-3.5 text-[13.5px] bg-[#0B1220] border border-slate-700/60 rounded-xl text-[#F1F5FA] placeholder:text-[#64748B] focus:outline-none focus:border-[#16B9F4] transition-colors"
+              className="w-full h-10 pl-10 pr-3.5 text-[13.5px] bg-[#1A1A1A] border border-[#383838] rounded-xl text-[#F5F5F5] placeholder:text-[#8A8A8A] focus:outline-none focus:border-[#F97316] transition-colors"
             />
           </div>
           <select
             value={severity}
             onChange={(e) => setSeverity(e.target.value)}
             aria-label="Filter by severity"
-            className="h-10 px-3.5 text-[13.5px] bg-[#0B1220] border border-slate-700/60 rounded-xl text-[#E2E8F0] focus:outline-none focus:border-[#16B9F4] transition-colors"
+            className="h-10 px-3.5 text-[13.5px] bg-[#1A1A1A] border border-[#383838] rounded-xl text-[#F5F5F5] focus:outline-none focus:border-[#F97316] transition-colors"
           >
             <option value="ALL">All Severities</option>
             <option value="CRITICAL">Critical</option>
@@ -273,7 +273,7 @@ export const ErrorLogsView: React.FC = () => {
             value={service}
             onChange={(e) => setService(e.target.value)}
             aria-label="Filter by service"
-            className="h-10 px-3.5 text-[13.5px] bg-[#0B1220] border border-slate-700/60 rounded-xl text-[#E2E8F0] focus:outline-none focus:border-[#16B9F4] transition-colors"
+            className="h-10 px-3.5 text-[13.5px] bg-[#1A1A1A] border border-[#383838] rounded-xl text-[#F5F5F5] focus:outline-none focus:border-[#F97316] transition-colors"
           >
             <option value="ALL">All Services</option>
             <option value="Frontend">Frontend</option>
@@ -288,11 +288,11 @@ export const ErrorLogsView: React.FC = () => {
             value={dateFrom}
             onChange={(e) => setDateFrom(e.target.value)}
             aria-label="Filter from date"
-            className="h-10 px-3.5 text-[13.5px] bg-[#0B1220] border border-slate-700/60 rounded-xl text-[#E2E8F0] focus:outline-none focus:border-[#16B9F4] transition-colors"
+            className="h-10 px-3.5 text-[13.5px] bg-[#1A1A1A] border border-[#383838] rounded-xl text-[#F5F5F5] focus:outline-none focus:border-[#F97316] transition-colors"
           />
         </div>
         {hasActiveFilters && (
-          <div className="mt-3 pt-3 border-t border-slate-800/70 flex items-center justify-between text-[13px] text-[#94A3B8]">
+          <div className="mt-3 pt-3 border-t border-[#383838] flex items-center justify-between text-[13px] text-[#B3B3B3]">
             <span>Showing {logs.length} matching log{logs.length === 1 ? '' : 's'}</span>
             <button
               type="button"
@@ -302,7 +302,7 @@ export const ErrorLogsView: React.FC = () => {
                 setService('ALL');
                 setDateFrom('');
               }}
-              className="text-[#16B9F4] hover:text-sky-300 font-medium cursor-pointer"
+              className="text-[#F97316] hover:text-[#FB923C] font-medium cursor-pointer"
             >
               Reset filters
             </button>
@@ -315,7 +315,7 @@ export const ErrorLogsView: React.FC = () => {
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-slate-800/80 text-[12px] text-[#94A3B8] bg-[#0B1220]/70">
+              <tr className="border-b border-[#383838] text-[12px] text-[#B3B3B3] bg-[#1A1A1A]/70">
                 <th className="py-3.5 pl-4 pr-2 w-10">
                   <span className="sr-only">Select</span>
                 </th>
@@ -328,10 +328,10 @@ export const ErrorLogsView: React.FC = () => {
                 <th className="py-3.5 pl-2.5 pr-4 font-medium whitespace-nowrap">Status</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/60 text-[13px]">
+            <tbody className="divide-y divide-[#383838] text-[13px]">
               {loading ? (
                 <tr>
-                  <td colSpan={8} className="py-12 text-center text-[#94A3B8]">
+                  <td colSpan={8} className="py-12 text-center text-[#B3B3B3]">
                     Loading error logs...
                   </td>
                 </tr>
@@ -339,11 +339,11 @@ export const ErrorLogsView: React.FC = () => {
                 <tr>
                   <td colSpan={8} className="py-14 text-center">
                     <div className="max-w-sm mx-auto space-y-3">
-                      <FileCode2 className="w-7 h-7 text-[#64748B] mx-auto" />
-                      <div className="text-[14.5px] font-medium text-[#E2E8F0]">
+                      <FileCode2 className="w-7 h-7 text-[#8A8A8A] mx-auto" />
+                      <div className="text-[14.5px] font-medium text-[#F5F5F5]">
                         No matching error logs in {operatingMode} mode
                       </div>
-                      <p className="text-[13px] text-[#94A3B8]">
+                      <p className="text-[13px] text-[#B3B3B3]">
                         Upload a log file, paste stack traces, or connect a live webhook source to start investigating.
                       </p>
                       <button
@@ -361,7 +361,7 @@ export const ErrorLogsView: React.FC = () => {
                 logs.map((log) => (
                   <tr
                     key={log.id}
-                    className="hover:bg-[#17243A]/65 transition-colors cursor-pointer"
+                    className="hover:bg-[#313131]/65 transition-colors cursor-pointer"
                     onClick={() => openIncidentDetail(log.incidentId)}
                   >
                     <td className="py-3.5 pl-4 pr-2" onClick={(e) => e.stopPropagation()}>
@@ -370,11 +370,11 @@ export const ErrorLogsView: React.FC = () => {
                         checked={selectedIncidentIds.includes(log.incidentId)}
                         onChange={() => toggleSelectIncident(log.incidentId)}
                         aria-label={`Select incident ${log.incidentId}`}
-                        className="w-4 h-4 rounded border-slate-600 bg-[#0B1220] accent-[#16B9F4] cursor-pointer"
+                        className="w-4 h-4 rounded border-[#383838] bg-[#1A1A1A] accent-[#F97316] cursor-pointer"
                       />
                     </td>
                     <td
-                      className="py-3.5 px-2.5 font-mono text-[12px] text-[#94A3B8] whitespace-nowrap tabular-nums"
+                      className="py-3.5 px-2.5 font-mono text-[12px] text-[#B3B3B3] whitespace-nowrap tabular-nums"
                       title={new Date(log.timestamp).toLocaleString()}
                     >
                       {new Date(log.timestamp).toLocaleString([], {
@@ -387,17 +387,17 @@ export const ErrorLogsView: React.FC = () => {
                     <td className="py-3.5 px-2.5 whitespace-nowrap">
                       <SeverityLabel severity={log.level} />
                     </td>
-                    <td className="py-3.5 px-2.5 text-[#F1F5FA] font-medium max-w-[165px] truncate" title={log.errorType}>
+                    <td className="py-3.5 px-2.5 text-[#F5F5F5] font-medium max-w-[165px] truncate" title={log.errorType}>
                       {log.errorType}
                     </td>
-                    <td className="py-3.5 px-2.5 text-[#CBD5E1] whitespace-nowrap">{log.service}</td>
-                    <td className="py-3.5 px-2.5 text-[12.5px] text-[#CBD5E1] max-w-[220px] xl:max-w-[260px] truncate font-mono" title={log.message}>
+                    <td className="py-3.5 px-2.5 text-[#D4D4D4] whitespace-nowrap">{log.service}</td>
+                    <td className="py-3.5 px-2.5 text-[12.5px] text-[#D4D4D4] max-w-[220px] xl:max-w-[260px] truncate font-mono" title={log.message}>
                       {log.message}
                       {log.duplicateCount > 1 && (
-                        <span className="ml-1.5 text-[#64748B]">(&times;{log.duplicateCount})</span>
+                        <span className="ml-1.5 text-[#8A8A8A]">(&times;{log.duplicateCount})</span>
                       )}
                     </td>
-                    <td className="py-3.5 px-2.5 font-mono text-[12.5px] text-[#16B9F4] whitespace-nowrap">
+                    <td className="py-3.5 px-2.5 font-mono text-[12.5px] text-[#F97316] whitespace-nowrap">
                       {log.incidentId}
                     </td>
                     <td className="py-3.5 pl-2.5 pr-4 whitespace-nowrap">
@@ -427,10 +427,10 @@ export const ErrorLogsView: React.FC = () => {
           >
             <div className="flex items-start justify-between gap-4">
               <div>
-                <h2 id="paste-logs-title" className="text-[18px] font-semibold text-[#F1F5FA]">
+                <h2 id="paste-logs-title" className="text-[18px] font-semibold text-[#F5F5F5]">
                   Paste Error Logs
                 </h2>
-                <p className="text-[13.5px] text-[#94A3B8] mt-1">
+                <p className="text-[13.5px] text-[#B3B3B3] mt-1">
                   Supports plain stack traces, JSON, JSONL, or CSV ({operatingMode} mode). Credentials, tokens, and emails are automatically redacted.
                 </p>
               </div>
@@ -438,21 +438,21 @@ export const ErrorLogsView: React.FC = () => {
                 type="button"
                 onClick={() => setPasteOpen(false)}
                 aria-label="Close paste logs dialog"
-                className="p-2 rounded-lg text-[#94A3B8] hover:text-[#F1F5FA] hover:bg-slate-800/60 transition-colors cursor-pointer"
+                className="p-2 rounded-lg text-[#B3B3B3] hover:text-[#F5F5F5] hover:bg-[#292929]/60 transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             <div className="flex items-center gap-3">
-              <label htmlFor="paste-format-select" className="text-[13.5px] font-medium text-[#CBD5E1]">
+              <label htmlFor="paste-format-select" className="text-[13.5px] font-medium text-[#D4D4D4]">
                 Log format
               </label>
               <select
                 id="paste-format-select"
                 value={pasteFormat}
                 onChange={(e) => setPasteFormat(e.target.value as typeof pasteFormat)}
-                className="h-9 px-3 text-[13.5px] bg-[#0B1220] border border-slate-700/70 rounded-xl text-[#E2E8F0] focus:outline-none focus:border-[#16B9F4]"
+                className="h-9 px-3 text-[13.5px] bg-[#1A1A1A] border border-[#383838] rounded-xl text-[#F5F5F5] focus:outline-none focus:border-[#F97316]"
               >
                 <option value="auto">Auto-detect</option>
                 <option value="log">Plain Log / Stack Trace</option>
@@ -468,7 +468,7 @@ export const ErrorLogsView: React.FC = () => {
               rows={9}
               placeholder={`2026-12-05T10:15:00Z ERROR [api-gateway] HTTP 500 Internal Server Error req_id=req_5512\n  at fetchUserProfile (/app/src/api/users.ts:74:18)`}
               aria-label="Raw error log content"
-              className="w-full p-4 text-[13px] font-mono bg-[#0B1220] border border-slate-700/70 rounded-xl text-[#F1F5FA] placeholder:text-[#64748B] focus:outline-none focus:border-[#16B9F4] leading-relaxed"
+              className="w-full p-4 text-[13px] font-mono bg-[#1A1A1A] border border-[#383838] rounded-xl text-[#F5F5F5] placeholder:text-[#8A8A8A] focus:outline-none focus:border-[#F97316] leading-relaxed"
             />
 
             <div className="flex items-center justify-end gap-3 pt-1">
@@ -502,19 +502,19 @@ export const ErrorLogsView: React.FC = () => {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="animate-drawer-in w-full max-w-2xl bg-[#0D1524] border-l border-slate-800/90 h-full overflow-y-auto p-6 sm:p-7 space-y-6"
+            className="animate-drawer-in w-full max-w-2xl bg-[#1C1C1C] border-l border-[#383838] h-full overflow-y-auto p-6 sm:p-7 space-y-6"
           >
-            <div className="flex items-start justify-between gap-4 border-b border-slate-800/80 pb-5">
+            <div className="flex items-start justify-between gap-4 border-b border-[#383838] pb-5">
               <div>
-                <h2 className="text-[20px] font-semibold text-[#F1F5FA]">
+                <h2 className="text-[20px] font-semibold text-[#F5F5F5]">
                   {detailData?.incident.id ?? 'Loading Incident...'}
                 </h2>
                 {detailData && (
-                  <div className="mt-2 flex flex-wrap items-center gap-2.5 text-[13.5px] text-[#94A3B8]">
+                  <div className="mt-2 flex flex-wrap items-center gap-2.5 text-[13.5px] text-[#B3B3B3]">
                     <SeverityLabel severity={detailData.incident.severity} />
-                    <span className="text-[#475569]">·</span>
-                    <span className="text-[#CBD5E1]">{detailData.incident.service}</span>
-                    <span className="text-[#475569]">·</span>
+                    <span className="text-[#8A8A8A]">·</span>
+                    <span className="text-[#D4D4D4]">{detailData.incident.service}</span>
+                    <span className="text-[#8A8A8A]">·</span>
                     <IncidentStatusLabel status={detailData.incident.status} />
                   </div>
                 )}
@@ -523,45 +523,45 @@ export const ErrorLogsView: React.FC = () => {
                 type="button"
                 onClick={() => setDetailOpen(false)}
                 aria-label="Close incident detail drawer"
-                className="p-2 rounded-lg text-[#94A3B8] hover:text-[#F1F5FA] hover:bg-slate-800/60 transition-colors cursor-pointer"
+                className="p-2 rounded-lg text-[#B3B3B3] hover:text-[#F5F5F5] hover:bg-[#292929]/60 transition-colors cursor-pointer"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
             {detailLoading || !detailData ? (
-              <div className="py-16 text-center text-[14px] text-[#94A3B8]">Loading incident evidence...</div>
+              <div className="py-16 text-center text-[14px] text-[#B3B3B3]">Loading incident evidence...</div>
             ) : (
               <>
                 <div className="space-y-2">
-                  <h3 className="text-[13px] font-semibold text-[#94A3B8]">Error Message</h3>
-                  <pre className="surface-inset p-4 text-[13px] font-mono text-red-300 whitespace-pre-wrap break-words leading-relaxed">
+                  <h3 className="text-[13px] font-semibold text-[#B3B3B3]">Error Message</h3>
+                  <pre className="surface-inset p-4 text-[13px] font-mono text-[#EF4444] whitespace-pre-wrap break-words leading-relaxed">
                     {detailData.incident.errorMessage}
                   </pre>
                 </div>
 
                 {detailData.incident.stackTrace && (
                   <div className="space-y-2">
-                    <h3 className="text-[13px] font-semibold text-[#94A3B8]">Stack Trace (Redacted)</h3>
-                    <pre className="surface-inset p-4 text-[12.5px] font-mono text-[#CBD5E1] whitespace-pre-wrap overflow-x-auto leading-relaxed">
+                    <h3 className="text-[13px] font-semibold text-[#B3B3B3]">Stack Trace (Redacted)</h3>
+                    <pre className="surface-inset p-4 text-[12.5px] font-mono text-[#D4D4D4] whitespace-pre-wrap overflow-x-auto leading-relaxed">
                       {detailData.incident.stackTrace}
                     </pre>
                   </div>
                 )}
 
                 <div className="space-y-2">
-                  <h3 className="text-[13px] font-semibold text-[#94A3B8]">Root Cause Analysis</h3>
+                  <h3 className="text-[13px] font-semibold text-[#B3B3B3]">Root Cause Analysis</h3>
                   {detailData.incident.rca ? (
                     <div className="surface-card p-4 space-y-2">
-                      <div className="text-[14.5px] text-[#F1F5FA] font-medium leading-relaxed">
+                      <div className="text-[14.5px] text-[#F5F5F5] font-medium leading-relaxed">
                         {detailData.incident.rca.primaryRootCause}
                       </div>
-                      <div className="text-[12.5px] text-[#94A3B8] font-mono">
+                      <div className="text-[12.5px] text-[#B3B3B3] font-mono">
                         Confidence: {detailData.incident.rca.confidenceScore}% · Model: {detailData.incident.rca.modelUsed}
                       </div>
                     </div>
                   ) : (
-                    <div className="surface-inset p-4 text-[13.5px] text-[#94A3B8]">
+                    <div className="surface-inset p-4 text-[13.5px] text-[#B3B3B3]">
                       Not analyzed yet. Run Root Cause Analysis below or open this incident in HAWKEYE.
                     </div>
                   )}
@@ -569,12 +569,12 @@ export const ErrorLogsView: React.FC = () => {
 
                 {detailData.incident.debugging && (
                   <div className="space-y-2">
-                    <h3 className="text-[13px] font-semibold text-[#94A3B8]">Proposed Fix Summary</h3>
+                    <h3 className="text-[13px] font-semibold text-[#B3B3B3]">Proposed Fix Summary</h3>
                     <div className="surface-card p-4 space-y-2">
-                      <div className="font-mono text-[13px] text-[#16B9F4]">
+                      <div className="font-mono text-[13px] text-[#F97316]">
                         {detailData.incident.debugging.problematicCodeLocation}
                       </div>
-                      <p className="text-[13.5px] text-[#CBD5E1] leading-relaxed">
+                      <p className="text-[13.5px] text-[#D4D4D4] leading-relaxed">
                         {detailData.incident.debugging.proposedFixSummary}
                       </p>
                     </div>
@@ -582,13 +582,13 @@ export const ErrorLogsView: React.FC = () => {
                 )}
 
                 <div className="space-y-2.5">
-                  <h3 className="text-[13px] font-semibold text-[#94A3B8]">
+                  <h3 className="text-[13px] font-semibold text-[#B3B3B3]">
                     Related Normalized Logs ({detailData.relatedLogs.length})
                   </h3>
                   <div className="space-y-2.5">
                     {detailData.relatedLogs.map((rl) => (
-                      <div key={rl.id} className="surface-inset p-3.5 text-[12.5px] font-mono text-[#CBD5E1] space-y-1.5">
-                        <div className="text-[#64748B]">
+                      <div key={rl.id} className="surface-inset p-3.5 text-[12.5px] font-mono text-[#D4D4D4] space-y-1.5">
+                        <div className="text-[#8A8A8A]">
                           {new Date(rl.timestamp).toLocaleString()} · {rl.source} · Redacted secrets: {rl.redactionCount}
                         </div>
                         <div className="break-words leading-relaxed">{rl.rawRedacted}</div>
@@ -597,7 +597,7 @@ export const ErrorLogsView: React.FC = () => {
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-slate-800/80">
+                <div className="flex flex-wrap items-center gap-3 pt-4 border-t border-[#383838]">
                   {!detailData.incident.rca && (
                     <button
                       type="button"
@@ -605,7 +605,7 @@ export const ErrorLogsView: React.FC = () => {
                       disabled={analyzingDetail}
                       className="btn-secondary-tactile h-10 px-4 text-[13.5px] font-medium rounded-xl inline-flex items-center gap-2 disabled:opacity-50 cursor-pointer"
                     >
-                      <Play className="w-3.5 h-3.5 text-[#16B9F4]" />
+                      <Play className="w-3.5 h-3.5 text-[#F97316]" />
                       {analyzingDetail ? 'Analyzing...' : 'Analyze Error'}
                     </button>
                   )}

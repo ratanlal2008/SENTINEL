@@ -19,6 +19,8 @@ import { useSentinel } from '../context/SentinelContext';
 import { sentinelApi } from '../lib/api';
 import type { AuditEvent, RepairMode } from '../shared/types';
 import { persistSettingsToFirestore } from '../lib/firestoreSync';
+import { SentinelLogo } from '../components/SentinelLogo';
+import { SemanticStatusBadge } from '../components/StatusText';
 
 type SettingsTab =
   | 'general'
@@ -75,8 +77,8 @@ interface ToggleRowProps {
 const ToggleRow: React.FC<ToggleRowProps> = ({ title, description, checked, disabled, onChange }) => (
   <div className="surface-inset p-4 flex items-center justify-between gap-4">
     <div>
-      <div className="text-[14.5px] font-medium text-[#F1F5FA]">{title}</div>
-      <p className="text-[13px] text-[#94A3B8] mt-0.5 leading-relaxed">{description}</p>
+      <div className="text-[14.5px] font-medium text-[#F5F5F5]">{title}</div>
+      <p className="text-[13px] text-[#B3B3B3] mt-0.5 leading-relaxed">{description}</p>
     </div>
     <button
       type="button"
@@ -85,8 +87,8 @@ const ToggleRow: React.FC<ToggleRowProps> = ({ title, description, checked, disa
       aria-label={title}
       disabled={disabled}
       onClick={() => onChange(!checked)}
-      className={`tactile-switch relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full p-0.5 focus:outline-none focus:ring-2 focus:ring-[#16B9F4] disabled:opacity-45 ${
-        checked ? 'bg-[#16B9F4]' : 'bg-slate-700'
+      className={`tactile-switch relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full p-0.5 focus:outline-none focus:ring-2 focus:ring-[#F97316] disabled:opacity-45 ${
+        checked ? 'bg-[#F97316]' : 'bg-[#383838]'
       }`}
     >
       <span
@@ -323,10 +325,10 @@ export const SettingsView: React.FC = () => {
     <div className="space-y-6 pb-14">
       {/* Header */}
       <div>
-        <h1 className="text-[26px] sm:text-[28px] font-bold text-[#F1F5FA] tracking-tight leading-tight">
+        <h1 className="text-[26px] sm:text-[28px] font-bold text-[#F5F5F5] tracking-tight leading-tight">
           Settings
         </h1>
-        <p className="text-[14.5px] text-[#94A3B8] mt-1.5">
+        <p className="text-[14.5px] text-[#B3B3B3] mt-1.5">
           Manage platform preferences, AI agents, safety policies, storage, and security access.
         </p>
       </div>
@@ -344,11 +346,11 @@ export const SettingsView: React.FC = () => {
                 onClick={() => setActiveTab(tab.id)}
                 className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-[13.5px] font-medium whitespace-nowrap transition-colors cursor-pointer text-left ${
                   active
-                    ? 'bg-[#17243A] text-[#F1F5FA]'
-                    : 'text-[#94A3B8] hover:text-[#F1F5FA] hover:bg-[#17243A]/45'
+                    ? 'bg-[#313131] text-[#F5F5F5]'
+                    : 'text-[#B3B3B3] hover:text-[#F5F5F5] hover:bg-[#313131]/45'
                 }`}
               >
-                <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-[#16B9F4]' : 'text-[#64748B]'}`} />
+                <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-[#F97316]' : 'text-[#8A8A8A]'}`} />
                 <span>{tab.label}</span>
               </button>
             );
@@ -360,16 +362,16 @@ export const SettingsView: React.FC = () => {
           {activeTab === 'general' && (
             <section className="surface-card p-6 sm:p-7 space-y-6">
               <div>
-                <h2 className="text-[18px] font-semibold text-[#F1F5FA]">General Workspace</h2>
-                <p className="text-[13.5px] text-[#94A3B8] mt-1">
+                <h2 className="text-[18px] font-semibold text-[#F5F5F5]">General Workspace</h2>
+                <p className="text-[13.5px] text-[#B3B3B3] mt-1">
                   Switch between isolated Demo evaluation data and Live production telemetry.
                 </p>
               </div>
 
               <div className="surface-inset p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                  <div className="text-[14.5px] font-medium text-[#F1F5FA]">Operating Mode</div>
-                  <p className="text-[13px] text-[#94A3B8] mt-0.5">
+                  <div className="text-[14.5px] font-medium text-[#F5F5F5]">Operating Mode</div>
+                  <p className="text-[13px] text-[#B3B3B3] mt-0.5">
                     Demo mode loads deterministic sample incidents; Live mode tracks only connected sources.
                   </p>
                 </div>
@@ -378,7 +380,7 @@ export const SettingsView: React.FC = () => {
                     type="button"
                     onClick={() => setOperatingMode('DEMO')}
                     className={`px-4 py-1.5 text-[13px] font-medium rounded-lg transition-colors cursor-pointer ${
-                      operatingMode === 'DEMO' ? 'bg-[#17243A] text-amber-300' : 'text-[#94A3B8] hover:text-[#F1F5FA]'
+                      operatingMode === 'DEMO' ? 'bg-[#313131] text-[#F97316]' : 'text-[#B3B3B3] hover:text-[#F5F5F5]'
                     }`}
                   >
                     Demo
@@ -387,7 +389,7 @@ export const SettingsView: React.FC = () => {
                     type="button"
                     onClick={() => setOperatingMode('LIVE')}
                     className={`px-4 py-1.5 text-[13px] font-medium rounded-lg transition-colors cursor-pointer ${
-                      operatingMode === 'LIVE' ? 'bg-[#17243A] text-emerald-400' : 'text-[#94A3B8] hover:text-[#F1F5FA]'
+                      operatingMode === 'LIVE' ? 'bg-[#313131] text-[#22C55E]' : 'text-[#B3B3B3] hover:text-[#F5F5F5]'
                     }`}
                   >
                     Live
@@ -397,8 +399,8 @@ export const SettingsView: React.FC = () => {
 
               <div className="surface-inset p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                 <div>
-                  <div className="text-[14.5px] font-medium text-[#F1F5FA]">Reset Demo Dataset</div>
-                  <p className="text-[13px] text-[#94A3B8] mt-0.5">
+                  <div className="text-[14.5px] font-medium text-[#F5F5F5]">Reset Demo Dataset</div>
+                  <p className="text-[13px] text-[#B3B3B3] mt-0.5">
                     Restore sample incidents and logs in Demo mode without affecting Live mode data.
                   </p>
                 </div>
@@ -413,9 +415,9 @@ export const SettingsView: React.FC = () => {
                 </button>
               </div>
 
-              <div className="surface-inset p-4 text-[13px] font-mono text-[#94A3B8] flex flex-wrap items-center justify-between gap-2">
+              <div className="surface-inset p-4 text-[13px] font-mono text-[#B3B3B3] flex flex-wrap items-center justify-between gap-2">
                 <span>Backend API Base URL</span>
-                <span className="text-[#16B9F4]">{apiBaseUrl}</span>
+                <span className="text-[#F97316]">{apiBaseUrl}</span>
               </div>
             </section>
           )}
@@ -425,12 +427,12 @@ export const SettingsView: React.FC = () => {
             <section className="surface-card p-6 sm:p-7 space-y-5">
               <div className="flex flex-wrap items-center justify-between gap-3">
                 <div>
-                  <h2 className="text-[18px] font-semibold text-[#F1F5FA]">AI Engine &amp; Autonomous Agents</h2>
-                  <p className="text-[13.5px] text-[#94A3B8] mt-1">
+                  <h2 className="text-[18px] font-semibold text-[#F5F5F5]">AI Engine &amp; Autonomous Agents</h2>
+                  <p className="text-[13.5px] text-[#B3B3B3] mt-1">
                     Control HAWKEYE, the Adaptive Learning Agent, and verify Gemini backend connectivity.
                   </p>
                 </div>
-                <span className={`text-[13px] font-medium ${geminiConfigured ? 'text-emerald-400' : 'text-amber-300'}`}>
+                <span className={`text-[13px] font-medium ${geminiConfigured ? 'text-[#22C55E]' : 'text-[#F97316]'}`}>
                   Gemini Server Key: {geminiConfigured ? 'Configured' : 'Not Set'}
                 </span>
               </div>
@@ -469,7 +471,7 @@ export const SettingsView: React.FC = () => {
                   <ShieldCheck className="w-4 h-4" />
                   {testingGemini ? 'Testing Gemini...' : 'Test Gemini Connectivity'}
                 </button>
-                {geminiTestMsg && <span className="text-[13px] font-mono text-[#16B9F4]">{geminiTestMsg}</span>}
+                {geminiTestMsg && <span className="text-[13px] font-mono text-[#F97316]">{geminiTestMsg}</span>}
               </div>
             </section>
           )}
@@ -479,18 +481,18 @@ export const SettingsView: React.FC = () => {
             <section className="surface-card p-6 sm:p-7 space-y-6">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
-                  <h2 className="text-[18px] font-semibold text-[#F1F5FA]">Monitoring &amp; Webhook Ingestion</h2>
-                  <p className="text-[13.5px] text-[#94A3B8] mt-1">
+                  <h2 className="text-[18px] font-semibold text-[#F5F5F5]">Monitoring &amp; Webhook Ingestion</h2>
+                  <p className="text-[13.5px] text-[#B3B3B3] mt-1">
                     Control real-time webhook collection and connect external telemetry streams.
                   </p>
                 </div>
                 <span
                   className={`text-[13px] font-medium ${
                     sseStatus === 'CONNECTED'
-                      ? 'text-emerald-400'
+                      ? 'text-[#22C55E]'
                       : sseStatus === 'RECONNECTING'
-                        ? 'text-amber-300'
-                        : 'text-red-400'
+                        ? 'text-[#F97316]'
+                        : 'text-[#EF4444]'
                   }`}
                 >
                   Stream: {sseStatus === 'CONNECTED' ? 'Connected' : sseStatus === 'RECONNECTING' ? 'Connection issue' : 'Disconnected'}
@@ -507,23 +509,23 @@ export const SettingsView: React.FC = () => {
 
               <div className="space-y-2.5">
                 <div className="flex items-center justify-between text-[13.5px]">
-                  <span className="font-medium text-[#CBD5E1]">Webhook Ingestion Example (curl)</span>
+                  <span className="font-medium text-[#D4D4D4]">Webhook Ingestion Example (curl)</span>
                   <button
                     type="button"
                     onClick={handleCopyCurl}
-                    className="inline-flex items-center gap-1.5 text-[13px] text-[#16B9F4] hover:text-sky-300 cursor-pointer"
+                    className="inline-flex items-center gap-1.5 text-[13px] text-[#F97316] hover:text-[#FB923C] cursor-pointer"
                   >
-                    {copiedCurl ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
+                    {copiedCurl ? <Check className="w-4 h-4 text-[#22C55E]" /> : <Copy className="w-4 h-4" />}
                     {copiedCurl ? 'Copied' : 'Copy'}
                   </button>
                 </div>
-                <pre className="surface-inset p-4 text-[12.5px] font-mono text-[#CBD5E1] overflow-x-auto leading-relaxed">
+                <pre className="surface-inset p-4 text-[12.5px] font-mono text-[#D4D4D4] overflow-x-auto leading-relaxed">
                   {curlSnippet}
                 </pre>
               </div>
 
               <div className="space-y-2.5">
-                <div className="text-[13.5px] font-medium text-[#CBD5E1]">REST &amp; SSE Endpoints</div>
+                <div className="text-[13.5px] font-medium text-[#D4D4D4]">REST &amp; SSE Endpoints</div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-[12.5px] font-mono">
                   {[
                     'POST /api/logs/ingest',
@@ -533,7 +535,7 @@ export const SettingsView: React.FC = () => {
                     'GET  /api/learning/dashboard',
                     'GET  /api/stream (SSE)',
                   ].map((ep) => (
-                    <div key={ep} className="surface-inset px-3.5 py-2.5 text-[#CBD5E1]">
+                    <div key={ep} className="surface-inset px-3.5 py-2.5 text-[#D4D4D4]">
                       {ep}
                     </div>
                   ))}
@@ -546,17 +548,17 @@ export const SettingsView: React.FC = () => {
           {activeTab === 'recovery-safety' && (
             <section className="surface-card p-6 sm:p-7 space-y-5">
               <div>
-                <h2 className="text-[18px] font-semibold text-[#F1F5FA]">Recovery &amp; Safety Guardrails</h2>
-                <p className="text-[13.5px] text-[#94A3B8] mt-1">
+                <h2 className="text-[18px] font-semibold text-[#F5F5F5]">Recovery &amp; Safety Guardrails</h2>
+                <p className="text-[13.5px] text-[#B3B3B3] mt-1">
                   Configure execution mode, rollback safeguards, and authorized website recovery boundaries.
                 </p>
               </div>
 
               <div className="surface-inset p-4 space-y-2">
-                <label htmlFor="settings-repair-mode" className="block text-[14px] font-medium text-[#F1F5FA]">
+                <label htmlFor="settings-repair-mode" className="block text-[14px] font-medium text-[#F5F5F5]">
                   Default Repair Execution Mode
                 </label>
-                <p className="text-[13px] text-[#94A3B8]">
+                <p className="text-[13px] text-[#B3B3B3]">
                   Controls whether HAWKEYE suggests fixes, runs isolated sandbox verification, or permits staging/production deployment.
                 </p>
                 <select
@@ -564,7 +566,7 @@ export const SettingsView: React.FC = () => {
                   value={settings?.defaultRepairMode ?? 'SANDBOX_AUTO_REPAIR'}
                   disabled={busyAction === 'settings' || userRole === 'viewer'}
                   onChange={(e) => void handleSaveSetting({ defaultRepairMode: e.target.value as RepairMode })}
-                  className="w-full sm:w-80 h-10 px-3.5 mt-1 text-[13.5px] bg-[#121D30] border border-slate-700/70 rounded-xl text-[#F1F5FA] focus:outline-none focus:border-[#16B9F4]"
+                  className="w-full sm:w-80 h-10 px-3.5 mt-1 text-[13.5px] bg-[#292929] border border-[#383838] rounded-xl text-[#F5F5F5] focus:outline-none focus:border-[#F97316]"
                 >
                   <option value="SUGGEST_ONLY">Suggest Only</option>
                   <option value="SANDBOX_AUTO_REPAIR">Sandbox Auto Repair</option>
@@ -595,8 +597,8 @@ export const SettingsView: React.FC = () => {
           {activeTab === 'notifications' && (
             <section className="surface-card p-6 sm:p-7 space-y-5">
               <div>
-                <h2 className="text-[18px] font-semibold text-[#F1F5FA]">Notifications</h2>
-                <p className="text-[13.5px] text-[#94A3B8] mt-1">
+                <h2 className="text-[18px] font-semibold text-[#F5F5F5]">Notifications</h2>
+                <p className="text-[13.5px] text-[#B3B3B3] mt-1">
                   Control in-app incident and website health alert banners for your workspace.
                 </p>
               </div>
@@ -624,10 +626,10 @@ export const SettingsView: React.FC = () => {
 
               <div className="surface-inset p-4 flex items-center justify-between gap-4">
                 <div>
-                  <div className="text-[14px] font-medium text-[#F1F5FA]">
+                  <div className="text-[14px] font-medium text-[#F5F5F5]">
                     Active Alert Queue ({notifications.length})
                   </div>
-                  <p className="text-[13px] text-[#94A3B8] mt-0.5">
+                  <p className="text-[13px] text-[#B3B3B3] mt-0.5">
                     Clear dismissed or acknowledged critical banners from this session.
                   </p>
                 </div>
@@ -651,8 +653,8 @@ export const SettingsView: React.FC = () => {
             <form onSubmit={handleSaveRetention} className="surface-card p-6 sm:p-7 space-y-6">
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
-                  <h2 className="text-[18px] font-semibold text-[#F1F5FA]">Database &amp; Storage</h2>
-                  <p className="text-[13.5px] text-[#94A3B8] mt-1">
+                  <h2 className="text-[18px] font-semibold text-[#F5F5F5]">Database &amp; Storage</h2>
+                  <p className="text-[13.5px] text-[#B3B3B3] mt-1">
                     Manage SQLite Operational Memory backups and log retention thresholds.
                   </p>
                 </div>
@@ -662,30 +664,30 @@ export const SettingsView: React.FC = () => {
                   disabled={busyAction === 'backup' || userRole === 'viewer'}
                   className="btn-secondary-tactile h-10 inline-flex items-center gap-2 px-4 text-[13.5px] font-medium rounded-xl whitespace-nowrap disabled:opacity-45 cursor-pointer"
                 >
-                  <HardDriveDownload className="w-4 h-4 text-[#16B9F4]" />
+                  <HardDriveDownload className="w-4 h-4 text-[#F97316]" />
                   {busyAction === 'backup' ? 'Creating Backup...' : 'Create SQLite Backup'}
                 </button>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                 <div className="surface-inset p-4">
-                  <div className="text-[12.5px] text-[#94A3B8]">Operational Memory</div>
-                  <div className="text-[22px] font-bold text-[#F1F5FA] tabular-nums mt-1">
+                  <div className="text-[12.5px] text-[#B3B3B3]">Operational Memory</div>
+                  <div className="text-[22px] font-bold text-[#F5F5F5] tabular-nums mt-1">
                     {learningDashboard?.metrics.totalHistoricalIncidents ?? 0}
                   </div>
-                  <div className="text-[12px] text-[#64748B] mt-0.5">SQLite WAL records</div>
+                  <div className="text-[12px] text-[#8A8A8A] mt-0.5">SQLite WAL records</div>
                 </div>
                 <div className="surface-inset p-4">
-                  <div className="text-[12.5px] text-[#94A3B8]">Last SQLite Backup</div>
-                  <div className="text-[14px] font-medium text-[#E2E8F0] mt-2">
+                  <div className="text-[12.5px] text-[#B3B3B3]">Last SQLite Backup</div>
+                  <div className="text-[14px] font-medium text-[#F5F5F5] mt-2">
                     {learningDashboard?.backups?.[0]?.createdAt
                       ? new Date(learningDashboard.backups[0].createdAt).toLocaleString()
                       : 'No backup yet'}
                   </div>
                 </div>
                 <div className="surface-inset p-4">
-                  <div className="text-[12.5px] text-[#94A3B8]">Cloud Firestore Sync</div>
-                  <div className={`text-[14px] font-medium mt-2 ${firestoreConnected ? 'text-emerald-400' : 'text-amber-300'}`}>
+                  <div className="text-[12.5px] text-[#B3B3B3]">Cloud Firestore Sync</div>
+                  <div className={`text-[14px] font-medium mt-2 ${firestoreConnected ? 'text-[#22C55E]' : 'text-[#F97316]'}`}>
                     {firestoreConnected ? 'Connected' : 'Offline'}
                   </div>
                 </div>
@@ -693,7 +695,7 @@ export const SettingsView: React.FC = () => {
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="ret-days" className="block text-[13.5px] font-medium text-[#CBD5E1] mb-1.5">
+                  <label htmlFor="ret-days" className="block text-[13.5px] font-medium text-[#D4D4D4] mb-1.5">
                     SQLite Memory Retention (Days)
                   </label>
                   <input
@@ -703,11 +705,11 @@ export const SettingsView: React.FC = () => {
                     max={3650}
                     value={retentionDays}
                     onChange={(e) => setRetentionDays(Math.max(7, Number(e.target.value) || 90))}
-                    className="w-full h-10 px-3.5 text-[13.5px] bg-[#0B1220] border border-slate-700/70 rounded-xl text-[#F1F5FA] font-mono focus:outline-none focus:border-[#16B9F4]"
+                    className="w-full h-10 px-3.5 text-[13.5px] bg-[#1A1A1A] border border-[#383838] rounded-xl text-[#F5F5F5] font-mono focus:outline-none focus:border-[#F97316]"
                   />
                 </div>
                 <div>
-                  <label htmlFor="ret-records" className="block text-[13.5px] font-medium text-[#CBD5E1] mb-1.5">
+                  <label htmlFor="ret-records" className="block text-[13.5px] font-medium text-[#D4D4D4] mb-1.5">
                     Max Historical Memory Records
                   </label>
                   <input
@@ -717,11 +719,11 @@ export const SettingsView: React.FC = () => {
                     max={50000}
                     value={retentionRecords}
                     onChange={(e) => setRetentionRecords(Math.max(50, Number(e.target.value) || 2000))}
-                    className="w-full h-10 px-3.5 text-[13.5px] bg-[#0B1220] border border-slate-700/70 rounded-xl text-[#F1F5FA] font-mono focus:outline-none focus:border-[#16B9F4]"
+                    className="w-full h-10 px-3.5 text-[13.5px] bg-[#1A1A1A] border border-[#383838] rounded-xl text-[#F5F5F5] font-mono focus:outline-none focus:border-[#F97316]"
                   />
                 </div>
                 <div>
-                  <label htmlFor="ret-max-logs" className="block text-[13.5px] font-medium text-[#CBD5E1] mb-1.5">
+                  <label htmlFor="ret-max-logs" className="block text-[13.5px] font-medium text-[#D4D4D4] mb-1.5">
                     Max Stored Error Logs
                   </label>
                   <input
@@ -731,11 +733,11 @@ export const SettingsView: React.FC = () => {
                     max={10000}
                     value={maxLogsDraft}
                     onChange={(e) => setMaxLogsDraft(Math.max(50, Number(e.target.value) || 500))}
-                    className="w-full h-10 px-3.5 text-[13.5px] bg-[#0B1220] border border-slate-700/70 rounded-xl text-[#F1F5FA] font-mono focus:outline-none focus:border-[#16B9F4]"
+                    className="w-full h-10 px-3.5 text-[13.5px] bg-[#1A1A1A] border border-[#383838] rounded-xl text-[#F5F5F5] font-mono focus:outline-none focus:border-[#F97316]"
                   />
                 </div>
                 <div>
-                  <label htmlFor="ret-max-incidents" className="block text-[13.5px] font-medium text-[#CBD5E1] mb-1.5">
+                  <label htmlFor="ret-max-incidents" className="block text-[13.5px] font-medium text-[#D4D4D4] mb-1.5">
                     Max Active &amp; Archived Incidents
                   </label>
                   <input
@@ -745,7 +747,7 @@ export const SettingsView: React.FC = () => {
                     max={5000}
                     value={maxIncidentsDraft}
                     onChange={(e) => setMaxIncidentsDraft(Math.max(20, Number(e.target.value) || 200))}
-                    className="w-full h-10 px-3.5 text-[13.5px] bg-[#0B1220] border border-slate-700/70 rounded-xl text-[#F1F5FA] font-mono focus:outline-none focus:border-[#16B9F4]"
+                    className="w-full h-10 px-3.5 text-[13.5px] bg-[#1A1A1A] border border-[#383838] rounded-xl text-[#F5F5F5] font-mono focus:outline-none focus:border-[#F97316]"
                   />
                 </div>
               </div>
@@ -769,22 +771,26 @@ export const SettingsView: React.FC = () => {
               <section className="surface-card p-6 sm:p-7 space-y-5">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                   <div>
-                    <h2 className="text-[18px] font-semibold text-[#F1F5FA]">Authentication &amp; Access Control</h2>
-                    <p className="text-[13.5px] text-[#94A3B8] mt-1">
+                    <h2 className="text-[18px] font-semibold text-[#F5F5F5]">Authentication &amp; Access Control</h2>
+                    <p className="text-[13.5px] text-[#B3B3B3] mt-1">
                       Firebase Authentication and role-based permissions for recovery approvals and production deployment.
                     </p>
                   </div>
-                  <span className={`text-[13px] font-medium ${firestoreConnected ? 'text-emerald-400' : 'text-amber-300'}`}>
-                    Firestore: {firestoreConnected ? 'Connected' : 'Offline'}
-                  </span>
+                  <SemanticStatusBadge
+                    status={firestoreConnected ? 'operational' : 'unknown'}
+                    label={firestoreConnected ? 'Firestore · Operational' : 'Firestore · No Data'}
+                  />
                 </div>
 
                 {user ? (
                   <div className="surface-inset p-4 flex flex-wrap items-center justify-between gap-4">
-                    <div className="min-w-0">
-                      <div className="text-[15px] font-medium text-[#F1F5FA] truncate">{user.displayName ?? user.email}</div>
-                      <div className="text-[13px] text-[#94A3B8] mt-0.5 truncate">
-                        {user.email} · Role: <span className="text-emerald-400 font-mono uppercase">{userRole}</span>
+                    <div className="flex items-center gap-3.5 min-w-0">
+                      <SentinelLogo variant="mark" size={34} />
+                      <div className="min-w-0">
+                        <div className="text-[15px] font-medium text-[#F5F5F5] truncate">{user.displayName ?? user.email}</div>
+                        <div className="text-[13px] text-[#B3B3B3] mt-0.5 truncate">
+                          {user.email} · Role: <span className="text-[#22C55E] font-mono uppercase">{userRole}</span>
+                        </div>
                       </div>
                     </div>
                     <button
@@ -797,9 +803,10 @@ export const SettingsView: React.FC = () => {
                     </button>
                   </div>
                 ) : (
-                  <div className="surface-inset p-5 space-y-3.5">
-                    <p className="text-[13.5px] text-[#CBD5E1] leading-relaxed">
-                      Sign in with Google via Firebase Authentication to sync incidents to Cloud Firestore and authorize Live mode repairs.
+                  <div className="surface-inset p-6 space-y-4">
+                    <SentinelLogo variant="login" subtitle="Sign in to authorize Live Mode operations" />
+                    <p className="text-[13.5px] text-[#D4D4D4] leading-relaxed max-w-xl">
+                      Sign in with Google via Firebase Authentication to sync incidents to Cloud Firestore and authorize Live mode repairs in SENTINEL.
                     </p>
                     <button
                       type="button"
@@ -814,14 +821,14 @@ export const SettingsView: React.FC = () => {
 
                 {operatingMode === 'DEMO' && !user && (
                   <div className="surface-inset p-4 space-y-2">
-                    <label htmlFor="demo-role-select" className="block text-[13.5px] font-medium text-[#F1F5FA]">
+                    <label htmlFor="demo-role-select" className="block text-[13.5px] font-medium text-[#F5F5F5]">
                       Demo Mode RBAC Role Simulator
                     </label>
                     <select
                       id="demo-role-select"
                       value={userRole}
                       onChange={(e) => setDemoRole(e.target.value as 'admin' | 'engineer' | 'viewer')}
-                      className="w-full h-10 px-3.5 text-[13.5px] bg-[#121D30] border border-slate-700/70 rounded-xl text-[#F1F5FA] focus:outline-none focus:border-[#16B9F4]"
+                      className="w-full h-10 px-3.5 text-[13.5px] bg-[#292929] border border-[#383838] rounded-xl text-[#F5F5F5] focus:outline-none focus:border-[#F97316]"
                     >
                       <option value="admin">Admin — Approve, apply staging, authorize production, rollback</option>
                       <option value="engineer">Engineer — Analyze, test, approve, apply staging (production blocked)</option>
@@ -833,15 +840,15 @@ export const SettingsView: React.FC = () => {
 
               {/* Audit Trail */}
               <section className="surface-card overflow-hidden">
-                <div className="px-6 py-4 border-b border-slate-800/80">
-                  <h3 className="text-[16px] font-semibold text-[#F1F5FA]">
+                <div className="px-6 py-4 border-b border-[#383838]">
+                  <h3 className="text-[16px] font-semibold text-[#F5F5F5]">
                     Security &amp; Operations Audit Trail ({operatingMode} Mode)
                   </h3>
                 </div>
                 <div className="overflow-x-auto">
                   <table className="w-full text-left border-collapse text-[13px]">
                     <thead>
-                      <tr className="border-b border-slate-800/80 text-[#94A3B8] bg-[#0B1220]/70">
+                      <tr className="border-b border-[#383838] text-[#B3B3B3] bg-[#1A1A1A]/70">
                         <th className="py-3 px-4 font-medium">Timestamp</th>
                         <th className="py-3 px-4 font-medium">Actor</th>
                         <th className="py-3 px-4 font-medium">Action</th>
@@ -850,28 +857,28 @@ export const SettingsView: React.FC = () => {
                         <th className="py-3 px-4 font-medium">Details</th>
                       </tr>
                     </thead>
-                    <tbody className="divide-y divide-slate-800/60">
+                    <tbody className="divide-y divide-[#383838]">
                       {auditLogs.length === 0 ? (
                         <tr>
-                          <td colSpan={6} className="py-8 text-center text-[#94A3B8]">
+                          <td colSpan={6} className="py-8 text-center text-[#B3B3B3]">
                             No audit events recorded yet.
                           </td>
                         </tr>
                       ) : (
                         auditLogs.slice(0, 20).map((ev) => (
-                          <tr key={ev.id} className="hover:bg-[#17243A]/50">
-                            <td className="py-3 px-4 font-mono text-[12px] text-[#94A3B8] whitespace-nowrap tabular-nums">
+                          <tr key={ev.id} className="hover:bg-[#313131]/50">
+                            <td className="py-3 px-4 font-mono text-[12px] text-[#B3B3B3] whitespace-nowrap tabular-nums">
                               {new Date(ev.timestamp).toLocaleString()}
                             </td>
-                            <td className="py-3 px-4 font-mono text-[#CBD5E1] whitespace-nowrap">{ev.actor}</td>
-                            <td className="py-3 px-4 font-mono text-[#16B9F4] whitespace-nowrap">{ev.action}</td>
-                            <td className="py-3 px-4 font-mono text-[#94A3B8] whitespace-nowrap">{ev.targetId}</td>
+                            <td className="py-3 px-4 font-mono text-[#D4D4D4] whitespace-nowrap">{ev.actor}</td>
+                            <td className="py-3 px-4 font-mono text-[#F97316] whitespace-nowrap">{ev.action}</td>
+                            <td className="py-3 px-4 font-mono text-[#B3B3B3] whitespace-nowrap">{ev.targetId}</td>
                             <td className="py-3 px-4 font-mono whitespace-nowrap">
-                              <span className={ev.status === 'SUCCESS' ? 'text-emerald-400' : 'text-red-400'}>
+                              <span className={ev.status === 'SUCCESS' ? 'text-[#22C55E]' : 'text-[#EF4444]'}>
                                 {ev.status}
                               </span>
                             </td>
-                            <td className="py-3 px-4 text-[#CBD5E1]">{ev.details}</td>
+                            <td className="py-3 px-4 text-[#D4D4D4]">{ev.details}</td>
                           </tr>
                         ))
                       )}

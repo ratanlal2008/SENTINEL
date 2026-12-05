@@ -202,26 +202,26 @@ export const LiveMonitoringView: React.FC = () => {
 
   const websiteStatusDisplay = useMemo(() => {
     if (dashMetrics?.websiteUptimePct === null || dashMetrics?.websiteUptimePct === undefined) {
-      return { value: 'No telemetry', sub: 'Connect a monitoring source', tone: 'text-slate-400' };
+      return { value: 'No telemetry', sub: 'Connect a monitoring source', tone: 'text-[#B3B3B3]' };
     }
     if (dashMetrics.websiteUptimePct >= 99.5 && dashMetrics.criticalErrors === 0) {
       return {
         value: 'Healthy',
         sub: `${dashMetrics.websiteUptimePct}% uptime`,
-        tone: 'text-emerald-400',
+        tone: 'text-[#22C55E]',
       };
     }
     if (dashMetrics.websiteUptimePct >= 97) {
       return {
         value: 'Degraded',
         sub: `${dashMetrics.websiteUptimePct}% uptime`,
-        tone: 'text-amber-300',
+        tone: 'text-[#F97316]',
       };
     }
     return {
       value: 'Critical',
       sub: `${dashMetrics.websiteUptimePct}% uptime`,
-      tone: 'text-red-400',
+      tone: 'text-[#EF4444]',
     };
   }, [dashMetrics]);
 
@@ -247,10 +247,10 @@ export const LiveMonitoringView: React.FC = () => {
         result: run.status,
         resultTone:
           run.status === 'COMPLETED'
-            ? 'text-emerald-400'
+            ? 'text-[#22C55E]'
             : run.status === 'RUNNING'
-              ? 'text-[#16B9F4]'
-              : 'text-red-400',
+              ? 'text-[#F97316]'
+              : 'text-[#EF4444]',
       });
     }
 
@@ -272,7 +272,7 @@ export const LiveMonitoringView: React.FC = () => {
         agent,
         activity: summary,
         result: String(payload.status ?? 'Received'),
-        resultTone: 'text-slate-300',
+        resultTone: 'text-[#B3B3B3]',
       });
     }
 
@@ -298,17 +298,17 @@ export const LiveMonitoringView: React.FC = () => {
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
         <div className="space-y-1.5">
           <div className="flex items-center gap-3 flex-wrap">
-            <h1 className="text-[26px] sm:text-[28px] font-semibold tracking-tight text-[#F1F5FA]">
+            <h1 className="text-[26px] sm:text-[28px] font-semibold tracking-tight text-[#F5F5F5]">
               Live Monitoring
             </h1>
-            <span className="inline-flex items-center gap-2 text-[13px] font-medium text-[#94A3B8]">
+            <span className="inline-flex items-center gap-2 text-[13px] font-medium text-[#B3B3B3]">
               <span
                 className={`w-2 h-2 rounded-full ${
                   sseStatus === 'CONNECTED'
-                    ? 'bg-emerald-400'
+                    ? 'bg-[#22C55E]'
                     : sseStatus === 'RECONNECTING'
-                      ? 'bg-amber-400'
-                      : 'bg-red-400'
+                      ? 'bg-[#F97316]'
+                      : 'bg-[#EF4444]'
                 }`}
               />
               {sseStatus === 'CONNECTED'
@@ -318,7 +318,7 @@ export const LiveMonitoringView: React.FC = () => {
                   : 'Disconnected'}
             </span>
           </div>
-          <p className="text-[14px] sm:text-[15px] text-[#94A3B8]">
+          <p className="text-[14px] sm:text-[15px] text-[#B3B3B3]">
             Real-time website health and agent activity.
           </p>
         </div>
@@ -330,7 +330,7 @@ export const LiveMonitoringView: React.FC = () => {
             disabled={webhookBusy}
             className="btn-secondary-tactile inline-flex items-center gap-2 px-4 h-10 rounded-[10px] text-[13.5px] font-medium whitespace-nowrap"
           >
-            <Send className="w-4 h-4 text-[#16B9F4]" />
+            <Send className="w-4 h-4 text-[#F97316]" />
             <span>{webhookBusy ? 'Sending...' : 'Send Webhook Event'}</span>
           </button>
 
@@ -339,7 +339,7 @@ export const LiveMonitoringView: React.FC = () => {
               type="button"
               onClick={handleStopMonitoring}
               disabled={busy}
-              className="inline-flex items-center gap-2 px-4 h-10 rounded-[10px] text-[13.5px] font-semibold bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-500/35 transition-colors whitespace-nowrap"
+              className="inline-flex items-center gap-2 px-4 h-10 rounded-[10px] text-[13.5px] font-semibold bg-[#EF4444]/15 hover:bg-[#EF4444]/25 text-[#EF4444] border border-[#EF4444]/35 transition-colors whitespace-nowrap"
             >
               <Square className="w-3.5 h-3.5" />
               <span>Stop Monitoring</span>
@@ -361,55 +361,55 @@ export const LiveMonitoringView: React.FC = () => {
       {/* 4 Clean Top Telemetry Status Cards */}
       <section aria-label="Live Telemetry Status" className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
         <div className="surface-elevated p-5 space-y-2.5">
-          <div className="flex items-center justify-between text-[13px] font-medium text-[#94A3B8]">
+          <div className="flex items-center justify-between text-[13px] font-medium text-[#B3B3B3]">
             <span>Website Status</span>
-            <Globe className="w-4 h-4 text-[#16B9F4]" />
+            <Globe className="w-4 h-4 text-[#F97316]" />
           </div>
           <div className={`text-[26px] font-semibold leading-tight ${websiteStatusDisplay.tone}`}>
             {websiteStatusDisplay.value}
           </div>
-          <div className="text-[13px] text-[#64748B]">{websiteStatusDisplay.sub}</div>
+          <div className="text-[13px] text-[#8A8A8A]">{websiteStatusDisplay.sub}</div>
         </div>
 
         <div className="surface-elevated p-5 space-y-2.5">
-          <div className="flex items-center justify-between text-[13px] font-medium text-[#94A3B8]">
+          <div className="flex items-center justify-between text-[13px] font-medium text-[#B3B3B3]">
             <span>Active Incidents</span>
-            <Activity className="w-4 h-4 text-amber-300" />
+            <Activity className="w-4 h-4 text-[#F97316]" />
           </div>
           <div
             className={`text-[28px] font-semibold font-mono tabular-nums leading-tight ${
-              (dashMetrics?.activeIncidents ?? 0) > 0 ? 'text-amber-300' : 'text-emerald-400'
+              (dashMetrics?.activeIncidents ?? 0) > 0 ? 'text-[#F97316]' : 'text-[#22C55E]'
             }`}
           >
             {dashMetrics ? dashMetrics.activeIncidents : '—'}
           </div>
-          <div className="text-[13px] text-[#64748B]">
+          <div className="text-[13px] text-[#8A8A8A]">
             Receiver: {monitoringActive ? 'Active' : 'Paused'}
           </div>
         </div>
 
         <div className="surface-elevated p-5 space-y-2.5">
-          <div className="flex items-center justify-between text-[13px] font-medium text-[#94A3B8]">
+          <div className="flex items-center justify-between text-[13px] font-medium text-[#B3B3B3]">
             <span>CPU Usage</span>
-            <Cpu className="w-4 h-4 text-[#16B9F4]" />
+            <Cpu className="w-4 h-4 text-[#F97316]" />
           </div>
-          <div className="text-[28px] font-semibold font-mono tabular-nums leading-tight text-[#F1F5FA]">
+          <div className="text-[28px] font-semibold font-mono tabular-nums leading-tight text-[#F5F5F5]">
             {latestTelemetry.cpu !== null ? `${latestTelemetry.cpu}%` : '—'}
           </div>
-          <div className="text-[13px] text-[#64748B]">
+          <div className="text-[13px] text-[#8A8A8A]">
             {latestTelemetry.cpu !== null ? 'Latest recorded incident metric' : 'No telemetry available'}
           </div>
         </div>
 
         <div className="surface-elevated p-5 space-y-2.5">
-          <div className="flex items-center justify-between text-[13px] font-medium text-[#94A3B8]">
+          <div className="flex items-center justify-between text-[13px] font-medium text-[#B3B3B3]">
             <span>Memory Usage</span>
-            <HardDrive className="w-4 h-4 text-[#8B7CFF]" />
+            <HardDrive className="w-4 h-4 text-[#F97316]" />
           </div>
-          <div className="text-[28px] font-semibold font-mono tabular-nums leading-tight text-[#F1F5FA]">
+          <div className="text-[28px] font-semibold font-mono tabular-nums leading-tight text-[#F5F5F5]">
             {latestTelemetry.memory !== null ? `${latestTelemetry.memory}%` : '—'}
           </div>
-          <div className="text-[13px] text-[#64748B]">
+          <div className="text-[13px] text-[#8A8A8A]">
             {latestTelemetry.memory !== null ? 'Latest recorded incident metric' : 'No telemetry available'}
           </div>
         </div>
@@ -417,26 +417,26 @@ export const LiveMonitoringView: React.FC = () => {
 
       {/* Critical Incident Alerts (Only when present) */}
       {notifications.length > 0 && (
-        <section className="surface-card border-red-500/35 p-5 space-y-3">
+        <section className="surface-card border-[#EF4444]/35 p-5 space-y-3">
           <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2 text-red-400 text-[15px] font-semibold">
+            <div className="flex items-center gap-2 text-[#EF4444] text-[15px] font-semibold">
               <Bell className="w-4 h-4" />
               <span>Critical Alerts ({notifications.length})</span>
             </div>
             <button
               type="button"
               onClick={clearNotifications}
-              className="text-[13px] text-[#94A3B8] hover:text-white"
+              className="text-[13px] text-[#B3B3B3] hover:text-white"
             >
               Clear All
             </button>
           </div>
-          <div className="divide-y divide-slate-800/75">
+          <div className="divide-y divide-[#383838]">
             {notifications.map((n) => (
               <div key={n.id} className="py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div className="min-w-0">
-                  <div className="text-[14px] font-medium text-red-200 truncate">{n.title}</div>
-                  <div className="text-[12.5px] text-[#94A3B8] font-mono truncate">
+                  <div className="text-[14px] font-medium text-[#EF4444] truncate">{n.title}</div>
+                  <div className="text-[12.5px] text-[#B3B3B3] font-mono truncate">
                     {n.incidentId} · {n.service} · {new Date(n.timestamp).toLocaleTimeString()}
                   </div>
                 </div>
@@ -444,14 +444,14 @@ export const LiveMonitoringView: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => navigateToIncident('hawkeye', n.incidentId)}
-                    className="text-[13px] font-medium text-[#16B9F4] hover:text-sky-300"
+                    className="text-[13px] font-medium text-[#F97316] hover:text-[#FB923C]"
                   >
                     Investigate
                   </button>
                   <button
                     type="button"
                     onClick={() => dismissNotification(n.id)}
-                    className="text-[13px] text-[#64748B] hover:text-slate-300"
+                    className="text-[13px] text-[#8A8A8A] hover:text-[#B3B3B3]"
                   >
                     Dismiss
                   </button>
@@ -469,12 +469,12 @@ export const LiveMonitoringView: React.FC = () => {
       <section aria-label="Agent Monitoring" data-testid="agent-control-center" className="space-y-4">
         <div className="flex items-center justify-between gap-3">
           <div>
-            <h2 className="text-[18px] font-semibold text-[#F1F5FA]">Agent Monitoring</h2>
-            <p className="text-[13px] text-[#94A3B8] mt-0.5">
+            <h2 className="text-[18px] font-semibold text-[#F5F5F5]">Agent Monitoring</h2>
+            <p className="text-[13px] text-[#B3B3B3] mt-0.5">
               Active detection, verification, and adaptive learning agents
             </p>
           </div>
-          <span className="text-[13px] font-mono text-[#94A3B8]">8 Agents Total</span>
+          <span className="text-[13px] font-mono text-[#B3B3B3]">8 Agents Total</span>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
@@ -497,12 +497,12 @@ export const LiveMonitoringView: React.FC = () => {
 
             const statusColor =
               statusText === 'Running'
-                ? 'text-[#16B9F4]'
+                ? 'text-[#F97316]'
                 : statusText === 'Failed' || statusText === 'Error'
-                  ? 'text-red-400'
+                  ? 'text-[#EF4444]'
                   : statusText === 'Paused' || statusText === 'Disabled'
-                    ? 'text-amber-300'
-                    : 'text-emerald-400';
+                    ? 'text-[#F97316]'
+                    : 'text-[#22C55E]';
 
             return (
               <div
@@ -515,10 +515,10 @@ export const LiveMonitoringView: React.FC = () => {
                     <div className="flex items-center gap-2.5 min-w-0">
                       <Icon
                         className={`w-[18px] h-[18px] shrink-0 ${
-                          isLearning ? 'text-[#8B7CFF]' : 'text-[#16B9F4]'
+                          isLearning ? 'text-[#F97316]' : 'text-[#F97316]'
                         }`}
                       />
-                      <h3 className="text-[15.5px] font-semibold text-[#F1F5FA] truncate">
+                      <h3 className="text-[15.5px] font-semibold text-[#F5F5F5] truncate">
                         {agent.name}
                       </h3>
                     </div>
@@ -526,11 +526,11 @@ export const LiveMonitoringView: React.FC = () => {
                       {statusText}
                     </span>
                   </div>
-                  <p className="text-[13.5px] text-[#94A3B8] leading-relaxed">{agent.summary}</p>
+                  <p className="text-[13.5px] text-[#B3B3B3] leading-relaxed">{agent.summary}</p>
                 </div>
 
-                <div className="pt-3 border-t border-slate-800/70 flex items-center justify-between gap-2 text-[13px]">
-                  <span className="text-[#64748B] truncate">
+                <div className="pt-3 border-t border-[#383838] flex items-center justify-between gap-2 text-[13px]">
+                  <span className="text-[#8A8A8A] truncate">
                     {latestRun?.completedAt
                       ? `Last run ${new Date(latestRun.completedAt).toLocaleTimeString()}`
                       : isLearning && learningDashboard
@@ -540,7 +540,7 @@ export const LiveMonitoringView: React.FC = () => {
                   <button
                     type="button"
                     onClick={() => setActiveNav(agent.targetNav)}
-                    className="inline-flex items-center gap-1 font-medium text-[#16B9F4] hover:text-sky-300 shrink-0 whitespace-nowrap"
+                    className="inline-flex items-center gap-1 font-medium text-[#F97316] hover:text-[#FB923C] shrink-0 whitespace-nowrap"
                   >
                     <span>{agent.actionLabel}</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -554,10 +554,10 @@ export const LiveMonitoringView: React.FC = () => {
 
       {/* Compact Live Activity Stream */}
       <section className="surface-card overflow-hidden">
-        <div className="p-5 sm:p-6 border-b border-slate-800/75 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="p-5 sm:p-6 border-b border-[#383838] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <h2 className="text-[18px] font-semibold text-[#F1F5FA]">Live Activity Stream</h2>
-            <p className="text-[13px] text-[#94A3B8] mt-0.5">
+            <h2 className="text-[18px] font-semibold text-[#F5F5F5]">Live Activity Stream</h2>
+            <p className="text-[13px] text-[#B3B3B3] mt-0.5">
               Verified backend events and agent runs published over Server-Sent Events
             </p>
           </div>
@@ -566,7 +566,7 @@ export const LiveMonitoringView: React.FC = () => {
               aria-label="Filter stream by agent"
               value={agentFilter}
               onChange={(e) => setAgentFilter(e.target.value)}
-              className="px-3 h-9 text-[13px] bg-[#0B1220] border border-slate-800 rounded-[10px] text-slate-200 focus:outline-none focus:border-[#16B9F4]"
+              className="px-3 h-9 text-[13px] bg-[#1A1A1A] border border-[#383838] rounded-[10px] text-[#F5F5F5] focus:outline-none focus:border-[#F97316]"
             >
               <option value="ALL">All Agents</option>
               <option value="HAWKEYE">HAWKEYE</option>
@@ -588,7 +588,7 @@ export const LiveMonitoringView: React.FC = () => {
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-slate-800/80 text-[12.5px] font-medium text-[#94A3B8] bg-[#0D1524]">
+              <tr className="border-b border-[#383838] text-[12.5px] font-medium text-[#B3B3B3] bg-[#1C1C1C]">
                 <th className="py-3 px-5">Timestamp</th>
                 <th className="py-3 px-5">Incident ID</th>
                 <th className="py-3 px-5">Agent</th>
@@ -596,26 +596,26 @@ export const LiveMonitoringView: React.FC = () => {
                 <th className="py-3 px-5 text-right">Result</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/60 text-[13.5px]">
+            <tbody className="divide-y divide-[#383838] text-[13.5px]">
               {displayedActivity.length === 0 ? (
                 <tr>
-                  <td colSpan={5} className="py-10 px-5 text-center text-[#94A3B8]">
+                  <td colSpan={5} className="py-10 px-5 text-center text-[#B3B3B3]">
                     Connected and listening. Send a webhook event or ingest logs to observe real-time activity.
                   </td>
                 </tr>
               ) : (
                 displayedActivity.map((row) => (
-                  <tr key={row.id} className="hover:bg-[#17243A]/55 transition-colors">
-                    <td className="py-3 px-5 font-mono text-[12.5px] text-[#94A3B8] whitespace-nowrap tabular-nums">
+                  <tr key={row.id} className="hover:bg-[#313131]/55 transition-colors">
+                    <td className="py-3 px-5 font-mono text-[12.5px] text-[#B3B3B3] whitespace-nowrap tabular-nums">
                       {new Date(row.timestamp).toLocaleTimeString()}
                     </td>
-                    <td className="py-3 px-5 font-mono text-[12.5px] text-[#16B9F4] whitespace-nowrap">
+                    <td className="py-3 px-5 font-mono text-[12.5px] text-[#F97316] whitespace-nowrap">
                       {row.incidentId}
                     </td>
-                    <td className="py-3 px-5 text-[#F1F5FA] font-medium whitespace-nowrap">
+                    <td className="py-3 px-5 text-[#F5F5F5] font-medium whitespace-nowrap">
                       {row.agent}
                     </td>
-                    <td className="py-3 px-5 text-[#CBD5E1] max-w-md truncate" title={row.activity}>
+                    <td className="py-3 px-5 text-[#D4D4D4] max-w-md truncate" title={row.activity}>
                       {row.activity}
                     </td>
                     <td className={`py-3 px-5 text-right font-medium whitespace-nowrap ${row.resultTone}`}>
@@ -631,12 +631,12 @@ export const LiveMonitoringView: React.FC = () => {
 
       {/* Connected Sources Summary */}
       <section className="surface-card overflow-hidden">
-        <div className="px-5 sm:px-6 py-4 border-b border-slate-800/75 flex items-center justify-between gap-3">
-          <h2 className="text-[16px] font-semibold text-[#F1F5FA]">Connected Sources</h2>
+        <div className="px-5 sm:px-6 py-4 border-b border-[#383838] flex items-center justify-between gap-3">
+          <h2 className="text-[16px] font-semibold text-[#F5F5F5]">Connected Sources</h2>
           <button
             type="button"
             onClick={() => setActiveNav('integrations')}
-            className="text-[13.5px] font-medium text-[#16B9F4] hover:text-sky-300"
+            className="text-[13.5px] font-medium text-[#F97316] hover:text-[#FB923C]"
           >
             Manage Integrations
           </button>
@@ -644,22 +644,22 @@ export const LiveMonitoringView: React.FC = () => {
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="border-b border-slate-800/80 text-[12.5px] font-medium text-[#94A3B8] bg-[#0D1524]">
+              <tr className="border-b border-[#383838] text-[12.5px] font-medium text-[#B3B3B3] bg-[#1C1C1C]">
                 <th className="py-3 px-5">Source</th>
                 <th className="py-3 px-5">Category</th>
                 <th className="py-3 px-5">Status</th>
                 <th className="py-3 px-5 text-right">Last Tested</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-800/60 text-[13.5px]">
+            <tbody className="divide-y divide-[#383838] text-[13.5px]">
               {integrations.map((src) => (
-                <tr key={src.provider} className="hover:bg-[#17243A]/50 transition-colors">
-                  <td className="py-3 px-5 font-medium text-[#F1F5FA]">{src.name}</td>
-                  <td className="py-3 px-5 text-[#94A3B8]">{src.category}</td>
+                <tr key={src.provider} className="hover:bg-[#313131]/50 transition-colors">
+                  <td className="py-3 px-5 font-medium text-[#F5F5F5]">{src.name}</td>
+                  <td className="py-3 px-5 text-[#B3B3B3]">{src.category}</td>
                   <td className="py-3 px-5">
                     <ConnectionStatusLabel status={src.status} />
                   </td>
-                  <td className="py-3 px-5 text-right font-mono text-[12.5px] text-[#94A3B8] tabular-nums">
+                  <td className="py-3 px-5 text-right font-mono text-[12.5px] text-[#B3B3B3] tabular-nums">
                     {src.lastTestedAt ? new Date(src.lastTestedAt).toLocaleString() : 'Not tested'}
                   </td>
                 </tr>
