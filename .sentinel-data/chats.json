@@ -1,0 +1,1212 @@
+{
+  "conversations": [
+    {
+      "id": "chat_5dd3b647b2a9",
+      "ownerId": "session:ses_inzxzl5imxamuoyg",
+      "mode": "DEMO",
+      "title": "New Operations Chat",
+      "preferredLanguage": "auto",
+      "activeLanguage": "en",
+      "activeIncidentId": null,
+      "activeWebsiteUrl": null,
+      "activeScanId": null,
+      "messages": [],
+      "createdAt": "2026-12-05T16:34:32.627Z",
+      "updatedAt": "2026-12-05T16:34:32.627Z"
+    },
+    {
+      "id": "chat_61cbc4daf85e",
+      "ownerId": "session:ses_pnndszofmxamry9b",
+      "mode": "DEMO",
+      "title": "New Operations Chat",
+      "preferredLanguage": "auto",
+      "activeLanguage": "en",
+      "activeIncidentId": "INC-DEMO-1001",
+      "activeWebsiteUrl": null,
+      "activeScanId": null,
+      "messages": [],
+      "createdAt": "2026-12-05T16:32:24.701Z",
+      "updatedAt": "2026-12-05T16:32:24.701Z"
+    },
+    {
+      "id": "chat_57683d7fd7bc",
+      "ownerId": "session:ses_ex0hvcshmxaifr6j",
+      "mode": "DEMO",
+      "title": "https://example.com",
+      "preferredLanguage": "auto",
+      "activeLanguage": "en",
+      "activeIncidentId": null,
+      "activeWebsiteUrl": "https://example.com/",
+      "activeScanId": "SCAN-DEMO-9D47D7",
+      "messages": [
+        {
+          "id": "msg_2eeb4011a8",
+          "role": "user",
+          "content": "https://example.com",
+          "timestamp": "2026-12-05T14:30:57.451Z",
+          "language": "en",
+          "isMixedLanguage": false,
+          "inputMode": "text",
+          "relatedIncidentIds": []
+        },
+        {
+          "id": "msg_3008a9126b",
+          "role": "assistant",
+          "content": "### Website URL Analysis Report: `https://example.com/`\n\nThe analysis of `https://example.com/` has been completed. The website is currently **Healthy**.\n\n---\n\n#### **Summary**\n*   **Overall Status:** Healthy\n*   **Ownership Status:** Unverified\n*   **Detected Problem:** None. The website is performing normally.\n\n#### **Crash Detection**\n*   **Status:** Healthy (Informational)\n*   **Evidence:** The website responded with an `HTTP 200 OK` status in 35ms. DNS resolution was successful for both IPv4 and IPv6, and the TLS handshake (`TLSv1.3`) is valid with 79 days of certificate validity remaining.\n\n#### **Malware & Spam Detection (Detection-Only)**\n*   **Malware Status:** Healthy (0 findings). Passive content inspection confirmed no obfuscated scripts or suspicious payloads.\n*   **Spam Status:** Healthy (0 findings). No unauthorized redirects, SEO keyword stuffing, or ad injections detected.\n*   **Note:** External threat intelligence APIs (**Google Safe Browsing** and **VirusTotal**) are currently **disconnected**. These must be configured with valid API keys for comprehensive external security validation.\n\n#### **Infrastructure & Security**\n*   **DNS Resolution:** 34ms (172.66.147.243 / 2606:4700:10::6814:179a).\n*   **Security Header Audit:** The scan identified that several critical security headers are missing:\n    *   `Strict-Transport-Security (HSTS)`\n    *   `Content-Security-Policy (CSP)`\n    *   `X-Content-Type-Options`\n    *   `X-Frame-Options`\n    *   `Referrer-Policy`\n    *   `Permissions-Policy`\n\n#### **Recommended Solution**\nNo recovery action is required as the system is healthy. However, to align with security best practices, I recommend that the site owner implement the missing security headers listed above.\n\n#### **Verification Status**\n*   **Source Agents:** Website URL Analyzer Multi-Agent Pipeline.\n*   **Data Sources:** External probes (DNS, TLS, HTTP, Content Inspector). Authenticated infrastructure access is currently unavailable due to unverified ownership.\n\n*Disclaimer: This analysis is based on external probes. Because ownership is unverified, I do not have access to server-side logs (Nginx/Apache) or hosting control APIs to perform a deeper root cause analysis of the server configuration.*",
+          "timestamp": "2026-12-05T14:31:04.825Z",
+          "language": "en",
+          "isMixedLanguage": false,
+          "inputMode": "text",
+          "agentActivities": [
+            {
+              "id": "act_364f72e3",
+              "agent": "WEBSITE_CRASH_DETECTION_AGENT",
+              "label": "Website URL Analyzer",
+              "status": "COMPLETED",
+              "summary": "HEALTHY: Website responded normally with HTTP 200 in 35ms. No website crash detected.",
+              "incidentId": null,
+              "startedAt": "2026-12-05T14:30:57.455Z",
+              "completedAt": "2026-12-05T14:30:57.539Z",
+              "durationMs": 84
+            },
+            {
+              "id": "act_11f055e5",
+              "agent": "MONITORING_AGENT",
+              "label": "URL & Network Probe",
+              "status": "COMPLETED",
+              "summary": "DNS=RESOLVED (34ms) · TLS=VALID · HTTP=200 (35ms)",
+              "incidentId": null,
+              "startedAt": "2026-12-05T14:30:57.456Z",
+              "completedAt": "2026-12-05T14:30:57.538Z",
+              "durationMs": 82
+            },
+            {
+              "id": "act_d236149d",
+              "agent": "WEBSITE_CRASH_DETECTION_AGENT",
+              "label": "Website Crash Detection",
+              "status": "RUNNING",
+              "summary": "Analyzing HTTP status, DNS/TLS handshakes, latency, redirects, and error signatures...",
+              "incidentId": null,
+              "startedAt": "2026-12-05T14:30:57.538Z",
+              "completedAt": null,
+              "durationMs": null
+            },
+            {
+              "id": "act_316fd356",
+              "agent": "MALWARE_DETECTION_AGENT",
+              "label": "Malware & Threat Intelligence",
+              "status": "COMPLETED",
+              "summary": "Healthy (Detection-Only): No passive malware indicators detected in response markup. External threat intelligence providers (Google Safe Browsing / VirusTotal) are not currently connected.",
+              "incidentId": null,
+              "startedAt": "2026-12-05T14:30:57.539Z",
+              "completedAt": "2026-12-05T14:30:57.542Z",
+              "durationMs": 3
+            },
+            {
+              "id": "act_0d0f5d34",
+              "agent": "SPAM_DETECTION_AGENT",
+              "label": "Spam & Content Abuse Inspection",
+              "status": "COMPLETED",
+              "summary": "Healthy (Detection-Only): No spam links, SEO keyword stuffing, or unauthorized ad/redirect injections detected in fetched page content.",
+              "incidentId": null,
+              "startedAt": "2026-12-05T14:30:57.539Z",
+              "completedAt": "2026-12-05T14:30:57.543Z",
+              "durationMs": 4
+            },
+            {
+              "id": "act_cb580457",
+              "agent": "ROOT_CAUSE_ANALYSIS_AGENT",
+              "label": "Root Cause Analysis",
+              "status": "COMPLETED",
+              "summary": "Completed RCA (1% confidence): N/A",
+              "incidentId": null,
+              "startedAt": "2026-12-05T14:30:57.543Z",
+              "completedAt": "2026-12-05T14:30:59.561Z",
+              "durationMs": 2018
+            }
+          ],
+          "relatedIncidentIds": [],
+          "pendingAction": null,
+          "websiteReport": {
+            "scanId": "SCAN-DEMO-9D47D7",
+            "mode": "DEMO",
+            "websiteUrl": "https://example.com/",
+            "finalUrl": "https://example.com/",
+            "hostname": "example.com",
+            "incidentId": null,
+            "scannedAt": "2026-12-05T14:30:57.456Z",
+            "completedAt": "2026-12-05T14:30:59.561Z",
+            "durationMs": 2105,
+            "overallStatus": "Healthy",
+            "ownershipStatus": "UNVERIFIED",
+            "autoRepairPolicyActive": false,
+            "dns": {
+              "status": "RESOLVED",
+              "hostname": "example.com",
+              "ipv4": [
+                "172.66.147.243",
+                "104.20.23.154"
+              ],
+              "ipv6": [
+                "2606:4700:10::6814:179a",
+                "2606:4700:10::ac42:93f3"
+              ],
+              "cnames": [],
+              "resolutionTimeMs": 34,
+              "error": null
+            },
+            "tls": {
+              "status": "VALID",
+              "protocol": "TLSv1.3",
+              "cipher": "TLS_AES_256_GCM_SHA384",
+              "authorized": true,
+              "authorizationError": null,
+              "subject": "example.com",
+              "issuer": "SSL Corporation",
+              "validFrom": "2026-11-24T23:48:34.000Z",
+              "validTo": "2027-02-22T23:53:08.000Z",
+              "daysRemaining": 79,
+              "error": null
+            },
+            "http": {
+              "reachable": true,
+              "statusCode": 200,
+              "statusText": "OK",
+              "finalUrl": "https://example.com/",
+              "responseTimeMs": 35,
+              "contentType": "text/html; charset=utf-8",
+              "contentLengthBytes": 577,
+              "truncated": false,
+              "redirectChain": [],
+              "redirectLoopDetected": false,
+              "errorCode": null,
+              "errorMessage": null
+            },
+            "securityHeaders": {
+              "present": [],
+              "missing": [
+                "Strict-Transport-Security (HSTS)",
+                "Content-Security-Policy (CSP)",
+                "X-Content-Type-Options",
+                "X-Frame-Options",
+                "Referrer-Policy",
+                "Permissions-Policy"
+              ],
+              "warnings": [],
+              "serverHeader": "cloudflare",
+              "xPoweredBy": null,
+              "contentType": "text/html; charset=utf-8"
+            },
+            "crashReport": {
+              "isCrashDetected": false,
+              "isDegraded": false,
+              "classification": "HEALTHY",
+              "severity": "INFORMATIONAL",
+              "summary": "Website responded normally with HTTP 200 in 35ms. No website crash detected.",
+              "evidence": [
+                "DNS resolved cleanly (172.66.147.243, 104.20.23.154, 2606:4700:10::6814:179a).",
+                "HTTP 200 OK received in 35ms.",
+                "SSL/TLS valid (TLSv1.3, 79 days remaining)."
+              ],
+              "correlatedIncidentIds": [],
+              "httpStatus": 200,
+              "responseTimeMs": 35,
+              "autoRepairEligibleCategory": false,
+              "detectedAt": "2026-12-05T14:30:57.538Z"
+            },
+            "malwareReport": {
+              "policy": "DETECTION_ONLY",
+              "autoRepairAllowed": false,
+              "autoRepairTriggered": false,
+              "status": "Healthy",
+              "summary": "No passive malware indicators detected in response markup. External threat intelligence providers (Google Safe Browsing / VirusTotal) are not currently connected.",
+              "providerStatuses": [
+                {
+                  "provider": "Google Safe Browsing",
+                  "status": "DISCONNECTED",
+                  "verdict": "UNAVAILABLE",
+                  "details": "Google Safe Browsing API key is not configured (set GOOGLE_SAFE_BROWSING_API_KEY or configure in Integrations)."
+                },
+                {
+                  "provider": "VirusTotal",
+                  "status": "DISCONNECTED",
+                  "verdict": "UNAVAILABLE",
+                  "details": "VirusTotal API key is not configured (set VIRUSTOTAL_API_KEY or configure in Integrations)."
+                },
+                {
+                  "provider": "Passive Content Inspector",
+                  "status": "CONNECTED_CHECKED",
+                  "verdict": "CLEAN",
+                  "details": "No obfuscated scripts, hidden external iframes, or suspicious download indicators found in fetched payload."
+                }
+              ],
+              "findings": [],
+              "scannedAt": "2026-12-05T14:30:57.542Z"
+            },
+            "spamReport": {
+              "policy": "DETECTION_ONLY",
+              "autoRepairAllowed": false,
+              "autoRepairTriggered": false,
+              "status": "Healthy",
+              "summary": "No spam links, SEO keyword stuffing, or unauthorized ad/redirect injections detected in fetched page content.",
+              "findings": [],
+              "baselineComparison": {
+                "hasBaseline": false,
+                "changed": false,
+                "summary": "No stored trusted content baseline for this website yet."
+              },
+              "scannedAt": "2026-12-05T14:30:57.540Z"
+            },
+            "rootCauseReport": {
+              "websiteUrl": "https://example.com/",
+              "status": "Healthy",
+              "detectedProblem": "None. The website is performing normally.",
+              "errorCategory": "NONE",
+              "severity": "INFORMATIONAL",
+              "mostLikelyRootCause": "N/A",
+              "supportingEvidence": [
+                "HTTP 200 OK status received within 35ms",
+                "DNS resolution is successful across IPv4 and IPv6",
+                "TLS handshake is valid using protocol TLSv1.3",
+                "Payload content length of 577 bytes returned as expected"
+              ],
+              "affectedServices": [
+                "Public Web Endpoint (Healthy)"
+              ],
+              "alternativeCauses": [],
+              "confidenceLevel": 1,
+              "missingInformation": [
+                "Server-side error logs (e.g., Nginx, Apache, or application runtime logs)",
+                "API keys for Google Safe Browsing and VirusTotal for comprehensive external security validation"
+              ],
+              "recommendedSolution": "Implement standard security headers, specifically Strict-Transport-Security (HSTS), Content-Security-Policy (CSP), X-Content-Type-Options, and X-Frame-Options to align with security best practices.",
+              "recoveryStrategy": "No recovery action required; system is healthy.",
+              "repairEligibility": "NOT_NEEDED_HEALTHY",
+              "externalObservations": [
+                "DNS (example.com): RESOLVED in 34ms [172.66.147.243, 104.20.23.154, 2606:4700:10::6814:179a]",
+                "TLS: VALID (TLSv1.3, 79d left)",
+                "HTTP: HTTP 200 OK in 35ms (0 redirect(s))",
+                "Crash Classification: HEALTHY (INFORMATIONAL)",
+                "Malware Check (Detection-Only): Healthy (0 finding(s))",
+                "Spam Check (Detection-Only): Healthy (0 finding(s))"
+              ],
+              "authenticatedInfrastructureData": [
+                "Connected Telemetry/Security Integrations: Custom Webhook"
+              ],
+              "analyzedAt": "2026-12-05T14:30:59.561Z",
+              "modelUsed": "gemini-3.1-flash-lite"
+            },
+            "autoRepairExecution": {
+              "executionId": "wrep_30c11ef5",
+              "incidentId": null,
+              "websiteUrl": "https://example.com/",
+              "authorizedWebsiteId": null,
+              "rootCause": "N/A",
+              "repairStrategy": "No recovery action required; system is healthy.",
+              "targetInfrastructure": "Unverified External Website (No Infrastructure Access)",
+              "authorizedOperation": null,
+              "executed": false,
+              "skippedReason": "Website is healthy or does not have a confirmed crash requiring autonomous infrastructure recovery.",
+              "executedAt": null,
+              "executionOutput": "Website is healthy or does not have a confirmed crash requiring autonomous infrastructure recovery.",
+              "repairStatus": "NOT_TRIGGERED",
+              "backupSnapshotRef": null,
+              "rollbackStatus": "NONE",
+              "verificationResult": null
+            },
+            "progressSteps": [
+              {
+                "step": "URL & Network Probe",
+                "agent": "MONITORING_AGENT",
+                "status": "RUNNING",
+                "message": "Validating URL and running live DNS, SSL/TLS, and HTTP probes for https://example.com...",
+                "timestamp": "2026-12-05T14:30:57.456Z"
+              },
+              {
+                "step": "URL & Network Probe",
+                "agent": "MONITORING_AGENT",
+                "status": "COMPLETED",
+                "message": "DNS=RESOLVED (34ms) · TLS=VALID · HTTP=200 (35ms)",
+                "timestamp": "2026-12-05T14:30:57.538Z"
+              },
+              {
+                "step": "Website Crash Detection",
+                "agent": "WEBSITE_CRASH_DETECTION_AGENT",
+                "status": "RUNNING",
+                "message": "Analyzing HTTP status, DNS/TLS handshakes, latency, redirects, and error signatures...",
+                "timestamp": "2026-12-05T14:30:57.538Z"
+              },
+              {
+                "step": "Website Crash Detection",
+                "agent": "WEBSITE_CRASH_DETECTION_AGENT",
+                "status": "COMPLETED",
+                "message": "HEALTHY: Website responded normally with HTTP 200 in 35ms. No website crash detected.",
+                "timestamp": "2026-12-05T14:30:57.539Z"
+              },
+              {
+                "step": "Malware & Threat Intelligence",
+                "agent": "MALWARE_DETECTION_AGENT",
+                "status": "RUNNING",
+                "message": "Checking connected threat intelligence providers and running passive malware/phishing inspection (detection-only)...",
+                "timestamp": "2026-12-05T14:30:57.539Z"
+              },
+              {
+                "step": "Spam & Content Abuse Inspection",
+                "agent": "SPAM_DETECTION_AGENT",
+                "status": "RUNNING",
+                "message": "Running passive HTML/link/SEO spam and baseline content integrity inspection (detection-only)...",
+                "timestamp": "2026-12-05T14:30:57.539Z"
+              },
+              {
+                "step": "Malware & Threat Intelligence",
+                "agent": "MALWARE_DETECTION_AGENT",
+                "status": "COMPLETED",
+                "message": "Healthy (Detection-Only): No passive malware indicators detected in response markup. External threat intelligence providers (Google Safe Browsing / VirusTotal) are not currently connected.",
+                "timestamp": "2026-12-05T14:30:57.542Z"
+              },
+              {
+                "step": "Spam & Content Abuse Inspection",
+                "agent": "SPAM_DETECTION_AGENT",
+                "status": "COMPLETED",
+                "message": "Healthy (Detection-Only): No spam links, SEO keyword stuffing, or unauthorized ad/redirect injections detected in fetched page content.",
+                "timestamp": "2026-12-05T14:30:57.543Z"
+              },
+              {
+                "step": "Root Cause Analysis",
+                "agent": "ROOT_CAUSE_ANALYSIS_AGENT",
+                "status": "RUNNING",
+                "message": "Synthesizing root cause and recovery strategy from verified DNS, TLS, HTTP, and security findings...",
+                "timestamp": "2026-12-05T14:30:57.543Z"
+              },
+              {
+                "step": "Root Cause Analysis",
+                "agent": "ROOT_CAUSE_ANALYSIS_AGENT",
+                "status": "COMPLETED",
+                "message": "Completed RCA (1% confidence): N/A",
+                "timestamp": "2026-12-05T14:30:59.561Z"
+              }
+            ],
+            "dataSourcesUsed": {
+              "externalProbes": [
+                "Live DNS Lookup (A/AAAA/CNAME)",
+                "Live SSL/TLS Certificate Inspector",
+                "SSRF-Safe Pinned-IP HTTP & Redirect Probe",
+                "Passive Malware & Spam Content Inspector"
+              ],
+              "authenticatedSources": [
+                "Connected Telemetry/Security Integrations: Custom Webhook"
+              ],
+              "unavailableSources": [
+                "Google Safe Browsing: DISCONNECTED (Google Safe Browsing API key is not configured (set GOOGLE_SAFE_BROWSING_API_KEY or configure in Integrations).)",
+                "VirusTotal: DISCONNECTED (VirusTotal API key is not configured (set VIRUSTOTAL_API_KEY or configure in Integrations).)",
+                "Internal server/application logs & hosting control APIs (website ownership not verified/connected)."
+              ]
+            }
+          },
+          "modelUsed": "gemini-3.1-flash-lite",
+          "error": null
+        }
+      ],
+      "createdAt": "2026-12-05T14:30:57.184Z",
+      "updatedAt": "2026-12-05T14:31:04.825Z"
+    },
+    {
+      "id": "chat_732b7f5cbf49",
+      "ownerId": "session:ses_w9r48xb8mxagrjje",
+      "mode": "DEMO",
+      "title": "New Operations Chat",
+      "preferredLanguage": "auto",
+      "activeLanguage": "en",
+      "activeIncidentId": null,
+      "messages": [],
+      "createdAt": "2026-12-05T13:44:07.923Z",
+      "updatedAt": "2026-12-05T13:44:07.923Z"
+    },
+    {
+      "id": "chat_6a949e89711a",
+      "ownerId": "session:verify_session_01",
+      "mode": "DEMO",
+      "title": "Explain the root cause and fix status of INC-DEMO-10...",
+      "preferredLanguage": "en",
+      "activeLanguage": "en",
+      "activeIncidentId": "INC-DEMO-1001",
+      "messages": [
+        {
+          "id": "msg_539639379c",
+          "role": "user",
+          "content": "Explain the root cause and fix status of INC-DEMO-1001",
+          "timestamp": "2026-12-05T13:43:07.765Z",
+          "language": "en",
+          "isMixedLanguage": false,
+          "inputMode": "text",
+          "relatedIncidentIds": [
+            "INC-DEMO-1001"
+          ]
+        },
+        {
+          "id": "msg_5cc62ff0b4",
+          "role": "assistant",
+          "content": "### INC-DEMO-1001 Incident Report\n\nBased on the verified backend agent observations, here is the current status of the database connection incident.\n\n#### **Problem**\nThe application was experiencing **CRITICAL** connection pool exhaustion for the `Database` service. Checkout requests were failing with a 5000ms timeout while waiting for an idle client, as the pool consistently reached its maximum capacity (20/20 active).\n\n#### **Root Cause**\nThe `Root Cause Analysis Agent` identified a **connection pool leak** in `src/services/orderService.ts`. When a transaction validation error occurred within the `createOrder` method, the code failed to release the database client back to the pool, as the `client.release()` call was being bypassed.\n\n#### **Evidence**\n*   **Logs:** Confirmed 20/20 active connections with frequent 5000ms acquisition timeouts.\n*   **Stack Trace:** Pinpointed `Pool.connect` (/app/src/db/pool.ts:44) being called by `createOrder` (/app/src/services/orderService.ts:118).\n*   **Leakage:** 19 identical occurrences observed during peak traffic periods.\n\n#### **Affected Services**\n*   **Service:** Database\n*   **Files:** `src/services/orderService.ts`, `src/db/pool.ts`\n\n#### **Solution**\nThe fix involves wrapping the database client acquisition and transaction execution in a `try/catch/finally` block to ensure `client.release()` is executed regardless of transaction outcome. Additionally, configuring `statement_timeout` and `idleTimeoutMillis` on the pool is recommended to prevent future leakage.\n\n#### **Verification Status**\n*   **Status:** Verified.\n*   **Deployment:** The fix (REP-DEMO-2001) has been applied to **STAGING**.\n*   **Testing:** Passed 4/4 sandbox checks, including syntax parsing, static security analysis, and confirmed resource cleanup in the `finally` block.\n\n#### **Next Steps**\nThe fix is ready for promotion. If you wish to proceed with a **Production Deploy**, please confirm using the action button below.\n\n***\n\n*Source Agents: Root Cause Analysis Agent, Recovery Verification Agent*\n\n**[PROCEED TO PRODUCTION DEPLOY]**",
+          "timestamp": "2026-12-05T13:43:16.212Z",
+          "language": "en",
+          "isMixedLanguage": false,
+          "inputMode": "text",
+          "agentActivities": [
+            {
+              "id": "act_a0b396cf",
+              "agent": "ROOT_CAUSE_ANALYSIS_AGENT",
+              "label": "Root Cause Analysis Agent",
+              "status": "COMPLETED",
+              "summary": "Retrieved verified RCA for INC-DEMO-1001 (91% confidence).",
+              "incidentId": "INC-DEMO-1001",
+              "startedAt": "2026-12-05T13:43:09.169Z",
+              "completedAt": "2026-12-05T13:43:09.171Z",
+              "durationMs": 2
+            },
+            {
+              "id": "act_cd87a6f3",
+              "agent": "RECOVERY_VERIFICATION_AGENT",
+              "label": "Recovery Verification Agent",
+              "status": "COMPLETED",
+              "summary": "Verified recovery for INC-DEMO-1001: repair REP-DEMO-2001 is VERIFIED.",
+              "incidentId": "INC-DEMO-1001",
+              "startedAt": "2026-12-05T13:43:09.171Z",
+              "completedAt": "2026-12-05T13:43:09.172Z",
+              "durationMs": 1
+            }
+          ],
+          "relatedIncidentIds": [
+            "INC-DEMO-1001"
+          ],
+          "pendingAction": null,
+          "modelUsed": "gemini-3.1-flash-lite",
+          "error": null
+        }
+      ],
+      "createdAt": "2026-12-05T13:43:07.726Z",
+      "updatedAt": "2026-12-05T13:43:16.212Z"
+    },
+    {
+      "id": "chat_224959b64c54",
+      "ownerId": "session:ses_x0xxv2ycmxafxqw0",
+      "mode": "DEMO",
+      "title": "New Operations Chat",
+      "preferredLanguage": "auto",
+      "activeLanguage": "en",
+      "activeIncidentId": null,
+      "messages": [],
+      "createdAt": "2026-12-05T13:20:57.889Z",
+      "updatedAt": "2026-12-05T13:20:57.889Z"
+    },
+    {
+      "id": "chat_bd95939ab831",
+      "ownerId": "session:ses_l5soynfcmxaftjk7",
+      "mode": "DEMO",
+      "title": "என்னுடைய website-ல் ஏன் error வருகிறது?",
+      "preferredLanguage": "ta",
+      "activeLanguage": "ta",
+      "activeIncidentId": "INC-DEMO-1001",
+      "messages": [
+        {
+          "id": "msg_7976c1900c",
+          "role": "user",
+          "content": "என்னுடைய website-ல் ஏன் error வருகிறது?",
+          "timestamp": "2026-12-05T13:17:49.672Z",
+          "language": "ta",
+          "isMixedLanguage": true,
+          "inputMode": "text",
+          "relatedIncidentIds": []
+        },
+        {
+          "id": "msg_e049aa26a2",
+          "role": "assistant",
+          "content": "உங்கள் இணையதளத்தில் தற்போது நான்கு வெவ்வேறு சிக்கல்கள் கண்டறியப்பட்டுள்ளன. இதில் மிக முக்கியமானதாக, **INC-DEMO-1001** என்ற சிக்கல் உங்கள் Database-ல் பாதிப்பை ஏற்படுத்தியுள்ளது. அதன் விவரங்கள் இதோ:\n\n### 1. முதன்மை சிக்கல் (Critical Incident)\n*   **Problem:** Order Service-ல் PostgreSQL connection pool exhausted ஆகியுள்ளது. 20/20 connections முழுமையாகப் பயன்படுத்தப்பட்டதால், புதிய கோரிக்கைகள் (requests) காத்திருந்து timeout ஆகின்றன.\n*   **Root Cause:** தற்போதைய database connection limit-ஐ விட அதிகமான கோரிக்கைகள் வருகின்றன.\n*   **Severity:** CRITICAL\n*   **Affected Service:** Database\n*   **Status:** AWAITING_APPROVAL (சரிசெய்யத் தயாராக உள்ளது, உங்கள் ஒப்புதல் தேவை).\n\n### 2. பிற தற்போதைய சிக்கல்கள்\n*   **Frontend (INC-DEMO-1002):** `CheckoutSummary.tsx` கோப்பில் `subtotal` எனும் property கிடைக்காததால், பயனர் checkout செய்யும் போது JavaScript Runtime Exception (TypeError) ஏற்படுகிறது.\n*   **Authentication (INC-DEMO-1003):** JWT signature verification failed (HTTP 401). JWKS cache-ல் சரியான key இல்லாததால் பயனர்களால் உள்நுழைய முடியவில்லை.\n*   **API (INC-DEMO-1004):** `/api/v2/inventory/reserve` எனும் endpoint-ல் HTTP 504 Gateway Timeout ஏற்படுகிறது.\n\n---\n\n### அடுத்தகட்ட நடவடிக்கை:\nதற்போது மிக முக்கியமான **INC-DEMO-1001** சிக்கலைத் தீர்க்க `REP-DEMO-2001` எனும் Repair தொகுப்பு தயாராக உள்ளது. இதைச் செயல்படுத்த எனது அமைப்புக்கு உங்களின் **உறுதிப்படுத்தல் (Confirmation)** தேவைப்படுகிறது.\n\n**குறிப்பு:** நீங்கள் இந்தச் சிக்கலைச் சரிசெய்ய விரும்பினால், கீழே உள்ள \"Approve\" பொத்தானைப் பயன்படுத்தி அனுமதியளிக்கவும். இந்தச் செயல்பாடு உள்கட்டமைப்பில் மாற்றங்களைச் செய்யும் என்பதால், உங்கள் ஒப்புதல் கட்டாயமாகும்.",
+          "timestamp": "2026-12-05T13:17:58.822Z",
+          "language": "ta",
+          "isMixedLanguage": true,
+          "inputMode": "text",
+          "agentActivities": [
+            {
+              "id": "act_a40ea44f",
+              "agent": "ERROR_DETECTION_AGENT",
+              "label": "Error Detection Agent",
+              "status": "COMPLETED",
+              "summary": "Found 4 incident(s) and 5 recent log(s) in DEMO mode.",
+              "incidentId": "INC-DEMO-1001",
+              "startedAt": "2026-12-05T13:17:52.464Z",
+              "completedAt": "2026-12-05T13:17:52.465Z",
+              "durationMs": 1
+            }
+          ],
+          "relatedIncidentIds": [
+            "INC-DEMO-1001"
+          ],
+          "pendingAction": null,
+          "modelUsed": "gemini-3.1-flash-lite",
+          "error": null
+        }
+      ],
+      "createdAt": "2026-12-05T13:17:41.672Z",
+      "updatedAt": "2026-12-05T13:17:58.822Z"
+    },
+    {
+      "id": "chat_b26be3595377",
+      "ownerId": "session:ses_qa_multilingual_02",
+      "mode": "DEMO",
+      "title": "Approve repair REP-DEMO-2001 for INC-DEMO-1001.",
+      "preferredLanguage": "auto",
+      "activeLanguage": "en",
+      "activeIncidentId": "INC-DEMO-1001",
+      "messages": [
+        {
+          "id": "msg_6ea3906c88",
+          "role": "user",
+          "content": "Approve repair REP-DEMO-2001 for INC-DEMO-1001.",
+          "timestamp": "2026-12-05T13:16:32.618Z",
+          "language": "en",
+          "isMixedLanguage": false,
+          "inputMode": "text",
+          "relatedIncidentIds": [
+            "INC-DEMO-1001"
+          ]
+        },
+        {
+          "id": "msg_470d3f02e6",
+          "role": "assistant",
+          "content": "### Action Execution Request: INC-DEMO-1001\n\nI have received your instruction to approve **REP-DEMO-2001** for incident **INC-DEMO-1001**. \n\nThe Auto Repair Agent has successfully completed the sandbox testing phase, and the action is now prepared for final execution.\n\n#### Incident Summary\n*   **Incident ID:** INC-DEMO-1001\n*   **Repair ID:** REP-DEMO-2001\n*   **Target File:** `src/services/orderService.ts`\n*   **Status:** AWAITING_APPROVAL\n*   **Test Status:** PASSED\n\n#### Verification Status\nThe proposed repair has been validated in the sandbox environment. Pending your manual confirmation, the repair will be applied to the service stack to address the underlying issue.\n\n***\n\n**SECURITY NOTICE:** \nAs this action modifies the service infrastructure, **explicit human confirmation is required** to proceed. Please click the approval button below to execute the deployment.\n\n[ **Confirm & Approve Repair REP-DEMO-2001** ]",
+          "timestamp": "2026-12-05T13:16:35.853Z",
+          "language": "en",
+          "isMixedLanguage": false,
+          "inputMode": "text",
+          "agentActivities": [
+            {
+              "id": "act_7d578a5b",
+              "agent": "AUTO_REPAIR_AGENT",
+              "label": "Auto Repair Agent",
+              "status": "AWAITING_APPROVAL",
+              "summary": "Prepared human approval gate for REP-DEMO-2001 (status: AWAITING_APPROVAL).",
+              "incidentId": "INC-DEMO-1001",
+              "startedAt": "2026-12-05T13:16:33.731Z",
+              "completedAt": "2026-12-05T13:16:33.731Z",
+              "durationMs": 1
+            }
+          ],
+          "relatedIncidentIds": [
+            "INC-DEMO-1001"
+          ],
+          "pendingAction": {
+            "type": "APPROVE_REPAIR",
+            "repairId": "REP-DEMO-2001",
+            "incidentId": "INC-DEMO-1001",
+            "label": "Approve Repair REP-DEMO-2001",
+            "description": "Grant engineer/admin approval for REP-DEMO-2001 (src/services/orderService.ts). Requires passing sandbox tests.",
+            "requiresAdmin": false
+          },
+          "modelUsed": "gemini-3.1-flash-lite",
+          "error": null
+        }
+      ],
+      "createdAt": "2026-12-05T13:16:32.612Z",
+      "updatedAt": "2026-12-05T13:16:35.853Z"
+    },
+    {
+      "id": "chat_95c489c1c008",
+      "ownerId": "session:ses_qa_multilingual_02",
+      "mode": "DEMO",
+      "title": "Analyze this uploaded error log and explain the root...",
+      "preferredLanguage": "auto",
+      "activeLanguage": "en",
+      "activeIncidentId": "INC-DEMO-6983",
+      "messages": [
+        {
+          "id": "msg_f55d414e88",
+          "role": "user",
+          "content": "Analyze this uploaded error log and explain the root cause.",
+          "timestamp": "2026-12-05T13:16:18.539Z",
+          "language": "en",
+          "isMixedLanguage": false,
+          "inputMode": "text",
+          "attachments": [
+            {
+              "id": "att_94c3b344",
+              "filename": "checkout-crash.log",
+              "sizeBytes": 193,
+              "lineCount": 2,
+              "redactedCount": 2,
+              "incidentIdsCreated": [
+                "INC-DEMO-6983"
+              ]
+            }
+          ],
+          "relatedIncidentIds": [
+            "INC-DEMO-6983"
+          ]
+        },
+        {
+          "id": "msg_e9e95f516d",
+          "role": "assistant",
+          "content": "### Incident Analysis: INC-DEMO-6983\n\nI have completed the analysis of the provided `checkout-crash.log`. Below are the findings regarding the `CheckoutAPI` service failure.\n\n---\n\n#### **Problem**\nThe `CheckoutAPI` is experiencing a `TypeError` resulting in a service crash. The application is attempting to access the `taxTotal` property of an `undefined` object during the tax calculation process.\n\n#### **Root Cause**\nThe `calcTax` function (located at `src/billing/tax.ts:29:14`) triggers a null pointer exception because the parent object expected to contain `taxTotal` is missing or uninitialized at runtime.\n\n#### **Evidence**\n*   **Error:** `TypeError: Cannot read properties of undefined (reading \"taxTotal\")`\n*   **Location:** `src/billing/tax.ts:29:14`\n*   **Service:** `CheckoutAPI`\n*   **Timestamp:** 2026-12-05T12:00:00.000Z\n\n#### **Affected Services**\n*   `CheckoutAPI` (Backend)\n\n#### **Severity**\n**HIGH**\n\n#### **Hypotheses**\n1.  **Primary:** The upstream billing data source is failing to populate the required object for specific transaction types.\n2.  **Code-related:** A recent deployment may have introduced a logic branch where the billing object is not initialized before calling `calcTax`.\n3.  **Performance-related (Alternative):** Potential race condition caused by database latency (340ms), resulting in an incomplete hydration of the billing record.\n\n#### **Solution**\nImplement defensive programming in `src/billing/tax.ts` to ensure the parent object exists before accessing its properties.\n\n**Recommended Code Fix:**\n```ts\n// src/billing/tax.ts\n\nfunction calcTax(billingData: any) {\n  // Defensive check for missing or undefined billing object\n  if (!billingData || typeof billingData.taxInfo === 'undefined') {\n    console.error(\"Missing taxInfo object in billing data\");\n    return 0; // Or handle as an error appropriate to your business logic\n  }\n  \n  return billingData.taxInfo.taxTotal;\n}\n```\n\n#### **Verification Status**\n*   **Pending:** The fix requires code changes and deployment to staging to verify if the null pointer is handled correctly. \n*   **Next Steps:** Audit the upstream data retrieval flow to confirm why the billing object is being passed as `undefined` and verify the database schema alignment.\n\n#### **Source Agent(s)**\n*   Root Cause Agent (via `root_cause_analysis_agent_run`)\n\n---\n*Note: If you are ready to apply a hotfix or initiate a deployment after patching the code, please use the action interface below to confirm.*",
+          "timestamp": "2026-12-05T13:16:28.094Z",
+          "language": "en",
+          "isMixedLanguage": false,
+          "inputMode": "text",
+          "agentActivities": [
+            {
+              "id": "act_210ad9b4",
+              "agent": "ERROR_DETECTION_AGENT",
+              "label": "Error Detection Agent",
+              "status": "COMPLETED",
+              "summary": "Ingested 1 log(s) from checkout-crash.log; tracked INC-DEMO-6983 (2 secret(s) redacted).",
+              "incidentId": "INC-DEMO-6983",
+              "startedAt": "2026-12-05T13:16:18.531Z",
+              "completedAt": "2026-12-05T13:16:18.539Z",
+              "durationMs": 8
+            },
+            {
+              "id": "act_1dd94327",
+              "agent": "ROOT_CAUSE_ANALYSIS_AGENT",
+              "label": "Root Cause Agent",
+              "status": "COMPLETED",
+              "summary": "Completed fresh Gemini RCA on INC-DEMO-6983 (85% confidence).",
+              "incidentId": "INC-DEMO-6983",
+              "startedAt": "2026-12-05T13:16:19.363Z",
+              "completedAt": "2026-12-05T13:16:21.861Z",
+              "durationMs": 2498
+            }
+          ],
+          "relatedIncidentIds": [
+            "INC-DEMO-6983"
+          ],
+          "pendingAction": null,
+          "modelUsed": "gemini-3.1-flash-lite",
+          "error": null
+        }
+      ],
+      "createdAt": "2026-12-05T13:16:18.522Z",
+      "updatedAt": "2026-12-05T13:16:28.094Z"
+    },
+    {
+      "id": "chat_f1323dd09496",
+      "ownerId": "session:ses_qa_multilingual_02",
+      "mode": "DEMO",
+      "title": "ennoda website la yen error varuthu sollu",
+      "preferredLanguage": "auto",
+      "activeLanguage": "ta",
+      "activeIncidentId": "INC-DEMO-1001",
+      "messages": [
+        {
+          "id": "msg_e48c834305",
+          "role": "user",
+          "content": "ennoda website la yen error varuthu sollu",
+          "timestamp": "2026-12-05T13:16:09.094Z",
+          "language": "ta",
+          "isMixedLanguage": true,
+          "inputMode": "text",
+          "relatedIncidentIds": []
+        },
+        {
+          "id": "msg_90c51395a1",
+          "role": "assistant",
+          "content": "உங்கள் இணையதளத்தில் தற்போது நான்கு முக்கிய சிக்கல்கள் (incidents) கண்டறியப்பட்டுள்ளன. இதில் மிகவும் முக்கியமான, உடனடியாக கவனிக்கப்பட வேண்டிய சிக்கல் **INC-DEMO-1001** ஆகும். அதன் விவரங்கள் இதோ:\n\n### 1. முதன்மை சிக்கல் (Critical): PostgreSQL Connection Pool Exhaustion\n*   **Problem:** Order Service-ல் PostgreSQL database connection pool தீர்ந்துவிட்டது (exhausted). 20/20 active connections முழுமையாகப் பயன்பாட்டில் உள்ளதால், புதிய கோரிக்கைகள் (requests) timeout ஆகின்றன.\n*   **Root Cause:** Connection pool வரம்பு எட்டப்பட்டுள்ளது.\n*   **Evidence:** `log_demo_01` - \"timeout waiting for idle client after 5000ms (active=20/20)\".\n*   **Severity:** CRITICAL\n*   **Solution:** இதற்கு `REP-DEMO-6662` என்ற fix தயாராக உள்ளது. நீங்கள் ஒப்புதல் அளித்தால் இதை செயல்படுத்தலாம்.\n\n### 2. பிற முக்கியமான சிக்கல்கள்:\n*   **Frontend Error (INC-DEMO-1002):** `CheckoutSummary.tsx` கோப்பில் `subtotal` என்ற property undefined ஆக இருப்பதால் JavaScript Runtime Exception ஏற்படுகிறது.\n*   **Authentication Failure (INC-DEMO-1003):** JWT signature verification தோல்வியடைகிறது (HTTP 401). JWKS cache-ல் `key-2026-q4` என்ற key காணப்படவில்லை.\n*   **API Timeout (INC-DEMO-1004):** `/api/v2/inventory/reserve` என்ற endpoint-ல் HTTP 504 Gateway Timeout ஏற்படுகிறது.\n\n---\n\n**பரிந்துரை:**\nமுதலில் **INC-DEMO-1001** சிக்கலை சரிசெய்வது அவசியம், ஏனெனில் இது தரவுத்தள இணைப்பை முடக்கி ஒட்டுமொத்த சேவையையும் பாதிக்கிறது. \n\nஇந்த சிக்கல்களைச் சரிசெய்ய அல்லது மேலதிக விவரங்களைப் பெற நீங்கள் விரும்புகிறீர்களா? `REP-DEMO-6662` தீர்வைச் செயல்படுத்த நான் தயார் நிலையில் உள்ளேன். **செயல்படுத்த உங்கள் அனுமதியை (Confirmation) வழங்கவும்.**",
+          "timestamp": "2026-12-05T13:16:14.012Z",
+          "language": "ta",
+          "isMixedLanguage": true,
+          "inputMode": "text",
+          "agentActivities": [
+            {
+              "id": "act_c01f686a",
+              "agent": "ERROR_DETECTION_AGENT",
+              "label": "Error Detection Agent",
+              "status": "COMPLETED",
+              "summary": "Found 4 incident(s) and 5 recent log(s) in DEMO mode.",
+              "incidentId": "INC-DEMO-1001",
+              "startedAt": "2026-12-05T13:16:10.852Z",
+              "completedAt": "2026-12-05T13:16:10.852Z",
+              "durationMs": 1
+            }
+          ],
+          "relatedIncidentIds": [
+            "INC-DEMO-1001"
+          ],
+          "pendingAction": null,
+          "modelUsed": "gemini-3.1-flash-lite",
+          "error": null
+        }
+      ],
+      "createdAt": "2026-12-05T13:16:09.087Z",
+      "updatedAt": "2026-12-05T13:16:14.012Z"
+    },
+    {
+      "id": "chat_93732d2a2a3e",
+      "ownerId": "session:ses_qa_multilingual_02",
+      "mode": "DEMO",
+      "title": "എന്റെ website-ൽ ഈ error എന്തുകൊണ്ടാണ് വരുന്നത്?",
+      "preferredLanguage": "auto",
+      "activeLanguage": "ml",
+      "activeIncidentId": "INC-DEMO-1001",
+      "messages": [
+        {
+          "id": "msg_6ab8a3d755",
+          "role": "user",
+          "content": "എന്റെ website-ൽ ഈ error എന്തുകൊണ്ടാണ് വരുന്നത്?",
+          "timestamp": "2026-12-05T13:16:00.243Z",
+          "language": "ml",
+          "isMixedLanguage": true,
+          "inputMode": "text",
+          "relatedIncidentIds": []
+        },
+        {
+          "id": "msg_871284bf43",
+          "role": "assistant",
+          "content": "നമസ്കാരം, Project Sentinel-ന്റെ സെൻഡിനൽ AI ആണ്. നിലവിൽ നിങ്ങളുടെ വെബ്സൈറ്റിൽ അനുഭവപ്പെടുന്ന തകരാറിനെക്കുറിച്ച് ഞങ്ങളുടെ സിസ്റ്റം വിശകലനം ചെയ്ത വിവരങ്ങൾ താഴെ നൽകുന്നു.\n\n### **ഇൻസിഡന്റ് റിപ്പോർട്ട്: INC-DEMO-1001**\n\nനിങ്ങളുടെ വെബ്സൈറ്റിൽ ഇപ്പോൾ സംഭവിക്കുന്ന തകരാർ **PostgreSQL Connection Pool Exhaustion** ആണ്. ഇത് ഒരു CRITICAL പ്രശ്നമാണ്.\n\n#### **Problem (പ്രശ്നം)**\nOrder Service-ൽ നിന്നും ഡാറ്റാബേസിലേക്കുള്ള കണക്ഷൻ ലഭിക്കുന്നില്ല. \"PostgreSQL connection pool exhausted\" എന്ന പിശക് സന്ദേശം ലോഗുകളിൽ കാണിക്കുന്നു.\n\n#### **Root Cause (കാരണം)**\nനിങ്ങളുടെ ഡാറ്റാബേസിന്റെ കണക്ഷൻ പൂൾ പരിധി (limit) കവിഞ്ഞു എന്നതാണ് പ്രധാന കാരണം. നിലവിൽ 20 കണക്ഷനുകൾ അനുവദിച്ചിട്ടുള്ളതിൽ 20-ഉം ഉപയോഗത്തിലായതിനാൽ (active=20/20), പുതിയ റിക്വസ്റ്റുകൾക്ക് 5000ms-നുള്ളിൽ കണക്ഷൻ ലഭിക്കാതെ വരികയും, തൽഫലമായി **HTTP 503** പിശക് സംഭവിക്കുകയും ചെയ്യുന്നു.\n\n#### **Evidence (തെളിവുകൾ)**\n*   **Error Message:** `PostgreSQL connection pool exhausted: timeout waiting for idle client after 5000ms (active=20/20)`\n*   **Status Code:** HTTP 503\n*   **Affected Service:** Database (Order Service)\n\n#### **Solution (പരിഹാരം)**\nഈ പ്രശ്നം പരിഹരിക്കുന്നതിനായി ഞങ്ങളുടെ സിസ്റ്റം ഒരു ഓട്ടോമേറ്റഡ് ഫിക്സ് തയ്യാറാക്കിയിട്ടുണ്ട് (Repair ID: `REP-DEMO-6662`). ഇത് സാധാരണയായി കണക്ഷൻ പൂൾ സൈസ് വർദ്ധിപ്പിക്കുകയോ അല്ലെങ്കിൽ അനാവശ്യമായി തുറന്നിരിക്കുന്ന കണക്ഷനുകൾ ക്ലോസ് ചെയ്യുകയോ ചെയ്യുന്ന നടപടിയാണ്.\n\n#### **Verification Status**\nപരിഹാരം തയ്യാറാണ് (FIX_GENERATED). ഈ മാറ്റങ്ങൾ നടപ്പിലാക്കാൻ നിങ്ങളുടെ അനുമതി ആവശ്യമാണ്.\n\n---\n\n**അടുത്ത ഘട്ടം:**\nഈ പരിഹാരം നടപ്പിലാക്കുന്നതിനായി താഴെ കാണുന്ന ആക്ഷൻ ബട്ടൺ ഉപയോഗിച്ച് ദയവായി അനുമതി നൽകുക. എന്തെങ്കിലും സംശയങ്ങൾ ഉണ്ടെങ്കിൽ ചോദിക്കാവുന്നതാണ്.",
+          "timestamp": "2026-12-05T13:16:04.578Z",
+          "language": "ml",
+          "isMixedLanguage": true,
+          "inputMode": "text",
+          "agentActivities": [
+            {
+              "id": "act_34c01bd3",
+              "agent": "ERROR_DETECTION_AGENT",
+              "label": "Error Detection Agent",
+              "status": "COMPLETED",
+              "summary": "Found 4 incident(s) and 1 recent log(s) in DEMO mode.",
+              "incidentId": "INC-DEMO-1001",
+              "startedAt": "2026-12-05T13:16:01.653Z",
+              "completedAt": "2026-12-05T13:16:01.654Z",
+              "durationMs": 1
+            }
+          ],
+          "relatedIncidentIds": [
+            "INC-DEMO-1001"
+          ],
+          "pendingAction": null,
+          "modelUsed": "gemini-3.1-flash-lite",
+          "error": null
+        }
+      ],
+      "createdAt": "2026-12-05T13:16:00.229Z",
+      "updatedAt": "2026-12-05T13:16:04.578Z"
+    },
+    {
+      "id": "chat_cb297576b252",
+      "ownerId": "session:ses_qa_multilingual_01",
+      "mode": "DEMO",
+      "title": "എന്റെ website-ൽ ഈ error എന്തുകൊണ്ടാണ് വരുന്നത്?",
+      "preferredLanguage": "auto",
+      "activeLanguage": "ml",
+      "activeIncidentId": "INC-DEMO-1001",
+      "messages": [
+        {
+          "id": "msg_58bbf45947",
+          "role": "user",
+          "content": "എന്റെ website-ൽ ഈ error എന്തുകൊണ്ടാണ് വരുന്നത്?",
+          "timestamp": "2026-12-05T13:15:33.300Z",
+          "language": "ml",
+          "isMixedLanguage": true,
+          "inputMode": "text",
+          "relatedIncidentIds": []
+        }
+      ],
+      "createdAt": "2026-12-05T13:15:33.295Z",
+      "updatedAt": "2026-12-05T13:15:34.828Z"
+    },
+    {
+      "id": "chat_f4e123875aac",
+      "ownerId": "session:ses_qa_multilingual_01",
+      "mode": "DEMO",
+      "title": "ನನ್ನ website ನಲ್ಲಿ ಈ error ಯಾಕೆ ಬರುತ್ತಿದೆ?",
+      "preferredLanguage": "auto",
+      "activeLanguage": "kn",
+      "activeIncidentId": "INC-DEMO-1001",
+      "messages": [
+        {
+          "id": "msg_6f646a075e",
+          "role": "user",
+          "content": "ನನ್ನ website ನಲ್ಲಿ ಈ error ಯಾಕೆ ಬರುತ್ತಿದೆ?",
+          "timestamp": "2026-12-05T13:15:25.161Z",
+          "language": "kn",
+          "isMixedLanguage": true,
+          "inputMode": "text",
+          "relatedIncidentIds": []
+        },
+        {
+          "id": "msg_053a13988c",
+          "role": "assistant",
+          "content": "ನಿಮ್ಮ ವೆಬ್‌ಸೈಟ್‌ನಲ್ಲಿ ಕಂಡುಬರುತ್ತಿರುವ ದೋಷದ ಕುರಿತಾದ ವಿವರಣೆ ಇಲ್ಲಿದೆ:\n\n### **ಸಮಸ್ಯೆಯ ವಿವರಣೆ (Problem)**\nನಿಮ್ಮ ವೆಬ್‌ಸೈಟ್‌ನ `Order Service` ಭಾಗದಲ್ಲಿ **Database Connection Failure** ಉಂಟಾಗುತ್ತಿದೆ. ಇದರ ಪರಿಣಾಮವಾಗಿ ಬಳಕೆದಾರರಿಗೆ **HTTP 503** ದೋಷ ಕಂಡುಬರುತ್ತಿದೆ.\n\n### **ಮೂಲ ಕಾರಣ (Root Cause)**\n**PostgreSQL connection pool exhaustion**. ಅಂದರೆ, `Order Service` ಗಾಗಿ ನಿಗದಿಪಡಿಸಿದ ಎಲ್ಲಾ 20 database connections ಸಕ್ರಿಯವಾಗಿವೆ (active=20/20). ಹೊಸ ವಿನಂತಿಗಳು (requests) ಬಂದಾಗ, ಲಭ್ಯವಿರುವ connection ಗಾಗಿ 5000ms ವರೆಗೆ ಕಾಯ್ದರೂ ಸಿಗುತ್ತಿಲ್ಲ, ಇದರಿಂದಾಗಿ time-out ಆಗುತ್ತಿದೆ.\n\n### **ಸಾಕ್ಷ್ಯಗಳು (Evidence)**\n*   **Incident ID:** INC-DEMO-1001\n*   **Error Message:** `PostgreSQL connection pool exhausted: timeout waiting for idle client after 5000ms (active=20/20)`\n*   **HTTP Status:** 503\n*   **Severity:** CRITICAL\n\n### **ಪರಿಹಾರ (Solution)**\nಈ ಸಮಸ್ಯೆಯನ್ನು ಬಗೆಹರಿಸಲು `REP-DEMO-6662` ಎಂಬ ರಿಪೇರಿ ಐಡಿಯೊಂದಿಗೆ ಒಂದು ಫಿಕ್ಸ್ (fix) ಸಿದ್ಧವಾಗಿದೆ. ಹೆಚ್ಚುವರಿ connection pool ಅನ್ನು ಅನುಮತಿಸುವುದು ಅಥವಾ ಅಸ್ತಿತ್ವದಲ್ಲಿರುವ connection leak ಅನ್ನು ಸರಿಪಡಿಸುವುದು ಈ ಪರಿಹಾರದ ಭಾಗವಾಗಿದೆ.\n\n### **ಮುಂದಿನ ಕ್ರಮ (Next Steps)**\nಸಿಸ್ಟಮ್ ಈಗಾಗಲೇ FIX_GENERATED ಸ್ಥಿತಿಯಲ್ಲಿದೆ. ನೀವು ಈ ಪರಿಹಾರವನ್ನು ಜಾರಿಗೆ ತರಲು ಬಯಸಿದರೆ, ದಯವಿಟ್ಟು ಕೆಳಗಿನ 'Approve' ಬಟನ್ ಬಳಸಿ ದೃಢೀಕರಿಸಿ.\n\n**ಗಮನಿಸಿ:** ಮೂಲಸೌಕರ್ಯದಲ್ಲಿ (infrastructure) ಬದಲಾವಣೆಗಳನ್ನು ಅನ್ವಯಿಸಲು ನಿಮ್ಮ ಸ್ಪಷ್ಟವಾದ ಅನುಮೋದನೆಯ ಅಗತ್ಯವಿದೆ.",
+          "timestamp": "2026-12-05T13:15:33.291Z",
+          "language": "kn",
+          "isMixedLanguage": true,
+          "inputMode": "text",
+          "agentActivities": [
+            {
+              "id": "act_f6dc0740",
+              "agent": "ERROR_DETECTION_AGENT",
+              "label": "Error Detection Agent",
+              "status": "COMPLETED",
+              "summary": "Found 4 incident(s) and 1 recent log(s) in DEMO mode.",
+              "incidentId": "INC-DEMO-1001",
+              "startedAt": "2026-12-05T13:15:26.458Z",
+              "completedAt": "2026-12-05T13:15:26.458Z",
+              "durationMs": 1
+            }
+          ],
+          "relatedIncidentIds": [
+            "INC-DEMO-1001"
+          ],
+          "pendingAction": null,
+          "modelUsed": "gemini-3.1-flash-lite",
+          "error": null
+        }
+      ],
+      "createdAt": "2026-12-05T13:15:25.156Z",
+      "updatedAt": "2026-12-05T13:15:33.291Z"
+    },
+    {
+      "id": "chat_89176c954319",
+      "ownerId": "session:ses_qa_multilingual_01",
+      "mode": "DEMO",
+      "title": "నా website లో ఈ error ఎందుకు వస్తోంది?",
+      "preferredLanguage": "auto",
+      "activeLanguage": "te",
+      "activeIncidentId": "INC-DEMO-1001",
+      "messages": [
+        {
+          "id": "msg_3ddf8cc5ad",
+          "role": "user",
+          "content": "నా website లో ఈ error ఎందుకు వస్తోంది?",
+          "timestamp": "2026-12-05T13:15:11.038Z",
+          "language": "te",
+          "isMixedLanguage": true,
+          "inputMode": "text",
+          "relatedIncidentIds": []
+        },
+        {
+          "id": "msg_ebabc339fd",
+          "role": "assistant",
+          "content": "మీ వెబ్‌సైట్‌లో కనిపిస్తున్న ఎర్రర్‌కు కారణం **Database Connection Pool Exhaustion**. దీనికి సంబంధించిన వివరాలు ఇక్కడ ఉన్నాయి:\n\n### **INC-DEMO-1001: సంఘటన విశ్లేషణ**\n\n*   **సమస్య (Problem):** మీ వెబ్‌సైట్ యొక్క 'Order Service' డేటాబేస్‌కు కనెక్ట్ అవ్వలేకపోతోంది. దీనివల్ల వినియోగదారులకు **HTTP 503** ఎర్రర్ వస్తోంది.\n*   **మూల కారణం (Root Cause):** PostgreSQL కనెక్షన్ పూల్ పూర్తిగా నిండిపోయింది. ప్రస్తుతం అందుబాటులో ఉన్న 20/20 కనెక్షన్లు వాడకంలో ఉన్నాయి (active=20/20), దీనివల్ల కొత్త కనెక్షన్ కోసం వేచి చూస్తున్నప్పుడు 5000ms టైమ్-అవుట్ అవుతోంది.\n*   **తీవ్రత (Severity):** CRITICAL.\n*   **ప్రభావిత సేవ (Affected Service):** Database.\n*   **సాక్ష్యం (Evidence):**\n    *   Error Message: `PostgreSQL connection pool exhausted: timeout waiting for idle client after 5000ms (active=20/20)`\n    *   Occurrence: గత కొద్ది గంటల్లో 19 సార్లు ఈ ఎర్రర్ నమోదైంది.\n\n---\n\n### **పరిష్కారం (Solution)**\n\nఈ సమస్యను పరిష్కరించడానికి మా సిస్టమ్ ఇప్పటికే ఒక **Debugging Fix (REP-DEMO-6662)** ను సిద్ధం చేసింది. సాధారణంగా ఇలాంటి సందర్భాల్లో:\n1. కనెక్షన్ పూల్ పరిమితిని (Max pool size) పెంచడం.\n2. అప్లికేషన్ కోడ్‌లో సరిగ్గా క్లోజ్ అవ్వని కనెక్షన్‌లను (Leaked connections) గుర్తించి సరిచేయడం.\n\n**ముఖ్య గమనిక:** ఈ Fixని అమలు చేయడానికి మీ నుండి అనుమతి అవసరం. మీరు సిద్ధంగా ఉంటే, ఈ క్రింది యాక్షన్ బటన్ ద్వారా నిర్ధారించండి.\n\n**Verification Status:** Fix సిద్ధంగా ఉంది, అమలు కోసం వేచి ఉంది.\n\n*ఏదైనా మౌలిక సదుపాయాల మార్పు (Infrastructure change) చేయడానికి మీ నుండి స్పష్టమైన అనుమతి అవసరం. దయచేసి కింద ఉన్న ఆప్షన్లను ఉపయోగించి నిర్ణయం తీసుకోగలరు.*",
+          "timestamp": "2026-12-05T13:15:25.149Z",
+          "language": "te",
+          "isMixedLanguage": true,
+          "inputMode": "text",
+          "agentActivities": [
+            {
+              "id": "act_79a6b87a",
+              "agent": "ERROR_DETECTION_AGENT",
+              "label": "Error Detection Agent",
+              "status": "COMPLETED",
+              "summary": "Found 4 incident(s) and 1 recent log(s) in DEMO mode.",
+              "incidentId": "INC-DEMO-1001",
+              "startedAt": "2026-12-05T13:15:21.030Z",
+              "completedAt": "2026-12-05T13:15:21.032Z",
+              "durationMs": 2
+            }
+          ],
+          "relatedIncidentIds": [
+            "INC-DEMO-1001"
+          ],
+          "pendingAction": null,
+          "modelUsed": "gemini-3.1-flash-lite",
+          "error": null
+        }
+      ],
+      "createdAt": "2026-12-05T13:15:11.032Z",
+      "updatedAt": "2026-12-05T13:15:25.149Z"
+    },
+    {
+      "id": "chat_4fba078f4330",
+      "ownerId": "session:ses_qa_multilingual_01",
+      "mode": "DEMO",
+      "title": "मेरी वेबसाइट में यह error क्यों आ रहा है?",
+      "preferredLanguage": "auto",
+      "activeLanguage": "hi",
+      "activeIncidentId": "INC-DEMO-1001",
+      "messages": [
+        {
+          "id": "msg_276b454885",
+          "role": "user",
+          "content": "मेरी वेबसाइट में यह error क्यों आ रहा है?",
+          "timestamp": "2026-12-05T13:15:03.016Z",
+          "language": "hi",
+          "isMixedLanguage": true,
+          "inputMode": "text",
+          "relatedIncidentIds": []
+        },
+        {
+          "id": "msg_11d6053ca0",
+          "role": "assistant",
+          "content": "नमस्ते। मैं **SENTINEL AI** हूँ। आपकी वेबसाइट में आ रही मुख्य समस्या की जांच मैंने **INC-DEMO-1001** के तहत की है। नीचे इस समस्या का विस्तृत विश्लेषण दिया गया है:\n\n### **Problem (समस्या)**\nआपकी वेबसाइट के 'Order Service' में `HTTP 503 Service Unavailable` एरर आ रहा है, जिसका मुख्य कारण **PostgreSQL Connection Pool Exhaustion** है। इसका मतलब है कि डेटाबेस के लिए उपलब्ध सभी 20 कनेक्शन्स (active=20/20) भर चुके हैं और नए रिक्वेस्ट्स को टाइमआउट (5000ms) का सामना करना पड़ रहा है।\n\n### **Root Cause (मूल कारण)**\nडेटाबेस कनेक्शन पूल पूरी तरह से समाप्त (Exhausted) हो चुका है। लॉग्स के अनुसार, यह समस्या विशेष रूप से 'Checkout' के दौरान आने वाले ट्रैफिक बर्स्ट (Burst) के कारण हो रही है।\n\n### **Evidence (सबूत)**\n*   **Incident ID:** INC-DEMO-1001\n*   **Log Message:** `PostgreSQL connection pool exhausted: timeout waiting for idle client after 5000ms (active=20/20)`\n*   **Timestamp:** 2026-12-05T10:47:39.078Z (नवीनतम)\n\n### **Affected Services (प्रभावित सेवाएं)**\n*   **Database:** PostgreSQL (Order Service के साथ)\n\n### **Severity (गंभीरता)**\n**CRITICAL**\n\n### **Solution (समाधान)**\nसिस्टम ने पहले ही इस समस्या के लिए एक 'Debugging Fix' तैयार कर लिया है, जो `REP-DEMO-6662` के अंतर्गत उपलब्ध है। इसमें आमतौर पर कनेक्शन पूल की सीमा को बढ़ाने या कनेक्शन लीक्स को बंद करने की आवश्यकता होती है।\n\n---\n\n### **अगले कदम (Next Steps)**\nमेरे पास इस समस्या के लिए एक फिक्स तैयार है। क्या आप चाहते हैं कि मैं इसे लागू करने की प्रक्रिया शुरू करूँ?\n\n**चेतावनी:** किसी भी प्रकार का इन्फ्रास्ट्रक्चर-इफेक्टिंग एक्शन (जैसे कि डिप्लॉयमेंट) करने के लिए आपकी ओर से स्पष्ट **Human Confirmation** की आवश्यकता होगी।\n\nक्या आप चाहते हैं कि मैं `REP-DEMO-6662` के तहत तैयार किए गए फिक्स को विस्तार से दिखाऊं या इसे 'Staging' पर डिप्लॉय करने की प्रक्रिया शुरू करूं?",
+          "timestamp": "2026-12-05T13:15:11.024Z",
+          "language": "hi",
+          "isMixedLanguage": true,
+          "inputMode": "text",
+          "agentActivities": [
+            {
+              "id": "act_1fe0f249",
+              "agent": "ERROR_DETECTION_AGENT",
+              "label": "Error Detection Agent",
+              "status": "COMPLETED",
+              "summary": "Found 1 incident(s) and 6 recent log(s) in DEMO mode.",
+              "incidentId": "INC-DEMO-1001",
+              "startedAt": "2026-12-05T13:15:06.880Z",
+              "completedAt": "2026-12-05T13:15:06.881Z",
+              "durationMs": 1
+            }
+          ],
+          "relatedIncidentIds": [
+            "INC-DEMO-1001"
+          ],
+          "pendingAction": null,
+          "modelUsed": "gemini-3.1-flash-lite",
+          "error": null
+        }
+      ],
+      "createdAt": "2026-12-05T13:15:03.006Z",
+      "updatedAt": "2026-12-05T13:15:11.024Z"
+    },
+    {
+      "id": "chat_ee7155c30136",
+      "ownerId": "session:ses_qa_multilingual_01",
+      "mode": "DEMO",
+      "title": "Analyze incident INC-DEMO-1001.",
+      "preferredLanguage": "auto",
+      "activeLanguage": "en",
+      "activeIncidentId": "INC-DEMO-1001",
+      "messages": [
+        {
+          "id": "msg_62e4fe39d3",
+          "role": "user",
+          "content": "Analyze incident INC-DEMO-1001.",
+          "timestamp": "2026-12-05T13:14:28.786Z",
+          "language": "en",
+          "isMixedLanguage": false,
+          "inputMode": "text",
+          "relatedIncidentIds": [
+            "INC-DEMO-1001"
+          ]
+        },
+        {
+          "id": "msg_e6caba16ca",
+          "role": "assistant",
+          "content": "### Incident Analysis: INC-DEMO-1001\n\nThe **Root Cause Agent** and **Debugging Agent** have completed their analysis of incident INC-DEMO-1001. Below is the executive summary of the investigation and the proposed mitigation strategy.\n\n---\n\n### **Problem**\nThe application is experiencing `503 Service Unavailable` errors caused by PostgreSQL connection pool exhaustion. Requests are timing out after 5000ms while waiting for an available client, as the pool is hitting its hard limit of 20 active connections.\n\n### **Root Cause**\nThe primary bottleneck is the saturation of the connection pool (max 20) driven by:\n1. **High Query Latency:** DB query latency is averaging **340ms**, significantly exceeding the **150ms** threshold.\n2. **Resource Contention:** The combination of ~1940 RPM and high latency creates a mathematical requirement for concurrent connections that exceeds the current configuration.\n3. **Potential Leaks:** Evidence indicates a failure to consistently release clients back to the pool, as identified in `/app/src/db/pool.ts`.\n\n### **Evidence**\n*   **Logs:** `PostgreSQL connection pool exhausted: timeout waiting for idle client after 5000ms (active=20/20)`\n*   **Performance:** `dbQueryLatencyMs` at 340ms; Server CPU at 77%, Memory at 81%.\n*   **Code:** Lack of explicit `client.release()` in database query handling within `pool.ts`.\n\n### **Affected Services**\n*   **Database:** PostgreSQL\n*   **Internal Routes:** `/api/orders`\n*   **Codebase:** `/app/src/db/pool.ts`, `/app/src/services/orderService.ts`, `/app/src/routes/orders.ts`\n\n### **Severity**\n**CRITICAL**\n\n### **Solution**\nThe proposed fix (Repair ID: `REP-DEMO-6515`) involves two stages:\n1.  **Code-Level Fix:** Implement a wrapper function to ensure all database clients are returned to the pool using a `finally` block:\n    ```ts\n    async function executeQuery<T>(query: string, params: any[]): Promise<T> {\n      const client = await pool.connect();\n      try {\n        return await client.query(query, params);\n      } finally {\n        client.release();\n      }\n    }\n    ```\n2.  **Infrastructure Optimization:**\n    *   Increase `pool.max` configuration in `db/pool.ts`.\n    *   Deploy **PgBouncer** in transaction mode to better handle connection overhead.\n    *   Conduct query optimization based on `EXPLAIN ANALYZE` reports to bring latency below 150ms.\n\n### **Verification Status**\n*   **Pending:** The fix requires human verification of the implementation.\n*   **Next Steps:** Validate against the `verificationChecklist` (monitoring client checkout/checkin counts, verifying latency reduction, and checking server-side connection metrics).\n\n---\n**Attention:** The proposed fix (`REP-DEMO-6515`) is ready for deployment. Please review the code diff and configuration changes. **Explicit human confirmation is required to initiate the deployment.**",
+          "timestamp": "2026-12-05T13:14:42.681Z",
+          "language": "en",
+          "isMixedLanguage": false,
+          "inputMode": "text",
+          "agentActivities": [
+            {
+              "id": "act_2c6b37cd",
+              "agent": "ROOT_CAUSE_ANALYSIS_AGENT",
+              "label": "Root Cause Agent",
+              "status": "COMPLETED",
+              "summary": "Completed fresh Gemini RCA on INC-DEMO-1001 (90% confidence).",
+              "incidentId": "INC-DEMO-1001",
+              "startedAt": "2026-12-05T13:14:31.363Z",
+              "completedAt": "2026-12-05T13:14:36.100Z",
+              "durationMs": 4737
+            },
+            {
+              "id": "act_483517c7",
+              "agent": "DEBUGGING_AGENT",
+              "label": "Debugging Agent",
+              "status": "COMPLETED",
+              "summary": "Generated technical debugging patch (REP-DEMO-6515) for INC-DEMO-1001.",
+              "incidentId": "INC-DEMO-1001",
+              "startedAt": "2026-12-05T13:14:36.100Z",
+              "completedAt": "2026-12-05T13:14:39.200Z",
+              "durationMs": 3100
+            }
+          ],
+          "relatedIncidentIds": [
+            "INC-DEMO-1001"
+          ],
+          "pendingAction": null,
+          "modelUsed": "gemini-3.1-flash-lite",
+          "error": null
+        },
+        {
+          "id": "msg_189e0eaa17",
+          "role": "user",
+          "content": "Explain this in Tamil.",
+          "timestamp": "2026-12-05T13:14:42.691Z",
+          "language": "ta",
+          "isMixedLanguage": true,
+          "inputMode": "text",
+          "relatedIncidentIds": []
+        },
+        {
+          "id": "msg_0d2f4a6ebf",
+          "role": "assistant",
+          "content": "நிச்சயமாக, INC-DEMO-1001 சம்பவத்தின் தொழில்நுட்ப பகுப்பாய்வை கீழே தமிழில் வழங்குகிறேன்.\n\n### **சம்பவ பகுப்பாய்வு: INC-DEMO-1001**\n\n**SENTINEL AI** வழங்கிய தரவுகளின் அடிப்படையில், இந்த சிக்கலுக்கான முழுமையான அறிக்கை இதோ:\n\n---\n\n### **சிக்கல் (Problem)**\nஎங்கள் அப்ளிகேஷனில் `503 Service Unavailable` பிழைகள் ஏற்படுகின்றன. இதற்குக் காரணம் **PostgreSQL connection pool** நிரம்பி வழியுவதுதான் (Exhaustion). அப்ளிகேஷன், புதிய தரவுத்தள இணைப்பிற்காக 5000ms வரை காத்திருந்து, இணைப்பு கிடைக்காததால் `timeout` ஆகிறது. தற்போதுள்ள `max connection limit` 20 ஆக உள்ளது.\n\n### **மூல காரணம் (Root Cause)**\n1. **Query Latency (தாமதம்):** சராசரியாக 150ms-க்குள் இருக்க வேண்டிய தரவுத்தள குவெரி நேரம் (Query Latency), தற்போது 340ms ஆக உயர்ந்துள்ளது.\n2. **Resource Contention:** நிமிடத்திற்கு சுமார் 1940 கோரிக்கைகள் (1940 RPM) வருகின்றன. தாமதமான குவெரிகளால் இணைப்புகள் அதிக நேரம் பிஸியாக இருப்பதாலும், இணைப்பு வரம்பு (20) எட்டப்படுவதாலும் இந்த சிக்கல் ஏற்படுகிறது.\n3. **கோடிங் குறைபாடு:** `/app/src/db/pool.ts` கோப்பில், பயன்படுத்தப்பட்ட தரவுத்தள இணைப்புகள் சரியாக `release` செய்யப்படவில்லை.\n\n### **ஆதாரம் (Evidence)**\n*   **Logs:** `PostgreSQL connection pool exhausted: timeout waiting for idle client after 5000ms (active=20/20)`.\n*   **Performance:** CPU பயன்பாடு 77% மற்றும் RAM பயன்பாடு 81%.\n\n### **பாதிக்கப்பட்ட சேவைகள் (Affected Services)**\n*   **Database:** PostgreSQL\n*   **API Routes:** `/api/orders`\n*   **Code Modules:** `/app/src/db/pool.ts`, `/app/src/services/orderService.ts`\n\n### **தீர்வு (Solution)**\n1. **கோட் சரிசெய்தல் (Code-Level Fix):** `finally` பிளாக்கைப் பயன்படுத்தி, ஒவ்வொரு குவெரி முடிந்த பிறகும் இணைப்பு விடுவிக்கப்படுவதை உறுதி செய்ய வேண்டும்:\n   ```ts\n   async function executeQuery<T>(query: string, params: any[]): Promise<T> {\n     const client = await pool.connect();\n     try {\n       return await client.query(query, params);\n     } finally {\n       client.release(); // இணைப்பு திரும்பப் பெறப்படுவதை உறுதி செய்கிறது\n     }\n   }\n   ```\n2. **Infrastructure:** `pool.max` அளவை அதிகரித்தல் மற்றும் **PgBouncer**-ஐ அமல்படுத்துதல்.\n\n### **சரிபார்ப்பு நிலை (Verification Status)**\n*   தற்போது இந்த திருத்தம் (Repair ID: `REP-DEMO-6515`) தயார் நிலையில் உள்ளது. நீங்கள் இதைப் பரிசோதித்து ஒப்புதல் அளிக்க வேண்டும்.\n\n---\n**குறிப்பு:** இந்த மாற்றங்களை அமல்படுத்த மனிதரின் நேரடி ஒப்புதல் (Human Approval) தேவை. நீங்கள் தயார் என்றால், கீழே உள்ள செயல்பாட்டு பட்டனை கிளிக் செய்யவும்.",
+          "timestamp": "2026-12-05T13:14:48.774Z",
+          "language": "ta",
+          "isMixedLanguage": true,
+          "inputMode": "text",
+          "relatedIncidentIds": [],
+          "pendingAction": null,
+          "modelUsed": "gemini-3.1-flash-lite",
+          "error": null
+        },
+        {
+          "id": "msg_1ed4b40bfb",
+          "role": "user",
+          "content": "How can I fix it?",
+          "timestamp": "2026-12-05T13:14:48.783Z",
+          "language": "en",
+          "isMixedLanguage": false,
+          "inputMode": "text",
+          "relatedIncidentIds": []
+        },
+        {
+          "id": "msg_7963dc7729",
+          "role": "assistant",
+          "content": "To resolve incident **INC-DEMO-1001**, follow the verified mitigation plan provided by the Debugging Agent (`REP-DEMO-6662`).\n\n### **Mitigation Plan**\n\n#### **1. Code-Level Implementation**\nThe root cause is a missing or improperly managed `client.release()` call in `/app/src/db/pool.ts`. Update your database query function to ensure every client is returned to the pool, even if an error occurs.\n\n**Apply this fix:**\n```ts\nasync function executeQuery(query, params) { \n  const client = await pool.connect(); \n  try { \n    return await client.query(query, params); \n  } catch (err) { \n    throw err; \n  } finally { \n    client.release(); \n  } \n}\n```\n\n#### **2. Infrastructure Configuration (Optional but Recommended)**\nIf the issue persists under high load (1940 RPM) after the code fix, consider these adjustments:\n*   **Scale Pool:** Increase `poolConfig.max` to **30** (Verify your DB hardware can support the additional memory usage).\n*   **Timeouts:** Adjust `poolConfig.connectionTimeoutMillis` to **2000** to fail-fast and prevent request queuing.\n*   **Proxy:** Introduce **PgBouncer** in transaction mode to better manage connection overhead.\n\n#### **3. Debugging & Verification Steps**\nRun these queries in your PostgreSQL instance to confirm the current state:\n*   **Check Active Connections:** `SELECT count(*) FROM pg_stat_activity WHERE state = 'active';`\n*   **Identify Long-Running Queries:** \n    ```sql\n    SELECT pid, now() - query_start AS duration, query \n    FROM pg_stat_activity \n    WHERE state != 'idle' \n    ORDER BY duration DESC LIMIT 10;\n    ```\n*   **Performance Tuning:** Run `EXPLAIN ANALYZE` on the queries identified in your logs to reduce latency from **340ms** toward the **150ms** target.\n\n#### **Verification Checklist**\n- [ ] Confirm `client.release()` is integrated into all DB interaction blocks.\n- [ ] Monitor `pg_stat_activity` to ensure active connections stay below the limit.\n- [ ] Observe the system to ensure `503 Service Unavailable` errors are eliminated.\n\n**Security & Operational Warning:**\nThis change involves modifying the core database connection logic. Please ensure you have reviewed the `diffPreview` provided in the agent observations. \n\n**Action Required:**\nIf you wish to proceed with these changes, please **Approve** the implementation of `REP-DEMO-6662` using the action button below. Explicit human confirmation is required for all infrastructure/code-level deployments.",
+          "timestamp": "2026-12-05T13:14:58.084Z",
+          "language": "en",
+          "isMixedLanguage": false,
+          "inputMode": "text",
+          "agentActivities": [
+            {
+              "id": "act_371d6ce4",
+              "agent": "DEBUGGING_AGENT",
+              "label": "Debugging Agent",
+              "status": "COMPLETED",
+              "summary": "Generated technical debugging patch (REP-DEMO-6662) for INC-DEMO-1001.",
+              "incidentId": "INC-DEMO-1001",
+              "startedAt": "2026-12-05T13:14:52.562Z",
+              "completedAt": "2026-12-05T13:14:54.981Z",
+              "durationMs": 2419
+            }
+          ],
+          "relatedIncidentIds": [
+            "INC-DEMO-1001"
+          ],
+          "pendingAction": null,
+          "modelUsed": "gemini-3.1-flash-lite",
+          "error": null
+        },
+        {
+          "id": "msg_4d01d06a0f",
+          "role": "user",
+          "content": "Was this problem seen before?",
+          "timestamp": "2026-12-05T13:14:58.093Z",
+          "language": "en",
+          "isMixedLanguage": false,
+          "inputMode": "text",
+          "relatedIncidentIds": []
+        },
+        {
+          "id": "msg_669cbca87a",
+          "role": "assistant",
+          "content": "Based on the verified **Knowledge Agent** search of our operational history, this specific problem has **not been seen before**.\n\nThe search results for incident `INC-DEMO-1001` confirm:\n*   **Historical Data:** No matching incidents or similar historical fixes exist in the logs for this specific PostgreSQL connection pool exhaustion issue.\n*   **Status:** This is categorized as a new incident in our DEMO environment.\n\nSince there is no precedent for this error, the recommended fix outlined in the previous response (`REP-DEMO-6662`) is the primary path to resolution. Please review the implementation and provide confirmation if you are ready to proceed with the deployment.",
+          "timestamp": "2026-12-05T13:15:02.998Z",
+          "language": "en",
+          "isMixedLanguage": false,
+          "inputMode": "text",
+          "agentActivities": [
+            {
+              "id": "act_bcec7d7c",
+              "agent": "KNOWLEDGE_AGENT",
+              "label": "Knowledge Agent",
+              "status": "COMPLETED",
+              "summary": "Searched 2 historical record(s); found 0 similar fix(es) and 0 history match(es).",
+              "incidentId": "INC-DEMO-1001",
+              "startedAt": "2026-12-05T13:15:01.344Z",
+              "completedAt": "2026-12-05T13:15:01.345Z",
+              "durationMs": 1
+            }
+          ],
+          "relatedIncidentIds": [],
+          "pendingAction": null,
+          "modelUsed": "gemini-3.1-flash-lite",
+          "error": null
+        }
+      ],
+      "createdAt": "2026-12-05T13:14:28.779Z",
+      "updatedAt": "2026-12-05T13:15:02.998Z"
+    },
+    {
+      "id": "chat_6f1b13f0dcdb",
+      "ownerId": "session:ses_qa_multilingual_01",
+      "mode": "DEMO",
+      "title": "Why is my website running slowly? Check CPU, memory,...",
+      "preferredLanguage": "auto",
+      "activeLanguage": "en",
+      "activeIncidentId": "INC-DEMO-1001",
+      "messages": [
+        {
+          "id": "msg_9cf5ff830c",
+          "role": "user",
+          "content": "Why is my website running slowly? Check CPU, memory, API latency, and active errors.",
+          "timestamp": "2026-12-05T13:14:23.283Z",
+          "language": "en",
+          "isMixedLanguage": false,
+          "inputMode": "text",
+          "relatedIncidentIds": []
+        },
+        {
+          "id": "msg_c9a2c370ef",
+          "role": "assistant",
+          "content": "The performance degradation you are experiencing is directly linked to **INC-DEMO-1001: PostgreSQL Connection Pool Exhaustion**. \n\nYour system is currently in a **CRITICAL** state. Below is the breakdown of the situation based on the latest telemetry.\n\n### Problem\nYour website is suffering from high latency and errors due to the database connection pool being fully saturated (20/20 active connections). This prevents new requests from processing, leading to request timeouts.\n\n### Root Cause\nA connection leak in `src/services/orderService.ts` and `src/db/pool.ts`. When an exception occurs during transaction validation, the database client is not released back to the pool because `client.release()` is not wrapped in a `finally` block.\n\n### Evidence\n*   **Performance Metrics:** CPU (77%) and Memory (81%) are under high load; API latency is at 345ms, and database query latency is spiking to 340ms.\n*   **Error Rate:** 4.1% HTTP error rate, primarily `503 Service Unavailable` due to connection timeouts.\n*   **Log Confirmation:** `PostgreSQL connection pool exhausted: timeout waiting for idle client after 5000ms (active=20/20)`.\n*   **Impact:** 19 confirmed incidents triggered by this exhaustion.\n\n### Affected Services\n*   **Primary:** Database (PostgreSQL)\n*   **Service:** Order Service\n\n### Recommended Solution\nImplement a `finally` block to ensure all database clients are released, regardless of whether the transaction succeeds or fails.\n\n```typescript\n// Proposed fix pattern for src/services/orderService.ts\nconst client = await pool.connect();\ntry {\n  await client.query('BEGIN');\n  // ... transaction logic\n  await client.query('COMMIT');\n} catch (err) {\n  await client.query('ROLLBACK');\n  throw err;\n} finally {\n  client.release(); // This ensures the connection is returned to the pool\n}\n```\n\n### Verification Status\n*   **Status:** Awaiting Approval.\n*   **Repair ID:** REP-DEMO-2001.\n\n**Action Required:** Please review the proposed fix and authorize the deployment to resolve the connection leak. Explicit human confirmation is required to proceed with the repair.",
+          "timestamp": "2026-12-05T13:14:28.772Z",
+          "language": "en",
+          "isMixedLanguage": false,
+          "inputMode": "text",
+          "agentActivities": [
+            {
+              "id": "act_8318be58",
+              "agent": "PERFORMANCE_CHECKER_AGENT",
+              "label": "Performance Checker Agent",
+              "status": "COMPLETED",
+              "summary": "Performance CRITICAL (18/100); CPU 77%, RAM 81%, API 345ms.",
+              "incidentId": null,
+              "startedAt": "2026-12-05T13:14:26.104Z",
+              "completedAt": "2026-12-05T13:14:26.105Z",
+              "durationMs": 1
+            },
+            {
+              "id": "act_751025d1",
+              "agent": "MONITORING_AGENT",
+              "label": "Monitoring Agent",
+              "status": "COMPLETED",
+              "summary": "Retrieved DEMO health: undefined active incident(s), undefined critical, 1/8 integration(s) connected.",
+              "incidentId": null,
+              "startedAt": "2026-12-05T13:14:26.105Z",
+              "completedAt": "2026-12-05T13:14:26.106Z",
+              "durationMs": 1
+            },
+            {
+              "id": "act_4cfe4011",
+              "agent": "ERROR_DETECTION_AGENT",
+              "label": "Error Detection Agent",
+              "status": "COMPLETED",
+              "summary": "Found 1 incident(s) and 6 recent log(s) in DEMO mode.",
+              "incidentId": "INC-DEMO-1001",
+              "startedAt": "2026-12-05T13:14:26.106Z",
+              "completedAt": "2026-12-05T13:14:26.106Z",
+              "durationMs": 1
+            },
+            {
+              "id": "act_9e64eac9",
+              "agent": "ROOT_CAUSE_ANALYSIS_AGENT",
+              "label": "Root Cause Agent",
+              "status": "COMPLETED",
+              "summary": "Retrieved verified RCA for INC-DEMO-1001 (91% confidence).",
+              "incidentId": "INC-DEMO-1001",
+              "startedAt": "2026-12-05T13:14:26.106Z",
+              "completedAt": "2026-12-05T13:14:26.107Z",
+              "durationMs": 1
+            }
+          ],
+          "relatedIncidentIds": [
+            "INC-DEMO-1001"
+          ],
+          "pendingAction": null,
+          "modelUsed": "gemini-3.1-flash-lite",
+          "error": null
+        }
+      ],
+      "createdAt": "2026-12-05T13:14:23.263Z",
+      "updatedAt": "2026-12-05T13:14:28.772Z"
+    }
+  ]
+}

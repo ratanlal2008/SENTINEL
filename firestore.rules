@@ -1,0 +1,259 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global Safety Net: Default Deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Primitive Helpers ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'bluetech494@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isOwner(uid) {
+      return isVerifiedUser() && request.auth.uid == uid;
+    }
+
+    // --- Validation Blueprints (Synchronized with firebase-blueprint.json) ---
+    function isValidUserProfile(data) {
+      return data.keys().hasAll(['uid', 'email', 'role', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['uid', 'email', 'displayName', 'role', 'createdAt', 'updatedAt']) &&
+        isValidId(data.uid) &&
+        data.uid == request.auth.uid &&
+        data.email is string && data.email.size() > 0 && data.email.size() <= 254 &&
+        (!('displayName' in data) || (data.displayName is string && data.displayName.size() <= 120)) &&
+        data.role is string && data.role in ['admin', 'engineer', 'viewer'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidIncident(data) {
+      return data.keys().hasAll([
+          'id', 'ownerId', 'mode', 'severity', 'status', 'service',
+          'errorType', 'errorMessage', 'occurrenceCount', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'ownerId', 'mode', 'severity', 'status', 'service',
+          'errorType', 'errorMessage', 'primaryRootCause', 'confidenceScore',
+          'occurrenceCount', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        isValidId(data.ownerId) &&
+        data.ownerId == request.auth.uid &&
+        data.mode is string && data.mode in ['DEMO', 'LIVE'] &&
+        data.severity is string && data.severity in ['CRITICAL', 'HIGH', 'MEDIUM', 'LOW', 'INFORMATIONAL'] &&
+        data.status is string && data.status in [
+          'NEW', 'ANALYZING', 'ROOT_CAUSE_IDENTIFIED', 'FIX_GENERATED', 'TESTING',
+          'AWAITING_APPROVAL', 'APPLIED', 'VERIFIED', 'NEEDS_MORE_INFORMATION',
+          'TEST_FAILED', 'REPAIR_FAILED', 'ROLLED_BACK'
+        ] &&
+        data['service'] is string && data['service'].size() > 0 && data['service'].size() <= 80 &&
+        data.errorType is string && data.errorType.size() > 0 && data.errorType.size() <= 120 &&
+        data.errorMessage is string && data.errorMessage.size() > 0 && data.errorMessage.size() <= 2000 &&
+        (!('primaryRootCause' in data) || (data.primaryRootCause is string && data.primaryRootCause.size() <= 2000)) &&
+        (!('confidenceScore' in data) || (data.confidenceScore is number && data.confidenceScore >= 0 && data.confidenceScore <= 100)) &&
+        data.occurrenceCount is number && data.occurrenceCount >= 1 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidFixHistory(data) {
+      return data.keys().hasAll([
+          'id', 'ownerId', 'incidentId', 'mode', 'errorType', 'rootCause',
+          'repairAction', 'agentResponsible', 'testResult', 'deploymentStatus',
+          'finalOutcome', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'ownerId', 'incidentId', 'mode', 'errorType', 'rootCause',
+          'repairAction', 'agentResponsible', 'testResult', 'deploymentStatus',
+          'finalOutcome', 'diffSummary', 'createdAt', 'updatedAt'
+        ]) &&
+        isValidId(data.id) &&
+        isValidId(data.ownerId) &&
+        isValidId(data.incidentId) &&
+        data.ownerId == request.auth.uid &&
+        data.mode is string && data.mode in ['DEMO', 'LIVE'] &&
+        data.errorType is string && data.errorType.size() > 0 && data.errorType.size() <= 120 &&
+        data.rootCause is string && data.rootCause.size() > 0 && data.rootCause.size() <= 2000 &&
+        data.repairAction is string && data.repairAction.size() > 0 && data.repairAction.size() <= 500 &&
+        data.agentResponsible is string && data.agentResponsible.size() > 0 && data.agentResponsible.size() <= 100 &&
+        data.testResult is string && data.testResult in ['PENDING', 'PASSED', 'FAILED', 'SKIPPED'] &&
+        data.deploymentStatus is string && data.deploymentStatus in ['NOT_DEPLOYED', 'SANDBOX', 'STAGING', 'PRODUCTION', 'ROLLED_BACK'] &&
+        data.finalOutcome is string && data.finalOutcome.size() > 0 && data.finalOutcome.size() <= 40 &&
+        (!('diffSummary' in data) || (data.diffSummary is string && data.diffSummary.size() <= 4000)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidAuditLog(data) {
+      return data.keys().hasAll(['id', 'ownerId', 'action', 'targetId', 'details', 'createdAt']) &&
+        data.keys().hasOnly(['id', 'ownerId', 'action', 'targetId', 'details', 'createdAt']) &&
+        isValidId(data.id) &&
+        isValidId(data.ownerId) &&
+        data.ownerId == request.auth.uid &&
+        data.action is string && data.action.size() > 0 && data.action.size() <= 120 &&
+        data.targetId is string && data.targetId.size() > 0 && data.targetId.size() <= 128 &&
+        data.details is string && data.details.size() > 0 && data.details.size() <= 1000 &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidUserSettings(data) {
+      return data.keys().hasAll(['ownerId', 'operatingMode', 'defaultRepairMode', 'retentionDays', 'autoRollbackOnHealthFail', 'updatedAt']) &&
+        data.keys().hasOnly(['ownerId', 'operatingMode', 'defaultRepairMode', 'retentionDays', 'autoRollbackOnHealthFail', 'updatedAt']) &&
+        isValidId(data.ownerId) &&
+        data.ownerId == request.auth.uid &&
+        data.operatingMode is string && data.operatingMode in ['DEMO', 'LIVE'] &&
+        data.defaultRepairMode is string && data.defaultRepairMode in ['SUGGEST_ONLY', 'SANDBOX_AUTO_REPAIR', 'STAGING_REPAIR', 'PRODUCTION_DEPLOYMENT'] &&
+        data.retentionDays is number && data.retentionDays >= 7 && data.retentionDays <= 365 &&
+        data.autoRollbackOnHealthFail is bool &&
+        data.updatedAt is timestamp;
+    }
+
+    // --- Collection Rules ---
+
+    // Admins registry (read-only for verified admin lookup)
+    match /admins/{adminUid} {
+      allow get: if isValidId(adminUid) && isOwner(adminUid);
+      allow list, create, update, delete: if false;
+    }
+
+    // Users (PII isolated strictly to owner or verified admin)
+    match /users/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(userId) &&
+        isOwner(userId) &&
+        isValidUserProfile(incoming()) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        (incoming().role == 'engineer' || incoming().role == 'viewer' || isAdmin());
+      allow update: if isValidId(userId) &&
+        isValidUserProfile(incoming()) &&
+        incoming().uid == existing().uid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          isAdmin() ||
+          (isOwner(userId) && incoming().role == existing().role &&
+           incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'updatedAt']))
+        );
+      allow delete: if isValidId(userId) && isAdmin();
+    }
+
+    // Incidents
+    match /incidents/{incidentId} {
+      allow get: if isValidId(incidentId) && (isOwner(existing().ownerId) || isAdmin());
+      allow list: if isVerifiedUser() && (resource.data.ownerId == request.auth.uid || isAdmin());
+      allow create: if isValidId(incidentId) &&
+        isVerifiedUser() &&
+        isValidIncident(incoming()) &&
+        incoming().id == incidentId &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(incidentId) &&
+        isVerifiedUser() &&
+        isValidIncident(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          isAdmin() ||
+          (isOwner(existing().ownerId) &&
+            existing().status != 'VERIFIED' &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'status', 'severity', 'primaryRootCause', 'confidenceScore', 'occurrenceCount', 'updatedAt'
+            ]))
+        );
+      allow delete: if isValidId(incidentId) && isAdmin();
+    }
+
+    // Fix History (permanent repair evidence — no deletion by non-admins, terminal state locked)
+    match /fixHistory/{fixId} {
+      allow get: if isValidId(fixId) && (isOwner(existing().ownerId) || isAdmin());
+      allow list: if isVerifiedUser() && (resource.data.ownerId == request.auth.uid || isAdmin());
+      allow create: if isValidId(fixId) &&
+        isVerifiedUser() &&
+        isValidFixHistory(incoming()) &&
+        incoming().id == fixId &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(fixId) &&
+        isVerifiedUser() &&
+        isValidFixHistory(incoming()) &&
+        incoming().id == existing().id &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().incidentId == existing().incidentId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          isAdmin() ||
+          (isOwner(existing().ownerId) &&
+            existing().finalOutcome != 'VERIFIED' &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'rootCause', 'repairAction', 'testResult', 'deploymentStatus', 'finalOutcome', 'diffSummary', 'updatedAt'
+            ]))
+        );
+      allow delete: if false;
+    }
+
+    // Audit Logs (immutable append-only)
+    match /auditLogs/{auditId} {
+      allow get: if isValidId(auditId) && (isOwner(existing().ownerId) || isAdmin());
+      allow list: if isVerifiedUser() && (resource.data.ownerId == request.auth.uid || isAdmin());
+      allow create: if isValidId(auditId) &&
+        isVerifiedUser() &&
+        isValidAuditLog(incoming()) &&
+        incoming().id == auditId &&
+        incoming().createdAt == request.time;
+      allow update, delete: if false;
+    }
+
+    // User Settings
+    match /settings/{userId} {
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
+      allow create: if isValidId(userId) &&
+        isOwner(userId) &&
+        isValidUserSettings(incoming()) &&
+        incoming().updatedAt == request.time;
+      allow update: if isValidId(userId) &&
+        isValidUserSettings(incoming()) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().updatedAt == request.time &&
+        (
+          isAdmin() ||
+          (isOwner(userId) &&
+            incoming().diff(existing()).affectedKeys().hasOnly([
+              'operatingMode', 'defaultRepairMode', 'retentionDays', 'autoRollbackOnHealthFail', 'updatedAt'
+            ]))
+        );
+      allow delete: if isValidId(userId) && isAdmin();
+    }
+  }
+}

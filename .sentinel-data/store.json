@@ -1,0 +1,4260 @@
+{
+  "logs": [
+    {
+      "id": "log_752c784ade",
+      "mode": "LIVE",
+      "timestamp": "2026-12-05T17:14:58.648Z",
+      "level": "CRITICAL",
+      "errorType": "HTTP 503 Server Error",
+      "service": "Database",
+      "source": "url-analyzer:127.0.0.1",
+      "message": "Website http://127.0.0.1:45663/ (BACKEND_UNAVAILABLE): Confirmed server/backend crash: website returned HTTP 503 (Service Unavailable).",
+      "rawRedacted": "Website http://127.0.0.1:45663/ (BACKEND_UNAVAILABLE): Confirmed server/backend crash: website returned HTTP 503 (Service Unavailable).\nOrigin returned HTTP 503 Service Unavailable in 3ms.\nHTTP 502/503/504 indicates upstream application service, container, gateway, or database unavailability.",
+      "redactionCount": 0,
+      "requestId": null,
+      "httpStatus": 503,
+      "stackTrace": "Origin returned HTTP 503 Service Unavailable in 3ms.\nHTTP 502/503/504 indicates upstream application service, container, gateway, or database unavailability.",
+      "fingerprint": "99d8eea3aee37ec7",
+      "incidentId": "INC-LIVE-4983",
+      "duplicateCount": 3
+    },
+    {
+      "id": "log_bdd72322f6",
+      "mode": "LIVE",
+      "timestamp": "2026-12-05T17:14:16.376Z",
+      "level": "CRITICAL",
+      "errorType": "HTTP 503 Server Error",
+      "service": "Database",
+      "source": "url-analyzer:127.0.0.1",
+      "message": "Website http://127.0.0.1:45663/ (BACKEND_UNAVAILABLE): Confirmed server/backend crash: website returned HTTP 503 (Service Unavailable).",
+      "rawRedacted": "Website http://127.0.0.1:45663/ (BACKEND_UNAVAILABLE): Confirmed server/backend crash: website returned HTTP 503 (Service Unavailable).\nOrigin returned HTTP 503 Service Unavailable in 3ms.\nHTTP 502/503/504 indicates upstream application service, container, gateway, or database unavailability.",
+      "redactionCount": 0,
+      "requestId": null,
+      "httpStatus": 503,
+      "stackTrace": "Origin returned HTTP 503 Service Unavailable in 3ms.\nHTTP 502/503/504 indicates upstream application service, container, gateway, or database unavailability.",
+      "fingerprint": "99d8eea3aee37ec7",
+      "incidentId": "INC-LIVE-4812",
+      "duplicateCount": 1
+    },
+    {
+      "id": "log_47188bab92",
+      "mode": "LIVE",
+      "timestamp": "2026-12-05T16:33:31.027Z",
+      "level": "CRITICAL",
+      "errorType": "HTTP 503 Server Error",
+      "service": "Database",
+      "source": "url-analyzer:127.0.0.1",
+      "message": "Website http://127.0.0.1:28909/ (BACKEND_UNAVAILABLE): Confirmed server/backend crash: website returned HTTP 503 (Service Unavailable).",
+      "rawRedacted": "Website http://127.0.0.1:28909/ (BACKEND_UNAVAILABLE): Confirmed server/backend crash: website returned HTTP 503 (Service Unavailable).\nOrigin returned HTTP 503 Service Unavailable in 2ms.\nHTTP 502/503/504 indicates upstream application service, container, gateway, or database unavailability.",
+      "redactionCount": 0,
+      "requestId": null,
+      "httpStatus": 503,
+      "stackTrace": "Origin returned HTTP 503 Service Unavailable in 2ms.\nHTTP 502/503/504 indicates upstream application service, container, gateway, or database unavailability.",
+      "fingerprint": "99d8eea3aee37ec7",
+      "incidentId": "INC-LIVE-4034",
+      "duplicateCount": 3
+    },
+    {
+      "id": "log_fec5b84eba",
+      "mode": "LIVE",
+      "timestamp": "2026-12-05T16:33:18.479Z",
+      "level": "CRITICAL",
+      "errorType": "HTTP 503 Server Error",
+      "service": "Database",
+      "source": "url-analyzer:127.0.0.1",
+      "message": "Website http://127.0.0.1:28909/ (BACKEND_UNAVAILABLE): Confirmed server/backend crash: website returned HTTP 503 (Service Unavailable).",
+      "rawRedacted": "Website http://127.0.0.1:28909/ (BACKEND_UNAVAILABLE): Confirmed server/backend crash: website returned HTTP 503 (Service Unavailable).\nOrigin returned HTTP 503 Service Unavailable in 3ms.\nHTTP 502/503/504 indicates upstream application service, container, gateway, or database unavailability.",
+      "redactionCount": 0,
+      "requestId": null,
+      "httpStatus": 503,
+      "stackTrace": "Origin returned HTTP 503 Service Unavailable in 3ms.\nHTTP 502/503/504 indicates upstream application service, container, gateway, or database unavailability.",
+      "fingerprint": "99d8eea3aee37ec7",
+      "incidentId": "INC-LIVE-3031",
+      "duplicateCount": 1
+    },
+    {
+      "id": "log_8844a9a565",
+      "mode": "LIVE",
+      "timestamp": "2026-12-05T16:31:32.011Z",
+      "level": "CRITICAL",
+      "errorType": "HTTP 503 Server Error",
+      "service": "Database",
+      "source": "url-analyzer:127.0.0.1",
+      "message": "Website http://127.0.0.1:45843/ (BACKEND_UNAVAILABLE): Confirmed server/backend crash: website returned HTTP 503 (Service Unavailable).",
+      "rawRedacted": "Website http://127.0.0.1:45843/ (BACKEND_UNAVAILABLE): Confirmed server/backend crash: website returned HTTP 503 (Service Unavailable).\nOrigin returned HTTP 503 Service Unavailable in 4ms.\nHTTP 502/503/504 indicates upstream application service, container, gateway, or database unavailability.",
+      "redactionCount": 0,
+      "requestId": null,
+      "httpStatus": 503,
+      "stackTrace": "Origin returned HTTP 503 Service Unavailable in 4ms.\nHTTP 502/503/504 indicates upstream application service, container, gateway, or database unavailability.",
+      "fingerprint": "99d8eea3aee37ec7",
+      "incidentId": "INC-LIVE-1030",
+      "duplicateCount": 3
+    },
+    {
+      "id": "log_d93b56edc2",
+      "mode": "LIVE",
+      "timestamp": "2026-12-05T16:31:26.689Z",
+      "level": "CRITICAL",
+      "errorType": "HTTP 503 Server Error",
+      "service": "Database",
+      "source": "url-analyzer:127.0.0.1",
+      "message": "Website http://127.0.0.1:45843/ (BACKEND_UNAVAILABLE): Confirmed server/backend crash: website returned HTTP 503 (Service Unavailable).",
+      "rawRedacted": "Website http://127.0.0.1:45843/ (BACKEND_UNAVAILABLE): Confirmed server/backend crash: website returned HTTP 503 (Service Unavailable).\nOrigin returned HTTP 503 Service Unavailable in 3ms.\nHTTP 502/503/504 indicates upstream application service, container, gateway, or database unavailability.",
+      "redactionCount": 0,
+      "requestId": null,
+      "httpStatus": 503,
+      "stackTrace": "Origin returned HTTP 503 Service Unavailable in 3ms.\nHTTP 502/503/504 indicates upstream application service, container, gateway, or database unavailability.",
+      "fingerprint": "99d8eea3aee37ec7",
+      "incidentId": "INC-LIVE-5053",
+      "duplicateCount": 1
+    },
+    {
+      "id": "log_30767b6aa2",
+      "mode": "LIVE",
+      "timestamp": "2026-12-05T16:31:09.121Z",
+      "level": "CRITICAL",
+      "errorType": "HTTP 503 Server Error",
+      "service": "Database",
+      "source": "url-analyzer:127.0.0.1",
+      "message": "Website http://127.0.0.1:27608/ (BACKEND_UNAVAILABLE): Confirmed server/backend crash: website returned HTTP 503 (Service Unavailable).",
+      "rawRedacted": "Website http://127.0.0.1:27608/ (BACKEND_UNAVAILABLE): Confirmed server/backend crash: website returned HTTP 503 (Service Unavailable).\nOrigin returned HTTP 503 Service Unavailable in 3ms.\nHTTP 502/503/504 indicates upstream application service, container, gateway, or database unavailability.",
+      "redactionCount": 0,
+      "requestId": null,
+      "httpStatus": 503,
+      "stackTrace": "Origin returned HTTP 503 Service Unavailable in 3ms.\nHTTP 502/503/504 indicates upstream application service, container, gateway, or database unavailability.",
+      "fingerprint": "99d8eea3aee37ec7",
+      "incidentId": "INC-LIVE-5621",
+      "duplicateCount": 1
+    },
+    {
+      "id": "log_b5470275fe",
+      "mode": "LIVE",
+      "timestamp": "2026-12-05T16:30:23.092Z",
+      "level": "CRITICAL",
+      "errorType": "HTTP 503 Server Error",
+      "service": "Database",
+      "source": "url-analyzer:127.0.0.1",
+      "message": "Website http://127.0.0.1:42246/ (BACKEND_UNAVAILABLE): Confirmed server/backend crash: website returned HTTP 503 (Service Unavailable).",
+      "rawRedacted": "Website http://127.0.0.1:42246/ (BACKEND_UNAVAILABLE): Confirmed server/backend crash: website returned HTTP 503 (Service Unavailable).\nOrigin returned HTTP 503 Service Unavailable in 3ms.\nHTTP 502/503/504 indicates upstream application service, container, gateway, or database unavailability.",
+      "redactionCount": 0,
+      "requestId": null,
+      "httpStatus": 503,
+      "stackTrace": "Origin returned HTTP 503 Service Unavailable in 3ms.\nHTTP 502/503/504 indicates upstream application service, container, gateway, or database unavailability.",
+      "fingerprint": "99d8eea3aee37ec7",
+      "incidentId": "INC-LIVE-8932",
+      "duplicateCount": 1
+    },
+    {
+      "id": "log_1018c1cd14",
+      "mode": "LIVE",
+      "timestamp": "2026-12-05T16:23:48.565Z",
+      "level": "CRITICAL",
+      "errorType": "HTTP 503 Server Error",
+      "service": "Database",
+      "source": "url-analyzer:127.0.0.1",
+      "message": "Website http://127.0.0.1:45927/ (BACKEND_UNAVAILABLE): Confirmed server/backend crash: website returned HTTP 503 (Service Unavailable).",
+      "rawRedacted": "Website http://127.0.0.1:45927/ (BACKEND_UNAVAILABLE): Confirmed server/backend crash: website returned HTTP 503 (Service Unavailable).\nOrigin returned HTTP 503 Service Unavailable in 3ms.\nHTTP 502/503/504 indicates upstream application service, container, gateway, or database unavailability.",
+      "redactionCount": 0,
+      "requestId": null,
+      "httpStatus": 503,
+      "stackTrace": "Origin returned HTTP 503 Service Unavailable in 3ms.\nHTTP 502/503/504 indicates upstream application service, container, gateway, or database unavailability.",
+      "fingerprint": "99d8eea3aee37ec7",
+      "incidentId": "INC-LIVE-7205",
+      "duplicateCount": 1
+    },
+    {
+      "id": "log_0de3ffdb68",
+      "mode": "LIVE",
+      "timestamp": "2026-12-05T14:36:44.031Z",
+      "level": "CRITICAL",
+      "errorType": "HTTP 503 Server Error",
+      "service": "Database",
+      "source": "url-analyzer:127.0.0.1",
+      "message": "Website http://127.0.0.1:54467/ (BACKEND_UNAVAILABLE): Confirmed server/backend crash: website returned HTTP 503 (Service Unavailable).",
+      "rawRedacted": "Website http://127.0.0.1:54467/ (BACKEND_UNAVAILABLE): Confirmed server/backend crash: website returned HTTP 503 (Service Unavailable).\nOrigin returned HTTP 503 Service Unavailable in 3ms.\nHTTP 502/503/504 indicates upstream application service, container, gateway, or database unavailability.",
+      "redactionCount": 0,
+      "requestId": null,
+      "httpStatus": 503,
+      "stackTrace": "Origin returned HTTP 503 Service Unavailable in 3ms.\nHTTP 502/503/504 indicates upstream application service, container, gateway, or database unavailability.",
+      "fingerprint": "99d8eea3aee37ec7",
+      "incidentId": "INC-LIVE-2769",
+      "duplicateCount": 1
+    },
+    {
+      "id": "log_99e3811d5a",
+      "mode": "LIVE",
+      "timestamp": "2026-12-05T14:35:48.643Z",
+      "level": "CRITICAL",
+      "errorType": "HTTP 503 Server Error",
+      "service": "Database",
+      "source": "url-analyzer:127.0.0.1",
+      "message": "Website http://127.0.0.1:16296/ (BACKEND_UNAVAILABLE): Confirmed server/backend crash: website returned HTTP 503 (Service Unavailable).",
+      "rawRedacted": "Website http://127.0.0.1:16296/ (BACKEND_UNAVAILABLE): Confirmed server/backend crash: website returned HTTP 503 (Service Unavailable).\nOrigin returned HTTP 503 Service Unavailable in 2ms.\nHTTP 502/503/504 indicates upstream application service, container, gateway, or database unavailability.",
+      "redactionCount": 0,
+      "requestId": null,
+      "httpStatus": 503,
+      "stackTrace": "Origin returned HTTP 503 Service Unavailable in 2ms.\nHTTP 502/503/504 indicates upstream application service, container, gateway, or database unavailability.",
+      "fingerprint": "99d8eea3aee37ec7",
+      "incidentId": "INC-LIVE-2404",
+      "duplicateCount": 1
+    },
+    {
+      "id": "log_4cc19821d4",
+      "mode": "LIVE",
+      "timestamp": "2026-12-05T14:27:10.493Z",
+      "level": "CRITICAL",
+      "errorType": "HTTP 503 Server Error",
+      "service": "Database",
+      "source": "url-analyzer:127.0.0.1",
+      "message": "Website http://127.0.0.1:48518/ (BACKEND_UNAVAILABLE): Confirmed server/backend crash: website returned HTTP 503 (Service Unavailable).",
+      "rawRedacted": "Website http://127.0.0.1:48518/ (BACKEND_UNAVAILABLE): Confirmed server/backend crash: website returned HTTP 503 (Service Unavailable).\nOrigin returned HTTP 503 Service Unavailable in 4ms.\nHTTP 502/503/504 indicates upstream application service, container, gateway, or database unavailability.",
+      "redactionCount": 0,
+      "requestId": null,
+      "httpStatus": 503,
+      "stackTrace": "Origin returned HTTP 503 Service Unavailable in 4ms.\nHTTP 502/503/504 indicates upstream application service, container, gateway, or database unavailability.",
+      "fingerprint": "99d8eea3aee37ec7",
+      "incidentId": "INC-LIVE-4531",
+      "duplicateCount": 1
+    },
+    {
+      "id": "log_demo_01",
+      "mode": "DEMO",
+      "timestamp": "2026-12-05T13:19:16.244Z",
+      "level": "CRITICAL",
+      "errorType": "Database Connection Failure",
+      "service": "Database",
+      "source": "DEMO Dataset (Postgres Pool)",
+      "message": "PostgreSQL connection pool exhausted: timeout waiting for idle client after 5000ms (active=20/20)",
+      "rawRedacted": "2026-12-05T01:24:00Z CRITICAL [db-pool] PostgreSQL connection pool exhausted: timeout waiting for idle client after 5000ms (active=20/20) dsn=postgres://svc:[REDACTED_PASSWORD]@db.internal/orders req_id=req_demo_8821\n  at Pool.connect (/app/src/db/pool.ts:44:15)\n  at createOrder (/app/src/services/orderService.ts:118:22)",
+      "redactionCount": 1,
+      "requestId": "req_demo_8821",
+      "httpStatus": 503,
+      "stackTrace": "Error: timeout exceeded when trying to connect\n  at Pool.connect (/app/src/db/pool.ts:44:15)\n  at createOrder (/app/src/services/orderService.ts:118:22)\n  at POST /api/orders (/app/src/routes/orders.ts:63:11)",
+      "fingerprint": "c8fdb866eb821f0a",
+      "incidentId": "INC-DEMO-1001",
+      "duplicateCount": 14
+    },
+    {
+      "id": "log_demo_02",
+      "mode": "DEMO",
+      "timestamp": "2026-12-05T12:31:16.244Z",
+      "level": "HIGH",
+      "errorType": "JavaScript Runtime Exception",
+      "service": "Frontend",
+      "source": "DEMO Dataset (Browser Telemetry)",
+      "message": "TypeError: Cannot read properties of undefined (reading 'subtotal') in CheckoutSummary.tsx",
+      "rawRedacted": "2026-12-05T00:36:00Z ERROR [web-ui] TypeError: Cannot read properties of undefined (reading 'subtotal') in CheckoutSummary.tsx req_id=req_demo_7740\n  at CheckoutSummary (src/components/CheckoutSummary.tsx:48:27)\n  at renderWithHooks (react-dom.production.min.js:149:18)",
+      "redactionCount": 0,
+      "requestId": "req_demo_7740",
+      "httpStatus": null,
+      "stackTrace": "TypeError: Cannot read properties of undefined (reading 'subtotal')\n  at CheckoutSummary (src/components/CheckoutSummary.tsx:48:27)\n  at CartPage (src/pages/CartPage.tsx:104:12)",
+      "fingerprint": "a851898ceede4085",
+      "incidentId": "INC-DEMO-1002",
+      "duplicateCount": 9
+    },
+    {
+      "id": "log_demo_03",
+      "mode": "DEMO",
+      "timestamp": "2026-12-05T10:13:16.244Z",
+      "level": "HIGH",
+      "errorType": "Authentication Failure",
+      "service": "Authentication",
+      "source": "DEMO Dataset (Auth Gateway)",
+      "message": "HTTP 401 Unauthorized: JWT signature verification failed (kid=key-2026-q4 not found in JWKS cache)",
+      "rawRedacted": "2026-12-04T22:18:00Z ERROR [auth-service] HTTP 401 Unauthorized: JWT signature verification failed Authorization: Bearer [REDACTED_TOKEN] req_id=req_demo_6109\n  at verifyAccessToken (/app/src/auth/jwtVerifier.ts:39:11)",
+      "redactionCount": 1,
+      "requestId": "req_demo_6109",
+      "httpStatus": 401,
+      "stackTrace": "JsonWebTokenError: invalid signature (kid=key-2026-q4 missing from local JWKS cache)\n  at verifyAccessToken (/app/src/auth/jwtVerifier.ts:39:11)\n  at requireAuth (/app/src/middleware/auth.ts:19:18)",
+      "fingerprint": "09fe4c813bdd5e27",
+      "incidentId": "INC-DEMO-1003",
+      "duplicateCount": 11
+    },
+    {
+      "id": "log_demo_04",
+      "mode": "DEMO",
+      "timestamp": "2026-12-05T07:43:16.244Z",
+      "level": "MEDIUM",
+      "errorType": "Request Timeout",
+      "service": "API",
+      "source": "DEMO Dataset (API Gateway)",
+      "message": "HTTP 504 Gateway Timeout calling /api/v2/inventory/reserve after 30000ms",
+      "rawRedacted": "2026-12-04T19:48:00Z WARN [api-gateway] HTTP 504 Gateway Timeout calling /api/v2/inventory/reserve after 30000ms req_id=req_demo_5012",
+      "redactionCount": 0,
+      "requestId": "req_demo_5012",
+      "httpStatus": 504,
+      "stackTrace": "AbortError: The operation was aborted due to timeout (30000ms)\n  at reserveStock (/app/src/services/inventoryClient.ts:62:9)",
+      "fingerprint": "9dcf4eb740151b24",
+      "incidentId": "INC-DEMO-1004",
+      "duplicateCount": 6
+    },
+    {
+      "id": "log_demo_05",
+      "mode": "DEMO",
+      "timestamp": "2026-12-05T04:43:16.244Z",
+      "level": "LOW",
+      "errorType": "HTTP 404 Not Found",
+      "service": "Server",
+      "source": "DEMO Dataset (Nginx Ingress)",
+      "message": "HTTP 404 Not Found GET /legacy/sitemap-v1.xml",
+      "rawRedacted": "2026-12-04T16:48:00Z INFO [nginx] HTTP 404 Not Found GET /legacy/sitemap-v1.xml",
+      "redactionCount": 0,
+      "requestId": "req_demo_4120",
+      "httpStatus": 404,
+      "stackTrace": null,
+      "fingerprint": "d00147a6b7c7297b",
+      "incidentId": "INC-DEMO-1004",
+      "duplicateCount": 4
+    },
+    {
+      "id": "log_demo_06",
+      "mode": "DEMO",
+      "timestamp": "2026-12-04T23:43:16.244Z",
+      "level": "CRITICAL",
+      "errorType": "Database Connection Failure",
+      "service": "Database",
+      "source": "DEMO Dataset (Postgres Pool)",
+      "message": "PostgreSQL connection pool exhausted during checkout burst (active=20/20)",
+      "rawRedacted": "2026-12-04T11:48:00Z CRITICAL [db-pool] PostgreSQL connection pool exhausted during checkout burst",
+      "redactionCount": 0,
+      "requestId": "req_demo_3101",
+      "httpStatus": 503,
+      "stackTrace": null,
+      "fingerprint": "c8fdb866eb821f0a",
+      "incidentId": "INC-DEMO-1001",
+      "duplicateCount": 5
+    }
+  ],
+  "incidents": [
+    {
+      "id": "INC-DEMO-1001",
+      "mode": "DEMO",
+      "fingerprint": "c8fdb866eb821f0a",
+      "title": "[DEMO] PostgreSQL Connection Pool Exhaustion in Order Service",
+      "errorType": "Database Connection Failure",
+      "errorMessage": "PostgreSQL connection pool exhausted: timeout waiting for idle client after 5000ms (active=20/20)",
+      "service": "Database",
+      "severity": "CRITICAL",
+      "status": "AWAITING_APPROVAL",
+      "occurrenceCount": 19,
+      "firstSeenAt": "2026-12-04T23:43:16.244Z",
+      "lastSeenAt": "2026-12-05T13:19:16.244Z",
+      "logIds": [
+        "log_demo_01",
+        "log_demo_06"
+      ],
+      "stackTrace": "Error: timeout exceeded when trying to connect\n  at Pool.connect (/app/src/db/pool.ts:44:15)\n  at createOrder (/app/src/services/orderService.ts:118:22)\n  at POST /api/orders (/app/src/routes/orders.ts:63:11)",
+      "requestIds": [
+        "req_demo_8821",
+        "req_demo_3101"
+      ],
+      "rca": {
+        "incidentId": "INC-DEMO-1001",
+        "errorSummary": "Order checkout requests time out waiting for idle PostgreSQL connections because all 20 pool slots remain active.",
+        "severity": "CRITICAL",
+        "affectedService": "Database",
+        "affectedFiles": [
+          "src/services/orderService.ts",
+          "src/db/pool.ts"
+        ],
+        "primaryRootCause": "Database clients acquired in orderService.createOrder are not released in a finally block when transaction validation throws an exception, causing connection pool leakage.",
+        "suggestedSolution": "Wrap transaction execution in try/catch/finally so client.release() always runs, and configure statement_timeout + idleTimeoutMillis on the pool.",
+        "confirmedEvidence": [
+          "Log confirms active=20/20 connections with 5000ms acquisition timeout.",
+          "Stack trace pinpoints Pool.connect (/app/src/db/pool.ts:44) called by createOrder (/app/src/services/orderService.ts:118).",
+          "19 identical occurrences clustered around checkout traffic peaks."
+        ],
+        "hypotheses": [
+          "Early return or thrown error inside createOrder skips client.release().",
+          "Connection pool idleTimeoutMillis may be unset or higher than DB wait timeout."
+        ],
+        "relevantTimestamps": [
+          "2026-12-04T23:43:16.244Z",
+          "2026-12-05T13:19:16.244Z"
+        ],
+        "alternativeHypotheses": [
+          "Slow unindexed lock contention on the orders table holding connections open longer than 5s."
+        ],
+        "confidenceScore": 91,
+        "missingInformation": [
+          "Live PostgreSQL pg_stat_activity dump to confirm idle-in-transaction count."
+        ],
+        "recommendedNextStep": "Wrap DB client checkout in try/finally with guaranteed client.release() and enforce statement_timeout.",
+        "analyzedAt": "2026-12-05T13:22:16.244Z",
+        "modelUsed": "DEMO Seed Analysis (run Analyze to invoke live Gemini)"
+      },
+      "debugging": {
+        "incidentId": "INC-DEMO-1001",
+        "originalError": "PostgreSQL connection pool exhausted: timeout waiting for idle client after 5000ms (active=20/20)",
+        "sourceCodeAvailable": true,
+        "problematicCodeLocation": "src/services/orderService.ts:118 (createOrder)",
+        "whyErrorOccurs": "When payment validation fails mid-transaction, control exits the try block without releasing the checked-out pg PoolClient.",
+        "proposedFixSummary": "Add deterministic ROLLBACK on error and release the pooled connection inside a finally block.",
+        "beforeSnippet": "export async function createOrder(pool: Pool, payload: OrderInput) {\n  const client = await pool.connect();\n  await client.query('BEGIN');\n  const order = await insertOrder(client, payload);\n  await validateInventory(client, order.items);\n  await client.query('COMMIT');\n  client.release();\n  return order;\n}",
+        "suggestedCode": "export async function createOrder(pool: Pool, payload: OrderInput) {\n  const client = await pool.connect();\n  try {\n    await client.query('BEGIN');\n    const order = await insertOrder(client, payload);\n    await validateInventory(client, order.items);\n    await client.query('COMMIT');\n    return order;\n  } catch (error) {\n    await client.query('ROLLBACK').catch(() => undefined);\n    throw error;\n  } finally {\n    client.release();\n  }\n}",
+        "debuggingCommands": [
+          "SELECT state, count(*) FROM pg_stat_activity GROUP BY state;",
+          "npm test -- orderService.test.ts"
+        ],
+        "configurationChanges": [
+          "Set DB_POOL_MAX=25 and DB_IDLE_TIMEOUT_MS=10000 in server environment configuration."
+        ],
+        "possibleSideEffects": [
+          "Failed orders will explicitly roll back immediately instead of idling until session timeout."
+        ],
+        "verificationChecklist": [
+          "Confirm sandbox syntax and static safety checks pass.",
+          "Run concurrent failed-validation test to verify pool idle count returns to baseline.",
+          "Monitor DB query latency and HTTP 503 rate for 10 minutes post-staging deploy."
+        ],
+        "expectedResult": "Zero leaked PostgreSQL connections during validation errors; HTTP 503 errors eliminated.",
+        "generatedAt": "2026-12-05T13:24:04.244Z",
+        "modelUsed": "DEMO Seed Debugging (click Generate Fix to invoke live Gemini)"
+      },
+      "repairId": "REP-DEMO-2001",
+      "similarHistoricalFixes": [],
+      "agentRuns": [
+        {
+          "runId": "run_52bfed0c",
+          "jobId": "job_INC-DEMO-1001",
+          "incidentId": "INC-DEMO-1001",
+          "agent": "MONITORING_AGENT",
+          "responsibility": "Collect, normalize, deduplicate, and redact logs",
+          "status": "COMPLETED",
+          "startedAt": "2026-12-05T13:19:16.244Z",
+          "completedAt": "2026-12-05T13:19:16.289Z",
+          "durationMs": 45,
+          "inputSummary": "Incident INC-DEMO-1001 normalized payload",
+          "outputSummary": "Redacted 1 database credential; grouped 19 matching events.",
+          "error": null,
+          "retryCount": 0
+        },
+        {
+          "runId": "run_7d51685c",
+          "jobId": "job_INC-DEMO-1001",
+          "incidentId": "INC-DEMO-1001",
+          "agent": "ERROR_DETECTION_AGENT",
+          "responsibility": "Classify error category and severity",
+          "status": "COMPLETED",
+          "startedAt": "2026-12-05T13:19:52.244Z",
+          "completedAt": "2026-12-05T13:19:52.266Z",
+          "durationMs": 22,
+          "inputSummary": "Incident INC-DEMO-1001 normalized payload",
+          "outputSummary": "Classified as CRITICAL Database Connection Failure (HTTP 503).",
+          "error": null,
+          "retryCount": 0
+        },
+        {
+          "runId": "run_5e0189d2",
+          "jobId": "job_INC-DEMO-1001",
+          "incidentId": "INC-DEMO-1001",
+          "agent": "HAWKEYE_AGENT",
+          "responsibility": "Identify evidence-backed technical root cause",
+          "status": "COMPLETED",
+          "startedAt": "2026-12-05T13:22:16.244Z",
+          "completedAt": "2026-12-05T13:22:17.664Z",
+          "durationMs": 1420,
+          "inputSummary": "Incident INC-DEMO-1001 normalized payload",
+          "outputSummary": "Identified connection leak in createOrder (91% confidence).",
+          "error": null,
+          "retryCount": 0
+        },
+        {
+          "runId": "run_09c3024e",
+          "jobId": "job_INC-DEMO-1001",
+          "incidentId": "INC-DEMO-1001",
+          "agent": "HAWKEYE_AGENT",
+          "responsibility": "Generate minimal verified code fix and checklist",
+          "status": "COMPLETED",
+          "startedAt": "2026-12-05T13:24:04.244Z",
+          "completedAt": "2026-12-05T13:24:05.424Z",
+          "durationMs": 1180,
+          "inputSummary": "Incident INC-DEMO-1001 normalized payload",
+          "outputSummary": "Generated try/catch/finally patch for orderService.ts.",
+          "error": null,
+          "retryCount": 0
+        },
+        {
+          "runId": "run_1304f88c",
+          "jobId": "job_INC-DEMO-1001",
+          "incidentId": "INC-DEMO-1001",
+          "agent": "HAWKEYE_AGENT",
+          "responsibility": "Create recoverable backup and stage isolated patch",
+          "status": "COMPLETED",
+          "startedAt": "2026-12-05T13:24:22.244Z",
+          "completedAt": "2026-12-05T13:24:22.454Z",
+          "durationMs": 210,
+          "inputSummary": "Incident INC-DEMO-1001 normalized payload",
+          "outputSummary": "Prepared sandbox patch and backup bkp_demo_orderService_01.",
+          "error": null,
+          "retryCount": 0
+        },
+        {
+          "runId": "run_f6b869f9",
+          "jobId": "job_INC-DEMO-1001",
+          "incidentId": "INC-DEMO-1001",
+          "agent": "RECOVERY_VERIFICATION_AGENT",
+          "responsibility": "Run isolated sandbox safety, syntax, and regression checks",
+          "status": "COMPLETED",
+          "startedAt": "2026-12-05T13:24:40.244Z",
+          "completedAt": "2026-12-05T13:24:40.634Z",
+          "durationMs": 390,
+          "inputSummary": "Incident INC-DEMO-1001 normalized payload",
+          "outputSummary": "Sandbox checks passed (4/4); awaiting operator approval.",
+          "error": null,
+          "retryCount": 0
+        }
+      ],
+      "createdAt": "2026-12-04T23:43:16.244Z",
+      "updatedAt": "2026-12-05T13:25:16.244Z"
+    },
+    {
+      "id": "INC-DEMO-1002",
+      "mode": "DEMO",
+      "fingerprint": "a851898ceede4085",
+      "title": "[DEMO] Unhandled Undefined Pricing Summary in Checkout UI",
+      "errorType": "JavaScript Runtime Exception",
+      "errorMessage": "TypeError: Cannot read properties of undefined (reading 'subtotal') in CheckoutSummary.tsx",
+      "service": "Frontend",
+      "severity": "HIGH",
+      "status": "NEW",
+      "occurrenceCount": 9,
+      "firstSeenAt": "2026-12-05T11:55:16.244Z",
+      "lastSeenAt": "2026-12-05T12:31:16.244Z",
+      "logIds": [
+        "log_demo_02"
+      ],
+      "stackTrace": "TypeError: Cannot read properties of undefined (reading 'subtotal')\n  at CheckoutSummary (src/components/CheckoutSummary.tsx:48:27)\n  at CartPage (src/pages/CartPage.tsx:104:12)",
+      "requestIds": [
+        "req_demo_7740"
+      ],
+      "rca": null,
+      "debugging": null,
+      "repairId": null,
+      "similarHistoricalFixes": [],
+      "agentRuns": [
+        {
+          "runId": "run_fe8be8e4",
+          "jobId": "job_INC-DEMO-1002",
+          "incidentId": "INC-DEMO-1002",
+          "agent": "MONITORING_AGENT",
+          "responsibility": "Collect, normalize, deduplicate, and redact logs",
+          "status": "COMPLETED",
+          "startedAt": "2026-12-05T12:31:16.244Z",
+          "completedAt": "2026-12-05T12:31:16.274Z",
+          "durationMs": 30,
+          "inputSummary": "Incident INC-DEMO-1002 normalized payload",
+          "outputSummary": "Normalized 9 frontend crash events.",
+          "error": null,
+          "retryCount": 0
+        },
+        {
+          "runId": "run_98a32379",
+          "jobId": "job_INC-DEMO-1002",
+          "incidentId": "INC-DEMO-1002",
+          "agent": "ERROR_DETECTION_AGENT",
+          "responsibility": "Classify error category and severity",
+          "status": "COMPLETED",
+          "startedAt": "2026-12-05T12:31:16.244Z",
+          "completedAt": "2026-12-05T12:31:16.262Z",
+          "durationMs": 18,
+          "inputSummary": "Incident INC-DEMO-1002 normalized payload",
+          "outputSummary": "Classified as HIGH JavaScript Runtime Exception in Frontend.",
+          "error": null,
+          "retryCount": 0
+        }
+      ],
+      "createdAt": "2026-12-05T11:55:16.244Z",
+      "updatedAt": "2026-12-05T12:31:16.244Z",
+      "learningRecommendation": {
+        "incidentId": "INC-DEMO-1002",
+        "generatedAt": "2026-12-05T17:22:02.587Z",
+        "learningEnabled": true,
+        "disabledNotice": null,
+        "hasHistoricalEvidence": false,
+        "similarIncidentsCount": 0,
+        "exactMatchesCount": 0,
+        "partialMatchesCount": 0,
+        "weakMatchesCount": 0,
+        "recommendedRecovery": null,
+        "alternativeStrategies": [
+          "Rely on HAWKEYE current Root Cause Analysis and AI Debugging evidence.",
+          "Validate any proposed fix in an isolated sandbox or staging environment with rollback prepared."
+        ],
+        "rationale": "No sufficiently similar historical incidents were found in SQLite Operational Memory. HAWKEYE should rely on current diagnostic evidence and record the verified outcome so future similar incidents benefit from this case.",
+        "evidenceSummary": "0 similar historical incidents found in SQLite Operational Memory.",
+        "sampleSize": 0,
+        "historicalSuccessRatePct": null,
+        "uncertaintyNotice": "Insufficient historical evidence (sample size n = 0). Recommendations carry high uncertainty until verified outcomes are recorded.",
+        "requiresHumanInvestigation": false,
+        "humanInvestigationReason": null,
+        "previouslyFailedMethods": [],
+        "behaviorChangeNotes": [
+          "First observed occurrence of this incident pattern in operational memory."
+        ],
+        "safetyChecks": [
+          "Confirm root cause with live telemetry and logs before applying any repair.",
+          "Verify authorization scope and create a backup/rollback point prior to execution."
+        ],
+        "similarIncidents": [],
+        "retrievalNote": "Retrieval-based Operational Memory (SQLite). Historical incidents are analyzed as supporting evidence—not automatic guarantees—and no foundation model weights are retrained.",
+        "modelRefined": false
+      }
+    },
+    {
+      "id": "INC-DEMO-1003",
+      "mode": "DEMO",
+      "fingerprint": "09fe4c813bdd5e27",
+      "title": "[DEMO] JWT Verification Failure Following JWKS Key Rotation",
+      "errorType": "Authentication Failure",
+      "errorMessage": "HTTP 401 Unauthorized: JWT signature verification failed (kid=key-2026-q4 not found in JWKS cache)",
+      "service": "Authentication",
+      "severity": "HIGH",
+      "status": "VERIFIED",
+      "occurrenceCount": 11,
+      "firstSeenAt": "2026-12-05T09:31:16.244Z",
+      "lastSeenAt": "2026-12-05T10:13:16.244Z",
+      "logIds": [
+        "log_demo_03"
+      ],
+      "stackTrace": "JsonWebTokenError: invalid signature (kid=key-2026-q4 missing from local JWKS cache)\n  at verifyAccessToken (/app/src/auth/jwtVerifier.ts:39:11)\n  at requireAuth (/app/src/middleware/auth.ts:19:18)",
+      "requestIds": [
+        "req_demo_6109"
+      ],
+      "rca": {
+        "incidentId": "INC-DEMO-1003",
+        "errorSummary": "Authenticated sessions failed with HTTP 401 after identity provider rotated signing keys.",
+        "severity": "HIGH",
+        "affectedService": "Authentication",
+        "affectedFiles": [
+          "src/auth/jwtVerifier.ts"
+        ],
+        "primaryRootCause": "JWKS cache did not refresh on unknown key ID (kid) miss and enforced a static 24-hour TTL.",
+        "suggestedSolution": "Trigger a rate-limited JWKS cache refresh whenever an incoming JWT references an unknown kid.",
+        "confirmedEvidence": [
+          "Stack trace explicitly states kid=key-2026-q4 missing from local JWKS cache.",
+          "Error rate spiked immediately after key rotation window."
+        ],
+        "hypotheses": [
+          "Cache-miss refresh fallback was not implemented in jwtVerifier.ts."
+        ],
+        "relevantTimestamps": [
+          "2026-12-05T09:31:16.244Z",
+          "2026-12-05T10:13:16.244Z"
+        ],
+        "alternativeHypotheses": [
+          "Outbound firewall blocking JWKS endpoint refresh."
+        ],
+        "confidenceScore": 95,
+        "missingInformation": [],
+        "recommendedNextStep": "Trigger a rate-limited JWKS cache refresh when an unseen kid arrives.",
+        "analyzedAt": "2026-12-05T10:25:16.244Z",
+        "modelUsed": "DEMO Seed Analysis"
+      },
+      "debugging": {
+        "incidentId": "INC-DEMO-1003",
+        "originalError": "HTTP 401 Unauthorized: JWT signature verification failed (kid=key-2026-q4 not found in JWKS cache)",
+        "sourceCodeAvailable": true,
+        "problematicCodeLocation": "src/auth/jwtVerifier.ts:39 (verifyAccessToken)",
+        "whyErrorOccurs": "Local JWKS cache only refreshes on TTL expiry, rejecting newly rotated kid headers for up to 24 hours.",
+        "proposedFixSummary": "Add single-flight JWKS refresh with a 60-second cooldown when kid is not found in cache.",
+        "beforeSnippet": "const key = jwksCache.get(header.kid);\nif (!key) throw new Error('Unknown signing key');",
+        "suggestedCode": "let key = jwksCache.get(header.kid);\nif (!key && canRefreshJwks()) {\n  await refreshJwksCache();\n  key = jwksCache.get(header.kid);\n}\nif (!key) throw new Error('Unknown signing key');",
+        "debuggingCommands": [
+          "curl -s https://auth.example.com/.well-known/jwks.json | jq .keys[].kid"
+        ],
+        "configurationChanges": [
+          "Add JWKS_REFRESH_COOLDOWN_MS=60000 to prevent refresh floods."
+        ],
+        "possibleSideEffects": [
+          "One extra JWKS fetch per key rotation event (bounded by 60s cooldown)."
+        ],
+        "verificationChecklist": [
+          "Test unseen valid kid triggers refresh",
+          "Test forged kid respects cooldown"
+        ],
+        "expectedResult": "Seamless zero-downtime JWT key rotations.",
+        "generatedAt": "2026-12-05T10:31:16.244Z",
+        "modelUsed": "DEMO Seed Debugging"
+      },
+      "repairId": "REP-DEMO-2003",
+      "similarHistoricalFixes": [],
+      "agentRuns": [
+        {
+          "runId": "run_def53907",
+          "jobId": "job_INC-DEMO-1003",
+          "incidentId": "INC-DEMO-1003",
+          "agent": "MONITORING_AGENT",
+          "responsibility": "Collect and redact auth logs",
+          "status": "COMPLETED",
+          "startedAt": "2026-12-05T10:13:16.244Z",
+          "completedAt": "2026-12-05T10:13:16.279Z",
+          "durationMs": 35,
+          "inputSummary": "Incident INC-DEMO-1003 normalized payload",
+          "outputSummary": "Redacted Bearer JWT; grouped 11 events.",
+          "error": null,
+          "retryCount": 0
+        },
+        {
+          "runId": "run_2f0cbc27",
+          "jobId": "job_INC-DEMO-1003",
+          "incidentId": "INC-DEMO-1003",
+          "agent": "ERROR_DETECTION_AGENT",
+          "responsibility": "Detect 401 authentication failure pattern",
+          "status": "COMPLETED",
+          "startedAt": "2026-12-05T10:16:16.244Z",
+          "completedAt": "2026-12-05T10:16:16.268Z",
+          "durationMs": 24,
+          "inputSummary": "Incident INC-DEMO-1003 normalized payload",
+          "outputSummary": "Classified as HIGH Authentication Failure (HTTP 401).",
+          "error": null,
+          "retryCount": 0
+        },
+        {
+          "runId": "run_86e0bd0c",
+          "jobId": "job_INC-DEMO-1003",
+          "incidentId": "INC-DEMO-1003",
+          "agent": "HAWKEYE_AGENT",
+          "responsibility": "Diagnose 401 spike",
+          "status": "COMPLETED",
+          "startedAt": "2026-12-05T10:25:16.244Z",
+          "completedAt": "2026-12-05T10:25:17.534Z",
+          "durationMs": 1290,
+          "inputSummary": "Incident INC-DEMO-1003 normalized payload",
+          "outputSummary": "Confirmed stale JWKS cache missing rotated kid.",
+          "error": null,
+          "retryCount": 0
+        },
+        {
+          "runId": "run_55b7b921",
+          "jobId": "job_INC-DEMO-1003",
+          "incidentId": "INC-DEMO-1003",
+          "agent": "HAWKEYE_AGENT",
+          "responsibility": "Generate cooldown-bounded JWKS refresh fix",
+          "status": "COMPLETED",
+          "startedAt": "2026-12-05T10:31:16.244Z",
+          "completedAt": "2026-12-05T10:31:17.224Z",
+          "durationMs": 980,
+          "inputSummary": "Incident INC-DEMO-1003 normalized payload",
+          "outputSummary": "Produced patch for src/auth/jwtVerifier.ts.",
+          "error": null,
+          "retryCount": 0
+        },
+        {
+          "runId": "run_a13d4488",
+          "jobId": "job_INC-DEMO-1003",
+          "incidentId": "INC-DEMO-1003",
+          "agent": "HAWKEYE_AGENT",
+          "responsibility": "Apply approved fix to staging environment",
+          "status": "COMPLETED",
+          "startedAt": "2026-12-05T10:43:16.244Z",
+          "completedAt": "2026-12-05T10:43:16.664Z",
+          "durationMs": 420,
+          "inputSummary": "Incident INC-DEMO-1003 normalized payload",
+          "outputSummary": "Applied approved patch to staging with backup.",
+          "error": null,
+          "retryCount": 0
+        },
+        {
+          "runId": "run_83742f9b",
+          "jobId": "job_INC-DEMO-1003",
+          "incidentId": "INC-DEMO-1003",
+          "agent": "RECOVERY_VERIFICATION_AGENT",
+          "responsibility": "Verify sandbox tests and post-deploy recovery",
+          "status": "COMPLETED",
+          "startedAt": "2026-12-05T10:46:16.244Z",
+          "completedAt": "2026-12-05T10:46:16.554Z",
+          "durationMs": 310,
+          "inputSummary": "Incident INC-DEMO-1003 normalized payload",
+          "outputSummary": "Verified healthy in staging; HTTP 401 rate stabilized at 0.2%.",
+          "error": null,
+          "retryCount": 0
+        }
+      ],
+      "createdAt": "2026-12-05T09:31:16.244Z",
+      "updatedAt": "2026-12-05T10:49:16.244Z"
+    },
+    {
+      "id": "INC-DEMO-1004",
+      "mode": "DEMO",
+      "fingerprint": "9dcf4eb740151b24",
+      "title": "[DEMO] Inventory API Gateway 504 Timeout Under Load",
+      "errorType": "Request Timeout",
+      "errorMessage": "HTTP 504 Gateway Timeout calling /api/v2/inventory/reserve after 30000ms",
+      "service": "API",
+      "severity": "MEDIUM",
+      "status": "ROOT_CAUSE_IDENTIFIED",
+      "occurrenceCount": 10,
+      "firstSeenAt": "2026-12-05T07:43:16.244Z",
+      "lastSeenAt": "2026-12-05T07:55:16.244Z",
+      "logIds": [
+        "log_demo_04",
+        "log_demo_05"
+      ],
+      "stackTrace": "AbortError: The operation was aborted due to timeout (30000ms)\n  at reserveStock (/app/src/services/inventoryClient.ts:62:9)",
+      "requestIds": [
+        "req_demo_5012"
+      ],
+      "rca": {
+        "incidentId": "INC-DEMO-1004",
+        "errorSummary": "Upstream inventory reservation calls exceed the 30-second gateway timeout.",
+        "severity": "MEDIUM",
+        "affectedService": "API",
+        "affectedFiles": [
+          "src/clients/inventoryClient.ts"
+        ],
+        "primaryRootCause": "Inventory client performs synchronous sequential retries without circuit breaking or bounded per-attempt timeout.",
+        "suggestedSolution": "Enforce a 5-second per-attempt AbortController timeout with jittered backoff and a circuit breaker.",
+        "confirmedEvidence": [
+          "Gateway logged AbortError at 30000ms in inventoryClient.ts:62."
+        ],
+        "hypotheses": [
+          "Upstream stock service latency spike cascaded into 3x retry wait times."
+        ],
+        "relevantTimestamps": [
+          "2026-12-05T07:43:16.244Z"
+        ],
+        "alternativeHypotheses": [
+          "Network packet loss between API gateway and inventory microservice."
+        ],
+        "confidenceScore": 84,
+        "missingInformation": [
+          "Upstream inventory service span traces."
+        ],
+        "recommendedNextStep": "Configure 5s per-attempt timeout with exponential backoff and circuit breaker.",
+        "analyzedAt": "2026-12-05T08:13:16.244Z",
+        "modelUsed": "DEMO Seed Analysis"
+      },
+      "debugging": null,
+      "repairId": null,
+      "similarHistoricalFixes": [],
+      "agentRuns": [
+        {
+          "runId": "run_50798e8a",
+          "jobId": "job_INC-DEMO-1004",
+          "incidentId": "INC-DEMO-1004",
+          "agent": "MONITORING_AGENT",
+          "responsibility": "Collect API gateway logs",
+          "status": "COMPLETED",
+          "startedAt": "2026-12-05T07:43:16.244Z",
+          "completedAt": "2026-12-05T07:43:16.272Z",
+          "durationMs": 28,
+          "inputSummary": "Incident INC-DEMO-1004 normalized payload",
+          "outputSummary": "Parsed 10 timeout logs.",
+          "error": null,
+          "retryCount": 0
+        },
+        {
+          "runId": "run_c3a9b8b3",
+          "jobId": "job_INC-DEMO-1004",
+          "incidentId": "INC-DEMO-1004",
+          "agent": "ERROR_DETECTION_AGENT",
+          "responsibility": "Classify 504 request timeout pattern",
+          "status": "COMPLETED",
+          "startedAt": "2026-12-05T07:49:16.244Z",
+          "completedAt": "2026-12-05T07:49:16.264Z",
+          "durationMs": 20,
+          "inputSummary": "Incident INC-DEMO-1004 normalized payload",
+          "outputSummary": "Classified as MEDIUM Request Timeout (HTTP 504).",
+          "error": null,
+          "retryCount": 0
+        },
+        {
+          "runId": "run_0c3bf443",
+          "jobId": "job_INC-DEMO-1004",
+          "incidentId": "INC-DEMO-1004",
+          "agent": "HAWKEYE_AGENT",
+          "responsibility": "Identify timeout root cause",
+          "status": "COMPLETED",
+          "startedAt": "2026-12-05T08:13:16.244Z",
+          "completedAt": "2026-12-05T08:13:17.394Z",
+          "durationMs": 1150,
+          "inputSummary": "Incident INC-DEMO-1004 normalized payload",
+          "outputSummary": "Identified unbounded sequential retries (84% confidence).",
+          "error": null,
+          "retryCount": 0
+        }
+      ],
+      "createdAt": "2026-12-05T07:43:16.244Z",
+      "updatedAt": "2026-12-05T08:13:16.244Z"
+    }
+  ],
+  "repairs": [
+    {
+      "id": "REP-DEMO-2001",
+      "incidentId": "INC-DEMO-1001",
+      "mode": "DEMO",
+      "repairMode": "SANDBOX_AUTO_REPAIR",
+      "eligible": true,
+      "eligibilityReason": "Safe code-level resource cleanup patch; no destructive DB schema or security setting modifications.",
+      "repositoryConnected": false,
+      "deploymentConnected": false,
+      "branchName": null,
+      "branchUrl": null,
+      "backupId": "bkp_demo_orderService_01",
+      "backupStatus": "CREATED",
+      "filesAffected": [
+        "src/services/orderService.ts"
+      ],
+      "originalCodeSnapshot": "export async function createOrder(pool: Pool, payload: OrderInput) {\n  const client = await pool.connect();\n  await client.query('BEGIN');\n  const order = await insertOrder(client, payload);\n  await validateInventory(client, order.items);\n  await client.query('COMMIT');\n  client.release();\n  return order;\n}",
+      "proposedCode": "export async function createOrder(pool: Pool, payload: OrderInput) {\n  const client = await pool.connect();\n  try {\n    await client.query('BEGIN');\n    const order = await insertOrder(client, payload);\n    await validateInventory(client, order.items);\n    await client.query('COMMIT');\n    return order;\n  } catch (error) {\n    await client.query('ROLLBACK').catch(() => undefined);\n    throw error;\n  } finally {\n    client.release();\n  }\n}",
+      "diffPreview": "--- a/src/services/orderService.ts\n+++ b/src/services/orderService.ts\n@@ -116,7 +116,15 @@\n export async function createOrder(pool: Pool, payload: OrderInput) {\n   const client = await pool.connect();\n-  await client.query('BEGIN');\n-  const order = await insertOrder(client, payload);\n-  await validateInventory(client, order.items);\n-  await client.query('COMMIT');\n-  client.release();\n-  return order;\n+  try {\n+    await client.query('BEGIN');\n+    const order = await insertOrder(client, payload);\n+    await validateInventory(client, order.items);\n+    await client.query('COMMIT');\n+    return order;\n+  } catch (error) {\n+    await client.query('ROLLBACK').catch(() => undefined);\n+    throw error;\n+  } finally {\n+    client.release();\n+  }\n }",
+      "status": "AWAITING_APPROVAL",
+      "testResult": {
+        "testRunId": "tst_demo_1001",
+        "executedAt": "2026-12-05T13:24:40.244Z",
+        "environment": "ISOLATED_SANDBOX",
+        "overallStatus": "PASSED",
+        "checks": [
+          {
+            "name": "TypeScript / ESM Syntax Parse",
+            "status": "PASSED",
+            "durationMs": 42,
+            "details": "Transpiled cleanly in isolated sandbox with zero syntax errors."
+          },
+          {
+            "name": "Static Safety & Security Guard",
+            "status": "PASSED",
+            "durationMs": 14,
+            "details": "No destructive SQL, shell calls, or auth bypass patterns detected."
+          },
+          {
+            "name": "Resource Cleanup Verification",
+            "status": "PASSED",
+            "durationMs": 18,
+            "details": "Confirmed try/finally block releases pooled connection on all exit paths."
+          },
+          {
+            "name": "Original Error Regression Check",
+            "status": "PASSED",
+            "durationMs": 24,
+            "details": "Patch directly addresses connection leak identified in stack trace."
+          }
+        ],
+        "syntaxValid": true,
+        "buildCheckPassed": true,
+        "regressionCheckPassed": true,
+        "comparisonWithOriginalError": "Eliminates unclosed PoolClient leak on thrown validation exceptions."
+      },
+      "approvedBy": null,
+      "approvedAt": null,
+      "appliedAt": null,
+      "appliedTarget": null,
+      "rolledBackAt": null,
+      "rolledBackBy": null,
+      "rollbackReason": null,
+      "repairReport": "Sandbox verification passed (4/4 checks). Connect GitHub to push a repair branch or approve for staging deployment.",
+      "workflowSteps": [
+        {
+          "step": 1,
+          "title": "Receive Proposed Fix",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-05T13:24:04.244Z",
+          "details": "Received fix from AI Debugging Agent."
+        },
+        {
+          "step": 2,
+          "title": "Check Repository Connection",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-05T13:24:04.244Z",
+          "details": "Running in isolated DEMO sandbox (GitHub not connected)."
+        },
+        {
+          "step": 3,
+          "title": "Create Isolated Working Copy",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-05T13:24:04.244Z",
+          "details": "Prepared isolated sandbox copy."
+        },
+        {
+          "step": 4,
+          "title": "Save Recoverable Backup",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-05T13:24:04.244Z",
+          "details": "Saved backup bkp_demo_orderService_01."
+        },
+        {
+          "step": 5,
+          "title": "Apply Changes in Sandbox",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-05T13:24:40.244Z",
+          "details": "Applied patch to src/services/orderService.ts in sandbox."
+        },
+        {
+          "step": 6,
+          "title": "Execute Automated Tests",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-05T13:24:40.244Z",
+          "details": "4/4 sandbox checks passed."
+        },
+        {
+          "step": 7,
+          "title": "Build & Syntax Checks",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-05T13:24:40.244Z",
+          "details": "esbuild TypeScript syntax check succeeded."
+        },
+        {
+          "step": 8,
+          "title": "Compare Against Original Error",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-05T13:24:40.244Z",
+          "details": "Verified finally-block cleanup closes leak."
+        },
+        {
+          "step": 9,
+          "title": "Generate Repair Report",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-05T13:24:40.244Z",
+          "details": "Report ready for operator review."
+        },
+        {
+          "step": 10,
+          "title": "Human Approval Gate",
+          "status": "IN_PROGRESS",
+          "timestamp": null,
+          "details": "Waiting for authorized engineer/admin approval."
+        },
+        {
+          "step": 11,
+          "title": "Deploy to Target Environment",
+          "status": "PENDING",
+          "timestamp": null,
+          "details": "Pending approval."
+        },
+        {
+          "step": 12,
+          "title": "Post-Deployment Verification",
+          "status": "PENDING",
+          "timestamp": null,
+          "details": "Pending deployment."
+        },
+        {
+          "step": 13,
+          "title": "Rollback Readiness",
+          "status": "PENDING",
+          "timestamp": null,
+          "details": "Backup bkp_demo_orderService_01 armed for instant rollback."
+        }
+      ],
+      "createdAt": "2026-12-05T13:24:04.244Z",
+      "updatedAt": "2026-12-05T13:24:40.244Z"
+    },
+    {
+      "id": "REP-DEMO-2003",
+      "incidentId": "INC-DEMO-1003",
+      "mode": "DEMO",
+      "repairMode": "STAGING_REPAIR",
+      "eligible": true,
+      "eligibilityReason": "Cooldown-bounded JWKS refresh; preserves signature verification strictness.",
+      "repositoryConnected": false,
+      "deploymentConnected": false,
+      "branchName": "sentinel/fix-inc-demo-1003",
+      "branchUrl": null,
+      "backupId": "bkp_demo_jwtVerifier_03",
+      "backupStatus": "CREATED",
+      "filesAffected": [
+        "src/auth/jwtVerifier.ts"
+      ],
+      "originalCodeSnapshot": "const key = jwksCache.get(header.kid);\nif (!key) throw new Error('Unknown signing key');",
+      "proposedCode": "let key = jwksCache.get(header.kid);\nif (!key && canRefreshJwks()) {\n  await refreshJwksCache();\n  key = jwksCache.get(header.kid);\n}\nif (!key) throw new Error('Unknown signing key');",
+      "diffPreview": "--- a/src/auth/jwtVerifier.ts\n+++ b/src/auth/jwtVerifier.ts\n@@ -36,2 +36,7 @@\n-const key = jwksCache.get(header.kid);\n+let key = jwksCache.get(header.kid);\n+if (!key && canRefreshJwks()) {\n+  await refreshJwksCache();\n+  key = jwksCache.get(header.kid);\n+}\n if (!key) throw new Error('Unknown signing key');",
+      "status": "VERIFIED",
+      "testResult": {
+        "testRunId": "tst_demo_1003",
+        "executedAt": "2026-12-05T10:37:16.244Z",
+        "environment": "ISOLATED_SANDBOX",
+        "overallStatus": "PASSED",
+        "checks": [
+          {
+            "name": "TypeScript / ESM Syntax Parse",
+            "status": "PASSED",
+            "durationMs": 38,
+            "details": "Valid TypeScript syntax."
+          },
+          {
+            "name": "Static Safety & Security Guard",
+            "status": "PASSED",
+            "durationMs": 12,
+            "details": "Signature check preserved; cooldown prevents DoS."
+          },
+          {
+            "name": "Regression & Edge-Case Check",
+            "status": "PASSED",
+            "durationMs": 21,
+            "details": "Unknown kid triggers bounded refresh."
+          }
+        ],
+        "syntaxValid": true,
+        "buildCheckPassed": true,
+        "regressionCheckPassed": true,
+        "comparisonWithOriginalError": "HTTP 401 rate dropped from 8.4% to 0.1% after staging verification."
+      },
+      "approvedBy": "admin@sentinel-demo",
+      "approvedAt": "2026-12-05T10:40:16.244Z",
+      "appliedAt": "2026-12-05T10:43:16.244Z",
+      "appliedTarget": "STAGING",
+      "rolledBackAt": null,
+      "rolledBackBy": null,
+      "rollbackReason": null,
+      "repairReport": "Verified in staging. Post-repair error rate stabilized at 0.1%.",
+      "workflowSteps": [
+        {
+          "step": 1,
+          "title": "Receive Proposed Fix",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-05T10:43:16.244Z",
+          "details": "Completed and verified in DEMO staging."
+        },
+        {
+          "step": 2,
+          "title": "Check Repository Connection",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-05T10:43:16.244Z",
+          "details": "Completed and verified in DEMO staging."
+        },
+        {
+          "step": 3,
+          "title": "Create Isolated Working Copy",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-05T10:43:16.244Z",
+          "details": "Completed and verified in DEMO staging."
+        },
+        {
+          "step": 4,
+          "title": "Save Recoverable Backup",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-05T10:43:16.244Z",
+          "details": "Completed and verified in DEMO staging."
+        },
+        {
+          "step": 5,
+          "title": "Apply Changes in Sandbox",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-05T10:43:16.244Z",
+          "details": "Completed and verified in DEMO staging."
+        },
+        {
+          "step": 6,
+          "title": "Execute Automated Tests",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-05T10:43:16.244Z",
+          "details": "Completed and verified in DEMO staging."
+        },
+        {
+          "step": 7,
+          "title": "Build & Syntax Checks",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-05T10:43:16.244Z",
+          "details": "Completed and verified in DEMO staging."
+        },
+        {
+          "step": 8,
+          "title": "Compare Against Original Error",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-05T10:43:16.244Z",
+          "details": "Completed and verified in DEMO staging."
+        },
+        {
+          "step": 9,
+          "title": "Generate Repair Report",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-05T10:43:16.244Z",
+          "details": "Completed and verified in DEMO staging."
+        },
+        {
+          "step": 10,
+          "title": "Human Approval Gate",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-05T10:43:16.244Z",
+          "details": "Completed and verified in DEMO staging."
+        },
+        {
+          "step": 11,
+          "title": "Deploy to Target Environment",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-05T10:43:16.244Z",
+          "details": "Completed and verified in DEMO staging."
+        },
+        {
+          "step": 12,
+          "title": "Post-Deployment Verification",
+          "status": "COMPLETED",
+          "timestamp": "2026-12-05T10:43:16.244Z",
+          "details": "Completed and verified in DEMO staging."
+        },
+        {
+          "step": 13,
+          "title": "Rollback Readiness",
+          "status": "SKIPPED",
+          "timestamp": "2026-12-05T10:43:16.244Z",
+          "details": "Health checks passed; rollback not needed."
+        }
+      ],
+      "createdAt": "2026-12-05T10:31:16.244Z",
+      "updatedAt": "2026-12-05T10:49:16.244Z"
+    }
+  ],
+  "performanceSnapshots": [
+    {
+      "id": "perf_d1",
+      "mode": "DEMO",
+      "timestamp": "2026-12-05T07:43:16.244Z",
+      "responseTimeMs": 410,
+      "apiLatencyMs": 310,
+      "pageLoadTimeMs": 1420,
+      "httpErrorRatePct": 3.4,
+      "cpuUtilizationPct": 68,
+      "memoryUtilizationPct": 72,
+      "dbQueryLatencyMs": 165,
+      "requestVolumeRpm": 1450,
+      "throughputRps": 24,
+      "availabilityPct": 99.1,
+      "phase": "BASELINE",
+      "source": "DEMO Telemetry"
+    },
+    {
+      "id": "perf_d2",
+      "mode": "DEMO",
+      "timestamp": "2026-12-05T08:43:16.244Z",
+      "responseTimeMs": 465,
+      "apiLatencyMs": 360,
+      "pageLoadTimeMs": 1510,
+      "httpErrorRatePct": 4.8,
+      "cpuUtilizationPct": 74,
+      "memoryUtilizationPct": 76,
+      "dbQueryLatencyMs": 210,
+      "requestVolumeRpm": 1620,
+      "throughputRps": 27,
+      "availabilityPct": 98.7,
+      "phase": "PRE_REPAIR",
+      "incidentId": "INC-DEMO-1003",
+      "source": "DEMO Telemetry"
+    },
+    {
+      "id": "perf_d3",
+      "mode": "DEMO",
+      "timestamp": "2026-12-05T09:43:16.244Z",
+      "responseTimeMs": 520,
+      "apiLatencyMs": 415,
+      "pageLoadTimeMs": 1640,
+      "httpErrorRatePct": 8.4,
+      "cpuUtilizationPct": 78,
+      "memoryUtilizationPct": 79,
+      "dbQueryLatencyMs": 245,
+      "requestVolumeRpm": 1710,
+      "throughputRps": 28,
+      "availabilityPct": 97.9,
+      "phase": "PRE_REPAIR",
+      "incidentId": "INC-DEMO-1003",
+      "source": "DEMO Telemetry"
+    },
+    {
+      "id": "perf_d4",
+      "mode": "DEMO",
+      "timestamp": "2026-12-05T10:43:16.244Z",
+      "responseTimeMs": 245,
+      "apiLatencyMs": 175,
+      "pageLoadTimeMs": 1090,
+      "httpErrorRatePct": 0.4,
+      "cpuUtilizationPct": 54,
+      "memoryUtilizationPct": 63,
+      "dbQueryLatencyMs": 88,
+      "requestVolumeRpm": 1680,
+      "throughputRps": 28,
+      "availabilityPct": 99.85,
+      "phase": "POST_REPAIR",
+      "incidentId": "INC-DEMO-1003",
+      "source": "DEMO Telemetry"
+    },
+    {
+      "id": "perf_d5",
+      "mode": "DEMO",
+      "timestamp": "2026-12-05T11:43:16.244Z",
+      "responseTimeMs": 218,
+      "apiLatencyMs": 152,
+      "pageLoadTimeMs": 1010,
+      "httpErrorRatePct": 0.2,
+      "cpuUtilizationPct": 49,
+      "memoryUtilizationPct": 61,
+      "dbQueryLatencyMs": 74,
+      "requestVolumeRpm": 1590,
+      "throughputRps": 26,
+      "availabilityPct": 99.94,
+      "phase": "POST_REPAIR",
+      "incidentId": "INC-DEMO-1003",
+      "source": "DEMO Telemetry"
+    },
+    {
+      "id": "perf_d6",
+      "mode": "DEMO",
+      "timestamp": "2026-12-05T12:43:16.244Z",
+      "responseTimeMs": 385,
+      "apiLatencyMs": 290,
+      "pageLoadTimeMs": 1320,
+      "httpErrorRatePct": 2.9,
+      "cpuUtilizationPct": 71,
+      "memoryUtilizationPct": 75,
+      "dbQueryLatencyMs": 295,
+      "requestVolumeRpm": 1890,
+      "throughputRps": 31,
+      "availabilityPct": 99.2,
+      "phase": "PRE_REPAIR",
+      "incidentId": "INC-DEMO-1001",
+      "source": "DEMO Telemetry"
+    },
+    {
+      "id": "perf_d7",
+      "mode": "DEMO",
+      "timestamp": "2026-12-05T13:25:16.244Z",
+      "responseTimeMs": 448,
+      "apiLatencyMs": 345,
+      "pageLoadTimeMs": 1460,
+      "httpErrorRatePct": 4.1,
+      "cpuUtilizationPct": 77,
+      "memoryUtilizationPct": 81,
+      "dbQueryLatencyMs": 340,
+      "requestVolumeRpm": 1940,
+      "throughputRps": 32,
+      "availabilityPct": 98.8,
+      "phase": "PRE_REPAIR",
+      "incidentId": "INC-DEMO-1001",
+      "source": "DEMO Telemetry"
+    }
+  ],
+  "fixHistory": [
+    {
+      "id": "HIST-DEMO-3001",
+      "incidentId": "INC-DEMO-1003",
+      "repairId": "REP-DEMO-2003",
+      "mode": "DEMO",
+      "errorType": "Authentication Failure",
+      "service": "Authentication",
+      "originalError": "HTTP 401 Unauthorized: JWT signature verification failed (kid=key-2026-q4 not found in JWKS cache)",
+      "errorTimestamp": "2026-12-05T09:31:16.244Z",
+      "rootCause": "JWKS cache did not refresh on unknown key ID (kid) miss and enforced a static 24-hour TTL.",
+      "aiSolution": "Added cooldown-bounded JWKS refresh in src/auth/jwtVerifier.ts on unseen kid.",
+      "modifiedFiles": [
+        "src/auth/jwtVerifier.ts"
+      ],
+      "diffPreview": "--- a/src/auth/jwtVerifier.ts\n+++ b/src/auth/jwtVerifier.ts\n@@ -36,2 +36,7 @@\n-const key = jwksCache.get(header.kid);\n+let key = jwksCache.get(header.kid);\n+if (!key && canRefreshJwks()) {\n+  await refreshJwksCache();\n+  key = jwksCache.get(header.kid);\n+}\n if (!key) throw new Error('Unknown signing key');",
+      "repairAction": "Applied cooldown-guarded JWKS cache refresh to staging",
+      "agentResponsible": "RECOVERY_VERIFICATION_AGENT",
+      "testResult": "PASSED",
+      "approvalInfo": "Approved by admin@sentinel-demo",
+      "deploymentStatus": "STAGING",
+      "rollbackStatus": "NONE",
+      "performanceAfterRepair": "Verified in staging; HTTP 401 rate stabilized at 0.2%",
+      "finalOutcome": "VERIFIED",
+      "agentTimeline": [
+        {
+          "runId": "run_def53907",
+          "jobId": "job_INC-DEMO-1003",
+          "incidentId": "INC-DEMO-1003",
+          "agent": "MONITORING_AGENT",
+          "responsibility": "Collect and redact auth logs",
+          "status": "COMPLETED",
+          "startedAt": "2026-12-05T10:13:16.244Z",
+          "completedAt": "2026-12-05T10:13:16.279Z",
+          "durationMs": 35,
+          "inputSummary": "Incident INC-DEMO-1003 normalized payload",
+          "outputSummary": "Redacted Bearer JWT; grouped 11 events.",
+          "error": null,
+          "retryCount": 0
+        },
+        {
+          "runId": "run_2f0cbc27",
+          "jobId": "job_INC-DEMO-1003",
+          "incidentId": "INC-DEMO-1003",
+          "agent": "ERROR_DETECTION_AGENT",
+          "responsibility": "Detect 401 authentication failure pattern",
+          "status": "COMPLETED",
+          "startedAt": "2026-12-05T10:16:16.244Z",
+          "completedAt": "2026-12-05T10:16:16.268Z",
+          "durationMs": 24,
+          "inputSummary": "Incident INC-DEMO-1003 normalized payload",
+          "outputSummary": "Classified as HIGH Authentication Failure (HTTP 401).",
+          "error": null,
+          "retryCount": 0
+        },
+        {
+          "runId": "run_86e0bd0c",
+          "jobId": "job_INC-DEMO-1003",
+          "incidentId": "INC-DEMO-1003",
+          "agent": "HAWKEYE_AGENT",
+          "responsibility": "Diagnose 401 spike",
+          "status": "COMPLETED",
+          "startedAt": "2026-12-05T10:25:16.244Z",
+          "completedAt": "2026-12-05T10:25:17.534Z",
+          "durationMs": 1290,
+          "inputSummary": "Incident INC-DEMO-1003 normalized payload",
+          "outputSummary": "Confirmed stale JWKS cache missing rotated kid.",
+          "error": null,
+          "retryCount": 0
+        },
+        {
+          "runId": "run_55b7b921",
+          "jobId": "job_INC-DEMO-1003",
+          "incidentId": "INC-DEMO-1003",
+          "agent": "HAWKEYE_AGENT",
+          "responsibility": "Generate cooldown-bounded JWKS refresh fix",
+          "status": "COMPLETED",
+          "startedAt": "2026-12-05T10:31:16.244Z",
+          "completedAt": "2026-12-05T10:31:17.224Z",
+          "durationMs": 980,
+          "inputSummary": "Incident INC-DEMO-1003 normalized payload",
+          "outputSummary": "Produced patch for src/auth/jwtVerifier.ts.",
+          "error": null,
+          "retryCount": 0
+        },
+        {
+          "runId": "run_a13d4488",
+          "jobId": "job_INC-DEMO-1003",
+          "incidentId": "INC-DEMO-1003",
+          "agent": "HAWKEYE_AGENT",
+          "responsibility": "Apply approved fix to staging environment",
+          "status": "COMPLETED",
+          "startedAt": "2026-12-05T10:43:16.244Z",
+          "completedAt": "2026-12-05T10:43:16.664Z",
+          "durationMs": 420,
+          "inputSummary": "Incident INC-DEMO-1003 normalized payload",
+          "outputSummary": "Applied approved patch to staging with backup.",
+          "error": null,
+          "retryCount": 0
+        },
+        {
+          "runId": "run_83742f9b",
+          "jobId": "job_INC-DEMO-1003",
+          "incidentId": "INC-DEMO-1003",
+          "agent": "RECOVERY_VERIFICATION_AGENT",
+          "responsibility": "Verify sandbox tests and post-deploy recovery",
+          "status": "COMPLETED",
+          "startedAt": "2026-12-05T10:46:16.244Z",
+          "completedAt": "2026-12-05T10:46:16.554Z",
+          "durationMs": 310,
+          "inputSummary": "Incident INC-DEMO-1003 normalized payload",
+          "outputSummary": "Verified healthy in staging; HTTP 401 rate stabilized at 0.2%.",
+          "error": null,
+          "retryCount": 0
+        }
+      ],
+      "createdAt": "2026-12-05T10:31:16.244Z",
+      "updatedAt": "2026-12-05T10:49:16.244Z"
+    },
+    {
+      "id": "HIST-DEMO-3002",
+      "incidentId": "INC-DEMO-1001",
+      "repairId": "REP-DEMO-2001",
+      "mode": "DEMO",
+      "errorType": "Database Connection Failure",
+      "service": "Database",
+      "originalError": "PostgreSQL connection pool exhausted: timeout waiting for idle client after 5000ms (active=20/20)",
+      "errorTimestamp": "2026-12-05T13:19:16.244Z",
+      "rootCause": "Pooled PostgreSQL connections leaked on thrown validation errors in orderService.createOrder.",
+      "aiSolution": "Wrapped transaction in try/catch/finally with ROLLBACK and client.release().",
+      "modifiedFiles": [
+        "src/services/orderService.ts"
+      ],
+      "diffPreview": "--- a/src/services/orderService.ts\n+++ b/src/services/orderService.ts\n@@ -116,7 +116,15 @@\n export async function createOrder(pool: Pool, payload: OrderInput) {\n   const client = await pool.connect();\n-  await client.query('BEGIN');\n-  const order = await insertOrder(client, payload);\n-  await validateInventory(client, order.items);\n-  await client.query('COMMIT');\n-  client.release();\n-  return order;\n+  try {\n+    await client.query('BEGIN');\n+    const order = await insertOrder(client, payload);\n+    await validateInventory(client, order.items);\n+    await client.query('COMMIT');\n+    return order;\n+  } catch (error) {\n+    await client.query('ROLLBACK').catch(() => undefined);\n+    throw error;\n+  } finally {\n+    client.release();\n+  }\n }",
+      "repairAction": "Sandbox verified patch awaiting operator approval",
+      "agentResponsible": "HAWKEYE_AGENT",
+      "testResult": "PASSED",
+      "approvalInfo": "Pending human approval",
+      "deploymentStatus": "SANDBOX",
+      "rollbackStatus": "NONE",
+      "performanceAfterRepair": "Pending staging deployment verification",
+      "finalOutcome": "AWAITING_APPROVAL",
+      "agentTimeline": [
+        {
+          "runId": "run_52bfed0c",
+          "jobId": "job_INC-DEMO-1001",
+          "incidentId": "INC-DEMO-1001",
+          "agent": "MONITORING_AGENT",
+          "responsibility": "Collect, normalize, deduplicate, and redact logs",
+          "status": "COMPLETED",
+          "startedAt": "2026-12-05T13:19:16.244Z",
+          "completedAt": "2026-12-05T13:19:16.289Z",
+          "durationMs": 45,
+          "inputSummary": "Incident INC-DEMO-1001 normalized payload",
+          "outputSummary": "Redacted 1 database credential; grouped 19 matching events.",
+          "error": null,
+          "retryCount": 0
+        },
+        {
+          "runId": "run_7d51685c",
+          "jobId": "job_INC-DEMO-1001",
+          "incidentId": "INC-DEMO-1001",
+          "agent": "ERROR_DETECTION_AGENT",
+          "responsibility": "Classify error category and severity",
+          "status": "COMPLETED",
+          "startedAt": "2026-12-05T13:19:52.244Z",
+          "completedAt": "2026-12-05T13:19:52.266Z",
+          "durationMs": 22,
+          "inputSummary": "Incident INC-DEMO-1001 normalized payload",
+          "outputSummary": "Classified as CRITICAL Database Connection Failure (HTTP 503).",
+          "error": null,
+          "retryCount": 0
+        },
+        {
+          "runId": "run_5e0189d2",
+          "jobId": "job_INC-DEMO-1001",
+          "incidentId": "INC-DEMO-1001",
+          "agent": "HAWKEYE_AGENT",
+          "responsibility": "Identify evidence-backed technical root cause",
+          "status": "COMPLETED",
+          "startedAt": "2026-12-05T13:22:16.244Z",
+          "completedAt": "2026-12-05T13:22:17.664Z",
+          "durationMs": 1420,
+          "inputSummary": "Incident INC-DEMO-1001 normalized payload",
+          "outputSummary": "Identified connection leak in createOrder (91% confidence).",
+          "error": null,
+          "retryCount": 0
+        },
+        {
+          "runId": "run_09c3024e",
+          "jobId": "job_INC-DEMO-1001",
+          "incidentId": "INC-DEMO-1001",
+          "agent": "HAWKEYE_AGENT",
+          "responsibility": "Generate minimal verified code fix and checklist",
+          "status": "COMPLETED",
+          "startedAt": "2026-12-05T13:24:04.244Z",
+          "completedAt": "2026-12-05T13:24:05.424Z",
+          "durationMs": 1180,
+          "inputSummary": "Incident INC-DEMO-1001 normalized payload",
+          "outputSummary": "Generated try/catch/finally patch for orderService.ts.",
+          "error": null,
+          "retryCount": 0
+        },
+        {
+          "runId": "run_1304f88c",
+          "jobId": "job_INC-DEMO-1001",
+          "incidentId": "INC-DEMO-1001",
+          "agent": "HAWKEYE_AGENT",
+          "responsibility": "Create recoverable backup and stage isolated patch",
+          "status": "COMPLETED",
+          "startedAt": "2026-12-05T13:24:22.244Z",
+          "completedAt": "2026-12-05T13:24:22.454Z",
+          "durationMs": 210,
+          "inputSummary": "Incident INC-DEMO-1001 normalized payload",
+          "outputSummary": "Prepared sandbox patch and backup bkp_demo_orderService_01.",
+          "error": null,
+          "retryCount": 0
+        },
+        {
+          "runId": "run_f6b869f9",
+          "jobId": "job_INC-DEMO-1001",
+          "incidentId": "INC-DEMO-1001",
+          "agent": "RECOVERY_VERIFICATION_AGENT",
+          "responsibility": "Run isolated sandbox safety, syntax, and regression checks",
+          "status": "COMPLETED",
+          "startedAt": "2026-12-05T13:24:40.244Z",
+          "completedAt": "2026-12-05T13:24:40.634Z",
+          "durationMs": 390,
+          "inputSummary": "Incident INC-DEMO-1001 normalized payload",
+          "outputSummary": "Sandbox checks passed (4/4); awaiting operator approval.",
+          "error": null,
+          "retryCount": 0
+        }
+      ],
+      "createdAt": "2026-12-05T13:24:04.244Z",
+      "updatedAt": "2026-12-05T13:24:40.244Z"
+    }
+  ],
+  "auditLogs": [
+    {
+      "id": "aud_0d282432a9",
+      "timestamp": "2026-12-05T17:15:04.756Z",
+      "actor": "test-cleanup",
+      "role": "admin",
+      "action": "UPDATE_HAWKEYE_CONFIG",
+      "targetId": "HAWKEYE_AGENT",
+      "mode": "DEMO",
+      "status": "SUCCESS",
+      "details": "Updated HAWKEYE settings (enabled=true, autoInvestigate=true, autoRepair=true, maxAttempts=2, timeout=45s)."
+    },
+    {
+      "id": "aud_f0048bf0d4",
+      "timestamp": "2026-12-05T17:15:04.752Z",
+      "actor": "test-cleanup",
+      "role": "admin",
+      "action": "DELETE_AUTHORIZED_WEBSITE",
+      "targetId": "web_51ebf0ec01",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Removed authorized website 127.0.0.1."
+    },
+    {
+      "id": "aud_5bdf65a897",
+      "timestamp": "2026-12-05T17:15:04.747Z",
+      "actor": "test-admin@sentinel",
+      "role": "engineer",
+      "action": "WEBSITE_URL_INVESTIGATION",
+      "targetId": "SCAN-LIVE-0654AE",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Scanned http://127.0.0.1:45663/ -> Status=Critical, Crash=BACKEND_UNAVAILABLE, Malware=Healthy, Spam=Healthy, AutoRepair=AUTHORIZATION_REQUIRED."
+    },
+    {
+      "id": "aud_84b9e1b7d2",
+      "timestamp": "2026-12-05T17:14:58.651Z",
+      "actor": "test-admin@sentinel",
+      "role": "engineer",
+      "action": "INGEST_LOGS",
+      "targetId": "INC-LIVE-4983",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Ingested 1 log(s), created 0 incident(s), redacted 0 secret(s)."
+    },
+    {
+      "id": "aud_0339598406",
+      "timestamp": "2026-12-05T17:14:58.644Z",
+      "actor": "test-admin@sentinel",
+      "role": "admin",
+      "action": "UPDATE_AUTHORIZED_WEBSITE",
+      "targetId": "web_51ebf0ec01",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Updated policy for 127.0.0.1 (autoRepairEnabled=false)."
+    },
+    {
+      "id": "aud_dfaef089a3",
+      "timestamp": "2026-12-05T17:14:58.640Z",
+      "actor": "test-admin@sentinel",
+      "role": "engineer",
+      "action": "WEBSITE_URL_INVESTIGATION",
+      "targetId": "SCAN-LIVE-BD7D4E",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Scanned http://127.0.0.1:45663/ -> Status=Recovery Failed, Crash=BACKEND_UNAVAILABLE, Malware=Healthy, Spam=Healthy, AutoRepair=FAILED."
+    },
+    {
+      "id": "aud_07f1a64b25",
+      "timestamp": "2026-12-05T17:14:47.300Z",
+      "actor": "test-admin@sentinel",
+      "role": "engineer",
+      "action": "INGEST_LOGS",
+      "targetId": "INC-LIVE-4983",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Ingested 1 log(s), created 0 incident(s), redacted 0 secret(s)."
+    },
+    {
+      "id": "aud_4d5b57947b",
+      "timestamp": "2026-12-05T17:14:47.290Z",
+      "actor": "test-admin@sentinel",
+      "role": "admin",
+      "action": "ENABLE_HAWKEYE",
+      "targetId": "HAWKEYE_AGENT",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Enabled HAWKEYE unified RCA, AI Debugging & Auto-Repair agent."
+    },
+    {
+      "id": "aud_b1ed2adbe6",
+      "timestamp": "2026-12-05T17:14:47.285Z",
+      "actor": "test-admin@sentinel",
+      "role": "engineer",
+      "action": "WEBSITE_URL_INVESTIGATION",
+      "targetId": "SCAN-LIVE-348B05",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Scanned http://127.0.0.1:45663/ -> Status=Critical, Crash=BACKEND_UNAVAILABLE, Malware=Healthy, Spam=Healthy, AutoRepair=NOT_TRIGGERED."
+    },
+    {
+      "id": "aud_ce0280a6de",
+      "timestamp": "2026-12-05T17:14:47.280Z",
+      "actor": "test-admin@sentinel",
+      "role": "engineer",
+      "action": "INGEST_LOGS",
+      "targetId": "INC-LIVE-4983",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Ingested 1 log(s), created 1 incident(s), redacted 0 secret(s)."
+    },
+    {
+      "id": "aud_4a768c24af",
+      "timestamp": "2026-12-05T17:14:47.267Z",
+      "actor": "test-admin@sentinel",
+      "role": "admin",
+      "action": "DISABLE_HAWKEYE",
+      "targetId": "HAWKEYE_AGENT",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Disabled HAWKEYE unified agent."
+    },
+    {
+      "id": "aud_7375546a29",
+      "timestamp": "2026-12-05T17:14:47.264Z",
+      "actor": "test-admin@sentinel",
+      "role": "engineer",
+      "action": "WEBSITE_URL_INVESTIGATION",
+      "targetId": "SCAN-LIVE-12ED34",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Scanned http://127.0.0.1:45663/ -> Status=Repaired, Crash=BACKEND_UNAVAILABLE, Malware=Healthy, Spam=Healthy, AutoRepair=SUCCEEDED."
+    },
+    {
+      "id": "aud_f7d54e145f",
+      "timestamp": "2026-12-05T17:14:16.390Z",
+      "actor": "test-admin@sentinel",
+      "role": "engineer",
+      "action": "INGEST_LOGS",
+      "targetId": "INC-LIVE-4812",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Ingested 1 log(s), created 1 incident(s), redacted 0 secret(s)."
+    },
+    {
+      "id": "aud_8596707956",
+      "timestamp": "2026-12-05T17:14:16.372Z",
+      "actor": "test-admin@sentinel",
+      "role": "admin",
+      "action": "UPDATE_AUTHORIZED_WEBSITE",
+      "targetId": "web_51ebf0ec01",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Updated policy for 127.0.0.1 (autoRepairEnabled=true)."
+    },
+    {
+      "id": "aud_6989873163",
+      "timestamp": "2026-12-05T17:14:16.369Z",
+      "actor": "test-admin@sentinel",
+      "role": "admin",
+      "action": "VERIFY_WEBSITE_OWNERSHIP",
+      "targetId": "web_51ebf0ec01",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Verified via HTTP 200 token match at http://127.0.0.1:45663/.well-known/sentinel-verify.txt."
+    },
+    {
+      "id": "aud_50e1979e8a",
+      "timestamp": "2026-12-05T17:14:16.316Z",
+      "actor": "test-admin@sentinel",
+      "role": "admin",
+      "action": "REGISTER_AUTHORIZED_WEBSITE",
+      "targetId": "web_51ebf0ec01",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Registered http://127.0.0.1:45663/ for ownership verification (HTTP_WELL_KNOWN)."
+    },
+    {
+      "id": "aud_1e797efb0b",
+      "timestamp": "2026-12-05T17:14:16.313Z",
+      "actor": "test-admin@sentinel",
+      "role": "admin",
+      "action": "UPDATE_HAWKEYE_CONFIG",
+      "targetId": "HAWKEYE_AGENT",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Updated HAWKEYE settings (enabled=true, autoInvestigate=true, autoRepair=true, maxAttempts=2, timeout=15s)."
+    },
+    {
+      "id": "aud_a2ed45ddc3",
+      "timestamp": "2026-12-05T17:14:16.294Z",
+      "actor": "test-cleanup",
+      "role": "admin",
+      "action": "UPDATE_HAWKEYE_CONFIG",
+      "targetId": "HAWKEYE_AGENT",
+      "mode": "DEMO",
+      "status": "SUCCESS",
+      "details": "Updated HAWKEYE settings (enabled=true, autoInvestigate=true, autoRepair=true, maxAttempts=2, timeout=45s)."
+    },
+    {
+      "id": "aud_865dfdb68a",
+      "timestamp": "2026-12-05T17:14:16.290Z",
+      "actor": "test-admin@sentinel",
+      "role": "admin",
+      "action": "UPDATE_HAWKEYE_CONFIG",
+      "targetId": "HAWKEYE_AGENT",
+      "mode": "DEMO",
+      "status": "SUCCESS",
+      "details": "Updated HAWKEYE settings (enabled=true, autoInvestigate=false, autoRepair=true, maxAttempts=5, timeout=10s)."
+    },
+    {
+      "id": "aud_c383940b76",
+      "timestamp": "2026-12-05T17:14:16.285Z",
+      "actor": "test-admin@sentinel",
+      "role": "admin",
+      "action": "UPDATE_HAWKEYE_CONFIG",
+      "targetId": "HAWKEYE_AGENT",
+      "mode": "DEMO",
+      "status": "SUCCESS",
+      "details": "Updated HAWKEYE settings (enabled=true, autoInvestigate=false, autoRepair=true, maxAttempts=4, timeout=90s)."
+    },
+    {
+      "id": "aud_e6fa7e8fed",
+      "timestamp": "2026-12-05T17:14:16.281Z",
+      "actor": "test-cleanup",
+      "role": "admin",
+      "action": "UPDATE_HAWKEYE_CONFIG",
+      "targetId": "HAWKEYE_AGENT",
+      "mode": "DEMO",
+      "status": "SUCCESS",
+      "details": "Updated HAWKEYE settings (enabled=true, autoInvestigate=true, autoRepair=true, maxAttempts=2, timeout=45s)."
+    },
+    {
+      "id": "aud_d272ee2f5b",
+      "timestamp": "2026-12-05T17:14:16.279Z",
+      "actor": "test-admin@sentinel",
+      "role": "admin",
+      "action": "ENABLE_HAWKEYE",
+      "targetId": "HAWKEYE_AGENT",
+      "mode": "DEMO",
+      "status": "SUCCESS",
+      "details": "Enabled HAWKEYE unified RCA, AI Debugging & Auto-Repair agent."
+    },
+    {
+      "id": "aud_37653f2dbe",
+      "timestamp": "2026-12-05T17:14:16.273Z",
+      "actor": "test-admin@sentinel",
+      "role": "admin",
+      "action": "DISABLE_HAWKEYE",
+      "targetId": "HAWKEYE_AGENT",
+      "mode": "DEMO",
+      "status": "SUCCESS",
+      "details": "Disabled HAWKEYE unified agent."
+    },
+    {
+      "id": "aud_25f4763cb9",
+      "timestamp": "2026-12-05T16:34:26.433Z",
+      "actor": "admin@sentinel",
+      "role": "admin",
+      "action": "UPDATE_HAWKEYE_CONFIG",
+      "targetId": "HAWKEYE_AGENT",
+      "mode": "DEMO",
+      "status": "SUCCESS",
+      "details": "Updated HAWKEYE settings (enabled=true, autoInvestigate=true, autoRepair=true, maxAttempts=2, timeout=45s)."
+    },
+    {
+      "id": "aud_eeb52c0fd2",
+      "timestamp": "2026-12-05T16:33:33.608Z",
+      "actor": "test-cleanup",
+      "role": "admin",
+      "action": "UPDATE_HAWKEYE_CONFIG",
+      "targetId": "HAWKEYE_AGENT",
+      "mode": "DEMO",
+      "status": "SUCCESS",
+      "details": "Updated HAWKEYE settings (enabled=true, autoInvestigate=true, autoRepair=true, maxAttempts=2, timeout=15s)."
+    },
+    {
+      "id": "aud_fc7e8d061e",
+      "timestamp": "2026-12-05T16:33:33.605Z",
+      "actor": "test-cleanup",
+      "role": "admin",
+      "action": "DELETE_AUTHORIZED_WEBSITE",
+      "targetId": "web_19b8938e93",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Removed authorized website 127.0.0.1."
+    },
+    {
+      "id": "aud_7a966dc9db",
+      "timestamp": "2026-12-05T16:33:33.601Z",
+      "actor": "test-admin@sentinel",
+      "role": "engineer",
+      "action": "WEBSITE_URL_INVESTIGATION",
+      "targetId": "SCAN-LIVE-B34B37",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Scanned http://127.0.0.1:28909/ -> Status=Critical, Crash=BACKEND_UNAVAILABLE, Malware=Healthy, Spam=Healthy, AutoRepair=AUTHORIZATION_REQUIRED."
+    },
+    {
+      "id": "aud_ad3a42d83c",
+      "timestamp": "2026-12-05T16:33:31.033Z",
+      "actor": "test-admin@sentinel",
+      "role": "engineer",
+      "action": "INGEST_LOGS",
+      "targetId": "INC-LIVE-4034",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Ingested 1 log(s), created 0 incident(s), redacted 0 secret(s)."
+    },
+    {
+      "id": "aud_7bdfa9d161",
+      "timestamp": "2026-12-05T16:33:31.024Z",
+      "actor": "test-admin@sentinel",
+      "role": "admin",
+      "action": "UPDATE_AUTHORIZED_WEBSITE",
+      "targetId": "web_19b8938e93",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Updated policy for 127.0.0.1 (autoRepairEnabled=false)."
+    },
+    {
+      "id": "aud_c939e5c23d",
+      "timestamp": "2026-12-05T16:33:31.020Z",
+      "actor": "test-admin@sentinel",
+      "role": "engineer",
+      "action": "WEBSITE_URL_INVESTIGATION",
+      "targetId": "SCAN-LIVE-2C8132",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Scanned http://127.0.0.1:28909/ -> Status=Recovery Failed, Crash=BACKEND_UNAVAILABLE, Malware=Healthy, Spam=Healthy, AutoRepair=FAILED."
+    },
+    {
+      "id": "aud_4b68c06a02",
+      "timestamp": "2026-12-05T16:33:24.176Z",
+      "actor": "test-admin@sentinel",
+      "role": "engineer",
+      "action": "INGEST_LOGS",
+      "targetId": "INC-LIVE-4034",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Ingested 1 log(s), created 0 incident(s), redacted 0 secret(s)."
+    },
+    {
+      "id": "aud_36190121cf",
+      "timestamp": "2026-12-05T16:33:24.171Z",
+      "actor": "test-admin@sentinel",
+      "role": "admin",
+      "action": "ENABLE_HAWKEYE",
+      "targetId": "HAWKEYE_AGENT",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Enabled HAWKEYE unified RCA, AI Debugging & Auto-Repair agent."
+    },
+    {
+      "id": "aud_9f3e791b54",
+      "timestamp": "2026-12-05T16:33:24.168Z",
+      "actor": "test-admin@sentinel",
+      "role": "engineer",
+      "action": "WEBSITE_URL_INVESTIGATION",
+      "targetId": "SCAN-LIVE-73595A",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Scanned http://127.0.0.1:28909/ -> Status=Critical, Crash=BACKEND_UNAVAILABLE, Malware=Healthy, Spam=Healthy, AutoRepair=NOT_TRIGGERED."
+    },
+    {
+      "id": "aud_b34c53b210",
+      "timestamp": "2026-12-05T16:33:24.165Z",
+      "actor": "test-admin@sentinel",
+      "role": "engineer",
+      "action": "INGEST_LOGS",
+      "targetId": "INC-LIVE-4034",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Ingested 1 log(s), created 1 incident(s), redacted 0 secret(s)."
+    },
+    {
+      "id": "aud_a9d0febcd0",
+      "timestamp": "2026-12-05T16:33:24.158Z",
+      "actor": "test-admin@sentinel",
+      "role": "admin",
+      "action": "DISABLE_HAWKEYE",
+      "targetId": "HAWKEYE_AGENT",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Disabled HAWKEYE unified agent."
+    },
+    {
+      "id": "aud_f450526a7a",
+      "timestamp": "2026-12-05T16:33:24.156Z",
+      "actor": "test-admin@sentinel",
+      "role": "engineer",
+      "action": "WEBSITE_URL_INVESTIGATION",
+      "targetId": "SCAN-LIVE-514053",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Scanned http://127.0.0.1:28909/ -> Status=Repaired, Crash=BACKEND_UNAVAILABLE, Malware=Healthy, Spam=Healthy, AutoRepair=SUCCEEDED."
+    },
+    {
+      "id": "aud_cdf9a85348",
+      "timestamp": "2026-12-05T16:33:18.490Z",
+      "actor": "test-admin@sentinel",
+      "role": "engineer",
+      "action": "INGEST_LOGS",
+      "targetId": "INC-LIVE-3031",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Ingested 1 log(s), created 1 incident(s), redacted 0 secret(s)."
+    },
+    {
+      "id": "aud_a5005f4e32",
+      "timestamp": "2026-12-05T16:33:18.477Z",
+      "actor": "test-admin@sentinel",
+      "role": "admin",
+      "action": "UPDATE_AUTHORIZED_WEBSITE",
+      "targetId": "web_19b8938e93",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Updated policy for 127.0.0.1 (autoRepairEnabled=true)."
+    },
+    {
+      "id": "aud_33c9a18ca3",
+      "timestamp": "2026-12-05T16:33:18.475Z",
+      "actor": "test-admin@sentinel",
+      "role": "admin",
+      "action": "VERIFY_WEBSITE_OWNERSHIP",
+      "targetId": "web_19b8938e93",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Verified via HTTP 200 token match at http://127.0.0.1:28909/.well-known/sentinel-verify.txt."
+    },
+    {
+      "id": "aud_b3109fb302",
+      "timestamp": "2026-12-05T16:33:18.454Z",
+      "actor": "test-admin@sentinel",
+      "role": "admin",
+      "action": "REGISTER_AUTHORIZED_WEBSITE",
+      "targetId": "web_19b8938e93",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Registered http://127.0.0.1:28909/ for ownership verification (HTTP_WELL_KNOWN)."
+    },
+    {
+      "id": "aud_9d61e5bd3d",
+      "timestamp": "2026-12-05T16:33:18.452Z",
+      "actor": "test-admin@sentinel",
+      "role": "admin",
+      "action": "UPDATE_HAWKEYE_CONFIG",
+      "targetId": "HAWKEYE_AGENT",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Updated HAWKEYE settings (enabled=true, autoInvestigate=true, autoRepair=true, maxAttempts=2, timeout=15s)."
+    },
+    {
+      "id": "aud_a373fb8c29",
+      "timestamp": "2026-12-05T16:33:18.441Z",
+      "actor": "test-cleanup",
+      "role": "admin",
+      "action": "UPDATE_HAWKEYE_CONFIG",
+      "targetId": "HAWKEYE_AGENT",
+      "mode": "DEMO",
+      "status": "SUCCESS",
+      "details": "Updated HAWKEYE settings (enabled=true, autoInvestigate=true, autoRepair=true, maxAttempts=2, timeout=15s)."
+    },
+    {
+      "id": "aud_b2dcc1ab5c",
+      "timestamp": "2026-12-05T16:33:18.440Z",
+      "actor": "test-admin@sentinel",
+      "role": "admin",
+      "action": "UPDATE_HAWKEYE_CONFIG",
+      "targetId": "HAWKEYE_AGENT",
+      "mode": "DEMO",
+      "status": "SUCCESS",
+      "details": "Updated HAWKEYE settings (enabled=true, autoInvestigate=false, autoRepair=true, maxAttempts=5, timeout=10s)."
+    },
+    {
+      "id": "aud_fa0d717ca1",
+      "timestamp": "2026-12-05T16:33:18.437Z",
+      "actor": "test-admin@sentinel",
+      "role": "admin",
+      "action": "UPDATE_HAWKEYE_CONFIG",
+      "targetId": "HAWKEYE_AGENT",
+      "mode": "DEMO",
+      "status": "SUCCESS",
+      "details": "Updated HAWKEYE settings (enabled=true, autoInvestigate=false, autoRepair=true, maxAttempts=4, timeout=90s)."
+    },
+    {
+      "id": "aud_838f2756be",
+      "timestamp": "2026-12-05T16:33:18.434Z",
+      "actor": "test-cleanup",
+      "role": "admin",
+      "action": "UPDATE_HAWKEYE_CONFIG",
+      "targetId": "HAWKEYE_AGENT",
+      "mode": "DEMO",
+      "status": "SUCCESS",
+      "details": "Updated HAWKEYE settings (enabled=true, autoInvestigate=true, autoRepair=true, maxAttempts=2, timeout=15s)."
+    },
+    {
+      "id": "aud_6f6823d0f2",
+      "timestamp": "2026-12-05T16:33:18.431Z",
+      "actor": "test-admin@sentinel",
+      "role": "admin",
+      "action": "ENABLE_HAWKEYE",
+      "targetId": "HAWKEYE_AGENT",
+      "mode": "DEMO",
+      "status": "SUCCESS",
+      "details": "Enabled HAWKEYE unified RCA, AI Debugging & Auto-Repair agent."
+    },
+    {
+      "id": "aud_0373a6083a",
+      "timestamp": "2026-12-05T16:33:18.428Z",
+      "actor": "test-admin@sentinel",
+      "role": "admin",
+      "action": "DISABLE_HAWKEYE",
+      "targetId": "HAWKEYE_AGENT",
+      "mode": "DEMO",
+      "status": "SUCCESS",
+      "details": "Disabled HAWKEYE unified agent."
+    },
+    {
+      "id": "aud_4eced038c1",
+      "timestamp": "2026-12-05T16:32:24.167Z",
+      "actor": "demo-admin@sentinel",
+      "role": "admin",
+      "action": "UPDATE_HAWKEYE_CONFIG",
+      "targetId": "HAWKEYE_AGENT",
+      "mode": "DEMO",
+      "status": "SUCCESS",
+      "details": "Updated HAWKEYE settings (enabled=true, autoInvestigate=true, autoRepair=true, maxAttempts=2, timeout=15s)."
+    },
+    {
+      "id": "aud_0217963565",
+      "timestamp": "2026-12-05T16:32:23.620Z",
+      "actor": "demo-admin@sentinel",
+      "role": "admin",
+      "action": "UPDATE_HAWKEYE_CONFIG",
+      "targetId": "HAWKEYE_AGENT",
+      "mode": "DEMO",
+      "status": "SUCCESS",
+      "details": "Updated HAWKEYE settings (enabled=true, autoInvestigate=true, autoRepair=true, maxAttempts=4, timeout=15s)."
+    },
+    {
+      "id": "aud_1649657e83",
+      "timestamp": "2026-12-05T16:32:22.193Z",
+      "actor": "demo-admin@sentinel",
+      "role": "admin",
+      "action": "ENABLE_HAWKEYE",
+      "targetId": "HAWKEYE_AGENT",
+      "mode": "DEMO",
+      "status": "SUCCESS",
+      "details": "Enabled HAWKEYE unified RCA, AI Debugging & Auto-Repair agent."
+    },
+    {
+      "id": "aud_3b222a4d72",
+      "timestamp": "2026-12-05T16:32:19.796Z",
+      "actor": "demo-admin@sentinel",
+      "role": "admin",
+      "action": "DISABLE_HAWKEYE",
+      "targetId": "HAWKEYE_AGENT",
+      "mode": "DEMO",
+      "status": "SUCCESS",
+      "details": "Disabled HAWKEYE unified agent."
+    },
+    {
+      "id": "aud_0cf21efa6e",
+      "timestamp": "2026-12-05T16:31:39.592Z",
+      "actor": "test-cleanup",
+      "role": "admin",
+      "action": "UPDATE_HAWKEYE_CONFIG",
+      "targetId": "HAWKEYE_AGENT",
+      "mode": "DEMO",
+      "status": "SUCCESS",
+      "details": "Updated HAWKEYE settings (enabled=true, autoInvestigate=true, autoRepair=true, maxAttempts=2, timeout=15s)."
+    },
+    {
+      "id": "aud_f3fc88c0b3",
+      "timestamp": "2026-12-05T16:31:39.590Z",
+      "actor": "test-cleanup",
+      "role": "admin",
+      "action": "DELETE_AUTHORIZED_WEBSITE",
+      "targetId": "web_40ce6e14b3",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Removed authorized website 127.0.0.1."
+    },
+    {
+      "id": "aud_a830dc9b70",
+      "timestamp": "2026-12-05T16:31:39.586Z",
+      "actor": "test-admin@sentinel",
+      "role": "engineer",
+      "action": "WEBSITE_URL_INVESTIGATION",
+      "targetId": "SCAN-LIVE-DB7AFB",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Scanned http://127.0.0.1:45843/ -> Status=Critical, Crash=BACKEND_UNAVAILABLE, Malware=Healthy, Spam=Healthy, AutoRepair=AUTHORIZATION_REQUIRED."
+    },
+    {
+      "id": "aud_bfbd81fe64",
+      "timestamp": "2026-12-05T16:31:32.014Z",
+      "actor": "test-admin@sentinel",
+      "role": "engineer",
+      "action": "INGEST_LOGS",
+      "targetId": "INC-LIVE-1030",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Ingested 1 log(s), created 0 incident(s), redacted 0 secret(s)."
+    },
+    {
+      "id": "aud_55352a4ff6",
+      "timestamp": "2026-12-05T16:31:32.008Z",
+      "actor": "test-admin@sentinel",
+      "role": "admin",
+      "action": "UPDATE_AUTHORIZED_WEBSITE",
+      "targetId": "web_40ce6e14b3",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Updated policy for 127.0.0.1 (autoRepairEnabled=false)."
+    },
+    {
+      "id": "aud_58f176a5c7",
+      "timestamp": "2026-12-05T16:31:32.005Z",
+      "actor": "test-admin@sentinel",
+      "role": "engineer",
+      "action": "WEBSITE_URL_INVESTIGATION",
+      "targetId": "SCAN-LIVE-A0AEEA",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Scanned http://127.0.0.1:45843/ -> Status=Recovery Failed, Crash=BACKEND_UNAVAILABLE, Malware=Healthy, Spam=Healthy, AutoRepair=FAILED."
+    },
+    {
+      "id": "aud_5e4145fdc5",
+      "timestamp": "2026-12-05T16:31:29.017Z",
+      "actor": "test-admin@sentinel",
+      "role": "engineer",
+      "action": "INGEST_LOGS",
+      "targetId": "INC-LIVE-1030",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Ingested 1 log(s), created 0 incident(s), redacted 0 secret(s)."
+    },
+    {
+      "id": "aud_da7d2f2e66",
+      "timestamp": "2026-12-05T16:31:29.011Z",
+      "actor": "test-admin@sentinel",
+      "role": "admin",
+      "action": "ENABLE_HAWKEYE",
+      "targetId": "HAWKEYE_AGENT",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Enabled HAWKEYE unified RCA, AI Debugging & Auto-Repair agent."
+    },
+    {
+      "id": "aud_fbae9b47cc",
+      "timestamp": "2026-12-05T16:31:29.008Z",
+      "actor": "test-admin@sentinel",
+      "role": "engineer",
+      "action": "WEBSITE_URL_INVESTIGATION",
+      "targetId": "SCAN-LIVE-0B9226",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Scanned http://127.0.0.1:45843/ -> Status=Critical, Crash=BACKEND_UNAVAILABLE, Malware=Healthy, Spam=Healthy, AutoRepair=NOT_TRIGGERED."
+    },
+    {
+      "id": "aud_c150910319",
+      "timestamp": "2026-12-05T16:31:29.004Z",
+      "actor": "test-admin@sentinel",
+      "role": "engineer",
+      "action": "INGEST_LOGS",
+      "targetId": "INC-LIVE-1030",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Ingested 1 log(s), created 1 incident(s), redacted 0 secret(s)."
+    },
+    {
+      "id": "aud_14cba63c25",
+      "timestamp": "2026-12-05T16:31:28.997Z",
+      "actor": "test-admin@sentinel",
+      "role": "admin",
+      "action": "DISABLE_HAWKEYE",
+      "targetId": "HAWKEYE_AGENT",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Disabled HAWKEYE unified agent."
+    },
+    {
+      "id": "aud_3b77af61f5",
+      "timestamp": "2026-12-05T16:31:28.995Z",
+      "actor": "test-admin@sentinel",
+      "role": "engineer",
+      "action": "WEBSITE_URL_INVESTIGATION",
+      "targetId": "SCAN-LIVE-B275F9",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Scanned http://127.0.0.1:45843/ -> Status=Repaired, Crash=BACKEND_UNAVAILABLE, Malware=Healthy, Spam=Healthy, AutoRepair=SUCCEEDED."
+    },
+    {
+      "id": "aud_b198d290a7",
+      "timestamp": "2026-12-05T16:31:26.704Z",
+      "actor": "test-admin@sentinel",
+      "role": "engineer",
+      "action": "INGEST_LOGS",
+      "targetId": "INC-LIVE-5053",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Ingested 1 log(s), created 1 incident(s), redacted 0 secret(s)."
+    },
+    {
+      "id": "aud_95f5f977cb",
+      "timestamp": "2026-12-05T16:31:26.685Z",
+      "actor": "test-admin@sentinel",
+      "role": "admin",
+      "action": "UPDATE_AUTHORIZED_WEBSITE",
+      "targetId": "web_40ce6e14b3",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Updated policy for 127.0.0.1 (autoRepairEnabled=true)."
+    },
+    {
+      "id": "aud_80b399c211",
+      "timestamp": "2026-12-05T16:31:26.683Z",
+      "actor": "test-admin@sentinel",
+      "role": "admin",
+      "action": "VERIFY_WEBSITE_OWNERSHIP",
+      "targetId": "web_40ce6e14b3",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Verified via HTTP 200 token match at http://127.0.0.1:45843/.well-known/sentinel-verify.txt."
+    },
+    {
+      "id": "aud_b4dce1b876",
+      "timestamp": "2026-12-05T16:31:26.653Z",
+      "actor": "test-admin@sentinel",
+      "role": "admin",
+      "action": "REGISTER_AUTHORIZED_WEBSITE",
+      "targetId": "web_40ce6e14b3",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Registered http://127.0.0.1:45843/ for ownership verification (HTTP_WELL_KNOWN)."
+    },
+    {
+      "id": "aud_b30cf9b6e9",
+      "timestamp": "2026-12-05T16:31:26.650Z",
+      "actor": "test-admin@sentinel",
+      "role": "admin",
+      "action": "UPDATE_HAWKEYE_CONFIG",
+      "targetId": "HAWKEYE_AGENT",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Updated HAWKEYE settings (enabled=true, autoInvestigate=true, autoRepair=true, maxAttempts=2, timeout=15s)."
+    },
+    {
+      "id": "aud_fe37bc1e7c",
+      "timestamp": "2026-12-05T16:31:26.638Z",
+      "actor": "test-cleanup",
+      "role": "admin",
+      "action": "UPDATE_HAWKEYE_CONFIG",
+      "targetId": "HAWKEYE_AGENT",
+      "mode": "DEMO",
+      "status": "SUCCESS",
+      "details": "Updated HAWKEYE settings (enabled=true, autoInvestigate=true, autoRepair=true, maxAttempts=2, timeout=15s)."
+    },
+    {
+      "id": "aud_28761aa7fb",
+      "timestamp": "2026-12-05T16:31:26.636Z",
+      "actor": "test-admin@sentinel",
+      "role": "admin",
+      "action": "UPDATE_HAWKEYE_CONFIG",
+      "targetId": "HAWKEYE_AGENT",
+      "mode": "DEMO",
+      "status": "SUCCESS",
+      "details": "Updated HAWKEYE settings (enabled=true, autoInvestigate=false, autoRepair=true, maxAttempts=5, timeout=10s)."
+    },
+    {
+      "id": "aud_dcca6c9742",
+      "timestamp": "2026-12-05T16:31:26.633Z",
+      "actor": "test-admin@sentinel",
+      "role": "admin",
+      "action": "UPDATE_HAWKEYE_CONFIG",
+      "targetId": "HAWKEYE_AGENT",
+      "mode": "DEMO",
+      "status": "SUCCESS",
+      "details": "Updated HAWKEYE settings (enabled=true, autoInvestigate=false, autoRepair=true, maxAttempts=4, timeout=90s)."
+    },
+    {
+      "id": "aud_1895d0d985",
+      "timestamp": "2026-12-05T16:31:26.631Z",
+      "actor": "test-cleanup",
+      "role": "admin",
+      "action": "UPDATE_HAWKEYE_CONFIG",
+      "targetId": "HAWKEYE_AGENT",
+      "mode": "DEMO",
+      "status": "SUCCESS",
+      "details": "Updated HAWKEYE settings (enabled=true, autoInvestigate=true, autoRepair=true, maxAttempts=2, timeout=15s)."
+    },
+    {
+      "id": "aud_563eea4623",
+      "timestamp": "2026-12-05T16:31:26.629Z",
+      "actor": "test-admin@sentinel",
+      "role": "admin",
+      "action": "ENABLE_HAWKEYE",
+      "targetId": "HAWKEYE_AGENT",
+      "mode": "DEMO",
+      "status": "SUCCESS",
+      "details": "Enabled HAWKEYE unified RCA, AI Debugging & Auto-Repair agent."
+    },
+    {
+      "id": "aud_035f324b9c",
+      "timestamp": "2026-12-05T16:31:26.625Z",
+      "actor": "test-admin@sentinel",
+      "role": "admin",
+      "action": "DISABLE_HAWKEYE",
+      "targetId": "HAWKEYE_AGENT",
+      "mode": "DEMO",
+      "status": "SUCCESS",
+      "details": "Disabled HAWKEYE unified agent."
+    },
+    {
+      "id": "aud_f96dba302f",
+      "timestamp": "2026-12-05T16:31:11.246Z",
+      "actor": "test@sentinel",
+      "role": "admin",
+      "action": "DELETE_AUTHORIZED_WEBSITE",
+      "targetId": "web_eab82691ac",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Removed authorized website 127.0.0.1."
+    },
+    {
+      "id": "aud_59263f1766",
+      "timestamp": "2026-12-05T16:31:11.243Z",
+      "actor": "test@sentinel",
+      "role": "engineer",
+      "action": "WEBSITE_URL_INVESTIGATION",
+      "targetId": "SCAN-LIVE-7438E9",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Scanned http://127.0.0.1:27608/ -> Status=Repaired, Crash=BACKEND_UNAVAILABLE, Malware=Healthy, Spam=Healthy, AutoRepair=SUCCEEDED."
+    },
+    {
+      "id": "aud_daefe9be57",
+      "timestamp": "2026-12-05T16:31:09.133Z",
+      "actor": "test@sentinel",
+      "role": "engineer",
+      "action": "INGEST_LOGS",
+      "targetId": "INC-LIVE-5621",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Ingested 1 log(s), created 1 incident(s), redacted 0 secret(s)."
+    },
+    {
+      "id": "aud_7df020e939",
+      "timestamp": "2026-12-05T16:31:09.119Z",
+      "actor": "test@sentinel",
+      "role": "admin",
+      "action": "UPDATE_AUTHORIZED_WEBSITE",
+      "targetId": "web_eab82691ac",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Updated policy for 127.0.0.1 (autoRepairEnabled=true)."
+    },
+    {
+      "id": "aud_02298a5bfb",
+      "timestamp": "2026-12-05T16:31:09.117Z",
+      "actor": "test@sentinel",
+      "role": "admin",
+      "action": "VERIFY_WEBSITE_OWNERSHIP",
+      "targetId": "web_eab82691ac",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Verified via HTTP 200 token match at http://127.0.0.1:27608/.well-known/sentinel-verify.txt."
+    },
+    {
+      "id": "aud_847a38dc90",
+      "timestamp": "2026-12-05T16:31:09.065Z",
+      "actor": "test@sentinel",
+      "role": "admin",
+      "action": "REGISTER_AUTHORIZED_WEBSITE",
+      "targetId": "web_eab82691ac",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Registered http://127.0.0.1:27608/ for ownership verification (HTTP_WELL_KNOWN)."
+    },
+    {
+      "id": "aud_3a26606257",
+      "timestamp": "2026-12-05T16:31:09.059Z",
+      "actor": "test-cleanup@sentinel",
+      "role": "admin",
+      "action": "DELETE_AUTHORIZED_WEBSITE",
+      "targetId": "web_dfdb47b20a",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Removed authorized website 127.0.0.1."
+    },
+    {
+      "id": "aud_7f60e38386",
+      "timestamp": "2026-12-05T16:31:08.966Z",
+      "actor": "test-admin@sentinel",
+      "role": "admin",
+      "action": "UPDATE_AUTHORIZED_WEBSITE",
+      "targetId": "web_dfdb47b20a",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Updated policy for 127.0.0.1 (autoRepairEnabled=true)."
+    },
+    {
+      "id": "aud_9de79edbe2",
+      "timestamp": "2026-12-05T16:31:08.964Z",
+      "actor": "test-admin@sentinel",
+      "role": "admin",
+      "action": "VERIFY_WEBSITE_OWNERSHIP",
+      "targetId": "web_dfdb47b20a",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Verified via HTTP 200 token match at http://127.0.0.1:53280/.well-known/sentinel-verify.txt."
+    },
+    {
+      "id": "aud_7fdd9d0c19",
+      "timestamp": "2026-12-05T16:31:08.936Z",
+      "actor": "test-admin@sentinel",
+      "role": "admin",
+      "action": "REGISTER_AUTHORIZED_WEBSITE",
+      "targetId": "web_dfdb47b20a",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Registered http://127.0.0.1:53280/ for ownership verification (HTTP_WELL_KNOWN)."
+    },
+    {
+      "id": "aud_7b3f3662ff",
+      "timestamp": "2026-12-05T16:31:08.932Z",
+      "actor": "test-admin@sentinel",
+      "role": "admin",
+      "action": "UPDATE_HAWKEYE_CONFIG",
+      "targetId": "HAWKEYE_AGENT",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Updated HAWKEYE settings (enabled=true, autoInvestigate=true, autoRepair=true, maxAttempts=2, timeout=15s)."
+    },
+    {
+      "id": "aud_2bcd9cae6a",
+      "timestamp": "2026-12-05T16:31:08.920Z",
+      "actor": "test-cleanup",
+      "role": "admin",
+      "action": "UPDATE_HAWKEYE_CONFIG",
+      "targetId": "HAWKEYE_AGENT",
+      "mode": "DEMO",
+      "status": "SUCCESS",
+      "details": "Updated HAWKEYE settings (enabled=true, autoInvestigate=true, autoRepair=true, maxAttempts=2, timeout=45s)."
+    },
+    {
+      "id": "aud_4f8208e253",
+      "timestamp": "2026-12-05T16:31:08.919Z",
+      "actor": "test-admin@sentinel",
+      "role": "admin",
+      "action": "UPDATE_HAWKEYE_CONFIG",
+      "targetId": "HAWKEYE_AGENT",
+      "mode": "DEMO",
+      "status": "SUCCESS",
+      "details": "Updated HAWKEYE settings (enabled=true, autoInvestigate=false, autoRepair=true, maxAttempts=5, timeout=10s)."
+    },
+    {
+      "id": "aud_ea93335b43",
+      "timestamp": "2026-12-05T16:31:08.909Z",
+      "actor": "test-admin@sentinel",
+      "role": "admin",
+      "action": "UPDATE_HAWKEYE_CONFIG",
+      "targetId": "HAWKEYE_AGENT",
+      "mode": "DEMO",
+      "status": "SUCCESS",
+      "details": "Updated HAWKEYE settings (enabled=true, autoInvestigate=false, autoRepair=true, maxAttempts=4, timeout=90s)."
+    },
+    {
+      "id": "aud_5d8e1fa1f2",
+      "timestamp": "2026-12-05T16:31:08.906Z",
+      "actor": "test-cleanup",
+      "role": "admin",
+      "action": "UPDATE_HAWKEYE_CONFIG",
+      "targetId": "HAWKEYE_AGENT",
+      "mode": "DEMO",
+      "status": "SUCCESS",
+      "details": "Updated HAWKEYE settings (enabled=true, autoInvestigate=true, autoRepair=true, maxAttempts=2, timeout=45s)."
+    },
+    {
+      "id": "aud_b2073d3537",
+      "timestamp": "2026-12-05T16:31:08.904Z",
+      "actor": "test-admin@sentinel",
+      "role": "admin",
+      "action": "ENABLE_HAWKEYE",
+      "targetId": "HAWKEYE_AGENT",
+      "mode": "DEMO",
+      "status": "SUCCESS",
+      "details": "Enabled HAWKEYE unified RCA, AI Debugging & Auto-Repair agent."
+    },
+    {
+      "id": "aud_1026d5a80c",
+      "timestamp": "2026-12-05T16:31:08.899Z",
+      "actor": "test-admin@sentinel",
+      "role": "admin",
+      "action": "DISABLE_HAWKEYE",
+      "targetId": "HAWKEYE_AGENT",
+      "mode": "DEMO",
+      "status": "SUCCESS",
+      "details": "Disabled HAWKEYE unified agent."
+    },
+    {
+      "id": "aud_1af2ef91a7",
+      "timestamp": "2026-12-05T16:30:25.424Z",
+      "actor": "test@sentinel",
+      "role": "admin",
+      "action": "DELETE_AUTHORIZED_WEBSITE",
+      "targetId": "web_52e9894de5",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Removed authorized website 127.0.0.1."
+    },
+    {
+      "id": "aud_a1bdda1fd2",
+      "timestamp": "2026-12-05T16:30:25.422Z",
+      "actor": "test@sentinel",
+      "role": "engineer",
+      "action": "WEBSITE_URL_INVESTIGATION",
+      "targetId": "SCAN-LIVE-B821ED",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Scanned http://127.0.0.1:42246/ -> Status=Repaired, Crash=BACKEND_UNAVAILABLE, Malware=Healthy, Spam=Healthy, AutoRepair=SUCCEEDED."
+    },
+    {
+      "id": "aud_87a0b0f587",
+      "timestamp": "2026-12-05T16:30:23.100Z",
+      "actor": "test@sentinel",
+      "role": "engineer",
+      "action": "INGEST_LOGS",
+      "targetId": "INC-LIVE-8932",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Ingested 1 log(s), created 1 incident(s), redacted 0 secret(s)."
+    },
+    {
+      "id": "aud_c270b52b72",
+      "timestamp": "2026-12-05T16:30:23.089Z",
+      "actor": "test@sentinel",
+      "role": "admin",
+      "action": "UPDATE_AUTHORIZED_WEBSITE",
+      "targetId": "web_52e9894de5",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Updated policy for 127.0.0.1 (autoRepairEnabled=true)."
+    },
+    {
+      "id": "aud_499bdaa853",
+      "timestamp": "2026-12-05T16:30:23.087Z",
+      "actor": "test@sentinel",
+      "role": "admin",
+      "action": "VERIFY_WEBSITE_OWNERSHIP",
+      "targetId": "web_52e9894de5",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Verified via HTTP 200 token match at http://127.0.0.1:42246/.well-known/sentinel-verify.txt."
+    },
+    {
+      "id": "aud_d71f38d215",
+      "timestamp": "2026-12-05T16:30:23.064Z",
+      "actor": "test@sentinel",
+      "role": "admin",
+      "action": "REGISTER_AUTHORIZED_WEBSITE",
+      "targetId": "web_52e9894de5",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Registered http://127.0.0.1:42246/ for ownership verification (HTTP_WELL_KNOWN)."
+    },
+    {
+      "id": "aud_a29ffb79dc",
+      "timestamp": "2026-12-05T16:30:22.993Z",
+      "actor": "test-cleanup",
+      "role": "admin",
+      "action": "UPDATE_HAWKEYE_CONFIG",
+      "targetId": "HAWKEYE_AGENT",
+      "mode": "DEMO",
+      "status": "SUCCESS",
+      "details": "Updated HAWKEYE settings (enabled=true, autoInvestigate=true, autoRepair=true, maxAttempts=2, timeout=45s)."
+    },
+    {
+      "id": "aud_e7c1836059",
+      "timestamp": "2026-12-05T16:30:22.989Z",
+      "actor": "test-admin@sentinel",
+      "role": "admin",
+      "action": "UPDATE_HAWKEYE_CONFIG",
+      "targetId": "HAWKEYE_AGENT",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Updated HAWKEYE settings (enabled=true, autoInvestigate=true, autoRepair=true, maxAttempts=2, timeout=15s)."
+    },
+    {
+      "id": "aud_7383a1315c",
+      "timestamp": "2026-12-05T16:30:22.972Z",
+      "actor": "test-cleanup",
+      "role": "admin",
+      "action": "UPDATE_HAWKEYE_CONFIG",
+      "targetId": "HAWKEYE_AGENT",
+      "mode": "DEMO",
+      "status": "SUCCESS",
+      "details": "Updated HAWKEYE settings (enabled=true, autoInvestigate=true, autoRepair=true, maxAttempts=2, timeout=45s)."
+    },
+    {
+      "id": "aud_45e511fefa",
+      "timestamp": "2026-12-05T16:30:22.971Z",
+      "actor": "test-admin@sentinel",
+      "role": "admin",
+      "action": "UPDATE_HAWKEYE_CONFIG",
+      "targetId": "HAWKEYE_AGENT",
+      "mode": "DEMO",
+      "status": "SUCCESS",
+      "details": "Updated HAWKEYE settings (enabled=true, autoInvestigate=false, autoRepair=true, maxAttempts=5, timeout=10s)."
+    },
+    {
+      "id": "aud_a1100331d2",
+      "timestamp": "2026-12-05T16:30:22.968Z",
+      "actor": "test-admin@sentinel",
+      "role": "admin",
+      "action": "UPDATE_HAWKEYE_CONFIG",
+      "targetId": "HAWKEYE_AGENT",
+      "mode": "DEMO",
+      "status": "SUCCESS",
+      "details": "Updated HAWKEYE settings (enabled=true, autoInvestigate=false, autoRepair=true, maxAttempts=4, timeout=90s)."
+    },
+    {
+      "id": "aud_d9aac80c4e",
+      "timestamp": "2026-12-05T16:30:22.965Z",
+      "actor": "test-cleanup",
+      "role": "admin",
+      "action": "UPDATE_HAWKEYE_CONFIG",
+      "targetId": "HAWKEYE_AGENT",
+      "mode": "DEMO",
+      "status": "SUCCESS",
+      "details": "Updated HAWKEYE settings (enabled=true, autoInvestigate=true, autoRepair=true, maxAttempts=2, timeout=45s)."
+    },
+    {
+      "id": "aud_0b358c867b",
+      "timestamp": "2026-12-05T16:30:22.963Z",
+      "actor": "test-admin@sentinel",
+      "role": "admin",
+      "action": "ENABLE_HAWKEYE",
+      "targetId": "HAWKEYE_AGENT",
+      "mode": "DEMO",
+      "status": "SUCCESS",
+      "details": "Enabled HAWKEYE unified RCA, AI Debugging & Auto-Repair agent."
+    },
+    {
+      "id": "aud_2ba819a661",
+      "timestamp": "2026-12-05T16:30:22.958Z",
+      "actor": "test-admin@sentinel",
+      "role": "admin",
+      "action": "DISABLE_HAWKEYE",
+      "targetId": "HAWKEYE_AGENT",
+      "mode": "DEMO",
+      "status": "SUCCESS",
+      "details": "Disabled HAWKEYE unified agent."
+    },
+    {
+      "id": "aud_dec37371e3",
+      "timestamp": "2026-12-05T16:23:50.857Z",
+      "actor": "test@sentinel",
+      "role": "admin",
+      "action": "DELETE_AUTHORIZED_WEBSITE",
+      "targetId": "web_9b13877220",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Removed authorized website 127.0.0.1."
+    },
+    {
+      "id": "aud_fcb9ab2d8b",
+      "timestamp": "2026-12-05T16:23:50.855Z",
+      "actor": "test@sentinel",
+      "role": "engineer",
+      "action": "WEBSITE_URL_INVESTIGATION",
+      "targetId": "SCAN-LIVE-B30EE7",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Scanned http://127.0.0.1:45927/ -> Status=Repaired, Crash=BACKEND_UNAVAILABLE, Malware=Healthy, Spam=Healthy, AutoRepair=SUCCEEDED."
+    },
+    {
+      "id": "aud_2fefc65850",
+      "timestamp": "2026-12-05T16:23:48.574Z",
+      "actor": "test@sentinel",
+      "role": "engineer",
+      "action": "INGEST_LOGS",
+      "targetId": "INC-LIVE-7205",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Ingested 1 log(s), created 1 incident(s), redacted 0 secret(s)."
+    },
+    {
+      "id": "aud_496db06a6e",
+      "timestamp": "2026-12-05T16:23:48.563Z",
+      "actor": "test@sentinel",
+      "role": "admin",
+      "action": "UPDATE_AUTHORIZED_WEBSITE",
+      "targetId": "web_9b13877220",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Updated policy for 127.0.0.1 (autoRepairEnabled=true)."
+    },
+    {
+      "id": "aud_132814e461",
+      "timestamp": "2026-12-05T16:23:48.562Z",
+      "actor": "test@sentinel",
+      "role": "admin",
+      "action": "VERIFY_WEBSITE_OWNERSHIP",
+      "targetId": "web_9b13877220",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Verified via HTTP 200 token match at http://127.0.0.1:45927/.well-known/sentinel-verify.txt."
+    },
+    {
+      "id": "aud_86ee2a7c46",
+      "timestamp": "2026-12-05T16:23:48.538Z",
+      "actor": "test@sentinel",
+      "role": "admin",
+      "action": "REGISTER_AUTHORIZED_WEBSITE",
+      "targetId": "web_9b13877220",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Registered http://127.0.0.1:45927/ for ownership verification (HTTP_WELL_KNOWN)."
+    },
+    {
+      "id": "aud_5765398282",
+      "timestamp": "2026-12-05T16:23:48.106Z",
+      "action": "DISABLE_HAWKEYE",
+      "targetId": "HAWKEYE_AGENT",
+      "status": "SUCCESS",
+      "details": "Disabled HAWKEYE unified agent."
+    },
+    {
+      "id": "aud_6eb8a7a335",
+      "timestamp": "2026-12-05T16:23:48.085Z",
+      "action": "DISABLE_HAWKEYE",
+      "targetId": "HAWKEYE_AGENT",
+      "status": "SUCCESS",
+      "details": "Disabled HAWKEYE unified agent."
+    },
+    {
+      "id": "aud_daa11733db",
+      "timestamp": "2026-12-05T14:36:46.645Z",
+      "actor": "test@sentinel",
+      "role": "admin",
+      "action": "DELETE_AUTHORIZED_WEBSITE",
+      "targetId": "web_808870b4c7",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Removed authorized website 127.0.0.1."
+    },
+    {
+      "id": "aud_9553a58853",
+      "timestamp": "2026-12-05T14:36:46.644Z",
+      "actor": "test@sentinel",
+      "role": "engineer",
+      "action": "WEBSITE_URL_INVESTIGATION",
+      "targetId": "SCAN-LIVE-E0D43D",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Scanned http://127.0.0.1:54467/ -> Status=Repaired, Crash=BACKEND_UNAVAILABLE, Malware=Healthy, Spam=Healthy, AutoRepair=SUCCEEDED."
+    },
+    {
+      "id": "aud_972299c44d",
+      "timestamp": "2026-12-05T14:36:44.038Z",
+      "actor": "test@sentinel",
+      "role": "engineer",
+      "action": "INGEST_LOGS",
+      "targetId": "INC-LIVE-2769",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Ingested 1 log(s), created 1 incident(s), redacted 0 secret(s)."
+    },
+    {
+      "id": "aud_7050682209",
+      "timestamp": "2026-12-05T14:36:44.029Z",
+      "actor": "test@sentinel",
+      "role": "admin",
+      "action": "UPDATE_AUTHORIZED_WEBSITE",
+      "targetId": "web_808870b4c7",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Updated policy for 127.0.0.1 (autoRepairEnabled=true)."
+    },
+    {
+      "id": "aud_d2868decba",
+      "timestamp": "2026-12-05T14:36:44.028Z",
+      "actor": "test@sentinel",
+      "role": "admin",
+      "action": "VERIFY_WEBSITE_OWNERSHIP",
+      "targetId": "web_808870b4c7",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Verified via HTTP 200 token match at http://127.0.0.1:54467/.well-known/sentinel-verify.txt."
+    },
+    {
+      "id": "aud_601563bc6f",
+      "timestamp": "2026-12-05T14:36:44.001Z",
+      "actor": "test@sentinel",
+      "role": "admin",
+      "action": "REGISTER_AUTHORIZED_WEBSITE",
+      "targetId": "web_808870b4c7",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Registered http://127.0.0.1:54467/ for ownership verification (HTTP_WELL_KNOWN)."
+    },
+    {
+      "id": "aud_c2e37c8fcd",
+      "timestamp": "2026-12-05T14:35:51.270Z",
+      "actor": "test@sentinel",
+      "role": "admin",
+      "action": "DELETE_AUTHORIZED_WEBSITE",
+      "targetId": "web_7ab7e02579",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Removed authorized website 127.0.0.1."
+    },
+    {
+      "id": "aud_721b1f1a61",
+      "timestamp": "2026-12-05T14:35:51.268Z",
+      "actor": "test@sentinel",
+      "role": "engineer",
+      "action": "WEBSITE_URL_INVESTIGATION",
+      "targetId": "SCAN-LIVE-2354D5",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Scanned http://127.0.0.1:16296/ -> Status=Repaired, Crash=BACKEND_UNAVAILABLE, Malware=Healthy, Spam=Healthy, AutoRepair=SUCCEEDED."
+    },
+    {
+      "id": "aud_7b5cafe9a0",
+      "timestamp": "2026-12-05T14:35:48.650Z",
+      "actor": "test@sentinel",
+      "role": "engineer",
+      "action": "INGEST_LOGS",
+      "targetId": "INC-LIVE-2404",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Ingested 1 log(s), created 1 incident(s), redacted 0 secret(s)."
+    },
+    {
+      "id": "aud_61316e600f",
+      "timestamp": "2026-12-05T14:35:48.641Z",
+      "actor": "test@sentinel",
+      "role": "admin",
+      "action": "UPDATE_AUTHORIZED_WEBSITE",
+      "targetId": "web_7ab7e02579",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Updated policy for 127.0.0.1 (autoRepairEnabled=true)."
+    },
+    {
+      "id": "aud_5a7bef0d21",
+      "timestamp": "2026-12-05T14:35:48.640Z",
+      "actor": "test@sentinel",
+      "role": "admin",
+      "action": "VERIFY_WEBSITE_OWNERSHIP",
+      "targetId": "web_7ab7e02579",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Verified via HTTP 200 token match at http://127.0.0.1:16296/.well-known/sentinel-verify.txt."
+    },
+    {
+      "id": "aud_3b968e5a8f",
+      "timestamp": "2026-12-05T14:35:48.620Z",
+      "actor": "test@sentinel",
+      "role": "admin",
+      "action": "REGISTER_AUTHORIZED_WEBSITE",
+      "targetId": "web_7ab7e02579",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Registered http://127.0.0.1:16296/ for ownership verification (HTTP_WELL_KNOWN)."
+    },
+    {
+      "id": "aud_515de1fb84",
+      "timestamp": "2026-12-05T14:30:59.561Z",
+      "actor": "demo-admin@sentinel",
+      "role": "engineer",
+      "action": "WEBSITE_URL_INVESTIGATION",
+      "targetId": "SCAN-DEMO-9D47D7",
+      "mode": "DEMO",
+      "status": "SUCCESS",
+      "details": "Scanned https://example.com/ -> Status=Healthy, Crash=HEALTHY, Malware=Healthy, Spam=Healthy, AutoRepair=NOT_TRIGGERED."
+    },
+    {
+      "id": "aud_edc45eaec1",
+      "timestamp": "2026-12-05T14:30:34.368Z",
+      "actor": "demo-operator",
+      "role": "engineer",
+      "action": "WEBSITE_URL_INVESTIGATION",
+      "targetId": "SCAN-DEMO-5F4269",
+      "mode": "DEMO",
+      "status": "SUCCESS",
+      "details": "Scanned https://example.com/ -> Status=Healthy, Crash=HEALTHY, Malware=Healthy, Spam=Healthy, AutoRepair=NOT_TRIGGERED."
+    },
+    {
+      "id": "aud_5a802a1cdc",
+      "timestamp": "2026-12-05T14:27:41.511Z",
+      "actor": "test@sentinel",
+      "role": "admin",
+      "action": "DELETE_AUTHORIZED_WEBSITE",
+      "targetId": "web_bce5fafde9",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Removed authorized website 127.0.0.1."
+    },
+    {
+      "id": "aud_ed4efb2c66",
+      "timestamp": "2026-12-05T14:27:41.508Z",
+      "actor": "test@sentinel",
+      "role": "engineer",
+      "action": "WEBSITE_URL_INVESTIGATION",
+      "targetId": "SCAN-LIVE-8B5300",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Scanned http://127.0.0.1:48518/ -> Status=Repaired, Crash=BACKEND_UNAVAILABLE, Malware=Healthy, Spam=Healthy, AutoRepair=SUCCEEDED."
+    },
+    {
+      "id": "aud_f9dfea03cb",
+      "timestamp": "2026-12-05T14:27:10.502Z",
+      "actor": "test@sentinel",
+      "role": "engineer",
+      "action": "INGEST_LOGS",
+      "targetId": "INC-LIVE-4531",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Ingested 1 log(s), created 1 incident(s), redacted 0 secret(s)."
+    },
+    {
+      "id": "aud_25a4b989bf",
+      "timestamp": "2026-12-05T14:27:10.491Z",
+      "actor": "test@sentinel",
+      "role": "admin",
+      "action": "UPDATE_AUTHORIZED_WEBSITE",
+      "targetId": "web_bce5fafde9",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Updated policy for 127.0.0.1 (autoRepairEnabled=true)."
+    },
+    {
+      "id": "aud_62cdae6a58",
+      "timestamp": "2026-12-05T14:27:10.490Z",
+      "actor": "test@sentinel",
+      "role": "admin",
+      "action": "VERIFY_WEBSITE_OWNERSHIP",
+      "targetId": "web_bce5fafde9",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Verified via HTTP 200 token match at http://127.0.0.1:48518/.well-known/sentinel-verify.txt."
+    },
+    {
+      "id": "aud_2992cb40bd",
+      "timestamp": "2026-12-05T14:27:10.465Z",
+      "actor": "test@sentinel",
+      "role": "admin",
+      "action": "REGISTER_AUTHORIZED_WEBSITE",
+      "targetId": "web_bce5fafde9",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Registered http://127.0.0.1:48518/ for ownership verification (HTTP_WELL_KNOWN)."
+    },
+    {
+      "id": "aud_a3029dcf34",
+      "timestamp": "2026-12-05T14:27:10.461Z",
+      "actor": "test-cleanup@sentinel",
+      "role": "admin",
+      "action": "DELETE_AUTHORIZED_WEBSITE",
+      "targetId": "web_15cef3f95a",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Removed authorized website 127.0.0.1."
+    },
+    {
+      "id": "aud_0f96810daf",
+      "timestamp": "2026-12-05T14:26:26.958Z",
+      "actor": "test@sentinel",
+      "role": "admin",
+      "action": "REGISTER_AUTHORIZED_WEBSITE",
+      "targetId": "web_15cef3f95a",
+      "mode": "LIVE",
+      "status": "SUCCESS",
+      "details": "Registered http://127.0.0.1:49801/ for ownership verification (HTTP_WELL_KNOWN)."
+    },
+    {
+      "id": "aud_demo_01",
+      "timestamp": "2026-12-05T10:40:16.244Z",
+      "actor": "admin@sentinel-demo",
+      "role": "admin",
+      "action": "APPROVE_REPAIR",
+      "targetId": "REP-DEMO-2003",
+      "mode": "DEMO",
+      "status": "SUCCESS",
+      "details": "Approved JWKS refresh fix for staging deployment after 4/4 sandbox tests passed."
+    },
+    {
+      "id": "aud_demo_02",
+      "timestamp": "2026-12-05T13:24:40.244Z",
+      "actor": "AUTO_REPAIR_AGENT",
+      "role": "system",
+      "action": "SANDBOX_TEST_PASSED",
+      "targetId": "REP-DEMO-2001",
+      "mode": "DEMO",
+      "status": "SUCCESS",
+      "details": "Isolated sandbox syntax and safety verification passed for INC-DEMO-1001."
+    }
+  ],
+  "integrations": [
+    {
+      "provider": "github",
+      "name": "GitHub",
+      "category": "Repository",
+      "description": "Inspect repository source files, create isolated repair branches, and prepare verified pull requests.",
+      "status": "CONFIGURATION_REQUIRED",
+      "configured": false,
+      "monitoringActive": false,
+      "lastTestedAt": null,
+      "lastError": null,
+      "endpointUrl": "https://api.github.com",
+      "projectOrRepo": "",
+      "hasSecretSaved": false,
+      "setupInstructions": [
+        "Create a fine-grained GitHub Personal Access Token with Contents (Read & Write) and Pull Requests permissions.",
+        "Enter your owner/repo slug (e.g., acme-corp/storefront-web) and save credentials securely on the server.",
+        "Run Test Connection to verify repository access before enabling Auto-Repair branch creation."
+      ],
+      "requiredFields": [
+        {
+          "key": "projectOrRepo",
+          "label": "Repository (owner/repo)",
+          "type": "text",
+          "placeholder": "org-name/web-app",
+          "required": true
+        },
+        {
+          "key": "token",
+          "label": "Personal Access Token",
+          "type": "password",
+          "placeholder": "ghp_...",
+          "required": true
+        }
+      ]
+    },
+    {
+      "provider": "sentry",
+      "name": "Sentry",
+      "category": "Error Tracking",
+      "description": "Ingest frontend/backend exceptions, release versions, breadcrumbs, and source-mapped stack traces.",
+      "status": "CONFIGURATION_REQUIRED",
+      "configured": false,
+      "monitoringActive": false,
+      "lastTestedAt": null,
+      "lastError": null,
+      "endpointUrl": "https://sentry.io/api/0",
+      "projectOrRepo": "",
+      "hasSecretSaved": false,
+      "setupInstructions": [
+        "Generate a Sentry Auth Token with event:read and project:read scopes.",
+        "Provide your organization/project slug (e.g., acme/web-frontend).",
+        "Test Connection to validate live Sentry API access."
+      ],
+      "requiredFields": [
+        {
+          "key": "projectOrRepo",
+          "label": "Organization / Project",
+          "type": "text",
+          "placeholder": "acme/web-app",
+          "required": true
+        },
+        {
+          "key": "token",
+          "label": "Sentry Auth Token",
+          "type": "password",
+          "placeholder": "sntrys_...",
+          "required": true
+        }
+      ]
+    },
+    {
+      "provider": "datadog",
+      "name": "Datadog",
+      "category": "Observability",
+      "description": "Stream live application logs, APM latency metrics, and host CPU/memory telemetry.",
+      "status": "CONFIGURATION_REQUIRED",
+      "configured": false,
+      "monitoringActive": false,
+      "lastTestedAt": null,
+      "lastError": null,
+      "endpointUrl": "https://api.datadoghq.com",
+      "projectOrRepo": "",
+      "hasSecretSaved": false,
+      "setupInstructions": [
+        "Obtain a Datadog API Key and Application Key from Organization Settings.",
+        "Select your Datadog API site URL (default https://api.datadoghq.com).",
+        "Test Connection to verify API validation."
+      ],
+      "requiredFields": [
+        {
+          "key": "endpointUrl",
+          "label": "Datadog Site URL",
+          "type": "url",
+          "placeholder": "https://api.datadoghq.com",
+          "required": true
+        },
+        {
+          "key": "apiKey",
+          "label": "DD-API-KEY",
+          "type": "password",
+          "placeholder": "Datadog API key",
+          "required": true
+        }
+      ]
+    },
+    {
+      "provider": "new_relic",
+      "name": "New Relic",
+      "category": "Observability",
+      "description": "Query NerdGraph APM transactions, database latency, and error traces in real time.",
+      "status": "CONFIGURATION_REQUIRED",
+      "configured": false,
+      "monitoringActive": false,
+      "lastTestedAt": null,
+      "lastError": null,
+      "endpointUrl": "https://api.newrelic.com/graphql",
+      "projectOrRepo": "",
+      "hasSecretSaved": false,
+      "setupInstructions": [
+        "Create a New Relic User API key (NRAK-...) under API Keys.",
+        "Enter your New Relic Account ID.",
+        "Run Test Connection to confirm NerdGraph connectivity."
+      ],
+      "requiredFields": [
+        {
+          "key": "projectOrRepo",
+          "label": "Account ID",
+          "type": "text",
+          "placeholder": "1234567",
+          "required": true
+        },
+        {
+          "key": "apiKey",
+          "label": "User API Key",
+          "type": "password",
+          "placeholder": "NRAK-...",
+          "required": true
+        }
+      ]
+    },
+    {
+      "provider": "gcp_logging",
+      "name": "Google Cloud Logging",
+      "category": "Cloud Logging",
+      "description": "Collect Cloud Run, GKE, and App Engine structured JSON logs via Cloud Logging sinks or API.",
+      "status": "CONFIGURATION_REQUIRED",
+      "configured": false,
+      "monitoringActive": false,
+      "lastTestedAt": null,
+      "lastError": null,
+      "endpointUrl": "https://logging.googleapis.com/v2",
+      "projectOrRepo": "",
+      "hasSecretSaved": false,
+      "setupInstructions": [
+        "Provide your Google Cloud Project ID and an OAuth2 access token with logging.viewer scope (or configure a Pub/Sub push webhook to /api/webhooks/logs).",
+        "Click Test Connection to validate access to the Logging API."
+      ],
+      "requiredFields": [
+        {
+          "key": "projectOrRepo",
+          "label": "GCP Project ID",
+          "type": "text",
+          "placeholder": "my-prod-project",
+          "required": true
+        },
+        {
+          "key": "token",
+          "label": "Access Token",
+          "type": "password",
+          "placeholder": "ya29....",
+          "required": true
+        }
+      ]
+    },
+    {
+      "provider": "aws_cloudwatch",
+      "name": "AWS CloudWatch",
+      "category": "Cloud Logging",
+      "description": "Pull Lambda, ECS, and API Gateway log groups from AWS CloudWatch Logs.",
+      "status": "CONFIGURATION_REQUIRED",
+      "configured": false,
+      "monitoringActive": false,
+      "lastTestedAt": null,
+      "lastError": null,
+      "endpointUrl": "https://logs.us-east-1.amazonaws.com",
+      "projectOrRepo": "",
+      "hasSecretSaved": false,
+      "setupInstructions": [
+        "Configure an AWS CloudWatch Log Group subscription or Lambda forwarder pointing to /api/webhooks/logs.",
+        "Or enter your AWS Region / Log Group and IAM credentials for validation."
+      ],
+      "requiredFields": [
+        {
+          "key": "projectOrRepo",
+          "label": "Region / Log Group",
+          "type": "text",
+          "placeholder": "us-east-1:/aws/lambda/web-api",
+          "required": true
+        },
+        {
+          "key": "apiKey",
+          "label": "IAM Access Key ID",
+          "type": "password",
+          "placeholder": "AKIA...",
+          "required": true
+        }
+      ]
+    },
+    {
+      "provider": "generic_rest",
+      "name": "Generic REST API",
+      "category": "Custom",
+      "description": "Poll any external HTTPS health check or JSON log endpoint with optional Bearer authentication.",
+      "status": "CONFIGURATION_REQUIRED",
+      "configured": false,
+      "monitoringActive": false,
+      "lastTestedAt": null,
+      "lastError": null,
+      "endpointUrl": "",
+      "projectOrRepo": "",
+      "hasSecretSaved": false,
+      "setupInstructions": [
+        "Provide a public HTTPS endpoint URL (loopback and private network addresses are blocked for security).",
+        "Optionally attach a Bearer token and click Test Connection to verify HTTP 2xx reachability."
+      ],
+      "requiredFields": [
+        {
+          "key": "endpointUrl",
+          "label": "HTTPS Endpoint URL",
+          "type": "url",
+          "placeholder": "https://status.example.com/health",
+          "required": true
+        },
+        {
+          "key": "token",
+          "label": "Bearer Token (optional)",
+          "type": "password",
+          "placeholder": "Optional auth token",
+          "required": false
+        }
+      ]
+    },
+    {
+      "provider": "custom_webhook",
+      "name": "Custom Webhook",
+      "category": "Custom",
+      "description": "Receive real-time HTTP POST log payloads directly at /api/webhooks/logs with optional signature verification.",
+      "status": "CONNECTED",
+      "configured": true,
+      "monitoringActive": true,
+      "lastTestedAt": "2026-12-05T10:08:38.804Z",
+      "lastError": null,
+      "endpointUrl": "/api/webhooks/logs",
+      "projectOrRepo": "sentinel-webhook-receiver",
+      "hasSecretSaved": false,
+      "setupInstructions": [
+        "Send POST JSON payloads to /api/webhooks/logs from your website logger, Vercel log drain, or CI pipeline.",
+        "Include header X-Sentinel-Signature if SENTINEL_WEBHOOK_SECRET is configured.",
+        "Click Test Connection to send a self-check verification ping."
+      ],
+      "requiredFields": [
+        {
+          "key": "projectOrRepo",
+          "label": "Source Label",
+          "type": "text",
+          "placeholder": "prod-web-logger",
+          "required": true
+        },
+        {
+          "key": "secret",
+          "label": "Webhook Signing Secret (optional)",
+          "type": "password",
+          "placeholder": "whsec_...",
+          "required": false
+        }
+      ]
+    },
+    {
+      "provider": "google_safe_browsing",
+      "name": "Google Safe Browsing",
+      "category": "Security Intelligence",
+      "description": "Real-time URL reputation lookups for malware, phishing (social engineering), and unwanted software via Safe Browsing API v4.",
+      "status": "CONFIGURATION_REQUIRED",
+      "configured": false,
+      "monitoringActive": false,
+      "lastTestedAt": null,
+      "lastError": null,
+      "endpointUrl": "https://safebrowsing.googleapis.com/v4",
+      "projectOrRepo": "threatMatches:find",
+      "hasSecretSaved": false,
+      "setupInstructions": [
+        "Enable the Safe Browsing API in Google Cloud Console and create an API key restricted to Safe Browsing API.",
+        "Save the API key securely on the server (or set GOOGLE_SAFE_BROWSING_API_KEY in Settings > Secrets).",
+        "Click Test & Connect to verify live threat intelligence lookups for the Malware Detection Agent."
+      ],
+      "requiredFields": [
+        {
+          "key": "apiKey",
+          "label": "Google Safe Browsing API Key",
+          "type": "password",
+          "placeholder": "AIza...",
+          "required": true
+        }
+      ]
+    },
+    {
+      "provider": "virustotal",
+      "name": "VirusTotal",
+      "category": "Security Intelligence",
+      "description": "Multi-engine URL threat reputation checks for malware and phishing indicators via VirusTotal API v3.",
+      "status": "CONFIGURATION_REQUIRED",
+      "configured": false,
+      "monitoringActive": false,
+      "lastTestedAt": null,
+      "lastError": null,
+      "endpointUrl": "https://www.virustotal.com/api/v3",
+      "projectOrRepo": "urls-reputation",
+      "hasSecretSaved": false,
+      "setupInstructions": [
+        "Create a VirusTotal account and copy your API key from the API Key profile section.",
+        "Save the key securely on the server (or set VIRUSTOTAL_API_KEY in Settings > Secrets).",
+        "Click Test & Connect to validate multi-engine URL malware checks."
+      ],
+      "requiredFields": [
+        {
+          "key": "apiKey",
+          "label": "VirusTotal API Key",
+          "type": "password",
+          "placeholder": "64-character VirusTotal key",
+          "required": true
+        }
+      ]
+    }
+  ],
+  "settings": {
+    "operatingMode": "DEMO",
+    "defaultRepairMode": "SANDBOX_AUTO_REPAIR",
+    "retentionMaxLogs": 2000,
+    "retentionMaxIncidents": 500,
+    "autoRollbackOnHealthFail": true,
+    "monitoringActive": true
+  },
+  "websiteScans": [
+    {
+      "scanId": "SCAN-DEMO-9D47D7",
+      "mode": "DEMO",
+      "websiteUrl": "https://example.com/",
+      "finalUrl": "https://example.com/",
+      "hostname": "example.com",
+      "incidentId": null,
+      "scannedAt": "2026-12-05T14:30:57.456Z",
+      "completedAt": "2026-12-05T14:30:59.561Z",
+      "durationMs": 2105,
+      "overallStatus": "Healthy",
+      "ownershipStatus": "UNVERIFIED",
+      "autoRepairPolicyActive": false,
+      "dns": {
+        "status": "RESOLVED",
+        "hostname": "example.com",
+        "ipv4": [
+          "172.66.147.243",
+          "104.20.23.154"
+        ],
+        "ipv6": [
+          "2606:4700:10::6814:179a",
+          "2606:4700:10::ac42:93f3"
+        ],
+        "cnames": [],
+        "resolutionTimeMs": 34,
+        "error": null
+      },
+      "tls": {
+        "status": "VALID",
+        "protocol": "TLSv1.3",
+        "cipher": "TLS_AES_256_GCM_SHA384",
+        "authorized": true,
+        "authorizationError": null,
+        "subject": "example.com",
+        "issuer": "SSL Corporation",
+        "validFrom": "2026-11-24T23:48:34.000Z",
+        "validTo": "2027-02-22T23:53:08.000Z",
+        "daysRemaining": 79,
+        "error": null
+      },
+      "http": {
+        "reachable": true,
+        "statusCode": 200,
+        "statusText": "OK",
+        "finalUrl": "https://example.com/",
+        "responseTimeMs": 35,
+        "contentType": "text/html; charset=utf-8",
+        "contentLengthBytes": 577,
+        "truncated": false,
+        "redirectChain": [],
+        "redirectLoopDetected": false,
+        "errorCode": null,
+        "errorMessage": null
+      },
+      "securityHeaders": {
+        "present": [],
+        "missing": [
+          "Strict-Transport-Security (HSTS)",
+          "Content-Security-Policy (CSP)",
+          "X-Content-Type-Options",
+          "X-Frame-Options",
+          "Referrer-Policy",
+          "Permissions-Policy"
+        ],
+        "warnings": [],
+        "serverHeader": "cloudflare",
+        "xPoweredBy": null,
+        "contentType": "text/html; charset=utf-8"
+      },
+      "crashReport": {
+        "isCrashDetected": false,
+        "isDegraded": false,
+        "classification": "HEALTHY",
+        "severity": "INFORMATIONAL",
+        "summary": "Website responded normally with HTTP 200 in 35ms. No website crash detected.",
+        "evidence": [
+          "DNS resolved cleanly (172.66.147.243, 104.20.23.154, 2606:4700:10::6814:179a).",
+          "HTTP 200 OK received in 35ms.",
+          "SSL/TLS valid (TLSv1.3, 79 days remaining)."
+        ],
+        "correlatedIncidentIds": [],
+        "httpStatus": 200,
+        "responseTimeMs": 35,
+        "autoRepairEligibleCategory": false,
+        "detectedAt": "2026-12-05T14:30:57.538Z"
+      },
+      "malwareReport": {
+        "policy": "DETECTION_ONLY",
+        "autoRepairAllowed": false,
+        "autoRepairTriggered": false,
+        "status": "Healthy",
+        "summary": "No passive malware indicators detected in response markup. External threat intelligence providers (Google Safe Browsing / VirusTotal) are not currently connected.",
+        "providerStatuses": [
+          {
+            "provider": "Google Safe Browsing",
+            "status": "DISCONNECTED",
+            "verdict": "UNAVAILABLE",
+            "details": "Google Safe Browsing API key is not configured (set GOOGLE_SAFE_BROWSING_API_KEY or configure in Integrations)."
+          },
+          {
+            "provider": "VirusTotal",
+            "status": "DISCONNECTED",
+            "verdict": "UNAVAILABLE",
+            "details": "VirusTotal API key is not configured (set VIRUSTOTAL_API_KEY or configure in Integrations)."
+          },
+          {
+            "provider": "Passive Content Inspector",
+            "status": "CONNECTED_CHECKED",
+            "verdict": "CLEAN",
+            "details": "No obfuscated scripts, hidden external iframes, or suspicious download indicators found in fetched payload."
+          }
+        ],
+        "findings": [],
+        "scannedAt": "2026-12-05T14:30:57.542Z"
+      },
+      "spamReport": {
+        "policy": "DETECTION_ONLY",
+        "autoRepairAllowed": false,
+        "autoRepairTriggered": false,
+        "status": "Healthy",
+        "summary": "No spam links, SEO keyword stuffing, or unauthorized ad/redirect injections detected in fetched page content.",
+        "findings": [],
+        "baselineComparison": {
+          "hasBaseline": false,
+          "changed": false,
+          "summary": "No stored trusted content baseline for this website yet."
+        },
+        "scannedAt": "2026-12-05T14:30:57.540Z"
+      },
+      "rootCauseReport": {
+        "websiteUrl": "https://example.com/",
+        "status": "Healthy",
+        "detectedProblem": "None. The website is performing normally.",
+        "errorCategory": "NONE",
+        "severity": "INFORMATIONAL",
+        "mostLikelyRootCause": "N/A",
+        "supportingEvidence": [
+          "HTTP 200 OK status received within 35ms",
+          "DNS resolution is successful across IPv4 and IPv6",
+          "TLS handshake is valid using protocol TLSv1.3",
+          "Payload content length of 577 bytes returned as expected"
+        ],
+        "affectedServices": [
+          "Public Web Endpoint (Healthy)"
+        ],
+        "alternativeCauses": [],
+        "confidenceLevel": 1,
+        "missingInformation": [
+          "Server-side error logs (e.g., Nginx, Apache, or application runtime logs)",
+          "API keys for Google Safe Browsing and VirusTotal for comprehensive external security validation"
+        ],
+        "recommendedSolution": "Implement standard security headers, specifically Strict-Transport-Security (HSTS), Content-Security-Policy (CSP), X-Content-Type-Options, and X-Frame-Options to align with security best practices.",
+        "recoveryStrategy": "No recovery action required; system is healthy.",
+        "repairEligibility": "NOT_NEEDED_HEALTHY",
+        "externalObservations": [
+          "DNS (example.com): RESOLVED in 34ms [172.66.147.243, 104.20.23.154, 2606:4700:10::6814:179a]",
+          "TLS: VALID (TLSv1.3, 79d left)",
+          "HTTP: HTTP 200 OK in 35ms (0 redirect(s))",
+          "Crash Classification: HEALTHY (INFORMATIONAL)",
+          "Malware Check (Detection-Only): Healthy (0 finding(s))",
+          "Spam Check (Detection-Only): Healthy (0 finding(s))"
+        ],
+        "authenticatedInfrastructureData": [
+          "Connected Telemetry/Security Integrations: Custom Webhook"
+        ],
+        "analyzedAt": "2026-12-05T14:30:59.561Z",
+        "modelUsed": "gemini-3.1-flash-lite"
+      },
+      "autoRepairExecution": {
+        "executionId": "wrep_30c11ef5",
+        "incidentId": null,
+        "websiteUrl": "https://example.com/",
+        "authorizedWebsiteId": null,
+        "rootCause": "N/A",
+        "repairStrategy": "No recovery action required; system is healthy.",
+        "targetInfrastructure": "Unverified External Website (No Infrastructure Access)",
+        "authorizedOperation": null,
+        "executed": false,
+        "skippedReason": "Website is healthy or does not have a confirmed crash requiring autonomous infrastructure recovery.",
+        "executedAt": null,
+        "executionOutput": "Website is healthy or does not have a confirmed crash requiring autonomous infrastructure recovery.",
+        "repairStatus": "NOT_TRIGGERED",
+        "backupSnapshotRef": null,
+        "rollbackStatus": "NONE",
+        "verificationResult": null
+      },
+      "progressSteps": [
+        {
+          "step": "URL & Network Probe",
+          "agent": "MONITORING_AGENT",
+          "status": "RUNNING",
+          "message": "Validating URL and running live DNS, SSL/TLS, and HTTP probes for https://example.com...",
+          "timestamp": "2026-12-05T14:30:57.456Z"
+        },
+        {
+          "step": "URL & Network Probe",
+          "agent": "MONITORING_AGENT",
+          "status": "COMPLETED",
+          "message": "DNS=RESOLVED (34ms) · TLS=VALID · HTTP=200 (35ms)",
+          "timestamp": "2026-12-05T14:30:57.538Z"
+        },
+        {
+          "step": "Website Crash Detection",
+          "agent": "WEBSITE_CRASH_DETECTION_AGENT",
+          "status": "RUNNING",
+          "message": "Analyzing HTTP status, DNS/TLS handshakes, latency, redirects, and error signatures...",
+          "timestamp": "2026-12-05T14:30:57.538Z"
+        },
+        {
+          "step": "Website Crash Detection",
+          "agent": "WEBSITE_CRASH_DETECTION_AGENT",
+          "status": "COMPLETED",
+          "message": "HEALTHY: Website responded normally with HTTP 200 in 35ms. No website crash detected.",
+          "timestamp": "2026-12-05T14:30:57.539Z"
+        },
+        {
+          "step": "Malware & Threat Intelligence",
+          "agent": "MALWARE_DETECTION_AGENT",
+          "status": "RUNNING",
+          "message": "Checking connected threat intelligence providers and running passive malware/phishing inspection (detection-only)...",
+          "timestamp": "2026-12-05T14:30:57.539Z"
+        },
+        {
+          "step": "Spam & Content Abuse Inspection",
+          "agent": "SPAM_DETECTION_AGENT",
+          "status": "RUNNING",
+          "message": "Running passive HTML/link/SEO spam and baseline content integrity inspection (detection-only)...",
+          "timestamp": "2026-12-05T14:30:57.539Z"
+        },
+        {
+          "step": "Malware & Threat Intelligence",
+          "agent": "MALWARE_DETECTION_AGENT",
+          "status": "COMPLETED",
+          "message": "Healthy (Detection-Only): No passive malware indicators detected in response markup. External threat intelligence providers (Google Safe Browsing / VirusTotal) are not currently connected.",
+          "timestamp": "2026-12-05T14:30:57.542Z"
+        },
+        {
+          "step": "Spam & Content Abuse Inspection",
+          "agent": "SPAM_DETECTION_AGENT",
+          "status": "COMPLETED",
+          "message": "Healthy (Detection-Only): No spam links, SEO keyword stuffing, or unauthorized ad/redirect injections detected in fetched page content.",
+          "timestamp": "2026-12-05T14:30:57.543Z"
+        },
+        {
+          "step": "Root Cause Analysis",
+          "agent": "ROOT_CAUSE_ANALYSIS_AGENT",
+          "status": "RUNNING",
+          "message": "Synthesizing root cause and recovery strategy from verified DNS, TLS, HTTP, and security findings...",
+          "timestamp": "2026-12-05T14:30:57.543Z"
+        },
+        {
+          "step": "Root Cause Analysis",
+          "agent": "ROOT_CAUSE_ANALYSIS_AGENT",
+          "status": "COMPLETED",
+          "message": "Completed RCA (1% confidence): N/A",
+          "timestamp": "2026-12-05T14:30:59.561Z"
+        }
+      ],
+      "dataSourcesUsed": {
+        "externalProbes": [
+          "Live DNS Lookup (A/AAAA/CNAME)",
+          "Live SSL/TLS Certificate Inspector",
+          "SSRF-Safe Pinned-IP HTTP & Redirect Probe",
+          "Passive Malware & Spam Content Inspector"
+        ],
+        "authenticatedSources": [
+          "Connected Telemetry/Security Integrations: Custom Webhook"
+        ],
+        "unavailableSources": [
+          "Google Safe Browsing: DISCONNECTED (Google Safe Browsing API key is not configured (set GOOGLE_SAFE_BROWSING_API_KEY or configure in Integrations).)",
+          "VirusTotal: DISCONNECTED (VirusTotal API key is not configured (set VIRUSTOTAL_API_KEY or configure in Integrations).)",
+          "Internal server/application logs & hosting control APIs (website ownership not verified/connected)."
+        ]
+      }
+    },
+    {
+      "scanId": "SCAN-DEMO-5F4269",
+      "mode": "DEMO",
+      "websiteUrl": "https://example.com/",
+      "finalUrl": "https://example.com/",
+      "hostname": "example.com",
+      "incidentId": null,
+      "scannedAt": "2026-12-05T14:30:29.950Z",
+      "completedAt": "2026-12-05T14:30:34.367Z",
+      "durationMs": 4417,
+      "overallStatus": "Healthy",
+      "ownershipStatus": "UNVERIFIED",
+      "autoRepairPolicyActive": false,
+      "dns": {
+        "status": "RESOLVED",
+        "hostname": "example.com",
+        "ipv4": [
+          "172.66.147.243",
+          "104.20.23.154"
+        ],
+        "ipv6": [
+          "2606:4700:10::6814:179a",
+          "2606:4700:10::ac42:93f3"
+        ],
+        "cnames": [],
+        "resolutionTimeMs": 21,
+        "error": null
+      },
+      "tls": {
+        "status": "VALID",
+        "protocol": "TLSv1.3",
+        "cipher": "TLS_AES_256_GCM_SHA384",
+        "authorized": true,
+        "authorizationError": null,
+        "subject": "example.com",
+        "issuer": "SSL Corporation",
+        "validFrom": "2026-11-24T23:48:34.000Z",
+        "validTo": "2027-02-22T23:53:08.000Z",
+        "daysRemaining": 79,
+        "error": null
+      },
+      "http": {
+        "reachable": true,
+        "statusCode": 200,
+        "statusText": "OK",
+        "finalUrl": "https://example.com/",
+        "responseTimeMs": 40,
+        "contentType": "text/html; charset=utf-8",
+        "contentLengthBytes": 577,
+        "truncated": false,
+        "redirectChain": [],
+        "redirectLoopDetected": false,
+        "errorCode": null,
+        "errorMessage": null
+      },
+      "securityHeaders": {
+        "present": [],
+        "missing": [
+          "Strict-Transport-Security (HSTS)",
+          "Content-Security-Policy (CSP)",
+          "X-Content-Type-Options",
+          "X-Frame-Options",
+          "Referrer-Policy",
+          "Permissions-Policy"
+        ],
+        "warnings": [],
+        "serverHeader": "cloudflare",
+        "xPoweredBy": null,
+        "contentType": "text/html; charset=utf-8"
+      },
+      "crashReport": {
+        "isCrashDetected": false,
+        "isDegraded": false,
+        "classification": "HEALTHY",
+        "severity": "INFORMATIONAL",
+        "summary": "Website responded normally with HTTP 200 in 40ms. No website crash detected.",
+        "evidence": [
+          "DNS resolved cleanly (172.66.147.243, 104.20.23.154, 2606:4700:10::6814:179a).",
+          "HTTP 200 OK received in 40ms.",
+          "SSL/TLS valid (TLSv1.3, 79 days remaining)."
+        ],
+        "correlatedIncidentIds": [],
+        "httpStatus": 200,
+        "responseTimeMs": 40,
+        "autoRepairEligibleCategory": false,
+        "detectedAt": "2026-12-05T14:30:30.025Z"
+      },
+      "malwareReport": {
+        "policy": "DETECTION_ONLY",
+        "autoRepairAllowed": false,
+        "autoRepairTriggered": false,
+        "status": "Healthy",
+        "summary": "No passive malware indicators detected in response markup. External threat intelligence providers (Google Safe Browsing / VirusTotal) are not currently connected.",
+        "providerStatuses": [
+          {
+            "provider": "Google Safe Browsing",
+            "status": "DISCONNECTED",
+            "verdict": "UNAVAILABLE",
+            "details": "Google Safe Browsing API key is not configured (set GOOGLE_SAFE_BROWSING_API_KEY or configure in Integrations)."
+          },
+          {
+            "provider": "VirusTotal",
+            "status": "DISCONNECTED",
+            "verdict": "UNAVAILABLE",
+            "details": "VirusTotal API key is not configured (set VIRUSTOTAL_API_KEY or configure in Integrations)."
+          },
+          {
+            "provider": "Passive Content Inspector",
+            "status": "CONNECTED_CHECKED",
+            "verdict": "CLEAN",
+            "details": "No obfuscated scripts, hidden external iframes, or suspicious download indicators found in fetched payload."
+          }
+        ],
+        "findings": [],
+        "scannedAt": "2026-12-05T14:30:30.029Z"
+      },
+      "spamReport": {
+        "policy": "DETECTION_ONLY",
+        "autoRepairAllowed": false,
+        "autoRepairTriggered": false,
+        "status": "Healthy",
+        "summary": "No spam links, SEO keyword stuffing, or unauthorized ad/redirect injections detected in fetched page content.",
+        "findings": [],
+        "baselineComparison": {
+          "hasBaseline": false,
+          "changed": false,
+          "summary": "No stored trusted content baseline for this website yet."
+        },
+        "scannedAt": "2026-12-05T14:30:30.026Z"
+      },
+      "rootCauseReport": {
+        "websiteUrl": "https://example.com/",
+        "status": "Healthy",
+        "detectedProblem": "The website is operating normally; however, it is missing critical security headers required for modern browser compliance and defense-in-depth.",
+        "errorCategory": "Security Misconfiguration",
+        "severity": "INFORMATIONAL",
+        "mostLikelyRootCause": "Absence of standard security headers in the server response configuration.",
+        "supportingEvidence": [
+          "HTTP 200 OK received with 40ms response time.",
+          "TLS 1.3 handshake successful with valid certificate.",
+          "Security scan confirms absence of HSTS, CSP, X-Content-Type-Options, X-Frame-Options, Referrer-Policy, and Permissions-Policy headers."
+        ],
+        "affectedServices": [
+          "example.com"
+        ],
+        "alternativeCauses": [
+          "Intentional configuration by webmaster to support legacy browsers.",
+          "Cloudflare edge settings stripping or failing to inject security headers."
+        ],
+        "confidenceLevel": 1,
+        "missingInformation": [
+          "Server-side web server configuration (e.g., Nginx/Apache/Cloudflare Worker settings).",
+          "Internal security policy documentation regarding header implementation."
+        ],
+        "recommendedSolution": "Implement standard security headers via the web server configuration or the Cloudflare WAF/Rules engine: Strict-Transport-Security, Content-Security-Policy, X-Content-Type-Options, and X-Frame-Options.",
+        "recoveryStrategy": "No emergency recovery is required as the site is healthy; implement headers during the next scheduled maintenance window.",
+        "repairEligibility": "NOT_NEEDED_HEALTHY",
+        "externalObservations": [
+          "DNS (example.com): RESOLVED in 21ms [172.66.147.243, 104.20.23.154, 2606:4700:10::6814:179a]",
+          "TLS: VALID (TLSv1.3, 79d left)",
+          "HTTP: HTTP 200 OK in 40ms (0 redirect(s))",
+          "Crash Classification: HEALTHY (INFORMATIONAL)",
+          "Malware Check (Detection-Only): Healthy (0 finding(s))",
+          "Spam Check (Detection-Only): Healthy (0 finding(s))"
+        ],
+        "authenticatedInfrastructureData": [
+          "Connected Telemetry/Security Integrations: Custom Webhook"
+        ],
+        "analyzedAt": "2026-12-05T14:30:34.367Z",
+        "modelUsed": "gemini-3.1-flash-lite"
+      },
+      "autoRepairExecution": {
+        "executionId": "wrep_f0ef3181",
+        "incidentId": null,
+        "websiteUrl": "https://example.com/",
+        "authorizedWebsiteId": null,
+        "rootCause": "Absence of standard security headers in the server response configuration.",
+        "repairStrategy": "No emergency recovery is required as the site is healthy; implement headers during the next scheduled maintenance window.",
+        "targetInfrastructure": "Unverified External Website (No Infrastructure Access)",
+        "authorizedOperation": null,
+        "executed": false,
+        "skippedReason": "Website is healthy or does not have a confirmed crash requiring autonomous infrastructure recovery.",
+        "executedAt": null,
+        "executionOutput": "Website is healthy or does not have a confirmed crash requiring autonomous infrastructure recovery.",
+        "repairStatus": "NOT_TRIGGERED",
+        "backupSnapshotRef": null,
+        "rollbackStatus": "NONE",
+        "verificationResult": null
+      },
+      "progressSteps": [
+        {
+          "step": "URL & Network Probe",
+          "agent": "MONITORING_AGENT",
+          "status": "RUNNING",
+          "message": "Validating URL and running live DNS, SSL/TLS, and HTTP probes for https://example.com...",
+          "timestamp": "2026-12-05T14:30:29.950Z"
+        },
+        {
+          "step": "URL & Network Probe",
+          "agent": "MONITORING_AGENT",
+          "status": "COMPLETED",
+          "message": "DNS=RESOLVED (21ms) · TLS=VALID · HTTP=200 (40ms)",
+          "timestamp": "2026-12-05T14:30:30.024Z"
+        },
+        {
+          "step": "Website Crash Detection",
+          "agent": "WEBSITE_CRASH_DETECTION_AGENT",
+          "status": "RUNNING",
+          "message": "Analyzing HTTP status, DNS/TLS handshakes, latency, redirects, and error signatures...",
+          "timestamp": "2026-12-05T14:30:30.024Z"
+        },
+        {
+          "step": "Website Crash Detection",
+          "agent": "WEBSITE_CRASH_DETECTION_AGENT",
+          "status": "COMPLETED",
+          "message": "HEALTHY: Website responded normally with HTTP 200 in 40ms. No website crash detected.",
+          "timestamp": "2026-12-05T14:30:30.025Z"
+        },
+        {
+          "step": "Malware & Threat Intelligence",
+          "agent": "MALWARE_DETECTION_AGENT",
+          "status": "RUNNING",
+          "message": "Checking connected threat intelligence providers and running passive malware/phishing inspection (detection-only)...",
+          "timestamp": "2026-12-05T14:30:30.025Z"
+        },
+        {
+          "step": "Spam & Content Abuse Inspection",
+          "agent": "SPAM_DETECTION_AGENT",
+          "status": "RUNNING",
+          "message": "Running passive HTML/link/SEO spam and baseline content integrity inspection (detection-only)...",
+          "timestamp": "2026-12-05T14:30:30.025Z"
+        },
+        {
+          "step": "Malware & Threat Intelligence",
+          "agent": "MALWARE_DETECTION_AGENT",
+          "status": "COMPLETED",
+          "message": "Healthy (Detection-Only): No passive malware indicators detected in response markup. External threat intelligence providers (Google Safe Browsing / VirusTotal) are not currently connected.",
+          "timestamp": "2026-12-05T14:30:30.029Z"
+        },
+        {
+          "step": "Spam & Content Abuse Inspection",
+          "agent": "SPAM_DETECTION_AGENT",
+          "status": "COMPLETED",
+          "message": "Healthy (Detection-Only): No spam links, SEO keyword stuffing, or unauthorized ad/redirect injections detected in fetched page content.",
+          "timestamp": "2026-12-05T14:30:30.029Z"
+        },
+        {
+          "step": "Root Cause Analysis",
+          "agent": "ROOT_CAUSE_ANALYSIS_AGENT",
+          "status": "RUNNING",
+          "message": "Synthesizing root cause and recovery strategy from verified DNS, TLS, HTTP, and security findings...",
+          "timestamp": "2026-12-05T14:30:30.029Z"
+        },
+        {
+          "step": "Root Cause Analysis",
+          "agent": "ROOT_CAUSE_ANALYSIS_AGENT",
+          "status": "COMPLETED",
+          "message": "Completed RCA (1% confidence): Absence of standard security headers in the server response configuration.",
+          "timestamp": "2026-12-05T14:30:34.367Z"
+        }
+      ],
+      "dataSourcesUsed": {
+        "externalProbes": [
+          "Live DNS Lookup (A/AAAA/CNAME)",
+          "Live SSL/TLS Certificate Inspector",
+          "SSRF-Safe Pinned-IP HTTP & Redirect Probe",
+          "Passive Malware & Spam Content Inspector"
+        ],
+        "authenticatedSources": [
+          "Connected Telemetry/Security Integrations: Custom Webhook"
+        ],
+        "unavailableSources": [
+          "Google Safe Browsing: DISCONNECTED (Google Safe Browsing API key is not configured (set GOOGLE_SAFE_BROWSING_API_KEY or configure in Integrations).)",
+          "VirusTotal: DISCONNECTED (VirusTotal API key is not configured (set VIRUSTOTAL_API_KEY or configure in Integrations).)",
+          "Internal server/application logs & hosting control APIs (website ownership not verified/connected)."
+        ]
+      }
+    }
+  ],
+  "authorizedWebsites": [],
+  "hawkeyeConfig": {
+    "enabled": true,
+    "autoInvestigateIncidents": true,
+    "autoRepairAuthorizedWebsites": true,
+    "allowedRepairOperations": [
+      "RESTART_SERVICE",
+      "RESTART_CONTAINER",
+      "ROLLBACK_DEPLOYMENT",
+      "CLEAR_CACHE",
+      "RESTORE_CONFIGURATION",
+      "TRIGGER_RECOVERY_WEBHOOK",
+      "CREATE_GITHUB_FIX_BRANCH"
+    ],
+    "maxRepairAttempts": 2,
+    "repairTimeoutSec": 45,
+    "autoRollbackOnFailure": true,
+    "monitoringIntegration": "All Connected Monitoring & Log Sources",
+    "deploymentIntegration": "Authorized Recovery Webhooks & GitHub",
+    "activityLoggingEnabled": true,
+    "updatedAt": "2026-12-05T17:15:04.756Z",
+    "updatedBy": "test-cleanup"
+  },
+  "hawkeyeExecutions": [
+    {
+      "executionId": "hawk_3be4bbb108",
+      "incidentId": "INC-LIVE-5621",
+      "websiteUrl": "http://127.0.0.1:27608/",
+      "mode": "LIVE",
+      "triggerSource": "WEBSITE_URL_ANALYZER",
+      "actor": "test@sentinel",
+      "overallStatus": "COMPLETED",
+      "currentStage": "DONE",
+      "startedAt": "2026-12-05T16:31:09.136Z",
+      "completedAt": "2026-12-05T16:31:11.241Z",
+      "attemptsUsed": 1,
+      "stages": {
+        "rootCauseAnalysis": {
+          "status": "COMPLETED",
+          "startedAt": "2026-12-05T16:31:09.137Z",
+          "completedAt": "2026-12-05T16:31:11.210Z",
+          "summary": "Application service crash or process termination on the local test harness backend at port 27608. (95% confidence)",
+          "error": null
+        },
+        "aiDebugging": {
+          "status": "COMPLETED",
+          "startedAt": "2026-12-05T16:31:11.211Z",
+          "completedAt": "2026-12-05T16:31:11.211Z",
+          "summary": "Diagnosed BACKEND_UNAVAILABLE and selected recovery plan: Restart the application service using the authorized autonomous operation.",
+          "error": null
+        },
+        "repairPlanning": {
+          "status": "COMPLETED",
+          "startedAt": "2026-12-05T16:31:11.211Z",
+          "completedAt": "2026-12-05T16:31:11.211Z",
+          "summary": "Ownership VERIFIED for 127.0.0.1; operation RESTART_SERVICE authorized (max attempts=2, timeout=15s).",
+          "error": null
+        },
+        "autoRepair": {
+          "status": "COMPLETED",
+          "startedAt": "2026-12-05T16:31:11.214Z",
+          "completedAt": "2026-12-05T16:31:11.232Z",
+          "summary": "Authorized RESTART_SERVICE -> HTTP 200: {\"ok\":true,\"action\":\"service_restarted\",\"snapshotRef\":\"snap_test_01\"}",
+          "error": null
+        },
+        "recoveryVerification": {
+          "status": "SUCCESSFUL",
+          "startedAt": "2026-12-05T16:31:11.233Z",
+          "completedAt": "2026-12-05T16:31:11.240Z",
+          "summary": "Live re-check confirmed website recovered: HTTP 200 in 4ms.",
+          "error": null
+        }
+      },
+      "resultSummary": "Recovered http://127.0.0.1:27608/ via RESTART_SERVICE (verified HTTP 200 in 4ms).",
+      "rollbackRecommended": false,
+      "repairId": null,
+      "error": null
+    },
+    {
+      "executionId": "hawk_7884288c1c",
+      "incidentId": "INC-LIVE-8932",
+      "websiteUrl": "http://127.0.0.1:42246/",
+      "mode": "LIVE",
+      "triggerSource": "WEBSITE_URL_ANALYZER",
+      "actor": "test@sentinel",
+      "overallStatus": "COMPLETED",
+      "currentStage": "DONE",
+      "startedAt": "2026-12-05T16:30:23.102Z",
+      "completedAt": "2026-12-05T16:30:25.421Z",
+      "attemptsUsed": 1,
+      "stages": {
+        "rootCauseAnalysis": {
+          "status": "COMPLETED",
+          "startedAt": "2026-12-05T16:30:23.103Z",
+          "completedAt": "2026-12-05T16:30:25.408Z",
+          "summary": "Application service crash or container failure on the origin server. (95% confidence)",
+          "error": null
+        },
+        "aiDebugging": {
+          "status": "COMPLETED",
+          "startedAt": "2026-12-05T16:30:25.409Z",
+          "completedAt": "2026-12-05T16:30:25.409Z",
+          "summary": "Diagnosed BACKEND_UNAVAILABLE and selected recovery plan: Restart the application service or backend container to recover the service pool.",
+          "error": null
+        },
+        "repairPlanning": {
+          "status": "COMPLETED",
+          "startedAt": "2026-12-05T16:30:25.409Z",
+          "completedAt": "2026-12-05T16:30:25.409Z",
+          "summary": "Ownership VERIFIED for 127.0.0.1; operation RESTART_SERVICE authorized (max attempts=2, timeout=45s).",
+          "error": null
+        },
+        "autoRepair": {
+          "status": "COMPLETED",
+          "startedAt": "2026-12-05T16:30:25.410Z",
+          "completedAt": "2026-12-05T16:30:25.416Z",
+          "summary": "Authorized RESTART_SERVICE -> HTTP 200: {\"ok\":true,\"action\":\"service_restarted\",\"snapshotRef\":\"snap_test_01\"}",
+          "error": null
+        },
+        "recoveryVerification": {
+          "status": "SUCCESSFUL",
+          "startedAt": "2026-12-05T16:30:25.417Z",
+          "completedAt": "2026-12-05T16:30:25.420Z",
+          "summary": "Live re-check confirmed website recovered: HTTP 200 in 2ms.",
+          "error": null
+        }
+      },
+      "resultSummary": "Recovered http://127.0.0.1:42246/ via RESTART_SERVICE (verified HTTP 200 in 2ms).",
+      "rollbackRecommended": false,
+      "repairId": null,
+      "error": null
+    },
+    {
+      "executionId": "hawk_37b2518421",
+      "incidentId": "INC-LIVE-7205",
+      "websiteUrl": "http://127.0.0.1:45927/",
+      "mode": "LIVE",
+      "triggerSource": "WEBSITE_URL_ANALYZER",
+      "actor": "test@sentinel",
+      "overallStatus": "COMPLETED",
+      "currentStage": "DONE",
+      "startedAt": "2026-12-05T16:23:48.576Z",
+      "completedAt": "2026-12-05T16:23:50.854Z",
+      "attemptsUsed": 1,
+      "stages": {
+        "rootCauseAnalysis": {
+          "status": "COMPLETED",
+          "startedAt": "2026-12-05T16:23:48.577Z",
+          "completedAt": "2026-12-05T16:23:50.838Z",
+          "summary": "The upstream application process serving requests at 127.0.0.1:45927 has crashed or terminated, resulting in the server returning a 503 error. (95% confidence)",
+          "error": null
+        },
+        "aiDebugging": {
+          "status": "COMPLETED",
+          "startedAt": "2026-12-05T16:23:50.839Z",
+          "completedAt": "2026-12-05T16:23:50.839Z",
+          "summary": "Diagnosed BACKEND_UNAVAILABLE and selected recovery plan: Restart the application service and examine internal process logs for crash signals or memory exhaustion indicators.",
+          "error": null
+        },
+        "repairPlanning": {
+          "status": "COMPLETED",
+          "startedAt": "2026-12-05T16:23:50.839Z",
+          "completedAt": "2026-12-05T16:23:50.839Z",
+          "summary": "Ownership VERIFIED for 127.0.0.1; operation RESTART_SERVICE authorized (max attempts=2, timeout=45s).",
+          "error": null
+        },
+        "autoRepair": {
+          "status": "COMPLETED",
+          "startedAt": "2026-12-05T16:23:50.840Z",
+          "completedAt": "2026-12-05T16:23:50.849Z",
+          "summary": "Authorized RESTART_SERVICE -> HTTP 200: {\"ok\":true,\"action\":\"service_restarted\",\"snapshotRef\":\"snap_test_01\"}",
+          "error": null
+        },
+        "recoveryVerification": {
+          "status": "SUCCESSFUL",
+          "startedAt": "2026-12-05T16:23:50.850Z",
+          "completedAt": "2026-12-05T16:23:50.853Z",
+          "summary": "Live re-check confirmed website recovered: HTTP 200 in 2ms.",
+          "error": null
+        }
+      },
+      "resultSummary": "Recovered http://127.0.0.1:45927/ via RESTART_SERVICE (verified HTTP 200 in 2ms).",
+      "rollbackRecommended": false,
+      "repairId": null,
+      "error": null
+    },
+    {
+      "executionId": "hawk_demo_01",
+      "incidentId": "INC-DEMO-1001",
+      "websiteUrl": null,
+      "mode": "DEMO",
+      "triggerSource": "HAWKEYE_WORKSPACE",
+      "actor": "admin@sentinel-demo",
+      "overallStatus": "AWAITING_APPROVAL",
+      "currentStage": "AUTO_REPAIR",
+      "startedAt": "2026-12-05T16:02:11.898Z",
+      "completedAt": "2026-12-05T16:05:11.898Z",
+      "attemptsUsed": 1,
+      "stages": {
+        "rootCauseAnalysis": {
+          "status": "COMPLETED",
+          "startedAt": "2026-12-05T16:02:11.898Z",
+          "completedAt": "2026-12-05T16:02:47.898Z",
+          "summary": "Identified PostgreSQL PoolClient leak in orderService.createOrder (91% confidence).",
+          "error": null
+        },
+        "aiDebugging": {
+          "status": "COMPLETED",
+          "startedAt": "2026-12-05T16:02:47.898Z",
+          "completedAt": "2026-12-05T16:03:59.898Z",
+          "summary": "Generated try/catch/finally patch for src/services/orderService.ts.",
+          "error": null
+        },
+        "repairPlanning": {
+          "status": "COMPLETED",
+          "startedAt": "2026-12-05T16:03:59.898Z",
+          "completedAt": "2026-12-05T16:04:35.898Z",
+          "summary": "Prepared backup bkp_demo_orderService_01 and verified eligibility.",
+          "error": null
+        },
+        "autoRepair": {
+          "status": "WAITING",
+          "startedAt": "2026-12-05T16:04:35.898Z",
+          "completedAt": null,
+          "summary": "Sandbox checks passed (4/4). Waiting for explicit human approval before staging/prod deploy.",
+          "error": null
+        },
+        "recoveryVerification": {
+          "status": "PENDING",
+          "startedAt": null,
+          "completedAt": null,
+          "summary": "Sandbox verification passed; live post-deployment verification pending approval.",
+          "error": null
+        }
+      },
+      "resultSummary": "Sandbox patch verified (4/4 checks passed). Ready for operator approval.",
+      "rollbackRecommended": false,
+      "repairId": "REP-DEMO-2001",
+      "error": null
+    },
+    {
+      "executionId": "hawk_demo_02",
+      "incidentId": "INC-DEMO-1003",
+      "websiteUrl": null,
+      "mode": "DEMO",
+      "triggerSource": "HAWKEYE_WORKSPACE",
+      "actor": "admin@sentinel-demo",
+      "overallStatus": "COMPLETED",
+      "currentStage": "DONE",
+      "startedAt": "2026-12-05T13:02:47.898Z",
+      "completedAt": "2026-12-05T13:26:47.898Z",
+      "attemptsUsed": 1,
+      "stages": {
+        "rootCauseAnalysis": {
+          "status": "COMPLETED",
+          "startedAt": "2026-12-05T13:02:47.898Z",
+          "completedAt": "2026-12-05T13:05:47.898Z",
+          "summary": "Confirmed stale JWKS cache missing rotated signing key kid=key-2026-q4 (95% confidence).",
+          "error": null
+        },
+        "aiDebugging": {
+          "status": "COMPLETED",
+          "startedAt": "2026-12-05T13:05:47.898Z",
+          "completedAt": "2026-12-05T13:11:47.898Z",
+          "summary": "Generated cooldown-bounded JWKS refresh fix for src/auth/jwtVerifier.ts.",
+          "error": null
+        },
+        "repairPlanning": {
+          "status": "COMPLETED",
+          "startedAt": "2026-12-05T13:11:47.898Z",
+          "completedAt": "2026-12-05T13:14:47.898Z",
+          "summary": "Validated patch integrity and created recoverable backup bkp_demo_jwtVerifier_03.",
+          "error": null
+        },
+        "autoRepair": {
+          "status": "COMPLETED",
+          "startedAt": "2026-12-05T13:20:47.898Z",
+          "completedAt": "2026-12-05T13:23:47.898Z",
+          "summary": "Applied approved patch REP-DEMO-2003 to staging.",
+          "error": null
+        },
+        "recoveryVerification": {
+          "status": "SUCCESSFUL",
+          "startedAt": "2026-12-05T13:23:47.898Z",
+          "completedAt": "2026-12-05T13:26:47.898Z",
+          "summary": "Verified healthy in staging; HTTP 401 rate stabilized at 0.2%.",
+          "error": null
+        }
+      },
+      "resultSummary": "JWKS key-rotation crash resolved and verified in staging.",
+      "rollbackRecommended": false,
+      "repairId": "REP-DEMO-2003",
+      "error": null
+    }
+  ]
+}

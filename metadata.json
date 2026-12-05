@@ -1,0 +1,10 @@
+{
+  "name": "Remix Project Sentinel",
+  "description": "AI-powered website error detection, root cause analysis, and controlled auto-repair reliability engineering platform.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

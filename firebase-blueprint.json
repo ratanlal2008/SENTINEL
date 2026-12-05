@@ -1,0 +1,128 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated Sentinel operator profile and RBAC role metadata.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 254 },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "enum": ["admin", "engineer", "viewer"], "maxLength": 20 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "createdAt", "updatedAt"]
+    },
+    "IncidentRecord": {
+      "title": "IncidentRecord",
+      "description": "Persistent website incident with classification, RCA summary, and workflow status.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "mode": { "type": "string", "enum": ["DEMO", "LIVE"], "maxLength": 10 },
+        "severity": { "type": "string", "enum": ["CRITICAL", "HIGH", "MEDIUM", "LOW", "INFORMATIONAL"], "maxLength": 20 },
+        "status": {
+          "type": "string",
+          "enum": [
+            "NEW",
+            "ANALYZING",
+            "ROOT_CAUSE_IDENTIFIED",
+            "FIX_GENERATED",
+            "TESTING",
+            "AWAITING_APPROVAL",
+            "APPLIED",
+            "VERIFIED",
+            "NEEDS_MORE_INFORMATION",
+            "TEST_FAILED",
+            "REPAIR_FAILED",
+            "ROLLED_BACK"
+          ],
+          "maxLength": 32
+        },
+        "service": { "type": "string", "maxLength": 80 },
+        "errorType": { "type": "string", "maxLength": 120 },
+        "errorMessage": { "type": "string", "maxLength": 2000 },
+        "primaryRootCause": { "type": "string", "maxLength": 2000 },
+        "confidenceScore": { "type": "number" },
+        "occurrenceCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "mode", "severity", "status", "service", "errorType", "errorMessage", "occurrenceCount", "createdAt", "updatedAt"]
+    },
+    "FixHistoryRecord": {
+      "title": "FixHistoryRecord",
+      "description": "Permanent record of debugging and repair activities for evidence-based retrieval.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "incidentId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "mode": { "type": "string", "enum": ["DEMO", "LIVE"], "maxLength": 10 },
+        "errorType": { "type": "string", "maxLength": 120 },
+        "rootCause": { "type": "string", "maxLength": 2000 },
+        "repairAction": { "type": "string", "maxLength": 500 },
+        "agentResponsible": { "type": "string", "maxLength": 100 },
+        "testResult": { "type": "string", "enum": ["PENDING", "PASSED", "FAILED", "SKIPPED"], "maxLength": 20 },
+        "deploymentStatus": { "type": "string", "enum": ["NOT_DEPLOYED", "SANDBOX", "STAGING", "PRODUCTION", "ROLLED_BACK"], "maxLength": 24 },
+        "finalOutcome": { "type": "string", "maxLength": 40 },
+        "diffSummary": { "type": "string", "maxLength": 4000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "incidentId", "mode", "errorType", "rootCause", "repairAction", "agentResponsible", "testResult", "deploymentStatus", "finalOutcome", "createdAt", "updatedAt"]
+    },
+    "AuditLogRecord": {
+      "title": "AuditLogRecord",
+      "description": "Immutable security and operational audit trail for Sentinel actions.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "action": { "type": "string", "maxLength": 120 },
+        "targetId": { "type": "string", "maxLength": 128 },
+        "details": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "ownerId", "action", "targetId", "details", "createdAt"]
+    },
+    "UserSettings": {
+      "title": "UserSettings",
+      "description": "Persisted operator preferences and guardrails.",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "operatingMode": { "type": "string", "enum": ["DEMO", "LIVE"], "maxLength": 10 },
+        "defaultRepairMode": { "type": "string", "enum": ["SUGGEST_ONLY", "SANDBOX_AUTO_REPAIR", "STAGING_REPAIR", "PRODUCTION_DEPLOYMENT"], "maxLength": 30 },
+        "retentionDays": { "type": "number" },
+        "autoRollbackOnHealthFail": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "operatingMode", "defaultRepairMode", "retentionDays", "autoRollbackOnHealthFail", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Authenticated operator profiles with PII restricted to owner or admin."
+    },
+    "/incidents/{incidentId}": {
+      "schema": { "$ref": "#/entities/IncidentRecord" },
+      "description": "Persisted incident records owned by the signed-in operator."
+    },
+    "/fixHistory/{fixId}": {
+      "schema": { "$ref": "#/entities/FixHistoryRecord" },
+      "description": "Permanent repair history and verified fix knowledge base."
+    },
+    "/auditLogs/{auditId}": {
+      "schema": { "$ref": "#/entities/AuditLogRecord" },
+      "description": "Immutable operational audit logs."
+    },
+    "/settings/{userId}": {
+      "schema": { "$ref": "#/entities/UserSettings" },
+      "description": "Per-user Project Sentinel operational settings."
+    }
+  }
+}
