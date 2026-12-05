@@ -7,20 +7,39 @@ export const SeverityLabel: React.FC<{ severity: Severity }> = ({ severity }) =>
     CRITICAL: { color: 'text-red-400', icon: <ShieldAlert className="w-3.5 h-3.5 shrink-0" />, label: 'Critical' },
     HIGH: { color: 'text-orange-400', icon: <AlertTriangle className="w-3.5 h-3.5 shrink-0" />, label: 'High' },
     MEDIUM: { color: 'text-amber-300', icon: <AlertTriangle className="w-3.5 h-3.5 shrink-0" />, label: 'Medium' },
-    LOW: { color: 'text-sky-400', icon: <Info className="w-3.5 h-3.5 shrink-0" />, label: 'Low' },
+    LOW: { color: 'text-[#16B9F4]', icon: <Info className="w-3.5 h-3.5 shrink-0" />, label: 'Low' },
     INFORMATIONAL: { color: 'text-slate-400', icon: <Info className="w-3.5 h-3.5 shrink-0" />, label: 'Info' },
   };
   const cfg = styles[severity] ?? styles.MEDIUM;
   return (
-    <span className={`inline-flex items-center gap-1.5 font-mono text-xs font-medium whitespace-nowrap ${cfg.color}`}>
+    <span className={`inline-flex items-center gap-1.5 text-[13px] font-medium whitespace-nowrap ${cfg.color}`}>
       {cfg.icon}
       <span>{cfg.label}</span>
     </span>
   );
 };
 
+function formatIncidentStatus(status: string): string {
+  const map: Record<string, string> = {
+    OPEN: 'Open',
+    ANALYZING: 'Analyzing',
+    ROOT_CAUSE_IDENTIFIED: 'Root Cause Found',
+    FIX_GENERATED: 'Fix Generated',
+    TESTING: 'Testing',
+    TEST_FAILED: 'Test Failed',
+    AWAITING_APPROVAL: 'Approval Required',
+    APPLIED: 'Applied',
+    VERIFIED: 'Verified',
+    ROLLED_BACK: 'Rolled Back',
+    REPAIR_FAILED: 'Failed',
+    NEEDS_MORE_INFORMATION: 'Needs Info',
+    DETECTED: 'Detected',
+  };
+  return map[status] ?? status.replace(/_/g, ' ').toLowerCase().replace(/\b\w/g, (c) => c.toUpperCase());
+}
+
 export const IncidentStatusLabel: React.FC<{ status: IncidentStatus | string }> = ({ status }) => {
-  const formatted = status.replace(/_/g, ' ');
+  const formatted = formatIncidentStatus(status);
   let color = 'text-slate-300';
   let icon: React.ReactNode = <Clock className="w-3.5 h-3.5 shrink-0" />;
 
@@ -31,15 +50,20 @@ export const IncidentStatusLabel: React.FC<{ status: IncidentStatus | string }> 
     color = 'text-red-400';
     icon = <XCircle className="w-3.5 h-3.5 shrink-0" />;
   } else if (status === 'AWAITING_APPROVAL' || status === 'NEEDS_MORE_INFORMATION') {
-    color = 'text-amber-400';
+    color = 'text-amber-300';
     icon = <AlertTriangle className="w-3.5 h-3.5 shrink-0" />;
-  } else if (status === 'ANALYZING' || status === 'TESTING' || status === 'ROOT_CAUSE_IDENTIFIED' || status === 'FIX_GENERATED') {
-    color = 'text-sky-400';
+  } else if (
+    status === 'ANALYZING' ||
+    status === 'TESTING' ||
+    status === 'ROOT_CAUSE_IDENTIFIED' ||
+    status === 'FIX_GENERATED'
+  ) {
+    color = 'text-[#16B9F4]';
     icon = <Clock className="w-3.5 h-3.5 shrink-0" />;
   }
 
   return (
-    <span className={`inline-flex items-center gap-1.5 font-mono text-xs font-medium whitespace-nowrap ${color}`}>
+    <span className={`inline-flex items-center gap-1.5 text-[13px] font-medium whitespace-nowrap ${color}`}>
       {icon}
       <span>{formatted}</span>
     </span>
@@ -48,14 +72,14 @@ export const IncidentStatusLabel: React.FC<{ status: IncidentStatus | string }> 
 
 export const ConnectionStatusLabel: React.FC<{ status: ConnectionStatus }> = ({ status }) => {
   const map: Record<ConnectionStatus, { color: string; dot: string; label: string }> = {
-    CONNECTED: { color: 'text-emerald-400', dot: 'bg-emerald-400', label: 'CONNECTED' },
-    DISCONNECTED: { color: 'text-slate-400', dot: 'bg-slate-500', label: 'DISCONNECTED' },
-    CONFIGURATION_REQUIRED: { color: 'text-amber-400', dot: 'bg-amber-400', label: 'CONFIGURATION REQUIRED' },
-    ERROR: { color: 'text-red-400', dot: 'bg-red-400', label: 'ERROR' },
+    CONNECTED: { color: 'text-emerald-400', dot: 'bg-emerald-400', label: 'Connected' },
+    DISCONNECTED: { color: 'text-slate-400', dot: 'bg-slate-500', label: 'Disconnected' },
+    CONFIGURATION_REQUIRED: { color: 'text-amber-300', dot: 'bg-amber-400', label: 'Configuration Required' },
+    ERROR: { color: 'text-red-400', dot: 'bg-red-400', label: 'Connection Failed' },
   };
   const cfg = map[status];
   return (
-    <span className={`inline-flex items-center gap-1.5 font-mono text-xs font-medium whitespace-nowrap ${cfg.color}`}>
+    <span className={`inline-flex items-center gap-2 text-[13px] font-medium whitespace-nowrap ${cfg.color}`}>
       <span aria-hidden="true" className={`w-2 h-2 rounded-full shrink-0 ${cfg.dot}`} />
       <span>{cfg.label}</span>
     </span>
@@ -94,19 +118,21 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#040710]/75 backdrop-blur-xs"
       role="dialog"
       aria-modal="true"
       aria-labelledby="confirm-dialog-title"
     >
-      <div className="w-full max-w-md bg-[#0F172A] border border-slate-700 rounded-lg p-6 space-y-4">
-        <h3 id="confirm-dialog-title" className="text-base font-semibold text-slate-100">
-          {title}
-        </h3>
-        <p className="text-sm text-slate-300 leading-relaxed">{description}</p>
+      <div className="w-full max-w-md surface-elevated p-6 space-y-5 animate-modal-enter">
+        <div className="space-y-2">
+          <h3 id="confirm-dialog-title" className="text-[17px] font-semibold text-[#F1F5FA]">
+            {title}
+          </h3>
+          <p className="text-[14px] text-[#94A3B8] leading-relaxed">{description}</p>
+        </div>
         {requireReason && onReasonChange && (
-          <div className="space-y-1.5">
-            <label htmlFor="confirm-reason-input" className="block text-xs font-medium text-slate-300">
+          <div className="space-y-2">
+            <label htmlFor="confirm-reason-input" className="block text-[13px] font-medium text-slate-300">
               Reason (recorded in audit log &amp; fix history)
             </label>
             <input
@@ -115,16 +141,16 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
               value={reasonValue}
               onChange={(e) => onReasonChange(e.target.value)}
               placeholder="e.g., Elevated latency observed after staging deploy"
-              className="w-full px-3 py-2 text-sm bg-[#090F1D] border border-slate-700 rounded-md text-slate-100 focus:outline-none focus:border-sky-500"
+              className="w-full px-3.5 py-2.5 text-[14px] bg-[#0B1220] border border-slate-700/80 rounded-[10px] text-[#F1F5FA] placeholder:text-slate-500 focus:outline-none focus:border-[#16B9F4]"
             />
           </div>
         )}
-        <div className="flex items-center justify-end gap-3 pt-2">
+        <div className="flex items-center justify-end gap-3 pt-1">
           <button
             type="button"
             onClick={onCancel}
             disabled={busy}
-            className="px-4 py-2 text-sm font-medium text-slate-300 hover:text-white bg-slate-800 hover:bg-slate-700 rounded-md transition-colors whitespace-nowrap"
+            className="btn-secondary-tactile px-4 h-10 text-[13.5px] font-medium rounded-[10px] whitespace-nowrap"
           >
             Cancel
           </button>
@@ -132,8 +158,10 @@ export const ConfirmDialog: React.FC<ConfirmDialogProps> = ({
             type="button"
             onClick={onConfirm}
             disabled={confirmDisabled}
-            className={`px-4 py-2 text-sm font-medium text-white rounded-md transition-colors whitespace-nowrap disabled:opacity-50 ${
-              variant === 'danger' ? 'bg-red-600 hover:bg-red-500' : 'bg-sky-600 hover:bg-sky-500'
+            className={`px-4 h-10 text-[13.5px] font-semibold rounded-[10px] transition-colors whitespace-nowrap disabled:opacity-45 ${
+              variant === 'danger'
+                ? 'bg-red-500 hover:bg-red-400 text-slate-950'
+                : 'btn-primary-tactile'
             }`}
           >
             {busy ? 'Processing...' : confirmLabel}

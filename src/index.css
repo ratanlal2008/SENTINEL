@@ -1,43 +1,277 @@
 @import "tailwindcss";
 
-@theme {
-  --font-display: "Plus Jakarta Sans", "Noto Sans Tamil", "Noto Sans Devanagari", "Noto Sans Telugu", "Noto Sans Kannada", "Noto Sans Malayalam", system-ui, -apple-system, sans-serif;
-  --font-sans: "Manrope", "Noto Sans Tamil", "Noto Sans Devanagari", "Noto Sans Telugu", "Noto Sans Kannada", "Noto Sans Malayalam", system-ui, -apple-system, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-}
-
 @layer base {
-  html {
-    font-family: var(--font-sans);
-    background-color: #090f1d;
-    color: #e2e8f0;
+  :root {
+    --bg-canvas: #080d18;
+    --bg-sidebar: #0d1524;
+    --bg-card: #121d30;
+    --bg-elevated: #17243a;
+    --border-subtle: rgba(148, 163, 184, 0.14);
+    --border-strong: rgba(148, 163, 184, 0.24);
+    --text-primary: #f1f5fa;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --accent-primary: #16b9f4;
+    --accent-secondary: #8b7cff;
+    --status-success: #34d399;
+    --status-warning: #fbbf24;
+    --status-critical: #f87171;
+    color-scheme: dark;
   }
 
-  h1, h2, h3, h4 {
-    font-family: var(--font-display);
-    text-wrap: balance;
+  html,
+  body,
+  #root {
+    min-height: 100%;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family:
+      'Manrope',
+      'Plus Jakarta Sans',
+      'Noto Sans Tamil',
+      'Noto Sans Devanagari',
+      'Noto Sans Telugu',
+      'Noto Sans Kannada',
+      'Noto Sans Malayalam',
+      -apple-system,
+      BlinkMacSystemFont,
+      sans-serif;
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 
-  code, pre, .tabular-nums {
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family:
+      'Plus Jakarta Sans',
+      'Manrope',
+      'Noto Sans Tamil',
+      'Noto Sans Devanagari',
+      'Noto Sans Telugu',
+      'Noto Sans Kannada',
+      'Noto Sans Malayalam',
+      sans-serif;
+    letter-spacing: -0.015em;
+  }
+
+  code,
+  pre,
+  kbd,
+  samp,
+  .font-mono {
+    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+
+  .tabular-nums {
     font-variant-numeric: tabular-nums;
   }
 }
 
-/* Subtle custom dark scrollbar */
-::-webkit-scrollbar {
+/* Selective modern skeuomorphism & clean surface depth */
+.surface-card {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  border-radius: 14px;
+}
+
+.surface-elevated {
+  background: linear-gradient(180deg, #162339 0%, #121d30 100%);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-radius: 14px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 10px 28px -18px rgba(2, 6, 23, 0.85);
+}
+
+.surface-inset {
+  background-color: #0b1220;
+  border: 1px solid rgba(148, 163, 184, 0.12);
+  border-radius: 10px;
+}
+
+.gemini-composer {
+  background: linear-gradient(180deg, #17243a 0%, #121d30 100%);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  border-radius: 22px;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 14px 36px -18px rgba(2, 6, 23, 0.9);
+  transition:
+    border-color 180ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 180ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.gemini-composer:focus-within {
+  border-color: rgba(22, 185, 244, 0.55);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 0 0 3px rgba(22, 185, 244, 0.12),
+    0 16px 38px -18px rgba(2, 6, 23, 0.95);
+}
+
+.btn-primary-tactile {
+  background: linear-gradient(180deg, #22c3fa 0%, #11a8e0 100%);
+  color: #041320;
+  font-weight: 600;
+  border: 1px solid rgba(125, 224, 255, 0.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    0 6px 16px -8px rgba(22, 185, 244, 0.55);
+  transition:
+    transform 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    filter 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    opacity 160ms ease;
+}
+
+.btn-primary-tactile:hover:not(:disabled) {
+  filter: brightness(1.06);
+}
+
+.btn-primary-tactile:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.btn-secondary-tactile {
+  background: linear-gradient(180deg, #1a2942 0%, #142036 100%);
+  color: #e2e8f0;
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.06),
+    0 4px 12px -8px rgba(2, 6, 23, 0.75);
+  transition:
+    background-color 160ms ease,
+    border-color 160ms ease,
+    color 160ms ease,
+    transform 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.btn-secondary-tactile:hover:not(:disabled) {
+  border-color: rgba(148, 163, 184, 0.34);
+  color: #f8fafc;
+}
+
+.btn-secondary-tactile:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.control-segment {
+  background-color: #0b1220;
+  border: 1px solid rgba(148, 163, 184, 0.14);
+  box-shadow: inset 0 1px 2px rgba(2, 6, 23, 0.55);
+}
+
+.tactile-switch {
+  box-shadow: inset 0 1px 3px rgba(2, 6, 23, 0.6);
+  transition: background-color 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tactile-switch-thumb {
+  box-shadow:
+    0 1px 3px rgba(2, 6, 23, 0.55),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  transition: transform 200ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Smooth subtle motion */
+@keyframes pageEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes modalEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes drawerSlideIn {
+  from {
+    opacity: 0.4;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes typingPulse {
+  0%,
+  80%,
+  100% {
+    opacity: 0.3;
+    transform: translateY(0);
+  }
+  40% {
+    opacity: 1;
+    transform: translateY(-2px);
+  }
+}
+
+.animate-page-enter {
+  animation: pageEnter 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-modal-enter {
+  animation: modalEnter 200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-drawer-in {
+  animation: drawerSlideIn 220ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.typing-dot {
+  animation: typingPulse 1.2s infinite ease-in-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-page-enter,
+  .animate-modal-enter,
+  .animate-drawer-in,
+  .typing-dot {
+    animation: none !important;
+  }
+
+  * {
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Refined dark scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #24344f transparent;
+}
+
+*::-webkit-scrollbar {
   width: 7px;
   height: 7px;
 }
 
-::-webkit-scrollbar-track {
-  background: #0b1222;
+*::-webkit-scrollbar-track {
+  background: transparent;
 }
 
-::-webkit-scrollbar-thumb {
-  background: #24324c;
-  border-radius: 4px;
+*::-webkit-scrollbar-thumb {
+  background-color: #24344f;
+  border-radius: 9999px;
 }
 
-::-webkit-scrollbar-thumb:hover {
-  background: #33476b;
+*::-webkit-scrollbar-thumb:hover {
+  background-color: #33486b;
 }

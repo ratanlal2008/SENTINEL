@@ -20,22 +20,20 @@ const CodeBlock: React.FC<{ language: string; code: string }> = ({ language, cod
   };
 
   return (
-    <div className="my-2.5 rounded-lg border border-slate-700/90 bg-[#060B15] overflow-hidden">
-      <div className="flex items-center justify-between px-3 py-1.5 bg-[#0D1628] border-b border-slate-800">
-        <span className="font-mono text-[11px] uppercase tracking-wider text-sky-400">
-          {language || 'code'}
-        </span>
+    <div className="my-3 rounded-[12px] border border-slate-800 bg-[#0B1220] overflow-hidden">
+      <div className="flex items-center justify-between px-4 py-2 bg-[#0D1524] border-b border-slate-800/80">
+        <span className="font-mono text-[12px] text-[#94A3B8]">{language || 'code'}</span>
         <button
           type="button"
           onClick={handleCopy}
           aria-label={`Copy ${language || 'code'} snippet`}
-          className="inline-flex items-center gap-1.5 px-2 py-0.5 text-[11px] font-medium text-slate-300 hover:text-white bg-slate-800/80 hover:bg-slate-700 rounded transition-colors"
+          className="inline-flex items-center gap-1.5 px-2.5 py-1 text-[12px] font-medium text-slate-300 hover:text-white hover:bg-[#17243A] rounded-[8px] transition-colors"
         >
-          {copied ? <Check className="w-3 h-3 text-emerald-400" /> : <Copy className="w-3 h-3" />}
-          {copied ? 'Copied' : 'Copy Code'}
+          {copied ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
+          <span>{copied ? 'Copied' : 'Copy'}</span>
         </button>
       </div>
-      <pre className="p-3 text-xs font-mono text-slate-200 overflow-x-auto leading-relaxed whitespace-pre">
+      <pre className="p-4 text-[13px] font-mono text-slate-200 overflow-x-auto leading-relaxed whitespace-pre">
         <code>{code}</code>
       </pre>
     </div>
@@ -47,7 +45,6 @@ function renderInlineTokens(
   onSelectIncident?: (incidentId: string) => void,
   keyPrefix = 'in'
 ): React.ReactNode[] {
-  // Tokenize inline code, bold, incident IDs, and severity keywords safely
   const tokenRegex =
     /(`[^`]+`|\*\*[^*]+\*\*|\bINC-(?:DEMO|LIVE)-\d+\b|\b(?:CRITICAL|HIGH|MEDIUM|LOW|VERIFIED|ROLLED_BACK)\b)/g;
 
@@ -67,14 +64,14 @@ function renderInlineTokens(
       nodes.push(
         <code
           key={k}
-          className="px-1.5 py-0.5 mx-0.5 rounded bg-slate-800/90 border border-slate-700/80 font-mono text-[12px] text-sky-300"
+          className="px-1.5 py-0.5 mx-0.5 rounded-[6px] bg-[#121D30] border border-slate-800 font-mono text-[13px] text-[#16B9F4]"
         >
           {token.slice(1, -1)}
         </code>
       );
     } else if (token.startsWith('**') && token.endsWith('**')) {
       nodes.push(
-        <strong key={k} className="font-semibold text-slate-100">
+        <strong key={k} className="font-semibold text-[#F1F5FA]">
           {renderInlineTokens(token.slice(2, -2), onSelectIncident, `${k}_b`)}
         </strong>
       );
@@ -85,69 +82,51 @@ function renderInlineTokens(
             key={k}
             type="button"
             onClick={() => onSelectIncident(token)}
-            className="inline-flex items-center px-1.5 py-0.5 mx-0.5 rounded bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 font-mono text-[11px] font-semibold text-sky-300 transition-colors"
+            className="inline-flex items-center font-mono text-[13px] font-medium text-[#16B9F4] hover:text-sky-300 underline underline-offset-2 mx-0.5 transition-colors"
           >
             {token}
           </button>
         );
       } else {
         nodes.push(
-          <span key={k} className="font-mono text-sky-300 font-semibold">
+          <span key={k} className="font-mono text-[#16B9F4] font-medium">
             {token}
           </span>
         );
       }
     } else if (token === 'CRITICAL') {
       nodes.push(
-        <span
-          key={k}
-          className="inline-block px-1.5 py-0.5 mx-0.5 rounded bg-red-500/20 border border-red-500/40 font-mono text-[11px] font-semibold text-red-300"
-        >
+        <span key={k} className="font-mono text-[13px] font-semibold text-red-400">
           CRITICAL
         </span>
       );
     } else if (token === 'HIGH') {
       nodes.push(
-        <span
-          key={k}
-          className="inline-block px-1.5 py-0.5 mx-0.5 rounded bg-amber-500/20 border border-amber-500/40 font-mono text-[11px] font-semibold text-amber-300"
-        >
+        <span key={k} className="font-mono text-[13px] font-semibold text-orange-400">
           HIGH
         </span>
       );
     } else if (token === 'MEDIUM') {
       nodes.push(
-        <span
-          key={k}
-          className="inline-block px-1.5 py-0.5 mx-0.5 rounded bg-sky-500/15 border border-sky-500/35 font-mono text-[11px] font-semibold text-sky-300"
-        >
+        <span key={k} className="font-mono text-[13px] font-semibold text-amber-300">
           MEDIUM
         </span>
       );
     } else if (token === 'LOW') {
       nodes.push(
-        <span
-          key={k}
-          className="inline-block px-1.5 py-0.5 mx-0.5 rounded bg-slate-700/70 border border-slate-600 font-mono text-[11px] font-semibold text-slate-300"
-        >
+        <span key={k} className="font-mono text-[13px] font-semibold text-[#16B9F4]">
           LOW
         </span>
       );
     } else if (token === 'VERIFIED') {
       nodes.push(
-        <span
-          key={k}
-          className="inline-block px-1.5 py-0.5 mx-0.5 rounded bg-emerald-500/20 border border-emerald-500/40 font-mono text-[11px] font-semibold text-emerald-300"
-        >
+        <span key={k} className="font-mono text-[13px] font-semibold text-emerald-400">
           VERIFIED
         </span>
       );
     } else if (token === 'ROLLED_BACK') {
       nodes.push(
-        <span
-          key={k}
-          className="inline-block px-1.5 py-0.5 mx-0.5 rounded bg-amber-500/20 border border-amber-500/40 font-mono text-[11px] font-semibold text-amber-300"
-        >
+        <span key={k} className="font-mono text-[13px] font-semibold text-amber-300">
           ROLLED_BACK
         </span>
       );
@@ -166,7 +145,6 @@ function renderInlineTokens(
 }
 
 export const MarkdownMessage: React.FC<MarkdownMessageProps> = ({ content, onSelectIncident }) => {
-  // Split fenced code blocks first so code is never misparsed as markdown headings or lists
   const segments: Array<{ type: 'code' | 'text'; content: string; language?: string }> = [];
   const fenceRegex = /```([a-zA-Z0-9_-]*)\n([\s\S]*?)```/g;
   let lastIndex = 0;
@@ -189,7 +167,7 @@ export const MarkdownMessage: React.FC<MarkdownMessageProps> = ({ content, onSel
   }
 
   return (
-    <div className="space-y-2 text-sm leading-relaxed text-slate-200 break-words">
+    <div className="space-y-3 text-[14.5px] leading-[1.68] text-[#E2E8F0] break-words">
       {segments.map((seg, segIdx) => {
         if (seg.type === 'code') {
           return <CodeBlock key={`code_${segIdx}`} language={seg.language ?? 'code'} code={seg.content} />;
@@ -208,7 +186,7 @@ export const MarkdownMessage: React.FC<MarkdownMessageProps> = ({ content, onSel
             continue;
           }
 
-          // Markdown Table detection
+          // Markdown Table
           if (
             trimmed.startsWith('|') &&
             i + 1 < lines.length &&
@@ -222,7 +200,7 @@ export const MarkdownMessage: React.FC<MarkdownMessageProps> = ({ content, onSel
                 .map((c) => c.trim());
 
             const headers = parseRow(line);
-            i += 2; // skip header + separator
+            i += 2;
             const rows: string[][] = [];
             while (i < lines.length && lines[i].trim().startsWith('|')) {
               rows.push(parseRow(lines[i]));
@@ -230,22 +208,22 @@ export const MarkdownMessage: React.FC<MarkdownMessageProps> = ({ content, onSel
             }
 
             elements.push(
-              <div key={`tbl_${segIdx}_${i}`} className="my-2.5 overflow-x-auto rounded-lg border border-slate-800">
-                <table className="w-full text-xs text-left border-collapse">
-                  <thead className="bg-[#0D1628] text-slate-300 border-b border-slate-800">
+              <div key={`tbl_${segIdx}_${i}`} className="my-3 overflow-x-auto rounded-[10px] border border-slate-800">
+                <table className="w-full text-[13px] text-left border-collapse">
+                  <thead className="bg-[#0D1524] text-[#94A3B8] border-b border-slate-800">
                     <tr>
                       {headers.map((h, hIdx) => (
-                        <th key={hIdx} className="px-3 py-2 font-semibold whitespace-nowrap">
+                        <th key={hIdx} className="px-3.5 py-2.5 font-medium whitespace-nowrap">
                           {renderInlineTokens(h, onSelectIncident, `th_${hIdx}`)}
                         </th>
                       ))}
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-slate-800/80 bg-[#080F1E]">
+                  <tbody className="divide-y divide-slate-800/70 bg-[#0B1220]">
                     {rows.map((row, rIdx) => (
-                      <tr key={rIdx} className="hover:bg-slate-800/30">
+                      <tr key={rIdx} className="hover:bg-[#121D30]/60">
                         {row.map((cell, cIdx) => (
-                          <td key={cIdx} className="px-3 py-2 text-slate-300 align-top">
+                          <td key={cIdx} className="px-3.5 py-2.5 text-slate-200 align-top">
                             {renderInlineTokens(cell, onSelectIncident, `td_${rIdx}_${cIdx}`)}
                           </td>
                         ))}
@@ -258,22 +236,20 @@ export const MarkdownMessage: React.FC<MarkdownMessageProps> = ({ content, onSel
             continue;
           }
 
-          // Horizontal rules
           if (/^[-*_]{2,}\s*$/.test(trimmed)) {
-            elements.push(<hr key={`hr_${segIdx}_${i}`} className="border-slate-800 my-2" />);
+            elements.push(<hr key={`hr_${segIdx}_${i}`} className="border-slate-800/80 my-3" />);
             i += 1;
             continue;
           }
 
-          // Headings
           const headingMatch = trimmed.match(/^(#{1,4})\s+(.+)$/);
           if (headingMatch) {
             const level = headingMatch[1].length;
             const headingText = headingMatch[2];
             const cls =
               level <= 2
-                ? 'text-base font-semibold text-white pt-1.5'
-                : 'text-sm font-semibold text-sky-300 pt-1';
+                ? 'text-[16px] font-semibold text-[#F1F5FA] pt-2'
+                : 'text-[14.5px] font-semibold text-[#16B9F4] pt-1.5';
             elements.push(
               <div key={`h_${segIdx}_${i}`} className={cls}>
                 {renderInlineTokens(headingText, onSelectIncident, `h_${i}`)}
@@ -283,7 +259,6 @@ export const MarkdownMessage: React.FC<MarkdownMessageProps> = ({ content, onSel
             continue;
           }
 
-          // Bullet lists
           if (/^[-*•]\s+/.test(trimmed)) {
             const items: string[] = [];
             while (i < lines.length && /^[-*•]\s+/.test(lines[i].trim())) {
@@ -291,7 +266,7 @@ export const MarkdownMessage: React.FC<MarkdownMessageProps> = ({ content, onSel
               i += 1;
             }
             elements.push(
-              <ul key={`ul_${segIdx}_${i}`} className="list-disc pl-5 space-y-1 text-slate-200">
+              <ul key={`ul_${segIdx}_${i}`} className="list-disc pl-5 space-y-1.5 text-[#E2E8F0]">
                 {items.map((item, idx) => (
                   <li key={idx}>{renderInlineTokens(item, onSelectIncident, `li_${i}_${idx}`)}</li>
                 ))}
@@ -300,7 +275,6 @@ export const MarkdownMessage: React.FC<MarkdownMessageProps> = ({ content, onSel
             continue;
           }
 
-          // Ordered lists
           if (/^\d+\.\s+/.test(trimmed)) {
             const items: string[] = [];
             while (i < lines.length && /^\d+\.\s+/.test(lines[i].trim())) {
@@ -308,7 +282,7 @@ export const MarkdownMessage: React.FC<MarkdownMessageProps> = ({ content, onSel
               i += 1;
             }
             elements.push(
-              <ol key={`ol_${segIdx}_${i}`} className="list-decimal pl-5 space-y-1 text-slate-200">
+              <ol key={`ol_${segIdx}_${i}`} className="list-decimal pl-5 space-y-1.5 text-[#E2E8F0]">
                 {items.map((item, idx) => (
                   <li key={idx}>{renderInlineTokens(item, onSelectIncident, `oli_${i}_${idx}`)}</li>
                 ))}
@@ -317,9 +291,8 @@ export const MarkdownMessage: React.FC<MarkdownMessageProps> = ({ content, onSel
             continue;
           }
 
-          // Standard paragraph
           elements.push(
-            <p key={`p_${segIdx}_${i}`} className="text-slate-200">
+            <p key={`p_${segIdx}_${i}`} className="text-[#E2E8F0]">
               {renderInlineTokens(trimmed, onSelectIncident, `p_${i}`)}
             </p>
           );

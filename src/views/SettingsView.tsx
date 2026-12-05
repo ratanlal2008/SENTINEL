@@ -1,9 +1,103 @@
 import React, { useEffect, useState } from 'react';
-import { Check, Copy, LogIn, LogOut, RotateCcw, ShieldCheck } from 'lucide-react';
+import {
+  Activity,
+  Bell,
+  Bot,
+  Check,
+  Copy,
+  Database,
+  HardDriveDownload,
+  Lock,
+  LogIn,
+  LogOut,
+  RotateCcw,
+  Save,
+  Settings,
+  ShieldCheck,
+} from 'lucide-react';
 import { useSentinel } from '../context/SentinelContext';
 import { sentinelApi } from '../lib/api';
 import type { AuditEvent, RepairMode } from '../shared/types';
 import { persistSettingsToFirestore } from '../lib/firestoreSync';
+
+type SettingsTab =
+  | 'general'
+  | 'ai-agents'
+  | 'monitoring'
+  | 'recovery-safety'
+  | 'notifications'
+  | 'database-storage'
+  | 'security';
+
+const SETTINGS_TABS: Array<{ id: SettingsTab; label: string; icon: React.ComponentType<{ className?: string }> }> = [
+  { id: 'general', label: 'General', icon: Settings },
+  { id: 'ai-agents', label: 'AI & Agents', icon: Bot },
+  { id: 'monitoring', label: 'Monitoring', icon: Activity },
+  { id: 'recovery-safety', label: 'Recovery & Safety', icon: ShieldCheck },
+  { id: 'notifications', label: 'Notifications', icon: Bell },
+  { id: 'database-storage', label: 'Database & Storage', icon: Database },
+  { id: 'security', label: 'Security', icon: Lock },
+];
+
+interface NotificationPrefs {
+  criticalAlerts: boolean;
+  websiteAlerts: boolean;
+  recoverySummary: boolean;
+}
+
+const NOTIF_STORAGE_KEY = 'sentinel_notification_prefs_v1';
+
+function loadNotifPrefs(): NotificationPrefs {
+  try {
+    const raw = window.localStorage.getItem(NOTIF_STORAGE_KEY);
+    if (raw) {
+      const parsed = JSON.parse(raw) as Partial<NotificationPrefs>;
+      return {
+        criticalAlerts: parsed.criticalAlerts ?? true,
+        websiteAlerts: parsed.websiteAlerts ?? true,
+        recoverySummary: parsed.recoverySummary ?? true,
+      };
+    }
+  } catch {
+    // Ignore storage read failures
+  }
+  return { criticalAlerts: true, websiteAlerts: true, recoverySummary: true };
+}
+
+interface ToggleRowProps {
+  title: string;
+  description: string;
+  checked: boolean;
+  disabled?: boolean;
+  onChange: (next: boolean) => void;
+}
+
+const ToggleRow: React.FC<ToggleRowProps> = ({ title, description, checked, disabled, onChange }) => (
+  <div className="surface-inset p-4 flex items-center justify-between gap-4">
+    <div>
+      <div className="text-[14.5px] font-medium text-[#F1F5FA]">{title}</div>
+      <p className="text-[13px] text-[#94A3B8] mt-0.5 leading-relaxed">{description}</p>
+    </div>
+    <button
+      type="button"
+      role="switch"
+      aria-checked={checked}
+      aria-label={title}
+      disabled={disabled}
+      onClick={() => onChange(!checked)}
+      className={`tactile-switch relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full p-0.5 focus:outline-none focus:ring-2 focus:ring-[#16B9F4] disabled:opacity-45 ${
+        checked ? 'bg-[#16B9F4]' : 'bg-slate-700'
+      }`}
+    >
+      <span
+        aria-hidden="true"
+        className={`tactile-switch-thumb pointer-events-none inline-block h-5 w-5 rounded-full bg-white ${
+          checked ? 'translate-x-5' : 'translate-x-0'
+        }`}
+      />
+    </button>
+  </div>
+);
 
 export const SettingsView: React.FC = () => {
   const {
@@ -11,6 +105,15 @@ export const SettingsView: React.FC = () => {
     setOperatingMode,
     settings,
     refreshSettings,
+    sseStatus,
+    notifications,
+    clearNotifications,
+    hawkeyeStatus,
+    refreshHawkeyeStatus,
+    toggleHawkeyeEnabled,
+    learningDashboard,
+    refreshLearningDashboard,
+    toggleLearningAgentEnabled,
     user,
     userRole,
     setDemoRole,
@@ -24,11 +127,22 @@ export const SettingsView: React.FC = () => {
     showToast,
   } = useSentinel();
 
+  const [activeTab, setActiveTab] = useState<SettingsTab>('general');
   const [auditLogs, setAuditLogs] = useState<AuditEvent[]>([]);
   const [testingGemini, setTestingGemini] = useState(false);
   const [geminiTestMsg, setGeminiTestMsg] = useState<string | null>(null);
   const [copiedCurl, setCopiedCurl] = useState(false);
   const [resetting, setResetting] = useState(false);
+  const [busyAction, setBusyAction] = useState<string | null>(null);
+
+  // Storage & retention local drafts
+  const [retentionDays, setRetentionDays] = useState<number>(90);
+  const [retentionRecords, setRetentionRecords] = useState<number>(2000);
+  const [maxLogsDraft, setMaxLogsDraft] = useState<number>(500);
+  const [maxIncidentsDraft, setMaxIncidentsDraft] = useState<number>(200);
+
+  // Notification preferences persisted to localStorage
+  const [notifPrefs, setNotifPrefs] = useState<NotificationPrefs>(() => loadNotifPrefs());
 
   useEffect(() => {
     sentinelApi
@@ -37,7 +151,40 @@ export const SettingsView: React.FC = () => {
       .catch(() => undefined);
   }, [operatingMode, dataRevision]);
 
-  const handleSaveSetting = async (patch: Partial<{ defaultRepairMode: RepairMode; autoRollbackOnHealthFail: boolean; retentionMaxLogs: number }>) => {
+  useEffect(() => {
+    if (learningDashboard?.config) {
+      setRetentionDays(learningDashboard.config.retentionMaxDays);
+      setRetentionRecords(learningDashboard.config.retentionMaxRecords);
+    }
+  }, [learningDashboard?.config]);
+
+  useEffect(() => {
+    if (settings) {
+      setMaxLogsDraft(settings.retentionMaxLogs);
+      setMaxIncidentsDraft(settings.retentionMaxIncidents);
+    }
+  }, [settings]);
+
+  const updateNotifPref = (key: keyof NotificationPrefs, value: boolean) => {
+    const next = { ...notifPrefs, [key]: value };
+    setNotifPrefs(next);
+    try {
+      window.localStorage.setItem(NOTIF_STORAGE_KEY, JSON.stringify(next));
+    } catch {
+      // Ignore storage write errors
+    }
+    showToast('success', 'Notification preference saved.');
+  };
+
+  const handleSaveSetting = async (
+    patch: Partial<{
+      defaultRepairMode: RepairMode;
+      autoRollbackOnHealthFail: boolean;
+      retentionMaxLogs: number;
+      retentionMaxIncidents: number;
+    }>
+  ) => {
+    setBusyAction('settings');
     try {
       const res = await sentinelApi.updateSettings(patch);
       await refreshSettings();
@@ -50,6 +197,76 @@ export const SettingsView: React.FC = () => {
       showToast('success', 'Operational settings updated.');
     } catch (err) {
       showToast('error', err instanceof Error ? err.message : 'Failed to update settings');
+    } finally {
+      setBusyAction(null);
+    }
+  };
+
+  const handleToggleMonitoringReceiver = async (nextActive: boolean) => {
+    setBusyAction('monitoring');
+    try {
+      if (nextActive) {
+        await sentinelApi.startMonitoring(operatingMode);
+        showToast('success', `Live monitoring receiver started (${operatingMode} mode).`);
+      } else {
+        await sentinelApi.stopMonitoring(operatingMode);
+        showToast('info', 'Live monitoring receiver paused.');
+      }
+      await refreshSettings();
+      bumpRevision();
+    } catch (err) {
+      showToast('error', err instanceof Error ? err.message : 'Unable to update monitoring state');
+    } finally {
+      setBusyAction(null);
+    }
+  };
+
+  const handleUpdateHawkeyeToggleField = async (
+    field: 'autoInvestigateIncidents' | 'autoRepairAuthorizedWebsites' | 'autoRollbackOnFailure',
+    value: boolean
+  ) => {
+    setBusyAction(field);
+    try {
+      await sentinelApi.updateHawkeyeConfig({ [field]: value }, operatingMode);
+      await refreshHawkeyeStatus();
+      showToast('success', 'HAWKEYE policy updated.');
+    } catch (err) {
+      showToast('error', err instanceof Error ? err.message : 'Failed to update HAWKEYE configuration');
+    } finally {
+      setBusyAction(null);
+    }
+  };
+
+  const handleBackupSqlite = async () => {
+    setBusyAction('backup');
+    try {
+      const res = await sentinelApi.createLearningBackup(operatingMode);
+      await refreshLearningDashboard();
+      showToast('success', `SQLite operational memory backup saved (${res.backup.fileName}).`);
+    } catch (err) {
+      showToast('error', err instanceof Error ? err.message : 'SQLite backup failed');
+    } finally {
+      setBusyAction(null);
+    }
+  };
+
+  const handleSaveRetention = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setBusyAction('retention');
+    try {
+      await Promise.all([
+        sentinelApi.updateLearningRetention(retentionDays, retentionRecords, operatingMode),
+        sentinelApi.updateSettings({
+          retentionMaxLogs: maxLogsDraft,
+          retentionMaxIncidents: maxIncidentsDraft,
+        }),
+      ]);
+      await Promise.all([refreshLearningDashboard(), refreshSettings()]);
+      showToast('success', 'Database & log retention policies saved.');
+    } catch (err) {
+      showToast('error', err instanceof Error ? err.message : 'Failed to update retention policies');
+    } finally {
+      setBusyAction(null);
     }
   };
 
@@ -79,7 +296,7 @@ export const SettingsView: React.FC = () => {
     try {
       await sentinelApi.resetDemoData();
       bumpRevision();
-      showToast('success', 'Demo dataset restored cleanly (Live Mode data untouched).');
+      showToast('success', 'Demo dataset restored cleanly (Live mode data untouched).');
     } catch (err) {
       showToast('error', err instanceof Error ? err.message : 'Failed to reset demo data');
     } finally {
@@ -103,237 +320,569 @@ export const SettingsView: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6">
-      <div className="pb-4 border-b border-slate-800/80">
-        <h1 className="text-2xl font-bold text-slate-100 tracking-tight">Settings, Security &amp; API Reference</h1>
-        <p className="text-sm text-slate-400 mt-1">
-          Manage Firebase Authentication, role-based access control, Demo/Live mode, repair safety policies, and external REST/SSE consumption.
+    <div className="space-y-6 pb-14">
+      {/* Header */}
+      <div>
+        <h1 className="text-[26px] sm:text-[28px] font-bold text-[#F1F5FA] tracking-tight leading-tight">
+          Settings
+        </h1>
+        <p className="text-[14.5px] text-[#94A3B8] mt-1.5">
+          Manage platform preferences, AI agents, safety policies, storage, and security access.
         </p>
       </div>
 
-      {/* Auth & RBAC + Engine Connectivity */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5">
-        <section className="bg-[#0F172A] border border-slate-800 rounded-lg p-5 space-y-4">
-          <div className="flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-slate-100">Firebase Authentication &amp; RBAC</h2>
-            <span className={`font-mono text-xs ${firestoreConnected ? 'text-emerald-400' : 'text-amber-400'}`}>
-              Firestore: {firestoreConnected ? 'CONNECTED' : 'OFFLINE'}
-            </span>
-          </div>
+      {/* 7-Section Layout: Vertical Rail on Desktop, Horizontal Scroll Tabs on Mobile */}
+      <div className="grid grid-cols-1 lg:grid-cols-[230px_minmax(0,1fr)] gap-6 items-start">
+        <nav aria-label="Settings sections" className="surface-card p-2 flex lg:flex-col gap-1 overflow-x-auto">
+          {SETTINGS_TABS.map((tab) => {
+            const Icon = tab.icon;
+            const active = activeTab === tab.id;
+            return (
+              <button
+                key={tab.id}
+                type="button"
+                onClick={() => setActiveTab(tab.id)}
+                className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl text-[13.5px] font-medium whitespace-nowrap transition-colors cursor-pointer text-left ${
+                  active
+                    ? 'bg-[#17243A] text-[#F1F5FA]'
+                    : 'text-[#94A3B8] hover:text-[#F1F5FA] hover:bg-[#17243A]/45'
+                }`}
+              >
+                <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-[#16B9F4]' : 'text-[#64748B]'}`} />
+                <span>{tab.label}</span>
+              </button>
+            );
+          })}
+        </nav>
 
-          {user ? (
-            <div className="p-4 bg-[#090F1D] border border-slate-800 rounded-md flex items-center justify-between gap-3">
-              <div className="min-w-0">
-                <div className="text-sm font-medium text-slate-100 truncate">{user.displayName ?? user.email}</div>
-                <div className="text-xs font-mono text-slate-400 truncate">
-                  {user.email} · Role: <span className="text-emerald-400 uppercase">{userRole}</span>
+        <div className="min-w-0 space-y-6">
+          {/* 1. GENERAL */}
+          {activeTab === 'general' && (
+            <section className="surface-card p-6 sm:p-7 space-y-6">
+              <div>
+                <h2 className="text-[18px] font-semibold text-[#F1F5FA]">General Workspace</h2>
+                <p className="text-[13.5px] text-[#94A3B8] mt-1">
+                  Switch between isolated Demo evaluation data and Live production telemetry.
+                </p>
+              </div>
+
+              <div className="surface-inset p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <div className="text-[14.5px] font-medium text-[#F1F5FA]">Operating Mode</div>
+                  <p className="text-[13px] text-[#94A3B8] mt-0.5">
+                    Demo mode loads deterministic sample incidents; Live mode tracks only connected sources.
+                  </p>
+                </div>
+                <div className="control-segment inline-flex p-1 rounded-xl gap-1 shrink-0 w-fit">
+                  <button
+                    type="button"
+                    onClick={() => setOperatingMode('DEMO')}
+                    className={`px-4 py-1.5 text-[13px] font-medium rounded-lg transition-colors cursor-pointer ${
+                      operatingMode === 'DEMO' ? 'bg-[#17243A] text-amber-300' : 'text-[#94A3B8] hover:text-[#F1F5FA]'
+                    }`}
+                  >
+                    Demo
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setOperatingMode('LIVE')}
+                    className={`px-4 py-1.5 text-[13px] font-medium rounded-lg transition-colors cursor-pointer ${
+                      operatingMode === 'LIVE' ? 'bg-[#17243A] text-emerald-400' : 'text-[#94A3B8] hover:text-[#F1F5FA]'
+                    }`}
+                  >
+                    Live
+                  </button>
                 </div>
               </div>
-              <button
-                type="button"
-                onClick={signOutUser}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-md whitespace-nowrap"
-              >
-                <LogOut className="w-3.5 h-3.5" />
-                Sign Out
-              </button>
-            </div>
-          ) : (
-            <div className="p-4 bg-[#090F1D] border border-slate-800 rounded-md space-y-3">
-              <p className="text-xs text-slate-300">
-                Sign in with Google via Firebase Authentication to persist incidents and verified fix history to Cloud Firestore and authorize LIVE mode production repairs.
-              </p>
-              <button
-                type="button"
-                onClick={signInWithGoogle}
-                className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium bg-sky-600 hover:bg-sky-500 text-white rounded-md"
-              >
-                <LogIn className="w-3.5 h-3.5" />
-                Sign in with Google
-              </button>
-            </div>
-          )}
 
-          {operatingMode === 'DEMO' && !user && (
-            <div className="pt-2 border-t border-slate-800 space-y-2">
-              <label htmlFor="demo-role-select" className="block text-xs font-medium text-slate-300">
-                Demo Mode RBAC Role Simulator (for testing approval &amp; production gates)
-              </label>
-              <select
-                id="demo-role-select"
-                value={userRole}
-                onChange={(e) => setDemoRole(e.target.value as 'admin' | 'engineer' | 'viewer')}
-                className="w-full px-3 py-2 text-xs bg-[#090F1D] border border-slate-700 rounded-md text-slate-100"
-              >
-                <option value="admin">Admin (can approve, apply staging, authorize production, rollback)</option>
-                <option value="engineer">Engineer (can analyze, test, approve, apply staging — production blocked)</option>
-                <option value="viewer">Viewer (read-only — approval and rollback blocked)</option>
-              </select>
-            </div>
-          )}
-        </section>
-
-        {/* Operational Guardrails & AI Engine Status */}
-        <section className="bg-[#0F172A] border border-slate-800 rounded-lg p-5 space-y-4">
-          <div className="flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-slate-100">AI Engine &amp; Safety Guardrails</h2>
-            <span className={`font-mono text-xs ${geminiConfigured ? 'text-emerald-400' : 'text-amber-400'}`}>
-              Gemini Server Key: {geminiConfigured ? 'CONFIGURED' : 'NOT SET'}
-            </span>
-          </div>
-
-          <div className="space-y-3">
-            <div className="flex items-center justify-between gap-4">
-              <div>
-                <div className="text-xs font-medium text-slate-200">Operating Mode</div>
-                <div className="text-[11px] text-slate-400">Isolates sample data from real production telemetry</div>
-              </div>
-              <div className="flex items-center gap-1 p-1 bg-[#090F1D] rounded border border-slate-800">
+              <div className="surface-inset p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <div className="text-[14.5px] font-medium text-[#F1F5FA]">Reset Demo Dataset</div>
+                  <p className="text-[13px] text-[#94A3B8] mt-0.5">
+                    Restore sample incidents and logs in Demo mode without affecting Live mode data.
+                  </p>
+                </div>
                 <button
                   type="button"
-                  onClick={() => setOperatingMode('DEMO')}
-                  className={`px-3 py-1 text-xs rounded ${operatingMode === 'DEMO' ? 'bg-amber-500/20 text-amber-300' : 'text-slate-400'}`}
+                  onClick={handleResetDemo}
+                  disabled={resetting}
+                  className="btn-secondary-tactile h-10 inline-flex items-center gap-2 px-4 text-[13.5px] font-medium rounded-xl whitespace-nowrap shrink-0 disabled:opacity-45 cursor-pointer"
                 >
-                  DEMO
+                  <RotateCcw className="w-4 h-4" />
+                  {resetting ? 'Resetting...' : 'Reset Demo Data'}
                 </button>
+              </div>
+
+              <div className="surface-inset p-4 text-[13px] font-mono text-[#94A3B8] flex flex-wrap items-center justify-between gap-2">
+                <span>Backend API Base URL</span>
+                <span className="text-[#16B9F4]">{apiBaseUrl}</span>
+              </div>
+            </section>
+          )}
+
+          {/* 2. AI & AGENTS */}
+          {activeTab === 'ai-agents' && (
+            <section className="surface-card p-6 sm:p-7 space-y-5">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h2 className="text-[18px] font-semibold text-[#F1F5FA]">AI Engine &amp; Autonomous Agents</h2>
+                  <p className="text-[13.5px] text-[#94A3B8] mt-1">
+                    Control HAWKEYE, the Adaptive Learning Agent, and verify Gemini backend connectivity.
+                  </p>
+                </div>
+                <span className={`text-[13px] font-medium ${geminiConfigured ? 'text-emerald-400' : 'text-amber-300'}`}>
+                  Gemini Server Key: {geminiConfigured ? 'Configured' : 'Not Set'}
+                </span>
+              </div>
+
+              <div className="space-y-3">
+                <ToggleRow
+                  title="HAWKEYE Autonomous Debugging & Repair"
+                  description="Master switch for automated Root Cause Analysis, AI Debugging, and authorized recovery."
+                  checked={hawkeyeStatus?.enabled ?? true}
+                  disabled={userRole === 'viewer'}
+                  onChange={(next) => void toggleHawkeyeEnabled(next, true)}
+                />
+                <ToggleRow
+                  title="Learning Agent (Adaptive Operational Memory)"
+                  description="Continuously compare incoming incidents against historical SQLite recovery outcomes."
+                  checked={learningDashboard?.config.enabled ?? true}
+                  disabled={userRole === 'viewer'}
+                  onChange={(next) => void toggleLearningAgentEnabled(next)}
+                />
+                <ToggleRow
+                  title="Auto-Investigate New Incidents"
+                  description="Automatically trigger HAWKEYE Stage 1 RCA when new critical incidents arrive."
+                  checked={hawkeyeStatus?.config.autoInvestigateIncidents ?? false}
+                  disabled={busyAction === 'autoInvestigateIncidents' || userRole === 'viewer'}
+                  onChange={(next) => void handleUpdateHawkeyeToggleField('autoInvestigateIncidents', next)}
+                />
+              </div>
+
+              <div className="pt-2 flex flex-wrap items-center gap-3">
                 <button
                   type="button"
-                  onClick={() => setOperatingMode('LIVE')}
-                  className={`px-3 py-1 text-xs rounded ${operatingMode === 'LIVE' ? 'bg-emerald-500/20 text-emerald-300' : 'text-slate-400'}`}
+                  onClick={handleTestGemini}
+                  disabled={testingGemini}
+                  className="btn-primary-tactile h-10 inline-flex items-center gap-2 px-4.5 text-[13.5px] rounded-xl disabled:opacity-45 cursor-pointer"
                 >
-                  LIVE
+                  <ShieldCheck className="w-4 h-4" />
+                  {testingGemini ? 'Testing Gemini...' : 'Test Gemini Connectivity'}
                 </button>
+                {geminiTestMsg && <span className="text-[13px] font-mono text-[#16B9F4]">{geminiTestMsg}</span>}
               </div>
-            </div>
+            </section>
+          )}
 
-            <div className="flex items-center justify-between gap-4">
-              <div>
-                <div className="text-xs font-medium text-slate-200">Automatic Rollback on Health Failure</div>
-                <div className="text-[11px] text-slate-400">Triggers backup restore if post-deploy telemetry degrades</div>
+          {/* 3. MONITORING */}
+          {activeTab === 'monitoring' && (
+            <section className="surface-card p-6 sm:p-7 space-y-6">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <h2 className="text-[18px] font-semibold text-[#F1F5FA]">Monitoring &amp; Webhook Ingestion</h2>
+                  <p className="text-[13.5px] text-[#94A3B8] mt-1">
+                    Control real-time webhook collection and connect external telemetry streams.
+                  </p>
+                </div>
+                <span
+                  className={`text-[13px] font-medium ${
+                    sseStatus === 'CONNECTED'
+                      ? 'text-emerald-400'
+                      : sseStatus === 'RECONNECTING'
+                        ? 'text-amber-300'
+                        : 'text-red-400'
+                  }`}
+                >
+                  Stream: {sseStatus === 'CONNECTED' ? 'Connected' : sseStatus === 'RECONNECTING' ? 'Connection issue' : 'Disconnected'}
+                </span>
               </div>
-              <input
-                type="checkbox"
-                checked={settings?.autoRollbackOnHealthFail ?? true}
-                onChange={(e) => handleSaveSetting({ autoRollbackOnHealthFail: e.target.checked })}
-                aria-label="Enable automatic rollback on health failure"
-                className="w-4 h-4 rounded border-slate-600 bg-[#090F1D]"
+
+              <ToggleRow
+                title="Live Monitoring Receiver"
+                description="Accept incoming webhook error logs and stream live incident updates to connected dashboards."
+                checked={settings?.monitoringActive ?? true}
+                disabled={busyAction === 'monitoring'}
+                onChange={(next) => void handleToggleMonitoringReceiver(next)}
               />
-            </div>
 
-            <div className="flex flex-wrap items-center gap-2 pt-2 border-t border-slate-800">
-              <button
-                type="button"
-                onClick={handleTestGemini}
-                disabled={testingGemini}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium bg-sky-600 hover:bg-sky-500 text-white rounded-md"
-              >
-                <ShieldCheck className="w-3.5 h-3.5" />
-                {testingGemini ? 'Testing Gemini...' : 'Test Gemini Connectivity'}
-              </button>
-              <button
-                type="button"
-                onClick={handleResetDemo}
-                disabled={resetting}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-md"
-              >
-                <RotateCcw className="w-3.5 h-3.5" />
-                {resetting ? 'Resetting...' : 'Reset Demo Dataset'}
-              </button>
+              <div className="space-y-2.5">
+                <div className="flex items-center justify-between text-[13.5px]">
+                  <span className="font-medium text-[#CBD5E1]">Webhook Ingestion Example (curl)</span>
+                  <button
+                    type="button"
+                    onClick={handleCopyCurl}
+                    className="inline-flex items-center gap-1.5 text-[13px] text-[#16B9F4] hover:text-sky-300 cursor-pointer"
+                  >
+                    {copiedCurl ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4" />}
+                    {copiedCurl ? 'Copied' : 'Copy'}
+                  </button>
+                </div>
+                <pre className="surface-inset p-4 text-[12.5px] font-mono text-[#CBD5E1] overflow-x-auto leading-relaxed">
+                  {curlSnippet}
+                </pre>
+              </div>
+
+              <div className="space-y-2.5">
+                <div className="text-[13.5px] font-medium text-[#CBD5E1]">REST &amp; SSE Endpoints</div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-[12.5px] font-mono">
+                  {[
+                    'POST /api/logs/ingest',
+                    'POST /api/webhooks/logs',
+                    'GET  /api/hawkeye/status',
+                    'POST /api/hawkeye/run',
+                    'GET  /api/learning/dashboard',
+                    'GET  /api/stream (SSE)',
+                  ].map((ep) => (
+                    <div key={ep} className="surface-inset px-3.5 py-2.5 text-[#CBD5E1]">
+                      {ep}
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </section>
+          )}
+
+          {/* 4. RECOVERY & SAFETY */}
+          {activeTab === 'recovery-safety' && (
+            <section className="surface-card p-6 sm:p-7 space-y-5">
+              <div>
+                <h2 className="text-[18px] font-semibold text-[#F1F5FA]">Recovery &amp; Safety Guardrails</h2>
+                <p className="text-[13.5px] text-[#94A3B8] mt-1">
+                  Configure execution mode, rollback safeguards, and authorized website recovery boundaries.
+                </p>
+              </div>
+
+              <div className="surface-inset p-4 space-y-2">
+                <label htmlFor="settings-repair-mode" className="block text-[14px] font-medium text-[#F1F5FA]">
+                  Default Repair Execution Mode
+                </label>
+                <p className="text-[13px] text-[#94A3B8]">
+                  Controls whether HAWKEYE suggests fixes, runs isolated sandbox verification, or permits staging/production deployment.
+                </p>
+                <select
+                  id="settings-repair-mode"
+                  value={settings?.defaultRepairMode ?? 'SANDBOX_AUTO_REPAIR'}
+                  disabled={busyAction === 'settings' || userRole === 'viewer'}
+                  onChange={(e) => void handleSaveSetting({ defaultRepairMode: e.target.value as RepairMode })}
+                  className="w-full sm:w-80 h-10 px-3.5 mt-1 text-[13.5px] bg-[#121D30] border border-slate-700/70 rounded-xl text-[#F1F5FA] focus:outline-none focus:border-[#16B9F4]"
+                >
+                  <option value="SUGGEST_ONLY">Suggest Only</option>
+                  <option value="SANDBOX_AUTO_REPAIR">Sandbox Auto Repair</option>
+                  <option value="STAGING_REPAIR">Staging Repair</option>
+                  <option value="PRODUCTION_DEPLOYMENT">Production Deployment (Admin)</option>
+                </select>
+              </div>
+
+              <ToggleRow
+                title="Automatic Rollback on Health Failure"
+                description="Automatically restore the snapshot backup if post-deploy verification checks degrade."
+                checked={settings?.autoRollbackOnHealthFail ?? true}
+                disabled={busyAction === 'settings' || userRole === 'viewer'}
+                onChange={(next) => void handleSaveSetting({ autoRollbackOnHealthFail: next })}
+              />
+
+              <ToggleRow
+                title="Auto-Repair Ownership-Verified Websites"
+                description="Permit autonomous crash recovery only on verified websites with configured recovery webhooks."
+                checked={hawkeyeStatus?.config.autoRepairAuthorizedWebsites ?? false}
+                disabled={busyAction === 'autoRepairAuthorizedWebsites' || userRole === 'viewer'}
+                onChange={(next) => void handleUpdateHawkeyeToggleField('autoRepairAuthorizedWebsites', next)}
+              />
+            </section>
+          )}
+
+          {/* 5. NOTIFICATIONS */}
+          {activeTab === 'notifications' && (
+            <section className="surface-card p-6 sm:p-7 space-y-5">
+              <div>
+                <h2 className="text-[18px] font-semibold text-[#F1F5FA]">Notifications</h2>
+                <p className="text-[13.5px] text-[#94A3B8] mt-1">
+                  Control in-app incident and website health alert banners for your workspace.
+                </p>
+              </div>
+
+              <div className="space-y-3">
+                <ToggleRow
+                  title="Critical Incident Alerts"
+                  description="Display immediate alerts when critical production or service failures are detected."
+                  checked={notifPrefs.criticalAlerts}
+                  onChange={(v) => updateNotifPref('criticalAlerts', v)}
+                />
+                <ToggleRow
+                  title="Website Health Degradation Alerts"
+                  description="Notify when scheduled website monitors detect downtime or HTTP 5xx spikes."
+                  checked={notifPrefs.websiteAlerts}
+                  onChange={(v) => updateNotifPref('websiteAlerts', v)}
+                />
+                <ToggleRow
+                  title="Recovery Completion Summaries"
+                  description="Show toast confirmation after HAWKEYE completes sandbox verification or recovery."
+                  checked={notifPrefs.recoverySummary}
+                  onChange={(v) => updateNotifPref('recoverySummary', v)}
+                />
+              </div>
+
+              <div className="surface-inset p-4 flex items-center justify-between gap-4">
+                <div>
+                  <div className="text-[14px] font-medium text-[#F1F5FA]">
+                    Active Alert Queue ({notifications.length})
+                  </div>
+                  <p className="text-[13px] text-[#94A3B8] mt-0.5">
+                    Clear dismissed or acknowledged critical banners from this session.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  disabled={notifications.length === 0}
+                  onClick={() => {
+                    clearNotifications();
+                    showToast('info', 'Cleared active session alerts.');
+                  }}
+                  className="btn-secondary-tactile h-9.5 px-4 text-[13px] font-medium rounded-xl disabled:opacity-40 cursor-pointer"
+                >
+                  Clear Alerts
+                </button>
+              </div>
+            </section>
+          )}
+
+          {/* 6. DATABASE & STORAGE */}
+          {activeTab === 'database-storage' && (
+            <form onSubmit={handleSaveRetention} className="surface-card p-6 sm:p-7 space-y-6">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <div>
+                  <h2 className="text-[18px] font-semibold text-[#F1F5FA]">Database &amp; Storage</h2>
+                  <p className="text-[13.5px] text-[#94A3B8] mt-1">
+                    Manage SQLite Operational Memory backups and log retention thresholds.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={handleBackupSqlite}
+                  disabled={busyAction === 'backup' || userRole === 'viewer'}
+                  className="btn-secondary-tactile h-10 inline-flex items-center gap-2 px-4 text-[13.5px] font-medium rounded-xl whitespace-nowrap disabled:opacity-45 cursor-pointer"
+                >
+                  <HardDriveDownload className="w-4 h-4 text-[#16B9F4]" />
+                  {busyAction === 'backup' ? 'Creating Backup...' : 'Create SQLite Backup'}
+                </button>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div className="surface-inset p-4">
+                  <div className="text-[12.5px] text-[#94A3B8]">Operational Memory</div>
+                  <div className="text-[22px] font-bold text-[#F1F5FA] tabular-nums mt-1">
+                    {learningDashboard?.metrics.totalHistoricalIncidents ?? 0}
+                  </div>
+                  <div className="text-[12px] text-[#64748B] mt-0.5">SQLite WAL records</div>
+                </div>
+                <div className="surface-inset p-4">
+                  <div className="text-[12.5px] text-[#94A3B8]">Last SQLite Backup</div>
+                  <div className="text-[14px] font-medium text-[#E2E8F0] mt-2">
+                    {learningDashboard?.backups?.[0]?.createdAt
+                      ? new Date(learningDashboard.backups[0].createdAt).toLocaleString()
+                      : 'No backup yet'}
+                  </div>
+                </div>
+                <div className="surface-inset p-4">
+                  <div className="text-[12.5px] text-[#94A3B8]">Cloud Firestore Sync</div>
+                  <div className={`text-[14px] font-medium mt-2 ${firestoreConnected ? 'text-emerald-400' : 'text-amber-300'}`}>
+                    {firestoreConnected ? 'Connected' : 'Offline'}
+                  </div>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label htmlFor="ret-days" className="block text-[13.5px] font-medium text-[#CBD5E1] mb-1.5">
+                    SQLite Memory Retention (Days)
+                  </label>
+                  <input
+                    id="ret-days"
+                    type="number"
+                    min={7}
+                    max={3650}
+                    value={retentionDays}
+                    onChange={(e) => setRetentionDays(Math.max(7, Number(e.target.value) || 90))}
+                    className="w-full h-10 px-3.5 text-[13.5px] bg-[#0B1220] border border-slate-700/70 rounded-xl text-[#F1F5FA] font-mono focus:outline-none focus:border-[#16B9F4]"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="ret-records" className="block text-[13.5px] font-medium text-[#CBD5E1] mb-1.5">
+                    Max Historical Memory Records
+                  </label>
+                  <input
+                    id="ret-records"
+                    type="number"
+                    min={50}
+                    max={50000}
+                    value={retentionRecords}
+                    onChange={(e) => setRetentionRecords(Math.max(50, Number(e.target.value) || 2000))}
+                    className="w-full h-10 px-3.5 text-[13.5px] bg-[#0B1220] border border-slate-700/70 rounded-xl text-[#F1F5FA] font-mono focus:outline-none focus:border-[#16B9F4]"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="ret-max-logs" className="block text-[13.5px] font-medium text-[#CBD5E1] mb-1.5">
+                    Max Stored Error Logs
+                  </label>
+                  <input
+                    id="ret-max-logs"
+                    type="number"
+                    min={50}
+                    max={10000}
+                    value={maxLogsDraft}
+                    onChange={(e) => setMaxLogsDraft(Math.max(50, Number(e.target.value) || 500))}
+                    className="w-full h-10 px-3.5 text-[13.5px] bg-[#0B1220] border border-slate-700/70 rounded-xl text-[#F1F5FA] font-mono focus:outline-none focus:border-[#16B9F4]"
+                  />
+                </div>
+                <div>
+                  <label htmlFor="ret-max-incidents" className="block text-[13.5px] font-medium text-[#CBD5E1] mb-1.5">
+                    Max Active &amp; Archived Incidents
+                  </label>
+                  <input
+                    id="ret-max-incidents"
+                    type="number"
+                    min={20}
+                    max={5000}
+                    value={maxIncidentsDraft}
+                    onChange={(e) => setMaxIncidentsDraft(Math.max(20, Number(e.target.value) || 200))}
+                    className="w-full h-10 px-3.5 text-[13.5px] bg-[#0B1220] border border-slate-700/70 rounded-xl text-[#F1F5FA] font-mono focus:outline-none focus:border-[#16B9F4]"
+                  />
+                </div>
+              </div>
+
+              <div className="flex justify-end pt-2">
+                <button
+                  type="submit"
+                  disabled={busyAction === 'retention' || userRole === 'viewer'}
+                  className="btn-primary-tactile h-10 inline-flex items-center gap-2 px-5 text-[13.5px] rounded-xl disabled:opacity-45 cursor-pointer"
+                >
+                  <Save className="w-4 h-4" />
+                  {busyAction === 'retention' ? 'Saving...' : 'Save Retention Policies'}
+                </button>
+              </div>
+            </form>
+          )}
+
+          {/* 7. SECURITY */}
+          {activeTab === 'security' && (
+            <div className="space-y-6">
+              <section className="surface-card p-6 sm:p-7 space-y-5">
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <div>
+                    <h2 className="text-[18px] font-semibold text-[#F1F5FA]">Authentication &amp; Access Control</h2>
+                    <p className="text-[13.5px] text-[#94A3B8] mt-1">
+                      Firebase Authentication and role-based permissions for recovery approvals and production deployment.
+                    </p>
+                  </div>
+                  <span className={`text-[13px] font-medium ${firestoreConnected ? 'text-emerald-400' : 'text-amber-300'}`}>
+                    Firestore: {firestoreConnected ? 'Connected' : 'Offline'}
+                  </span>
+                </div>
+
+                {user ? (
+                  <div className="surface-inset p-4 flex flex-wrap items-center justify-between gap-4">
+                    <div className="min-w-0">
+                      <div className="text-[15px] font-medium text-[#F1F5FA] truncate">{user.displayName ?? user.email}</div>
+                      <div className="text-[13px] text-[#94A3B8] mt-0.5 truncate">
+                        {user.email} · Role: <span className="text-emerald-400 font-mono uppercase">{userRole}</span>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={signOutUser}
+                      className="btn-secondary-tactile h-10 inline-flex items-center gap-2 px-4 text-[13.5px] font-medium rounded-xl whitespace-nowrap cursor-pointer"
+                    >
+                      <LogOut className="w-4 h-4" />
+                      Sign Out
+                    </button>
+                  </div>
+                ) : (
+                  <div className="surface-inset p-5 space-y-3.5">
+                    <p className="text-[13.5px] text-[#CBD5E1] leading-relaxed">
+                      Sign in with Google via Firebase Authentication to sync incidents to Cloud Firestore and authorize Live mode repairs.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={signInWithGoogle}
+                      className="btn-primary-tactile h-10 inline-flex items-center gap-2 px-4.5 text-[13.5px] rounded-xl cursor-pointer"
+                    >
+                      <LogIn className="w-4 h-4" />
+                      Sign in with Google
+                    </button>
+                  </div>
+                )}
+
+                {operatingMode === 'DEMO' && !user && (
+                  <div className="surface-inset p-4 space-y-2">
+                    <label htmlFor="demo-role-select" className="block text-[13.5px] font-medium text-[#F1F5FA]">
+                      Demo Mode RBAC Role Simulator
+                    </label>
+                    <select
+                      id="demo-role-select"
+                      value={userRole}
+                      onChange={(e) => setDemoRole(e.target.value as 'admin' | 'engineer' | 'viewer')}
+                      className="w-full h-10 px-3.5 text-[13.5px] bg-[#121D30] border border-slate-700/70 rounded-xl text-[#F1F5FA] focus:outline-none focus:border-[#16B9F4]"
+                    >
+                      <option value="admin">Admin — Approve, apply staging, authorize production, rollback</option>
+                      <option value="engineer">Engineer — Analyze, test, approve, apply staging (production blocked)</option>
+                      <option value="viewer">Viewer — Read-only access (mutations blocked)</option>
+                    </select>
+                  </div>
+                )}
+              </section>
+
+              {/* Audit Trail */}
+              <section className="surface-card overflow-hidden">
+                <div className="px-6 py-4 border-b border-slate-800/80">
+                  <h3 className="text-[16px] font-semibold text-[#F1F5FA]">
+                    Security &amp; Operations Audit Trail ({operatingMode} Mode)
+                  </h3>
+                </div>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left border-collapse text-[13px]">
+                    <thead>
+                      <tr className="border-b border-slate-800/80 text-[#94A3B8] bg-[#0B1220]/70">
+                        <th className="py-3 px-4 font-medium">Timestamp</th>
+                        <th className="py-3 px-4 font-medium">Actor</th>
+                        <th className="py-3 px-4 font-medium">Action</th>
+                        <th className="py-3 px-4 font-medium">Target</th>
+                        <th className="py-3 px-4 font-medium">Status</th>
+                        <th className="py-3 px-4 font-medium">Details</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-slate-800/60">
+                      {auditLogs.length === 0 ? (
+                        <tr>
+                          <td colSpan={6} className="py-8 text-center text-[#94A3B8]">
+                            No audit events recorded yet.
+                          </td>
+                        </tr>
+                      ) : (
+                        auditLogs.slice(0, 20).map((ev) => (
+                          <tr key={ev.id} className="hover:bg-[#17243A]/50">
+                            <td className="py-3 px-4 font-mono text-[12px] text-[#94A3B8] whitespace-nowrap tabular-nums">
+                              {new Date(ev.timestamp).toLocaleString()}
+                            </td>
+                            <td className="py-3 px-4 font-mono text-[#CBD5E1] whitespace-nowrap">{ev.actor}</td>
+                            <td className="py-3 px-4 font-mono text-[#16B9F4] whitespace-nowrap">{ev.action}</td>
+                            <td className="py-3 px-4 font-mono text-[#94A3B8] whitespace-nowrap">{ev.targetId}</td>
+                            <td className="py-3 px-4 font-mono whitespace-nowrap">
+                              <span className={ev.status === 'SUCCESS' ? 'text-emerald-400' : 'text-red-400'}>
+                                {ev.status}
+                              </span>
+                            </td>
+                            <td className="py-3 px-4 text-[#CBD5E1]">{ev.details}</td>
+                          </tr>
+                        ))
+                      )}
+                    </tbody>
+                  </table>
+                </div>
+              </section>
             </div>
-            {geminiTestMsg && <p className="text-xs font-mono text-cyan-300">{geminiTestMsg}</p>}
-          </div>
-        </section>
+          )}
+        </div>
       </div>
-
-      {/* External API Documentation for Antigravity IDE / External Consumers */}
-      <section className="bg-[#0F172A] border border-slate-800 rounded-lg p-5 space-y-4">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div>
-            <h2 className="text-sm font-semibold text-slate-100">External REST &amp; SSE API Reference</h2>
-            <p className="text-xs text-slate-400">Consume Project Sentinel&apos;s AI debugging backend from any external React or Antigravity IDE frontend.</p>
-          </div>
-          <span className="font-mono text-xs text-sky-400">Base URL: {apiBaseUrl}</span>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs font-mono">
-          {[
-            'POST /api/logs/ingest — Monitoring & Error Detection Agents',
-            'POST /api/webhooks/logs — Real-time webhook log receiver',
-            'GET  /api/hawkeye/status — HAWKEYE live state, stages & metrics',
-            'POST /api/hawkeye/toggle — Real backend HAWKEYE enable/disable',
-            'PATCH /api/hawkeye/config — Persisted HAWKEYE operational settings',
-            'POST /api/hawkeye/run — Unified HAWKEYE RCA -> Debug -> Repair',
-            'POST /api/fixes/:id/test — Recovery Verification Sandbox Tests',
-            'POST /api/fixes/:id/approve — Human Approval Gate',
-            'POST /api/fixes/:id/rollback — Controlled Backup Restore',
-            'GET  /api/stream — Real-Time Server-Sent Events (SSE)',
-          ].map((ep) => (
-            <div key={ep} className="px-3 py-2 bg-[#090F1D] border border-slate-800 rounded text-slate-300">
-              {ep}
-            </div>
-          ))}
-        </div>
-
-        <div className="space-y-1.5">
-          <div className="flex items-center justify-between text-xs text-slate-400">
-            <span>Example Webhook Integration (curl)</span>
-            <button
-              type="button"
-              onClick={handleCopyCurl}
-              className="inline-flex items-center gap-1 text-sky-400 hover:text-sky-300"
-            >
-              {copiedCurl ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-              {copiedCurl ? 'Copied' : 'Copy'}
-            </button>
-          </div>
-          <pre className="p-3.5 text-xs font-mono bg-[#090F1D] border border-slate-800 rounded text-slate-300 overflow-x-auto">
-            {curlSnippet}
-          </pre>
-        </div>
-      </section>
-
-      {/* Audit Trail */}
-      <section className="bg-[#0F172A] border border-slate-800 rounded-lg overflow-hidden">
-        <div className="px-5 py-3.5 border-b border-slate-800">
-          <h2 className="text-sm font-semibold text-slate-100">Security &amp; Operations Audit Trail ({operatingMode} Mode)</h2>
-        </div>
-        <div className="overflow-x-auto">
-          <table className="w-full text-left border-collapse text-xs">
-            <thead>
-              <tr className="border-b border-slate-800 text-slate-400 bg-[#0B1222]">
-                <th className="py-2.5 px-4 font-medium">Timestamp</th>
-                <th className="py-2.5 px-4 font-medium">Actor</th>
-                <th className="py-2.5 px-4 font-medium">Action</th>
-                <th className="py-2.5 px-4 font-medium">Target</th>
-                <th className="py-2.5 px-4 font-medium">Status</th>
-                <th className="py-2.5 px-4 font-medium">Details</th>
-              </tr>
-            </thead>
-            <tbody className="divide-y divide-slate-800/60">
-              {auditLogs.length === 0 ? (
-                <tr>
-                  <td colSpan={6} className="py-6 text-center text-slate-500">No audit events recorded yet.</td>
-                </tr>
-              ) : (
-                auditLogs.slice(0, 20).map((ev) => (
-                  <tr key={ev.id}>
-                    <td className="py-2.5 px-4 font-mono text-slate-400 whitespace-nowrap tabular-nums">
-                      {new Date(ev.timestamp).toLocaleString()}
-                    </td>
-                    <td className="py-2.5 px-4 font-mono text-slate-300 whitespace-nowrap">{ev.actor}</td>
-                    <td className="py-2.5 px-4 font-mono text-sky-300 whitespace-nowrap">{ev.action}</td>
-                    <td className="py-2.5 px-4 font-mono text-slate-400 whitespace-nowrap">{ev.targetId}</td>
-                    <td className="py-2.5 px-4 font-mono whitespace-nowrap">
-                      <span className={ev.status === 'SUCCESS' ? 'text-emerald-400' : 'text-red-400'}>{ev.status}</span>
-                    </td>
-                    <td className="py-2.5 px-4 text-slate-300">{ev.details}</td>
-                  </tr>
-                ))
-              )}
-            </tbody>
-          </table>
-        </div>
-      </section>
     </div>
   );
 };

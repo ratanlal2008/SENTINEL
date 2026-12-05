@@ -90,55 +90,54 @@ export const IntegrationsView: React.FC = () => {
   };
 
   return (
-    <div className="space-y-6">
-      <div className="pb-4 border-b border-slate-800/80">
-        <h1 className="text-2xl font-bold text-slate-100 tracking-tight">Integrations</h1>
-        <p className="text-sm text-slate-400 mt-1">
-          Connect repositories, error trackers, and cloud observability sources. Secrets are stored strictly server-side; CONNECTED is shown only after a real verified connection test.
+    <div className="space-y-6 pb-12">
+      <div>
+        <h1 className="text-[26px] sm:text-[28px] font-bold text-[#F1F5FA] tracking-tight leading-tight">
+          Integrations
+        </h1>
+        <p className="text-[14.5px] text-[#94A3B8] mt-1.5">
+          Connect repositories, error trackers, and cloud observability sources. Credentials are stored strictly server-side.
         </p>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
         {integrations.map((item) => (
-          <div
-            key={item.provider}
-            className="bg-[#0F172A] border border-slate-800 rounded-lg p-5 flex flex-col justify-between gap-4"
-          >
-            <div className="space-y-2.5">
+          <div key={item.provider} className="surface-card p-6 flex flex-col justify-between gap-5">
+            <div className="space-y-3">
               <div className="flex items-start justify-between gap-3">
                 <div>
-                  <h2 className="text-base font-semibold text-slate-100">{item.name}</h2>
-                  <div className="text-xs text-slate-400 mt-0.5">
-                    {item.category} · {item.hasSecretSaved ? 'Server secret stored' : 'No secret stored'}
+                  <h2 className="text-[17px] font-semibold text-[#F1F5FA]">{item.name}</h2>
+                  <div className="text-[13px] text-[#94A3B8] mt-0.5">
+                    {item.category} · {item.hasSecretSaved ? 'Server credential stored' : 'Not configured'}
                   </div>
                 </div>
                 <ConnectionStatusLabel status={item.status} />
               </div>
 
-              <p className="text-xs text-slate-300 leading-relaxed">{item.description}</p>
+              <p className="text-[14px] text-[#CBD5E1] leading-relaxed">{item.description}</p>
 
               {(item.projectOrRepo || item.endpointUrl) && (
-                <div className="text-xs font-mono text-slate-400 bg-[#090F1D] border border-slate-800/80 rounded px-3 py-2 space-y-0.5">
-                  {item.projectOrRepo && <div>Target: {item.projectOrRepo}</div>}
+                <div className="surface-inset px-4 py-3 text-[12.5px] font-mono text-[#94A3B8] space-y-1">
+                  {item.projectOrRepo && <div className="text-[#E2E8F0]">Target: {item.projectOrRepo}</div>}
                   {item.endpointUrl && <div className="truncate">Endpoint: {item.endpointUrl}</div>}
-                  {item.lastTestedAt && <div>Last Tested: {new Date(item.lastTestedAt).toLocaleString()}</div>}
+                  {item.lastTestedAt && <div>Last verified: {new Date(item.lastTestedAt).toLocaleString()}</div>}
                 </div>
               )}
 
               {item.lastError && (
-                <div className="text-xs text-red-300 bg-red-950/30 border border-red-500/30 rounded px-3 py-2">
+                <div className="text-[13px] text-red-300 bg-red-950/35 border border-red-500/30 rounded-xl px-4 py-2.5">
                   {item.lastError}
                 </div>
               )}
             </div>
 
-            <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-800/80">
+            <div className="flex flex-wrap items-center gap-2.5 pt-4 border-t border-slate-800/80">
               <button
                 type="button"
                 onClick={() => openConfigModal(item)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 rounded-md whitespace-nowrap"
+                className="btn-secondary-tactile h-9.5 inline-flex items-center gap-2 px-4 text-[13px] font-medium rounded-xl whitespace-nowrap cursor-pointer"
               >
-                <Settings2 className="w-3.5 h-3.5" />
+                <Settings2 className="w-3.5 h-3.5 text-[#94A3B8]" />
                 Configure
               </button>
 
@@ -146,7 +145,7 @@ export const IntegrationsView: React.FC = () => {
                 type="button"
                 onClick={() => handleTestOrConnect(item)}
                 disabled={busyProvider === item.provider}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-sky-600 hover:bg-sky-500 text-white rounded-md whitespace-nowrap disabled:opacity-50"
+                className="btn-primary-tactile h-9.5 inline-flex items-center gap-2 px-4 text-[13px] rounded-xl whitespace-nowrap disabled:opacity-45 cursor-pointer"
               >
                 {item.status === 'CONNECTED' ? (
                   <>
@@ -166,7 +165,7 @@ export const IntegrationsView: React.FC = () => {
                   type="button"
                   onClick={() => handleDisconnect(item)}
                   disabled={busyProvider === item.provider}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-red-900/40 hover:bg-red-800/50 text-red-300 border border-red-500/30 rounded-md whitespace-nowrap"
+                  className="h-9.5 inline-flex items-center gap-1.5 px-3.5 text-[13px] font-medium bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-500/35 rounded-xl whitespace-nowrap cursor-pointer"
                 >
                   <Unplug className="w-3.5 h-3.5" />
                   Disconnect
@@ -179,35 +178,50 @@ export const IntegrationsView: React.FC = () => {
 
       {/* Integration Configuration Modal */}
       {editing && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75" role="dialog" aria-modal="true" aria-labelledby="config-int-title">
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-[2px]"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="config-int-title"
+          onClick={() => setEditing(null)}
+        >
           <form
             onSubmit={handleSaveConfig}
-            className="w-full max-w-lg bg-[#0F172A] border border-slate-700 rounded-lg p-6 space-y-4"
+            onClick={(e) => e.stopPropagation()}
+            className="surface-elevated animate-modal-enter w-full max-w-lg p-6 sm:p-7 space-y-5"
           >
-            <div className="flex items-center justify-between">
-              <h2 id="config-int-title" className="text-base font-semibold text-slate-100">
-                Configure {editing.name}
-              </h2>
-              <button type="button" onClick={() => setEditing(null)} aria-label="Close integration configuration" className="text-slate-400 hover:text-white">
+            <div className="flex items-start justify-between gap-4">
+              <div>
+                <h2 id="config-int-title" className="text-[18px] font-semibold text-[#F1F5FA]">
+                  Configure {editing.name}
+                </h2>
+                <p className="text-[13px] text-[#94A3B8] mt-0.5">{editing.category}</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setEditing(null)}
+                aria-label="Close integration configuration"
+                className="p-2 rounded-lg text-[#94A3B8] hover:text-[#F1F5FA] hover:bg-slate-800/60 cursor-pointer"
+              >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="bg-[#090F1D] border border-slate-800 rounded p-3.5 space-y-1.5">
-              <div className="text-xs font-semibold text-sky-300">Setup Instructions</div>
-              <ol className="list-decimal pl-4 space-y-1 text-xs text-slate-400">
+            <div className="surface-inset p-4 space-y-2">
+              <div className="text-[13px] font-semibold text-[#16B9F4]">Setup Instructions</div>
+              <ol className="list-decimal pl-5 space-y-1.5 text-[13px] text-[#CBD5E1] leading-relaxed">
                 {editing.setupInstructions.map((step, i) => (
                   <li key={i}>{step}</li>
                 ))}
               </ol>
             </div>
 
-            <div className="space-y-3">
+            <div className="space-y-4">
               {editing.requiredFields.map((field) => {
                 if (field.key === 'endpointUrl') {
                   return (
                     <div key={field.key}>
-                      <label htmlFor={`field-${field.key}`} className="block text-xs font-medium text-slate-300 mb-1">
+                      <label htmlFor={`field-${field.key}`} className="block text-[13px] font-medium text-[#CBD5E1] mb-1.5">
                         {field.label}
                       </label>
                       <input
@@ -217,7 +231,7 @@ export const IntegrationsView: React.FC = () => {
                         value={endpointUrl}
                         onChange={(e) => setEndpointUrl(e.target.value)}
                         placeholder={field.placeholder}
-                        className="w-full px-3 py-2 text-xs bg-[#090F1D] border border-slate-700 rounded-md text-slate-100"
+                        className="w-full h-10 px-3.5 text-[13.5px] bg-[#0B1220] border border-slate-700/70 rounded-xl text-[#F1F5FA] placeholder:text-[#64748B] focus:outline-none focus:border-[#16B9F4]"
                       />
                     </div>
                   );
@@ -225,7 +239,7 @@ export const IntegrationsView: React.FC = () => {
                 if (field.key === 'projectOrRepo') {
                   return (
                     <div key={field.key}>
-                      <label htmlFor={`field-${field.key}`} className="block text-xs font-medium text-slate-300 mb-1">
+                      <label htmlFor={`field-${field.key}`} className="block text-[13px] font-medium text-[#CBD5E1] mb-1.5">
                         {field.label}
                       </label>
                       <input
@@ -235,15 +249,15 @@ export const IntegrationsView: React.FC = () => {
                         value={projectOrRepo}
                         onChange={(e) => setProjectOrRepo(e.target.value)}
                         placeholder={field.placeholder}
-                        className="w-full px-3 py-2 text-xs bg-[#090F1D] border border-slate-700 rounded-md text-slate-100"
+                        className="w-full h-10 px-3.5 text-[13.5px] bg-[#0B1220] border border-slate-700/70 rounded-xl text-[#F1F5FA] placeholder:text-[#64748B] focus:outline-none focus:border-[#16B9F4]"
                       />
                     </div>
                   );
                 }
                 return (
                   <div key={field.key}>
-                    <label htmlFor={`field-${field.key}`} className="block text-xs font-medium text-slate-300 mb-1">
-                      {field.label} (saved server-side only)
+                    <label htmlFor={`field-${field.key}`} className="block text-[13px] font-medium text-[#CBD5E1] mb-1.5">
+                      {field.label} (stored server-side only)
                     </label>
                     <input
                       id={`field-${field.key}`}
@@ -252,19 +266,27 @@ export const IntegrationsView: React.FC = () => {
                       value={secretValues[field.key] ?? ''}
                       onChange={(e) => setSecretValues((prev) => ({ ...prev, [field.key]: e.target.value }))}
                       placeholder={editing.hasSecretSaved ? '•••••••• (leave blank to keep saved secret)' : field.placeholder}
-                      className="w-full px-3 py-2 text-xs bg-[#090F1D] border border-slate-700 rounded-md text-slate-100 font-mono"
+                      className="w-full h-10 px-3.5 text-[13.5px] bg-[#0B1220] border border-slate-700/70 rounded-xl text-[#F1F5FA] placeholder:text-[#64748B] font-mono focus:outline-none focus:border-[#16B9F4]"
                     />
                   </div>
                 );
               })}
             </div>
 
-            <div className="flex items-center justify-end gap-2 pt-2">
-              <button type="button" onClick={() => setEditing(null)} className="px-4 py-2 text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 rounded-md">
+            <div className="flex items-center justify-end gap-3 pt-2">
+              <button
+                type="button"
+                onClick={() => setEditing(null)}
+                className="btn-secondary-tactile h-10 px-4 text-[13.5px] font-medium rounded-xl cursor-pointer"
+              >
                 Cancel
               </button>
-              <button type="submit" disabled={saving} className="px-4 py-2 text-xs font-medium bg-sky-600 hover:bg-sky-500 text-white rounded-md disabled:opacity-50">
-                {saving ? 'Saving Securely...' : 'Save Credentials Securely'}
+              <button
+                type="submit"
+                disabled={saving}
+                className="btn-primary-tactile h-10 px-5 text-[13.5px] rounded-xl disabled:opacity-45 cursor-pointer"
+              >
+                {saving ? 'Saving...' : 'Save Credentials'}
               </button>
             </div>
           </form>

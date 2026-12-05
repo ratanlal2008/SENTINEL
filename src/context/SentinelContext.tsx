@@ -17,6 +17,7 @@ export type NavSection =
   | 'live-monitoring'
   | 'error-logs'
   | 'hawkeye'
+  | 'learning-agent'
   | 'fix-history'
   | 'integrations'
   | 'settings';

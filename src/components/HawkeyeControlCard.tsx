@@ -9,7 +9,6 @@ import {
   Clock,
   Crosshair,
   Loader2,
-  Settings2,
   Square,
   XCircle,
 } from 'lucide-react';
@@ -44,26 +43,26 @@ function formatStageStateLabel(status: HawkeyeStageState): string {
 
 function stageTone(status: HawkeyeStageState): string {
   if (status === 'COMPLETED' || status === 'SUCCESSFUL') return 'text-emerald-400';
-  if (status === 'IN_PROGRESS' || status === 'EXECUTING') return 'text-cyan-400';
+  if (status === 'IN_PROGRESS' || status === 'EXECUTING') return 'text-[#16B9F4]';
   if (status === 'FAILED') return 'text-red-400';
-  if (status === 'CANCELLED' || status === 'WAITING') return 'text-amber-400';
+  if (status === 'CANCELLED' || status === 'WAITING') return 'text-amber-300';
   return 'text-slate-400';
 }
 
 function StageIcon({ status }: { status: HawkeyeStageState }) {
   if (status === 'COMPLETED' || status === 'SUCCESSFUL') {
-    return <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />;
+    return <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />;
   }
   if (status === 'IN_PROGRESS' || status === 'EXECUTING') {
-    return <Loader2 className="w-3.5 h-3.5 text-cyan-400 animate-spin shrink-0" />;
+    return <Loader2 className="w-4 h-4 text-[#16B9F4] animate-spin shrink-0" />;
   }
   if (status === 'FAILED') {
-    return <XCircle className="w-3.5 h-3.5 text-red-400 shrink-0" />;
+    return <XCircle className="w-4 h-4 text-red-400 shrink-0" />;
   }
   if (status === 'CANCELLED' || status === 'WAITING') {
-    return <AlertTriangle className="w-3.5 h-3.5 text-amber-400 shrink-0" />;
+    return <AlertTriangle className="w-4 h-4 text-amber-300 shrink-0" />;
   }
-  return <Clock className="w-3.5 h-3.5 text-slate-500 shrink-0" />;
+  return <Clock className="w-4 h-4 text-slate-500 shrink-0" />;
 }
 
 interface HawkeyeControlCardProps {
@@ -102,7 +101,10 @@ export const HawkeyeControlCard: React.FC<HawkeyeControlCardProps> = ({ onOpenWo
     try {
       const res = await sentinelApi.cancelHawkeye(hawkeyeStatus.activeExecution.executionId);
       await refreshHawkeyeStatus();
-      showToast(res.cancelled ? 'info' : 'error', res.cancelled ? 'Cancelled active HAWKEYE execution.' : 'No active execution to cancel.');
+      showToast(
+        res.cancelled ? 'info' : 'error',
+        res.cancelled ? 'Cancelled active HAWKEYE execution.' : 'No active execution to cancel.'
+      );
     } catch (err) {
       showToast('error', err instanceof Error ? err.message : 'Unable to cancel active run.');
     } finally {
@@ -112,29 +114,36 @@ export const HawkeyeControlCard: React.FC<HawkeyeControlCardProps> = ({ onOpenWo
 
   const statusColor =
     runtimeStatus === 'RUNNING'
-      ? 'text-cyan-400'
+      ? 'text-[#16B9F4]'
       : runtimeStatus === 'DISABLED'
-        ? 'text-amber-400'
+        ? 'text-amber-300'
         : runtimeStatus === 'CANCELLING'
           ? 'text-amber-300'
           : 'text-emerald-400';
 
+  const statusDot =
+    runtimeStatus === 'RUNNING'
+      ? 'bg-[#16B9F4]'
+      : runtimeStatus === 'DISABLED'
+        ? 'bg-amber-400'
+        : 'bg-emerald-400';
+
   const statusLabel =
     runtimeStatus === 'RUNNING'
-      ? 'RUNNING'
+      ? 'Running'
       : runtimeStatus === 'DISABLED'
-        ? 'DISABLED'
+        ? 'Disabled'
         : runtimeStatus === 'CANCELLING'
-          ? 'CANCELLING'
-          : 'ENABLED · READY';
+          ? 'Cancelling'
+          : 'Ready';
 
   const stageRows = currentExec
     ? [
-        { key: 'rootCauseAnalysis', label: 'Root Cause Analysis', stage: currentExec.stages.rootCauseAnalysis },
-        { key: 'aiDebugging', label: 'AI Debugging', stage: currentExec.stages.aiDebugging },
-        { key: 'repairPlanning', label: 'Repair Planning', stage: currentExec.stages.repairPlanning },
+        { key: 'rootCauseAnalysis', label: 'Root Cause', stage: currentExec.stages.rootCauseAnalysis },
+        { key: 'aiDebugging', label: 'Debugging', stage: currentExec.stages.aiDebugging },
+        { key: 'repairPlanning', label: 'Planning', stage: currentExec.stages.repairPlanning },
         { key: 'autoRepair', label: 'Auto-Repair', stage: currentExec.stages.autoRepair },
-        { key: 'recoveryVerification', label: 'Recovery Verification', stage: currentExec.stages.recoveryVerification },
+        { key: 'recoveryVerification', label: 'Verification', stage: currentExec.stages.recoveryVerification },
       ]
     : [];
 
@@ -142,60 +151,54 @@ export const HawkeyeControlCard: React.FC<HawkeyeControlCardProps> = ({ onOpenWo
     <div
       data-agent-id="HAWKEYE_AGENT"
       data-testid="hawkeye-control-card"
-      className={`md:col-span-2 xl:col-span-3 rounded-lg border p-5 space-y-4 transition-colors ${
-        enabled
-          ? 'bg-[#091224] border-sky-500/40'
-          : 'bg-[#090F1D] border-amber-500/35'
-      }`}
+      className="surface-elevated p-5 sm:p-6 space-y-5"
     >
-      {/* Card Header + Real Enable/Disable Toggle */}
-      <div className="flex flex-col lg:flex-row lg:items-start justify-between gap-4">
-        <div className="space-y-1.5 min-w-0">
-          <div className="flex items-center gap-2.5 flex-wrap">
-            <div className={`w-8 h-8 rounded-md flex items-center justify-center border shrink-0 ${
+      {/* Header Row */}
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div className="flex items-start gap-3.5 min-w-0">
+          <div
+            className={`w-10 h-10 rounded-[12px] flex items-center justify-center border shrink-0 ${
               enabled
-                ? 'bg-sky-500/15 border-sky-500/40 text-sky-400'
-                : 'bg-amber-500/10 border-amber-500/30 text-amber-400'
-            }`}>
-              <Crosshair className="w-4 h-4" />
-            </div>
-            <div>
-              <div className="flex items-center gap-2 flex-wrap">
-                <h3 className="text-base font-bold text-slate-100 tracking-tight">HAWKEYE</h3>
-                <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-sky-500/10 border border-sky-500/30 text-sky-300">
-                  UNIFIED RCA · DEBUGGING · AUTO-REPAIR
-                </span>
-                <span data-testid="hawkeye-status-badge" className={`font-mono text-xs font-semibold ${statusColor}`}>
-                  {statusLabel}
-                </span>
-              </div>
-              <p className="text-xs text-slate-300 font-medium">
-                Intelligent Root Cause Analysis, Debugging &amp; Autonomous Repair Agent
-              </p>
-            </div>
+                ? 'bg-[#16B9F4]/12 border-[#16B9F4]/30 text-[#16B9F4]'
+                : 'bg-amber-500/10 border-amber-500/30 text-amber-300'
+            }`}
+          >
+            <Crosshair className="w-5 h-5" />
           </div>
-          <p className="text-xs text-slate-400 leading-relaxed max-w-4xl pt-1">
-            {hawkeyeStatus?.description ??
-              'HAWKEYE is the central intelligent agent responsible for investigating website crashes, identifying root causes, analyzing technical errors, generating debugging solutions, and executing authorized automatic website recovery operations.'}
-          </p>
+          <div className="min-w-0 space-y-1">
+            <div className="flex items-center gap-3 flex-wrap">
+              <h2 className="text-[18px] font-semibold text-[#F1F5FA]">HAWKEYE</h2>
+              <span
+                data-testid="hawkeye-status-badge"
+                className={`inline-flex items-center gap-1.5 text-[13px] font-medium ${statusColor}`}
+              >
+                <span className={`w-2 h-2 rounded-full ${statusDot}`} aria-hidden="true" />
+                {statusLabel}
+              </span>
+            </div>
+            <p className="text-[13.5px] text-[#94A3B8]">
+              Unified Root Cause Analysis, AI Debugging, and Authorized Auto-Repair agent.
+            </p>
+          </div>
         </div>
 
-        {/* Real Backend Enable/Disable Control */}
+        {/* Controls */}
         <div className="flex flex-wrap items-center gap-3 shrink-0">
           {hawkeyeStatus?.activeExecution && (
             <button
               type="button"
               onClick={handleCancelActive}
               disabled={cancelling || userRole === 'viewer'}
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-red-600/20 hover:bg-red-600/30 text-red-300 border border-red-500/40 rounded-md transition-colors"
+              className="inline-flex items-center gap-1.5 px-3.5 h-10 text-[13px] font-medium bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-500/35 rounded-[10px] transition-colors"
             >
               <Square className="w-3.5 h-3.5" />
-              {cancelling ? 'Cancelling...' : 'Cancel Active Run'}
+              <span>{cancelling ? 'Cancelling...' : 'Cancel Run'}</span>
             </button>
           )}
-          <div className="flex items-center gap-2.5 px-3 py-2 rounded-md bg-[#0B1222] border border-slate-800">
-            <span className="text-xs font-medium text-slate-300">
-              {enabled ? 'HAWKEYE Enabled' : 'HAWKEYE Disabled'}
+
+          <div className="flex items-center gap-3 px-3.5 h-10 rounded-[10px] bg-[#0B1220] border border-slate-800/80">
+            <span className="text-[13px] font-medium text-slate-300 whitespace-nowrap">
+              {enabled ? 'Enabled' : 'Disabled'}
             </span>
             <button
               type="button"
@@ -205,44 +208,62 @@ export const HawkeyeControlCard: React.FC<HawkeyeControlCardProps> = ({ onOpenWo
               data-testid="hawkeye-enable-toggle"
               disabled={toggling || userRole === 'viewer'}
               onClick={handleToggle}
-              className={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors focus:outline-none focus:ring-2 focus:ring-sky-500 disabled:opacity-50 ${
+              className={`tactile-switch relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent focus:outline-none focus:ring-2 focus:ring-[#16B9F4] disabled:opacity-45 ${
                 enabled ? 'bg-emerald-500' : 'bg-slate-700'
               }`}
             >
               <span
                 aria-hidden="true"
-                className={`pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow transition ${
+                className={`tactile-switch-thumb pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white ${
                   enabled ? 'translate-x-5' : 'translate-x-0'
                 }`}
               />
             </button>
           </div>
+
+          <button
+            type="button"
+            onClick={onOpenWorkspace}
+            className="btn-primary-tactile inline-flex items-center gap-2 px-4 h-10 rounded-[10px] text-[13.5px] whitespace-nowrap"
+          >
+            <span>Open HAWKEYE</span>
+            <ArrowRight className="w-4 h-4" />
+          </button>
         </div>
       </div>
 
-      {/* Real Operational Metrics Grid */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
-        <div className="bg-[#0B1222] border border-slate-800/90 rounded-md p-3">
-          <div className="text-[11px] text-slate-400">Total Incidents Analyzed</div>
-          <div data-testid="hawkeye-metric-analyzed" className="mt-1 font-mono text-lg font-bold text-slate-100">
+      {/* Compact Metrics Row */}
+      <div className="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <div className="surface-inset p-4">
+          <div className="text-[12.5px] text-[#94A3B8]">Incidents Analyzed</div>
+          <div
+            data-testid="hawkeye-metric-analyzed"
+            className="mt-1.5 font-mono text-[22px] font-semibold tabular-nums text-[#F1F5FA]"
+          >
             {metrics.totalIncidentsAnalyzed}
           </div>
         </div>
-        <div className="bg-[#0B1222] border border-slate-800/90 rounded-md p-3">
-          <div className="text-[11px] text-slate-400">Successful Repairs</div>
-          <div data-testid="hawkeye-metric-success" className="mt-1 font-mono text-lg font-bold text-emerald-400">
+        <div className="surface-inset p-4">
+          <div className="text-[12.5px] text-[#94A3B8]">Successful Repairs</div>
+          <div
+            data-testid="hawkeye-metric-success"
+            className="mt-1.5 font-mono text-[22px] font-semibold tabular-nums text-emerald-400"
+          >
             {metrics.successfulRepairs}
           </div>
         </div>
-        <div className="bg-[#0B1222] border border-slate-800/90 rounded-md p-3">
-          <div className="text-[11px] text-slate-400">Failed Repairs</div>
-          <div data-testid="hawkeye-metric-failed" className="mt-1 font-mono text-lg font-bold text-red-400">
+        <div className="surface-inset p-4">
+          <div className="text-[12.5px] text-[#94A3B8]">Failed Repairs</div>
+          <div
+            data-testid="hawkeye-metric-failed"
+            className="mt-1.5 font-mono text-[22px] font-semibold tabular-nums text-red-400"
+          >
             {metrics.failedRepairs}
           </div>
         </div>
-        <div className="bg-[#0B1222] border border-slate-800/90 rounded-md p-3">
-          <div className="text-[11px] text-slate-400">Last Execution Time</div>
-          <div className="mt-1 font-mono text-xs font-medium text-slate-200 truncate">
+        <div className="surface-inset p-4">
+          <div className="text-[12.5px] text-[#94A3B8]">Last Execution</div>
+          <div className="mt-2 font-mono text-[13px] font-medium text-slate-200 truncate">
             {hawkeyeStatus?.lastExecutionAt
               ? new Date(hawkeyeStatus.lastExecutionAt).toLocaleString()
               : 'No runs yet'}
@@ -250,152 +271,51 @@ export const HawkeyeControlCard: React.FC<HawkeyeControlCardProps> = ({ onOpenWo
         </div>
       </div>
 
-      {/* Current Activity + Footer Controls */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-2 border-t border-slate-800/80">
-        <div className="flex items-center gap-2 min-w-0 text-xs">
-          <Activity className={`w-3.5 h-3.5 shrink-0 ${enabled ? 'text-sky-400' : 'text-amber-400'}`} />
-          <span className="text-slate-400 shrink-0">Current Activity:</span>
-          <span data-testid="hawkeye-current-activity" className="text-slate-200 font-mono truncate">
-            {hawkeyeStatus?.currentActivity ?? 'Loading HAWKEYE runtime state...'}
+      {/* Current Activity Footer */}
+      <div className="pt-3 border-t border-slate-800/75 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="flex items-center gap-2.5 min-w-0 text-[13.5px]">
+          <Activity className={`w-4 h-4 shrink-0 ${enabled ? 'text-[#16B9F4]' : 'text-amber-300'}`} />
+          <span data-testid="hawkeye-current-activity" className="text-slate-300 truncate">
+            {hawkeyeStatus?.currentActivity ?? 'Standing by for incident diagnostics'}
           </span>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-          <button
-            type="button"
-            data-testid="hawkeye-expand-activity"
-            onClick={() => setExpanded((v) => !v)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-slate-800/80 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-md transition-colors"
-          >
-            {expanded ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
-            <span>{expanded ? 'Hide Live Activity Panel' : 'Live Activity & Stage Progress'}</span>
-          </button>
-          <button
-            type="button"
-            onClick={onOpenWorkspace}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium bg-sky-600 hover:bg-sky-500 text-white rounded-md transition-colors"
-          >
-            <Settings2 className="w-3.5 h-3.5" />
-            <span>Open HAWKEYE</span>
-            <ArrowRight className="w-3.5 h-3.5" />
-          </button>
-        </div>
+        <button
+          type="button"
+          data-testid="hawkeye-expand-activity"
+          onClick={() => setExpanded((v) => !v)}
+          className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[#16B9F4] hover:text-sky-300 shrink-0 whitespace-nowrap"
+        >
+          <span>{expanded ? 'Hide stage details' : 'View latest stages'}</span>
+          {expanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+        </button>
       </div>
 
-      {/* Expandable HAWKEYE Live Activity Panel (Real Backend Stage Progress + History) */}
+      {/* Optional Expanded Stages */}
       {expanded && (
-        <div
-          data-testid="hawkeye-live-activity-panel"
-          className="pt-4 border-t border-slate-800 space-y-4"
-        >
+        <div data-testid="hawkeye-live-activity-panel" className="pt-4 border-t border-slate-800/75 space-y-4">
           {currentExec ? (
-            <div className="bg-[#0B1222] border border-slate-800 rounded-lg p-4 space-y-3">
-              <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800/80">
-                <div className="space-y-0.5 min-w-0">
-                  <div className="text-xs font-semibold text-slate-100">
-                    {hawkeyeStatus?.activeExecution ? 'Active HAWKEYE Execution' : 'Latest HAWKEYE Execution'}
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+              {stageRows.map((item) => (
+                <div key={item.key} className="surface-inset p-3.5 space-y-1.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[13px] font-medium text-[#F1F5FA] truncate">{item.label}</span>
+                    <StageIcon status={item.stage.status} />
                   </div>
-                  <div className="text-[11px] font-mono text-slate-400 flex flex-wrap items-center gap-x-3 gap-y-1">
-                    <span>Execution: {currentExec.executionId}</span>
-                    {currentExec.incidentId && <span>Incident: {currentExec.incidentId}</span>}
-                    {currentExec.websiteUrl && <span className="text-sky-300">URL: {currentExec.websiteUrl}</span>}
-                    <span>Stage: {currentExec.currentStage}</span>
+                  <div className={`text-[12.5px] font-medium ${stageTone(item.stage.status)}`}>
+                    {formatStageStateLabel(item.stage.status)}
                   </div>
+                  {item.stage.summary && (
+                    <p className="text-[12px] text-[#94A3B8] line-clamp-2" title={item.stage.summary}>
+                      {item.stage.summary}
+                    </p>
+                  )}
                 </div>
-                <span
-                  className={`font-mono text-xs font-semibold ${
-                    currentExec.overallStatus === 'COMPLETED'
-                      ? 'text-emerald-400'
-                      : currentExec.overallStatus === 'RUNNING'
-                        ? 'text-cyan-400'
-                        : currentExec.overallStatus === 'FAILED'
-                          ? 'text-red-400'
-                          : 'text-amber-400'
-                  }`}
-                >
-                  {currentExec.overallStatus}
-                </span>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-5 gap-2.5">
-                {stageRows.map((item) => (
-                  <div
-                    key={item.key}
-                    className="bg-[#070C17] border border-slate-800/90 rounded-md p-3 space-y-1.5"
-                  >
-                    <div className="flex items-center justify-between gap-1.5">
-                      <span className="text-[11px] font-semibold text-slate-200 truncate">{item.label}</span>
-                      <StageIcon status={item.stage.status} />
-                    </div>
-                    <div className={`font-mono text-[11px] font-semibold ${stageTone(item.stage.status)}`}>
-                      {formatStageStateLabel(item.stage.status)}
-                    </div>
-                    {item.stage.summary && (
-                      <p className="text-[11px] text-slate-400 line-clamp-2" title={item.stage.summary}>
-                        {item.stage.summary}
-                      </p>
-                    )}
-                    {item.stage.error && (
-                      <p className="text-[11px] text-red-400 line-clamp-2" title={item.stage.error}>
-                        {item.stage.error}
-                      </p>
-                    )}
-                  </div>
-                ))}
-              </div>
-
-              <div className="flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-slate-400 pt-1">
-                <span>
-                  Started: {new Date(currentExec.startedAt).toLocaleString()}
-                  {currentExec.completedAt ? ` · Completed: ${new Date(currentExec.completedAt).toLocaleString()}` : ''}
-                </span>
-                <span className="text-slate-300">{currentExec.resultSummary}</span>
-              </div>
-              {currentExec.rollbackRecommended && (
-                <div className="px-3 py-2 rounded bg-red-950/30 border border-red-500/40 text-xs text-red-300">
-                  Rollback recommended: recovery check did not confirm full restoration. Open HAWKEYE Workspace to review or execute rollback.
-                </div>
-              )}
+              ))}
             </div>
           ) : (
-            <div className="bg-[#0B1222] border border-slate-800 rounded-lg p-4 text-xs text-slate-400">
-              No HAWKEYE executions recorded in this operating mode yet. Paste a website URL in Sentinel AI or select an incident in the HAWKEYE Workspace to run the coordinated pipeline.
-            </div>
-          )}
-
-          {/* Agent Activity History */}
-          {hawkeyeStatus && hawkeyeStatus.history.length > 0 && (
-            <div className="bg-[#0B1222] border border-slate-800 rounded-lg overflow-hidden">
-              <div className="px-4 py-2.5 border-b border-slate-800 flex items-center justify-between">
-                <span className="text-xs font-semibold text-slate-200">HAWKEYE Agent Activity History</span>
-                <span className="font-mono text-[11px] text-slate-500">{hawkeyeStatus.history.length} recent</span>
-              </div>
-              <div className="divide-y divide-slate-800/70 max-h-56 overflow-y-auto">
-                {hawkeyeStatus.history.slice(0, 8).map((run) => (
-                  <div key={run.executionId} className="px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 text-xs">
-                    <div className="min-w-0">
-                      <div className="font-mono text-slate-200 truncate">
-                        {run.websiteUrl || run.incidentId || run.executionId}
-                      </div>
-                      <div className="text-[11px] text-slate-400 truncate">{run.resultSummary}</div>
-                    </div>
-                    <div className="flex items-center gap-3 shrink-0 font-mono text-[11px]">
-                      <span
-                        className={
-                          run.overallStatus === 'COMPLETED'
-                            ? 'text-emerald-400'
-                            : run.overallStatus === 'FAILED'
-                              ? 'text-red-400'
-                              : 'text-amber-400'
-                        }
-                      >
-                        {run.overallStatus}
-                      </span>
-                      <span className="text-slate-500">{new Date(run.startedAt).toLocaleTimeString()}</span>
-                    </div>
-                  </div>
-                ))}
-              </div>
+            <div className="surface-inset p-4 text-[13.5px] text-[#94A3B8]">
+              No HAWKEYE executions recorded yet in this mode.
             </div>
           )}
         </div>

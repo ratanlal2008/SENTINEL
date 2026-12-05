@@ -235,24 +235,24 @@ export const AuthorizedWebsitesPanel: React.FC = () => {
   );
 
   return (
-    <div className="space-y-5" data-testid="authorized-websites-panel">
+    <div className="space-y-6" data-testid="authorized-websites-panel">
       {/* Separation-of-Duties Policy Callout */}
-      <div className="bg-[#0F172A] border border-slate-800 rounded-lg p-4 grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-        <div className="flex items-start gap-2.5">
-          <ShieldCheck className="w-4 h-4 text-emerald-400 shrink-0 mt-0.5" />
+      <div className="surface-card p-5 grid grid-cols-1 md:grid-cols-2 gap-5 text-[13.5px]">
+        <div className="flex items-start gap-3">
+          <ShieldCheck className="w-4.5 h-4.5 text-emerald-400 shrink-0 mt-0.5" />
           <div>
-            <div className="font-semibold text-slate-100">Website Crashes &amp; Availability Failures</div>
-            <p className="text-slate-400 mt-0.5 leading-relaxed">
-              Automatically routed to HAWKEYE ONLY when HAWKEYE is enabled, domain ownership is verified, autonomous recovery is enabled, and an authorized infrastructure operation is configured.
+            <div className="font-semibold text-[#F1F5FA]">Website Crashes &amp; Availability Failures</div>
+            <p className="text-[#94A3B8] mt-1 leading-relaxed">
+              Routed to HAWKEYE only when HAWKEYE is enabled, domain ownership is verified, autonomous recovery is enabled, and an authorized operation is configured.
             </p>
           </div>
         </div>
-        <div className="flex items-start gap-2.5">
-          <ShieldAlert className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+        <div className="flex items-start gap-3">
+          <ShieldAlert className="w-4.5 h-4.5 text-amber-300 shrink-0 mt-0.5" />
           <div>
-            <div className="font-semibold text-slate-100">Malware &amp; Spam Findings (Strictly Detection-Only)</div>
-            <p className="text-slate-400 mt-0.5 leading-relaxed">
-              Malware and Spam agents are permanently blocked from triggering autonomous repairs, modifying files, or editing website content. They report verified findings for human security review only.
+            <div className="font-semibold text-[#F1F5FA]">Malware &amp; Spam Findings (Detection-Only)</div>
+            <p className="text-[#94A3B8] mt-1 leading-relaxed">
+              Malware and Spam agents are permanently blocked from triggering autonomous repairs or modifying website content. They report verified findings for human review only.
             </p>
           </div>
         </div>
@@ -261,19 +261,19 @@ export const AuthorizedWebsitesPanel: React.FC = () => {
       {formBanner && (
         <div
           role={formBanner.type === 'error' ? 'alert' : 'status'}
-          className={`rounded-lg px-4 py-3 text-xs border flex items-start justify-between gap-3 ${
+          className={`rounded-xl px-5 py-3.5 text-[13.5px] border flex items-start justify-between gap-3 ${
             formBanner.type === 'error'
-              ? 'bg-red-950/40 border-red-500/40 text-red-200'
+              ? 'bg-red-950/35 border-red-500/35 text-red-200'
               : formBanner.type === 'success'
-                ? 'bg-emerald-950/40 border-emerald-500/40 text-emerald-200'
-                : 'bg-sky-950/40 border-sky-500/40 text-sky-200'
+                ? 'bg-emerald-950/35 border-emerald-500/35 text-emerald-200'
+                : 'bg-[#16B9F4]/10 border-[#16B9F4]/30 text-sky-100'
           }`}
         >
           <span className="leading-relaxed">{formBanner.message}</span>
           <button
             type="button"
             onClick={() => setFormBanner(null)}
-            className="text-xs underline opacity-80 hover:opacity-100 shrink-0"
+            className="text-[13px] underline opacity-80 hover:opacity-100 shrink-0 cursor-pointer"
           >
             Dismiss
           </button>
@@ -281,19 +281,19 @@ export const AuthorizedWebsitesPanel: React.FC = () => {
       )}
 
       {/* Register Authorized Website Form */}
-      <form onSubmit={handleRegister} className="bg-[#0F172A] border border-slate-800 rounded-lg p-5 space-y-4">
-        <div className="flex items-center justify-between">
-          <div>
-            <h2 className="text-sm font-semibold text-slate-100">Register Website for Verified Ownership &amp; Crash Recovery</h2>
-            <p className="text-xs text-slate-400 mt-0.5">
-              Unverified websites remain read-only external scans. Verify ownership via DNS TXT, well-known token file, or connected infrastructure.
-            </p>
-          </div>
+      <form onSubmit={handleRegister} className="surface-card p-6 space-y-5">
+        <div>
+          <h2 className="text-[17px] font-semibold text-[#F1F5FA]">
+            Register Website for Verified Ownership &amp; Crash Recovery
+          </h2>
+          <p className="text-[13.5px] text-[#94A3B8] mt-1">
+            Unverified websites remain read-only external scans. Verify ownership via DNS TXT, well-known file, or connected infrastructure.
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div>
-            <label className="block text-xs text-slate-400 mb-1" htmlFor="auth-site-url">
+            <label className="block text-[13px] font-medium text-[#CBD5E1] mb-1.5" htmlFor="auth-site-url">
               Website URL *
             </label>
             <input
@@ -303,13 +303,13 @@ export const AuthorizedWebsitesPanel: React.FC = () => {
               value={urlInput}
               onChange={(e) => setUrlInput(e.target.value)}
               placeholder="https://yourdomain.com"
-              className="w-full px-3 py-2 text-xs bg-[#090F1D] border border-slate-700 rounded-md text-slate-100 focus:border-sky-500 focus:outline-none"
+              className="w-full h-10 px-3.5 text-[13.5px] bg-[#0B1220] border border-slate-700/70 rounded-xl text-[#F1F5FA] placeholder:text-[#64748B] focus:border-[#16B9F4] focus:outline-none"
             />
           </div>
 
           <div>
-            <label className="block text-xs text-slate-400 mb-1" htmlFor="auth-verify-method">
-              Ownership Verification Method
+            <label className="block text-[13px] font-medium text-[#CBD5E1] mb-1.5" htmlFor="auth-verify-method">
+              Verification Method
             </label>
             <select
               id="auth-verify-method"
@@ -317,7 +317,7 @@ export const AuthorizedWebsitesPanel: React.FC = () => {
               onChange={(e) =>
                 setVerificationMethod(e.target.value as 'DNS_TXT' | 'HTTP_WELL_KNOWN' | 'INFRA_INTEGRATION')
               }
-              className="w-full px-3 py-2 text-xs bg-[#090F1D] border border-slate-700 rounded-md text-slate-100"
+              className="w-full h-10 px-3.5 text-[13.5px] bg-[#0B1220] border border-slate-700/70 rounded-xl text-[#F1F5FA] focus:border-[#16B9F4] focus:outline-none"
             >
               <option value="HTTP_WELL_KNOWN">HTTP /.well-known/sentinel-verify.txt</option>
               <option value="DNS_TXT">DNS TXT Record Verification</option>
@@ -326,7 +326,7 @@ export const AuthorizedWebsitesPanel: React.FC = () => {
           </div>
 
           <div>
-            <label className="block text-xs text-slate-400 mb-1" htmlFor="auth-target-infra">
+            <label className="block text-[13px] font-medium text-[#CBD5E1] mb-1.5" htmlFor="auth-target-infra">
               Target Infrastructure Label
             </label>
             <input
@@ -334,16 +334,16 @@ export const AuthorizedWebsitesPanel: React.FC = () => {
               type="text"
               value={targetInfra}
               onChange={(e) => setTargetInfra(e.target.value)}
-              placeholder="e.g. Cloud Run Production / Kubernetes"
-              className="w-full px-3 py-2 text-xs bg-[#090F1D] border border-slate-700 rounded-md text-slate-100"
+              placeholder="e.g. Cloud Run Production"
+              className="w-full h-10 px-3.5 text-[13.5px] bg-[#0B1220] border border-slate-700/70 rounded-xl text-[#F1F5FA] placeholder:text-[#64748B] focus:border-[#16B9F4] focus:outline-none"
             />
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div>
-            <label className="block text-xs text-slate-400 mb-1" htmlFor="auth-recovery-url">
-              Recovery Action Webhook URL (optional)
+            <label className="block text-[13px] font-medium text-[#CBD5E1] mb-1.5" htmlFor="auth-recovery-url">
+              Recovery Action Webhook (optional)
             </label>
             <input
               id="auth-recovery-url"
@@ -351,13 +351,13 @@ export const AuthorizedWebsitesPanel: React.FC = () => {
               value={recoveryEndpointUrl}
               onChange={(e) => setRecoveryEndpointUrl(e.target.value)}
               placeholder="https://ops.yourdomain.com/sentinel/recover"
-              className="w-full px-3 py-2 text-xs bg-[#090F1D] border border-slate-700 rounded-md text-slate-100"
+              className="w-full h-10 px-3.5 text-[13.5px] bg-[#0B1220] border border-slate-700/70 rounded-xl text-[#F1F5FA] placeholder:text-[#64748B] focus:border-[#16B9F4] focus:outline-none"
             />
           </div>
 
           <div>
-            <label className="block text-xs text-slate-400 mb-1" htmlFor="auth-rollback-url">
-              Rollback Webhook URL (optional)
+            <label className="block text-[13px] font-medium text-[#CBD5E1] mb-1.5" htmlFor="auth-rollback-url">
+              Rollback Webhook (optional)
             </label>
             <input
               id="auth-rollback-url"
@@ -365,13 +365,13 @@ export const AuthorizedWebsitesPanel: React.FC = () => {
               value={rollbackEndpointUrl}
               onChange={(e) => setRollbackEndpointUrl(e.target.value)}
               placeholder="https://ops.yourdomain.com/sentinel/rollback"
-              className="w-full px-3 py-2 text-xs bg-[#090F1D] border border-slate-700 rounded-md text-slate-100"
+              className="w-full h-10 px-3.5 text-[13.5px] bg-[#0B1220] border border-slate-700/70 rounded-xl text-[#F1F5FA] placeholder:text-[#64748B] focus:border-[#16B9F4] focus:outline-none"
             />
           </div>
 
           <div>
-            <label className="block text-xs text-slate-400 mb-1" htmlFor="auth-recovery-secret">
-              Webhook Signing Secret (stored server-side only)
+            <label className="block text-[13px] font-medium text-[#CBD5E1] mb-1.5" htmlFor="auth-recovery-secret">
+              Webhook Secret (server-side only)
             </label>
             <input
               id="auth-recovery-secret"
@@ -379,13 +379,13 @@ export const AuthorizedWebsitesPanel: React.FC = () => {
               value={recoverySecret}
               onChange={(e) => setRecoverySecret(e.target.value)}
               placeholder="Bearer token / HMAC secret"
-              className="w-full px-3 py-2 text-xs bg-[#090F1D] border border-slate-700 rounded-md text-slate-100"
+              className="w-full h-10 px-3.5 text-[13.5px] bg-[#0B1220] border border-slate-700/70 rounded-xl text-[#F1F5FA] placeholder:text-[#64748B] focus:border-[#16B9F4] focus:outline-none"
             />
           </div>
         </div>
 
         <div>
-          <div className="text-xs text-slate-400 mb-2">Pre-Approved Autonomous Crash Recovery Operations</div>
+          <div className="text-[13px] font-medium text-[#CBD5E1] mb-2">Pre-Approved Autonomous Recovery Operations</div>
           <div className="flex flex-wrap gap-2">
             {RECOVERY_OPERATIONS.map((op) => {
               const checked = selectedOps.includes(op.id);
@@ -394,10 +394,10 @@ export const AuthorizedWebsitesPanel: React.FC = () => {
                   key={op.id}
                   type="button"
                   onClick={() => toggleOp(op.id)}
-                  className={`px-2.5 py-1.5 rounded-md border text-xs transition-colors ${
+                  className={`px-3 py-2 rounded-xl border text-[13px] font-medium transition-colors cursor-pointer ${
                     checked
-                      ? 'bg-sky-500/20 border-sky-500/45 text-sky-200'
-                      : 'bg-[#090F1D] border-slate-700 text-slate-400 hover:text-slate-200'
+                      ? 'bg-[#16B9F4]/14 border-[#16B9F4]/40 text-[#F1F5FA]'
+                      : 'bg-[#0B1220] border-slate-800 text-[#94A3B8] hover:text-[#E2E8F0]'
                   }`}
                 >
                   {op.label}
@@ -411,27 +411,27 @@ export const AuthorizedWebsitesPanel: React.FC = () => {
           <button
             type="submit"
             disabled={registerBusy || !urlInput.trim()}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-md text-xs font-semibold bg-sky-600 hover:bg-sky-500 disabled:opacity-50 text-white transition-colors"
+            className="btn-primary-tactile h-10 inline-flex items-center gap-2 px-5 rounded-xl text-[13.5px] disabled:opacity-45 cursor-pointer"
           >
-            {registerBusy ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Plus className="w-3.5 h-3.5" />}
+            {registerBusy ? <Loader2 className="w-4 h-4 animate-spin" /> : <Plus className="w-4 h-4" />}
             Register Authorized Website
           </button>
         </div>
       </form>
 
       {/* Registered Websites List */}
-      <section className="bg-[#0F172A] border border-slate-800 rounded-lg overflow-hidden">
-        <div className="px-5 py-3.5 border-b border-slate-800 flex items-center justify-between">
+      <section className="surface-card overflow-hidden">
+        <div className="px-6 py-4 border-b border-slate-800/80 flex items-center justify-between gap-3">
           <div>
-            <h2 className="text-sm font-semibold text-slate-100">Registered Websites ({websites.length})</h2>
-            <p className="text-xs text-slate-400">
-              Manage real ownership verification, autonomous crash recovery policy, and scheduled health probes
+            <h2 className="text-[16px] font-semibold text-[#F1F5FA]">Registered Websites ({websites.length})</h2>
+            <p className="text-[13px] text-[#94A3B8] mt-0.5">
+              Manage domain ownership verification, crash recovery policies, and scheduled health probes.
             </p>
           </div>
           <button
             type="button"
             onClick={() => void loadData()}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 text-xs text-slate-300 bg-slate-800 hover:bg-slate-700 rounded-md"
+            className="btn-secondary-tactile h-9 inline-flex items-center gap-2 px-3.5 text-[13px] font-medium rounded-xl cursor-pointer"
           >
             <RefreshCw className="w-3.5 h-3.5" />
             Refresh
@@ -439,42 +439,40 @@ export const AuthorizedWebsitesPanel: React.FC = () => {
         </div>
 
         {loading ? (
-          <div className="p-6 text-xs text-slate-400">Loading authorized websites...</div>
+          <div className="p-6 text-[13.5px] text-[#94A3B8]">Loading authorized websites...</div>
         ) : websites.length === 0 ? (
-          <div className="p-6 text-xs text-slate-400">
-            No websites registered yet in {operatingMode} mode. Register a website above to verify domain ownership and configure authorized crash recovery.
+          <div className="p-8 text-center text-[14px] text-[#94A3B8]">
+            No websites registered yet in {operatingMode} mode. Register a website above to verify domain ownership.
           </div>
         ) : (
-          <div className="divide-y divide-slate-800/80">
+          <div className="divide-y divide-slate-800/70">
             {websites.map((site) => {
               const lastStyle = site.lastStatus ? getWebsiteStatusStyle(site.lastStatus) : null;
               return (
-                <div key={site.id} className="p-4 space-y-3">
-                  <div className="flex flex-wrap items-start justify-between gap-3">
-                    <div className="space-y-1 min-w-0">
-                      <div className="flex items-center gap-2 flex-wrap">
-                        <Globe className="w-4 h-4 text-sky-400 shrink-0" />
-                        <span className="font-mono text-sm font-semibold text-slate-100">{site.url}</span>
+                <div key={site.id} className="p-5 sm:p-6 space-y-3.5">
+                  <div className="flex flex-wrap items-start justify-between gap-4">
+                    <div className="space-y-1.5 min-w-0">
+                      <div className="flex items-center gap-2.5 flex-wrap">
+                        <Globe className="w-4 h-4 text-[#16B9F4] shrink-0" />
+                        <span className="font-mono text-[14.5px] font-semibold text-[#F1F5FA]">{site.url}</span>
+                        <span className="text-[#475569]">·</span>
                         <span
-                          className={`px-2 py-0.5 rounded font-mono text-[10px] border ${
-                            site.ownershipStatus === 'VERIFIED'
-                              ? 'bg-emerald-950/40 border-emerald-500/40 text-emerald-300'
-                              : 'bg-amber-950/40 border-amber-500/40 text-amber-300'
+                          className={`text-[12.5px] font-medium ${
+                            site.ownershipStatus === 'VERIFIED' ? 'text-emerald-400' : 'text-amber-300'
                           }`}
                         >
-                          {site.ownershipStatus}
+                          {site.ownershipStatus === 'VERIFIED' ? 'Verified' : 'Pending Verification'}
                         </span>
                         {site.lastStatus && lastStyle && (
-                          <span
-                            className={`px-2 py-0.5 rounded font-mono text-[10px] border ${lastStyle.bg} ${lastStyle.border} ${lastStyle.text}`}
-                          >
-                            {site.lastStatus}
-                          </span>
+                          <>
+                            <span className="text-[#475569]">·</span>
+                            <span className={`text-[12.5px] font-medium ${lastStyle.text}`}>{site.lastStatus}</span>
+                          </>
                         )}
                       </div>
-                      <div className="text-xs text-slate-400 font-mono">
-                        Infra: {site.targetInfrastructure} · Method: {site.verificationMethod}
-                        {site.lastCheckedAt ? ` · Last Checked: ${new Date(site.lastCheckedAt).toLocaleString()}` : ''}
+                      <div className="text-[12.5px] text-[#94A3B8] font-mono">
+                        {site.targetInfrastructure} · {site.verificationMethod}
+                        {site.lastCheckedAt ? ` · Checked ${new Date(site.lastCheckedAt).toLocaleString()}` : ''}
                       </div>
                     </div>
 
@@ -483,12 +481,12 @@ export const AuthorizedWebsitesPanel: React.FC = () => {
                         type="button"
                         disabled={busyId !== null}
                         onClick={() => void handleScanNow(site)}
-                        className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded text-xs font-medium bg-slate-800 hover:bg-slate-700 border border-slate-700 text-slate-200 disabled:opacity-50"
+                        className="btn-secondary-tactile h-9 inline-flex items-center gap-1.5 px-3 rounded-xl text-[13px] font-medium disabled:opacity-45 cursor-pointer"
                       >
                         {busyId === `scan-${site.id}` ? (
                           <Loader2 className="w-3.5 h-3.5 animate-spin" />
                         ) : (
-                          <Play className="w-3.5 h-3.5 text-sky-400" />
+                          <Play className="w-3.5 h-3.5 text-[#16B9F4]" />
                         )}
                         Scan Now
                       </button>
@@ -498,7 +496,7 @@ export const AuthorizedWebsitesPanel: React.FC = () => {
                           type="button"
                           disabled={busyId !== null}
                           onClick={() => void handleVerifyOwnership(site)}
-                          className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded text-xs font-semibold bg-emerald-600 hover:bg-emerald-500 text-white disabled:opacity-50"
+                          className="btn-primary-tactile h-9 inline-flex items-center gap-1.5 px-3.5 rounded-xl text-[13px] disabled:opacity-45 cursor-pointer"
                         >
                           {busyId === `verify-${site.id}` ? (
                             <Loader2 className="w-3.5 h-3.5 animate-spin" />
@@ -518,10 +516,10 @@ export const AuthorizedWebsitesPanel: React.FC = () => {
                             ? 'Verify domain ownership before enabling autonomous crash recovery'
                             : 'Toggle autonomous crash recovery policy'
                         }
-                        className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded text-xs font-medium border disabled:opacity-40 ${
+                        className={`h-9 inline-flex items-center gap-1.5 px-3 rounded-xl text-[13px] font-medium border disabled:opacity-40 cursor-pointer transition-colors ${
                           site.autoRepairEnabled
-                            ? 'bg-emerald-950/50 border-emerald-500/40 text-emerald-300'
-                            : 'bg-slate-800 border-slate-700 text-slate-300'
+                            ? 'bg-emerald-500/15 border-emerald-500/35 text-emerald-300'
+                            : 'bg-[#0B1220] border-slate-700/70 text-[#CBD5E1]'
                         }`}
                       >
                         <ShieldCheck className="w-3.5 h-3.5" />
@@ -532,10 +530,10 @@ export const AuthorizedWebsitesPanel: React.FC = () => {
                         type="button"
                         disabled={busyId !== null}
                         onClick={() => void handleToggleMonitoring(site)}
-                        className={`inline-flex items-center gap-1 px-2.5 py-1.5 rounded text-xs font-medium border disabled:opacity-50 ${
+                        className={`h-9 inline-flex items-center gap-1.5 px-3 rounded-xl text-[13px] font-medium border disabled:opacity-45 cursor-pointer transition-colors ${
                           site.monitoringEnabled
-                            ? 'bg-sky-950/50 border-sky-500/40 text-sky-300'
-                            : 'bg-slate-800 border-slate-700 text-slate-300'
+                            ? 'bg-[#16B9F4]/15 border-[#16B9F4]/35 text-sky-200'
+                            : 'bg-[#0B1220] border-slate-700/70 text-[#CBD5E1]'
                         }`}
                       >
                         <Activity className="w-3.5 h-3.5" />
@@ -547,20 +545,20 @@ export const AuthorizedWebsitesPanel: React.FC = () => {
                         disabled={busyId !== null}
                         onClick={() => void handleDelete(site)}
                         aria-label={`Remove ${site.hostname}`}
-                        className="p-1.5 rounded bg-slate-800 hover:bg-red-950/60 border border-slate-700 text-slate-400 hover:text-red-300"
+                        className="h-9 w-9 inline-flex items-center justify-center rounded-xl bg-[#0B1220] hover:bg-red-950/60 border border-slate-700/70 text-[#94A3B8] hover:text-red-300 transition-colors cursor-pointer"
                       >
-                        <Trash2 className="w-3.5 h-3.5" />
+                        <Trash2 className="w-4 h-4" />
                       </button>
                     </div>
                   </div>
 
                   {/* Verification Token Instructions */}
-                  <div className="p-3 rounded bg-[#090F1D] border border-slate-800 text-xs space-y-1">
-                    <div className="font-mono text-[11px] text-sky-300">
-                      Verification Token: <span className="text-slate-100 select-all">{site.verificationToken}</span>
+                  <div className="surface-inset p-4 text-[13px] space-y-1.5">
+                    <div className="font-mono text-[12.5px] text-[#16B9F4]">
+                      Verification Token: <span className="text-[#F1F5FA] select-all">{site.verificationToken}</span>
                     </div>
                     {site.ownershipStatus !== 'VERIFIED' ? (
-                      <div className="text-slate-400">
+                      <div className="text-[#94A3B8] leading-relaxed">
                         {site.verificationMethod === 'DNS_TXT'
                           ? `Add a DNS TXT record containing "sentinel-verify=${site.verificationToken}" on ${site.hostname} or _sentinel.${site.hostname}, then click Verify Ownership.`
                           : site.verificationMethod === 'HTTP_WELL_KNOWN'
@@ -568,12 +566,12 @@ export const AuthorizedWebsitesPanel: React.FC = () => {
                             : 'Connect a supported cloud/server integration under Integrations or configure a recovery endpoint, then click Verify Ownership.'}
                       </div>
                     ) : (
-                      <div className="text-emerald-300">
-                        Verified at {site.verifiedAt ? new Date(site.verifiedAt).toLocaleString() : 'N/A'} — {site.verificationDetails}
+                      <div className="text-emerald-400">
+                        Verified {site.verifiedAt ? new Date(site.verifiedAt).toLocaleString() : 'N/A'} — {site.verificationDetails}
                       </div>
                     )}
-                    <div className="text-[11px] font-mono text-slate-500">
-                      Allowed Crash Operations: {site.allowedOperations.join(', ') || 'None'} · Recovery Webhook:{' '}
+                    <div className="text-[12px] font-mono text-[#64748B]">
+                      Allowed Operations: {site.allowedOperations.join(', ') || 'None'} · Recovery Webhook:{' '}
                       {site.recoveryEndpointUrl || 'Not configured'} {site.hasRecoverySecret ? '(Secret stored)' : ''}
                     </div>
                   </div>
@@ -586,29 +584,29 @@ export const AuthorizedWebsitesPanel: React.FC = () => {
 
       {/* Recent Website Crash Recovery Executions */}
       {crashRecoveryScans.length > 0 && (
-        <section className="bg-[#0F172A] border border-slate-800 rounded-lg overflow-hidden">
-          <div className="px-5 py-3.5 border-b border-slate-800">
-            <h2 className="text-sm font-semibold text-slate-100">Website Crash Recovery Executions</h2>
-            <p className="text-xs text-slate-400">
-              Real execution log of autonomous crash recovery operations and post-repair live verification probes
+        <section className="surface-card overflow-hidden">
+          <div className="px-6 py-4 border-b border-slate-800/80">
+            <h2 className="text-[16px] font-semibold text-[#F1F5FA]">Website Crash Recovery Executions</h2>
+            <p className="text-[13px] text-[#94A3B8] mt-0.5">
+              Execution log of autonomous crash recovery operations and post-repair verification probes.
             </p>
           </div>
-          <div className="divide-y divide-slate-800/80">
+          <div className="divide-y divide-slate-800/70">
             {crashRecoveryScans.map((scan) => (
-              <div key={scan.scanId} className="p-4 flex flex-wrap items-start justify-between gap-3 text-xs">
-                <div className="space-y-1 min-w-0">
-                  <div className="flex items-center gap-2 font-mono">
-                    <span className="text-sky-300 font-semibold">{scan.websiteUrl}</span>
-                    <span className="text-slate-500">{scan.scanId}</span>
+              <div key={scan.scanId} className="p-5 flex flex-wrap items-start justify-between gap-4 text-[13.5px]">
+                <div className="space-y-1.5 min-w-0">
+                  <div className="flex items-center gap-2.5 font-mono text-[13px] flex-wrap">
+                    <span className="text-[#16B9F4] font-semibold">{scan.websiteUrl}</span>
+                    <span className="text-[#64748B]">{scan.scanId}</span>
                     <span className="text-amber-300">{scan.autoRepairExecution.repairStatus}</span>
                   </div>
-                  <div className="text-slate-300">
+                  <div className="text-[#E2E8F0]">
                     {scan.autoRepairExecution.executed
                       ? `${scan.autoRepairExecution.authorizedOperation}: ${scan.autoRepairExecution.executionOutput}`
                       : scan.autoRepairExecution.skippedReason}
                   </div>
                   {scan.autoRepairExecution.verificationResult && (
-                    <div className="text-[11px] text-emerald-300">
+                    <div className="text-[12.5px] text-emerald-400">
                       Recovery Verification: {scan.autoRepairExecution.verificationResult.details}
                     </div>
                   )}
@@ -623,7 +621,7 @@ export const AuthorizedWebsitesPanel: React.FC = () => {
                       onClick={() =>
                         void handleRollbackRecovery(scan.autoRepairExecution.authorizedWebsiteId!, scan.scanId)
                       }
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-red-700 hover:bg-red-600 text-white font-medium shrink-0"
+                      className="h-9 inline-flex items-center gap-1.5 px-3.5 rounded-xl bg-red-500/15 hover:bg-red-500/25 border border-red-500/35 text-red-300 text-[13px] font-medium shrink-0 cursor-pointer"
                     >
                       <RotateCcw className="w-3.5 h-3.5" />
                       Roll Back Recovery

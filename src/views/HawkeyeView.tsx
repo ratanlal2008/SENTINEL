@@ -3,6 +3,8 @@ import {
   AlertTriangle,
   Check,
   CheckCircle2,
+  ChevronDown,
+  ChevronUp,
   Clock,
   Code2,
   Copy,
@@ -31,7 +33,6 @@ import type {
   AuthorizedRecoveryOperation,
   HawkeyeConfig,
   HawkeyeExecutionRecord,
-  HawkeyeStageState,
   Incident,
   RepairMode,
   RepairRecord,
@@ -48,6 +49,15 @@ type ConfirmAction =
   | { type: 'production'; repairId: string }
   | { type: 'rollback'; repairId: string };
 
+type WorkflowVisualState = 'Completed' | 'In Progress' | 'Approval Required' | 'Failed' | 'Waiting';
+
+interface WorkflowStepItem {
+  number: number;
+  title: string;
+  state: WorkflowVisualState;
+  detail: string;
+}
+
 const ALL_RECOVERY_OPERATIONS: Array<{ id: AuthorizedRecoveryOperation; label: string }> = [
   { id: 'RESTART_SERVICE', label: 'Restart Service' },
   { id: 'RESTART_CONTAINER', label: 'Restart Container' },
@@ -59,53 +69,20 @@ const ALL_RECOVERY_OPERATIONS: Array<{ id: AuthorizedRecoveryOperation; label: s
   { id: 'CREATE_GITHUB_FIX_BRANCH', label: 'Create GitHub Fix Branch' },
 ];
 
-function formatStageLabel(status: HawkeyeStageState): string {
-  switch (status) {
-    case 'IN_PROGRESS':
-      return 'In Progress';
-    case 'EXECUTING':
-      return 'Executing';
-    case 'COMPLETED':
-      return 'Completed';
-    case 'SUCCESSFUL':
-      return 'Successful';
-    case 'FAILED':
-      return 'Failed';
-    case 'WAITING':
-      return 'Waiting';
-    case 'PENDING':
-      return 'Pending';
-    case 'SKIPPED':
-      return 'Skipped';
-    case 'CANCELLED':
-      return 'Cancelled';
-    default:
-      return 'Idle';
-  }
+function WorkflowStateIcon({ state }: { state: WorkflowVisualState }) {
+  if (state === 'Completed') return <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />;
+  if (state === 'In Progress') return <Loader2 className="w-4 h-4 text-[#16B9F4] animate-spin shrink-0" />;
+  if (state === 'Failed') return <XCircle className="w-4 h-4 text-red-400 shrink-0" />;
+  if (state === 'Approval Required') return <AlertTriangle className="w-4 h-4 text-amber-300 shrink-0" />;
+  return <Clock className="w-4 h-4 text-[#64748B] shrink-0" />;
 }
 
-function stageTone(status: HawkeyeStageState): string {
-  if (status === 'COMPLETED' || status === 'SUCCESSFUL') return 'text-emerald-400';
-  if (status === 'IN_PROGRESS' || status === 'EXECUTING') return 'text-cyan-400';
-  if (status === 'FAILED') return 'text-red-400';
-  if (status === 'CANCELLED' || status === 'WAITING') return 'text-amber-400';
-  return 'text-slate-400';
-}
-
-function StageStatusIcon({ status }: { status: HawkeyeStageState }) {
-  if (status === 'COMPLETED' || status === 'SUCCESSFUL') {
-    return <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />;
-  }
-  if (status === 'IN_PROGRESS' || status === 'EXECUTING') {
-    return <Loader2 className="w-3.5 h-3.5 text-cyan-400 animate-spin shrink-0" />;
-  }
-  if (status === 'FAILED') {
-    return <XCircle className="w-3.5 h-3.5 text-red-400 shrink-0" />;
-  }
-  if (status === 'CANCELLED' || status === 'WAITING') {
-    return <AlertTriangle className="w-3.5 h-3.5 text-amber-400 shrink-0" />;
-  }
-  return <Clock className="w-3.5 h-3.5 text-slate-500 shrink-0" />;
+function workflowStateTone(state: WorkflowVisualState): string {
+  if (state === 'Completed') return 'text-emerald-400';
+  if (state === 'In Progress') return 'text-[#16B9F4]';
+  if (state === 'Failed') return 'text-red-400';
+  if (state === 'Approval Required') return 'text-amber-300';
+  return 'text-[#64748B]';
 }
 
 export const HawkeyeView: React.FC = () => {
@@ -138,6 +115,13 @@ export const HawkeyeView: React.FC = () => {
   const [confirmAction, setConfirmAction] = useState<ConfirmAction>(null);
   const [rollbackReason, setRollbackReason] = useState('');
   const [actionBanner, setActionBanner] = useState<{ type: 'success' | 'error' | 'info'; message: string } | null>(null);
+
+  // Calm collapsible technical sections
+  const [rcaOpen, setRcaOpen] = useState(true);
+  const [debugOpen, setDebugOpen] = useState(false);
+  const [sandboxOpen, setSandboxOpen] = useState(false);
+  const [learningOpen, setLearningOpen] = useState(true);
+  const [historyOpen, setHistoryOpen] = useState(false);
 
   // Configuration form state synced with real backend HawkeyeConfig
   const [configDraft, setConfigDraft] = useState<Omit<HawkeyeConfig, 'updatedAt' | 'updatedBy'> | null>(null);
@@ -205,6 +189,123 @@ export const HawkeyeView: React.FC = () => {
       ? hawkeyeStatus?.history.find((h) => h.incidentId === currentIncident.id) ?? hawkeyeStatus?.history[0] ?? null
       : hawkeyeStatus?.history[0] ?? null);
 
+  // Build 6-step investigation workflow strictly from real incident, repair & execution state
+  const workflowSteps: WorkflowStepItem[] = (() => {
+    const rcaStage = latestExecution?.stages.rootCauseAnalysis;
+    const dbgStage = latestExecution?.stages.aiDebugging;
+    const planStage = latestExecution?.stages.repairPlanning;
+    const autoStage = latestExecution?.stages.autoRepair;
+    const verStage = latestExecution?.stages.recoveryVerification;
+
+    const step1: WorkflowStepItem = {
+      number: 1,
+      title: 'Incident Detection',
+      state: currentIncident ? 'Completed' : 'Waiting',
+      detail: currentIncident
+        ? `${currentIncident.id} captured on ${currentIncident.service}`
+        : 'Select or ingest an incident',
+    };
+
+    const step2State: WorkflowVisualState =
+      busyAction === 'analyze' || busyAction === 'hawkeye-pipeline' || rcaStage?.status === 'IN_PROGRESS'
+        ? 'In Progress'
+        : rcaStage?.status === 'FAILED'
+          ? 'Failed'
+          : currentIncident?.rca
+            ? 'Completed'
+            : 'Waiting';
+    const step2: WorkflowStepItem = {
+      number: 2,
+      title: 'Root Cause Analysis',
+      state: step2State,
+      detail: currentIncident?.rca
+        ? `${currentIncident.rca.confidenceScore}% confidence (${currentIncident.rca.modelUsed})`
+        : 'Awaiting Stage 1 RCA',
+    };
+
+    const step3State: WorkflowVisualState =
+      busyAction === 'generate' || dbgStage?.status === 'IN_PROGRESS'
+        ? 'In Progress'
+        : dbgStage?.status === 'FAILED'
+          ? 'Failed'
+          : currentIncident?.debugging
+            ? 'Completed'
+            : 'Waiting';
+    const step3: WorkflowStepItem = {
+      number: 3,
+      title: 'Debugging',
+      state: step3State,
+      detail: currentIncident?.debugging
+        ? currentIncident.debugging.problematicCodeLocation
+        : 'Awaiting fix synthesis',
+    };
+
+    const step4State: WorkflowVisualState =
+      planStage?.status === 'FAILED' || (currentRepair && !currentRepair.eligible)
+        ? 'Failed'
+        : currentRepair?.approvedAt
+          ? 'Completed'
+          : currentRepair?.testResult?.overallStatus === 'PASSED'
+            ? 'Approval Required'
+            : currentRepair
+              ? 'In Progress'
+              : 'Waiting';
+    const step4: WorkflowStepItem = {
+      number: 4,
+      title: 'Safety & Authorization',
+      state: step4State,
+      detail: currentRepair?.approvedAt
+        ? `Approved by ${currentRepair.approvedBy}`
+        : currentRepair?.testResult?.overallStatus === 'PASSED'
+          ? 'Sandbox passed — human approval required'
+          : currentRepair
+            ? currentRepair.eligibilityReason
+            : 'Policy & ownership checks',
+    };
+
+    const step5State: WorkflowVisualState =
+      busyAction === 'staging' || busyAction === 'production' || autoStage?.status === 'EXECUTING'
+        ? 'In Progress'
+        : autoStage?.status === 'FAILED' || currentRepair?.status === 'FAILED'
+          ? 'Failed'
+          : currentRepair?.appliedAt
+            ? 'Completed'
+            : currentRepair?.approvedAt
+              ? 'Approval Required'
+              : 'Waiting';
+    const step5: WorkflowStepItem = {
+      number: 5,
+      title: 'Auto-Repair',
+      state: step5State,
+      detail: currentRepair?.appliedTarget
+        ? `Applied to ${currentRepair.appliedTarget}`
+        : currentRepair?.rolledBackAt
+          ? 'Rolled back to snapshot'
+          : 'Isolated repair execution',
+    };
+
+    const step6State: WorkflowVisualState =
+      busyAction === 'test' || verStage?.status === 'IN_PROGRESS'
+        ? 'In Progress'
+        : currentRepair?.testResult?.overallStatus === 'FAILED' || verStage?.status === 'FAILED'
+          ? 'Failed'
+          : currentRepair?.status === 'VERIFIED' || verStage?.status === 'COMPLETED' || verStage?.status === 'SUCCESSFUL'
+            ? 'Completed'
+            : currentRepair?.testResult?.overallStatus === 'PASSED'
+              ? 'Completed'
+              : 'Waiting';
+    const step6: WorkflowStepItem = {
+      number: 6,
+      title: 'Recovery Verification',
+      state: step6State,
+      detail: currentRepair?.testResult
+        ? `Sandbox ${currentRepair.testResult.overallStatus.toLowerCase()}`
+        : verStage?.summary || 'Post-repair health validation',
+    };
+
+    return [step1, step2, step3, step4, step5, step6];
+  })();
+
   const handleToggleHawkeye = async () => {
     if (toggling) return;
     setToggling(true);
@@ -261,6 +362,8 @@ export const HawkeyeView: React.FC = () => {
       }
       await refreshHawkeyeStatus();
       bumpRevision();
+      setRcaOpen(true);
+      setDebugOpen(true);
       const msg =
         res.execution?.resultSummary ??
         `HAWKEYE completed unified RCA, AI Debugging, and Sandbox Verification for ${currentIncident.id}.`;
@@ -319,6 +422,7 @@ export const HawkeyeView: React.FC = () => {
       void persistIncidentToFirestore(res.incident);
       await refreshHawkeyeStatus();
       bumpRevision();
+      setRcaOpen(true);
       const msg = `HAWKEYE Stage 1 (Root Cause Analysis) completed for ${res.incident.id} (${res.rca.confidenceScore}% confidence).`;
       setActionBanner({ type: 'success', message: msg });
       showToast('success', msg);
@@ -343,6 +447,7 @@ export const HawkeyeView: React.FC = () => {
       void persistIncidentToFirestore(res.incident);
       await refreshHawkeyeStatus();
       bumpRevision();
+      setDebugOpen(true);
       const msg = `HAWKEYE Stage 2 (AI Debugging) generated fix ${res.repair.id}. Ready for isolated sandbox testing.`;
       setActionBanner({ type: 'success', message: msg });
       showToast('success', msg);
@@ -383,6 +488,7 @@ export const HawkeyeView: React.FC = () => {
       const res = await sentinelApi.runTests(currentRepair.id);
       upsertLocalRepair(res.repair);
       bumpRevision();
+      setSandboxOpen(true);
       const passed = res.testResult.overallStatus === 'PASSED';
       setActionBanner({
         type: passed ? 'success' : 'error',
@@ -493,219 +599,282 @@ export const HawkeyeView: React.FC = () => {
     }
   };
 
-  const stageRows = latestExecution
-    ? [
-        { key: 'rootCauseAnalysis', label: '1. Root Cause Analysis', stage: latestExecution.stages.rootCauseAnalysis },
-        { key: 'aiDebugging', label: '2. AI Debugging', stage: latestExecution.stages.aiDebugging },
-        { key: 'repairPlanning', label: '3. Repair Planning', stage: latestExecution.stages.repairPlanning },
-        { key: 'autoRepair', label: '4. Auto-Repair', stage: latestExecution.stages.autoRepair },
-        { key: 'recoveryVerification', label: '5. Recovery Verification', stage: latestExecution.stages.recoveryVerification },
-      ]
-    : [];
+  const metrics = hawkeyeStatus?.metrics;
 
   return (
-    <div className="space-y-6 pb-16">
-      {/* Unified HAWKEYE Header */}
-      <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-4 pb-4 border-b border-slate-800/80">
-        <div className="space-y-1">
-          <div className="flex items-center gap-2.5 flex-wrap">
-            <div className={`w-8 h-8 rounded-md border flex items-center justify-center ${
-              enabled ? 'bg-sky-500/15 border-sky-500/40 text-sky-400' : 'bg-amber-500/10 border-amber-500/35 text-amber-400'
-            }`}>
-              <Crosshair className="w-4 h-4" />
+    <div className="space-y-6 pb-14">
+      {/* HAWKEYE Overview Card */}
+      <section className="surface-elevated p-6 space-y-5">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div className="flex items-start gap-3.5">
+            <div
+              className={`w-11 h-11 rounded-xl border flex items-center justify-center shrink-0 ${
+                enabled
+                  ? 'bg-[#16B9F4]/12 border-[#16B9F4]/30 text-[#16B9F4]'
+                  : 'bg-amber-400/10 border-amber-400/25 text-amber-300'
+              }`}
+            >
+              <Crosshair className="w-5 h-5" />
             </div>
-            <h1 className="text-2xl font-bold text-slate-100 tracking-tight">HAWKEYE</h1>
-            <span
-              data-testid="hawkeye-workspace-status"
-              className={`font-mono text-xs font-semibold px-2 py-0.5 rounded border ${
-                runtimeStatus === 'RUNNING'
-                  ? 'bg-cyan-950/50 border-cyan-500/40 text-cyan-300'
-                  : runtimeStatus === 'DISABLED'
-                    ? 'bg-amber-950/50 border-amber-500/40 text-amber-300'
-                    : 'bg-emerald-950/50 border-emerald-500/40 text-emerald-300'
-              }`}
-            >
-              {runtimeStatus === 'RUNNING'
-                ? 'RUNNING'
-                : runtimeStatus === 'DISABLED'
-                  ? 'DISABLED'
-                  : runtimeStatus === 'CANCELLING'
-                    ? 'CANCELLING'
-                    : 'ENABLED · READY'}
-            </span>
+            <div>
+              <div className="flex items-center gap-3 flex-wrap">
+                <h1 className="text-[26px] sm:text-[28px] font-bold text-[#F1F5FA] tracking-tight leading-none">
+                  HAWKEYE
+                </h1>
+                <span
+                  data-testid="hawkeye-workspace-status"
+                  className={`inline-flex items-center gap-1.5 text-[13px] font-medium ${
+                    runtimeStatus === 'RUNNING'
+                      ? 'text-[#16B9F4]'
+                      : runtimeStatus === 'DISABLED'
+                        ? 'text-amber-300'
+                        : 'text-emerald-400'
+                  }`}
+                >
+                  <span
+                    className={`w-2 h-2 rounded-full ${
+                      runtimeStatus === 'RUNNING'
+                        ? 'bg-[#16B9F4] animate-pulse'
+                        : runtimeStatus === 'DISABLED'
+                          ? 'bg-amber-300'
+                          : 'bg-emerald-400'
+                    }`}
+                  />
+                  {runtimeStatus === 'RUNNING'
+                    ? 'Running'
+                    : runtimeStatus === 'DISABLED'
+                      ? 'Disabled'
+                      : runtimeStatus === 'CANCELLING'
+                        ? 'Cancelling'
+                        : 'Ready'}
+                </span>
+              </div>
+              <p className="text-[14px] text-[#94A3B8] mt-1.5">
+                Autonomous root cause analysis, debugging, and safety-gated recovery.
+              </p>
+            </div>
           </div>
-          <p className="text-sm text-slate-400">
-            Intelligent Root Cause Analysis, Debugging &amp; Autonomous Repair Agent — unified 3-stage pipeline with authorization gating and instant rollback.
-          </p>
-        </div>
 
-        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
-          {hawkeyeStatus?.activeExecution && (
-            <button
-              type="button"
-              onClick={handleCancelActive}
-              disabled={cancelling || userRole === 'viewer'}
-              className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium bg-red-600/20 hover:bg-red-600/30 text-red-300 border border-red-500/40 rounded-md"
-            >
-              <Square className="w-3.5 h-3.5" />
-              {cancelling ? 'Cancelling...' : 'Cancel Active Run'}
-            </button>
-          )}
+          <div className="flex flex-wrap items-center gap-3 shrink-0">
+            {hawkeyeStatus?.activeExecution && (
+              <button
+                type="button"
+                onClick={handleCancelActive}
+                disabled={cancelling || userRole === 'viewer'}
+                className="h-10 inline-flex items-center gap-2 px-4 text-[13.5px] font-medium bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-500/35 rounded-xl transition-colors cursor-pointer disabled:opacity-45"
+              >
+                <Square className="w-3.5 h-3.5" />
+                {cancelling ? 'Cancelling...' : 'Cancel Active Run'}
+              </button>
+            )}
 
-          <div className="flex items-center gap-2.5 px-3 py-1.5 rounded-md bg-[#0F172A] border border-slate-700">
-            <span className="text-xs font-medium text-slate-300">
-              {enabled ? 'Enabled' : 'Disabled'}
-            </span>
-            <button
-              type="button"
-              role="switch"
-              aria-checked={enabled}
-              aria-label="Toggle HAWKEYE Agent in Workspace"
-              data-testid="hawkeye-workspace-toggle"
-              disabled={toggling || userRole === 'viewer'}
-              onClick={handleToggleHawkeye}
-              className={`relative inline-flex h-5 w-10 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors focus:outline-none focus:ring-2 focus:ring-sky-500 disabled:opacity-50 ${
-                enabled ? 'bg-emerald-500' : 'bg-slate-700'
-              }`}
-            >
-              <span
-                aria-hidden="true"
-                className={`pointer-events-none inline-block h-4 w-4 transform rounded-full bg-white shadow transition ${
-                  enabled ? 'translate-x-5' : 'translate-x-0'
+            <div className="surface-inset h-10 px-3.5 flex items-center gap-3">
+              <span className="text-[13px] font-medium text-[#CBD5E1]">
+                {enabled ? 'Agent Enabled' : 'Agent Disabled'}
+              </span>
+              <button
+                type="button"
+                role="switch"
+                aria-checked={enabled}
+                aria-label="Toggle HAWKEYE Agent in Workspace"
+                data-testid="hawkeye-workspace-toggle"
+                disabled={toggling || userRole === 'viewer'}
+                onClick={handleToggleHawkeye}
+                className={`tactile-switch relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full p-0.5 focus:outline-none focus:ring-2 focus:ring-[#16B9F4] disabled:opacity-45 ${
+                  enabled ? 'bg-emerald-500' : 'bg-slate-700'
                 }`}
-              />
-            </button>
+              >
+                <span
+                  aria-hidden="true"
+                  className={`tactile-switch-thumb pointer-events-none inline-block h-5 w-5 rounded-full bg-white ${
+                    enabled ? 'translate-x-5' : 'translate-x-0'
+                  }`}
+                />
+              </button>
+            </div>
           </div>
-
-          <select
-            value={currentIncident?.id ?? ''}
-            onChange={(e) => setSelectedIncidentId(e.target.value)}
-            aria-label="Select incident for HAWKEYE"
-            className="px-3 py-2 text-xs bg-[#0F172A] border border-slate-700 rounded-md text-slate-100 max-w-xs"
-          >
-            {incidents.length === 0 && <option value="">No incidents in {operatingMode}</option>}
-            {incidents.map((inc) => (
-              <option key={inc.id} value={inc.id}>
-                {inc.id} — {inc.errorType} ({inc.service})
-              </option>
-            ))}
-          </select>
-
-          <select
-            value={activeRepairMode}
-            onChange={(e) => handleRepairModeChange(e.target.value as RepairMode)}
-            aria-label="Select repair execution mode"
-            className="px-3 py-2 text-xs bg-[#0F172A] border border-slate-700 rounded-md text-sky-300"
-          >
-            <option value="SUGGEST_ONLY">Mode: Suggest Only</option>
-            <option value="SANDBOX_AUTO_REPAIR">Mode: Sandbox Auto Repair</option>
-            <option value="STAGING_REPAIR">Mode: Staging Repair</option>
-            <option value="PRODUCTION_DEPLOYMENT">Mode: Production Deployment (Admin)</option>
-          </select>
         </div>
-      </div>
+
+        {/* Compact Metrics Strip */}
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 pt-1">
+          <div className="surface-inset px-4 py-3">
+            <div className="text-[12.5px] text-[#94A3B8]">Analyzed</div>
+            <div className="text-[22px] font-bold text-[#F1F5FA] tabular-nums mt-0.5">
+              {metrics?.totalIncidentsAnalyzed ?? 0}
+            </div>
+          </div>
+          <div className="surface-inset px-4 py-3">
+            <div className="text-[12.5px] text-[#94A3B8]">Successful Repairs</div>
+            <div className="text-[22px] font-bold text-emerald-400 tabular-nums mt-0.5">
+              {metrics?.successfulRepairs ?? 0}
+            </div>
+          </div>
+          <div className="surface-inset px-4 py-3">
+            <div className="text-[12.5px] text-[#94A3B8]">Failed Repairs</div>
+            <div className="text-[22px] font-bold text-red-400 tabular-nums mt-0.5">
+              {metrics?.failedRepairs ?? 0}
+            </div>
+          </div>
+          <div className="surface-inset px-4 py-3">
+            <div className="text-[12.5px] text-[#94A3B8]">Latest Activity</div>
+            <div className="text-[13.5px] font-medium text-[#E2E8F0] truncate mt-1.5" title={latestExecution?.resultSummary}>
+              {latestExecution?.startedAt
+                ? new Date(latestExecution.startedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+                : 'No runs yet'}
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* Disabled Notice Banner */}
       {!enabled && (
         <div
           role="status"
           data-testid="hawkeye-disabled-banner"
-          className="bg-amber-950/35 border border-amber-500/40 rounded-lg px-4 py-3 text-xs text-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
+          className="bg-amber-950/30 border border-amber-400/30 rounded-xl px-5 py-3.5 text-[13.5px] text-amber-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3"
         >
-          <div className="flex items-start gap-2">
-            <AlertTriangle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+          <div className="flex items-start gap-2.5">
+            <AlertTriangle className="w-4 h-4 text-amber-300 shrink-0 mt-0.5" />
             <span>
-              <strong>HAWKEYE is currently disabled.</strong> Automated Root Cause Analysis, AI Debugging, and Auto-Repair actions are paused across Sentinel AI, URL scans, and this workspace. Historical results remain visible below.
+              <strong className="font-semibold">HAWKEYE is disabled.</strong> Automated Root Cause Analysis, Debugging, and Auto-Repair are paused across the platform. Historical results remain visible below.
             </span>
           </div>
           <button
             type="button"
             onClick={handleToggleHawkeye}
             disabled={toggling || userRole === 'viewer'}
-            className="px-3 py-1.5 text-xs font-medium bg-emerald-600 hover:bg-emerald-500 text-white rounded-md whitespace-nowrap shrink-0"
+            className="btn-primary-tactile h-9 px-4 text-[13px] rounded-lg whitespace-nowrap shrink-0 cursor-pointer"
           >
             Enable HAWKEYE
           </button>
         </div>
       )}
 
-      {/* Workspace Tabs */}
-      <div role="tablist" aria-label="HAWKEYE workspace sections" className="flex flex-wrap items-center gap-2 border-b border-slate-800/80 pb-3">
-        <button
-          type="button"
-          role="tab"
-          aria-selected={activeTab === 'pipeline'}
-          onClick={() => setActiveTab('pipeline')}
-          className={`inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium rounded-md border transition-colors ${
-            activeTab === 'pipeline'
-              ? 'bg-sky-600/20 border-sky-500/45 text-sky-200'
-              : 'bg-[#0F172A] border-slate-800 text-slate-400 hover:text-slate-200'
-          }`}
-        >
-          <Sparkles className="w-3.5 h-3.5" />
-          Unified Pipeline &amp; Repair
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={activeTab === 'authorized-websites'}
-          onClick={() => setActiveTab('authorized-websites')}
-          className={`inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium rounded-md border transition-colors ${
-            activeTab === 'authorized-websites'
-              ? 'bg-sky-600/20 border-sky-500/45 text-sky-200'
-              : 'bg-[#0F172A] border-slate-800 text-slate-400 hover:text-slate-200'
-          }`}
-        >
-          <Globe className="w-3.5 h-3.5" />
-          Authorized Websites
-        </button>
-        <button
-          type="button"
-          role="tab"
-          aria-selected={activeTab === 'configuration'}
-          onClick={() => setActiveTab('configuration')}
-          className={`inline-flex items-center gap-2 px-3.5 py-2 text-xs font-medium rounded-md border transition-colors ${
-            activeTab === 'configuration'
-              ? 'bg-sky-600/20 border-sky-500/45 text-sky-200'
-              : 'bg-[#0F172A] border-slate-800 text-slate-400 hover:text-slate-200'
-          }`}
-        >
-          <Sliders className="w-3.5 h-3.5" />
-          Configuration
-        </button>
+      {/* Workspace Tabs & Context Selectors */}
+      <div className="flex flex-col gap-3">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div
+            role="tablist"
+            aria-label="HAWKEYE workspace sections"
+            className="control-segment inline-flex p-1 rounded-xl gap-1 overflow-x-auto max-w-full"
+          >
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'pipeline'}
+              onClick={() => setActiveTab('pipeline')}
+              className={`inline-flex items-center gap-2 px-4 py-2 text-[13.5px] font-medium rounded-lg whitespace-nowrap transition-colors cursor-pointer ${
+                activeTab === 'pipeline'
+                  ? 'bg-[#17243A] text-[#F1F5FA] shadow-sm'
+                  : 'text-[#94A3B8] hover:text-[#F1F5FA]'
+              }`}
+            >
+              <Sparkles className="w-4 h-4 text-[#16B9F4] shrink-0" />
+              Investigation &amp; Recovery
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'authorized-websites'}
+              onClick={() => setActiveTab('authorized-websites')}
+              className={`inline-flex items-center gap-2 px-4 py-2 text-[13.5px] font-medium rounded-lg whitespace-nowrap transition-colors cursor-pointer ${
+                activeTab === 'authorized-websites'
+                  ? 'bg-[#17243A] text-[#F1F5FA] shadow-sm'
+                  : 'text-[#94A3B8] hover:text-[#F1F5FA]'
+              }`}
+            >
+              <Globe className="w-4 h-4 text-[#16B9F4] shrink-0" />
+              Authorized Websites
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected={activeTab === 'configuration'}
+              onClick={() => setActiveTab('configuration')}
+              className={`inline-flex items-center gap-2 px-4 py-2 text-[13.5px] font-medium rounded-lg whitespace-nowrap transition-colors cursor-pointer ${
+                activeTab === 'configuration'
+                  ? 'bg-[#17243A] text-[#F1F5FA] shadow-sm'
+                  : 'text-[#94A3B8] hover:text-[#F1F5FA]'
+              }`}
+            >
+              <Sliders className="w-4 h-4 text-[#16B9F4] shrink-0" />
+              Configuration
+            </button>
+          </div>
+
+          {activeTab === 'pipeline' && (
+            <div className="flex flex-wrap items-center gap-2.5">
+              <select
+                value={currentIncident?.id ?? ''}
+                onChange={(e) => setSelectedIncidentId(e.target.value)}
+                aria-label="Select incident for HAWKEYE"
+                className="h-10 px-3.5 text-[13px] bg-[#121D30] border border-slate-700/70 rounded-xl text-[#F1F5FA] w-60 focus:outline-none focus:border-[#16B9F4]"
+              >
+                {incidents.length === 0 && <option value="">No incidents in {operatingMode}</option>}
+                {incidents.map((inc) => (
+                  <option key={inc.id} value={inc.id}>
+                    {inc.id} — {inc.errorType}
+                  </option>
+                ))}
+              </select>
+
+              <select
+                value={activeRepairMode}
+                onChange={(e) => handleRepairModeChange(e.target.value as RepairMode)}
+                aria-label="Select repair execution mode"
+                className="h-10 px-3.5 text-[13px] bg-[#121D30] border border-slate-700/70 rounded-xl text-[#16B9F4] focus:outline-none focus:border-[#16B9F4]"
+              >
+                <option value="SUGGEST_ONLY">Mode: Suggest Only</option>
+                <option value="SANDBOX_AUTO_REPAIR">Mode: Sandbox Auto Repair</option>
+                <option value="STAGING_REPAIR">Mode: Staging Repair</option>
+                <option value="PRODUCTION_DEPLOYMENT">Mode: Production (Admin)</option>
+              </select>
+            </div>
+          )}
+        </div>
       </div>
 
       {/* Inline Execution / Action Feedback */}
       {busyAction && (
-        <div role="status" className="bg-sky-950/50 border border-sky-500/40 rounded-lg px-4 py-3 text-xs text-sky-200 flex items-center justify-between gap-2">
-          <span>
-            {busyAction === 'hawkeye-pipeline'
-              ? 'HAWKEYE executing sequential Stage 1 (Root Cause Analysis) -> Stage 2 (AI Debugging) -> Stage 3 (Sandbox Verification)...'
-              : busyAction === 'hawkeye-url'
-                ? 'HAWKEYE scanning website URL with real DNS, TLS, HTTP, and authorized crash recovery workflow...'
-                : busyAction === 'analyze'
-                  ? 'HAWKEYE Stage 1: Running Gemini Root Cause Analysis...'
-                  : busyAction === 'generate'
-                    ? 'HAWKEYE Stage 2: Synthesizing minimal code fix and isolated workspace backup...'
-                    : `HAWKEYE Stage 3: Executing authorized ${busyAction} action...`}
-          </span>
-          <span className="font-mono text-sky-400 shrink-0">RUNNING</span>
+        <div
+          role="status"
+          className="bg-[#16B9F4]/10 border border-[#16B9F4]/30 rounded-xl px-5 py-3.5 text-[13.5px] text-sky-100 flex items-center justify-between gap-3"
+        >
+          <div className="flex items-center gap-2.5">
+            <Loader2 className="w-4 h-4 text-[#16B9F4] animate-spin shrink-0" />
+            <span>
+              {busyAction === 'hawkeye-pipeline'
+                ? 'HAWKEYE is executing Root Cause Analysis, AI Debugging, and Sandbox Verification...'
+                : busyAction === 'hawkeye-url'
+                  ? 'HAWKEYE is inspecting the website URL with live DNS, TLS, and HTTP checks...'
+                  : busyAction === 'analyze'
+                    ? 'Running Stage 1 Root Cause Analysis...'
+                    : busyAction === 'generate'
+                      ? 'Generating minimal fix candidate and isolated workspace backup...'
+                      : `Executing authorized ${busyAction} operation...`}
+            </span>
+          </div>
+          <span className="font-mono text-[12px] text-[#16B9F4] shrink-0">RUNNING</span>
         </div>
       )}
 
       {actionBanner && !busyAction && (
         <div
           role={actionBanner.type === 'error' ? 'alert' : 'status'}
-          className={`rounded-lg px-4 py-3 text-xs flex items-center justify-between gap-3 border ${
+          className={`rounded-xl px-5 py-3.5 text-[13.5px] flex items-center justify-between gap-3 border ${
             actionBanner.type === 'error'
-              ? 'bg-red-950/40 border-red-500/40 text-red-200'
+              ? 'bg-red-950/35 border-red-500/35 text-red-200'
               : actionBanner.type === 'success'
-                ? 'bg-emerald-950/40 border-emerald-500/40 text-emerald-200'
-                : 'bg-sky-950/40 border-sky-500/40 text-sky-200'
+                ? 'bg-emerald-950/35 border-emerald-500/35 text-emerald-200'
+                : 'bg-[#16B9F4]/10 border-[#16B9F4]/30 text-sky-100'
           }`}
         >
           <span>{actionBanner.message}</span>
-          <button type="button" onClick={() => setActionBanner(null)} className="text-xs underline opacity-80 hover:opacity-100 shrink-0">
+          <button
+            type="button"
+            onClick={() => setActionBanner(null)}
+            className="text-[13px] underline opacity-80 hover:opacity-100 shrink-0 cursor-pointer"
+          >
             Dismiss
           </button>
         </div>
@@ -719,120 +888,117 @@ export const HawkeyeView: React.FC = () => {
         <form
           onSubmit={handleSaveConfig}
           data-testid="hawkeye-config-form"
-          className="bg-[#0F172A] border border-slate-800 rounded-lg p-6 space-y-6"
+          className="surface-card p-6 sm:p-7 space-y-6"
         >
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-800">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-4 border-b border-slate-800/80">
             <div>
-              <h2 className="text-base font-semibold text-slate-100 flex items-center gap-2">
-                <Settings2 className="w-4 h-4 text-sky-400" />
+              <h2 className="text-[18px] font-semibold text-[#F1F5FA] flex items-center gap-2">
+                <Settings2 className="w-4.5 h-4.5 text-[#16B9F4]" />
                 HAWKEYE Operational Configuration
               </h2>
-              <p className="text-xs text-slate-400 mt-1">
-                Persisted backend settings governing autonomous investigation, authorized website recovery, safety timeouts, and integrations.
+              <p className="text-[13.5px] text-[#94A3B8] mt-1">
+                Persisted policies governing autonomous investigation, authorized website recovery, and safety timeouts.
               </p>
             </div>
             {hawkeyeStatus?.config.updatedAt && (
-              <span className="font-mono text-[11px] text-slate-500">
-                Updated {new Date(hawkeyeStatus.config.updatedAt).toLocaleString()} by {hawkeyeStatus.config.updatedBy}
+              <span className="font-mono text-[12px] text-[#64748B]">
+                Updated {new Date(hawkeyeStatus.config.updatedAt).toLocaleString()}
               </span>
             )}
           </div>
 
           {!configDraft ? (
-            <div className="text-sm text-slate-400">Loading HAWKEYE configuration...</div>
+            <div className="text-[14px] text-[#94A3B8]">Loading HAWKEYE configuration...</div>
           ) : (
             <>
-              {/* Toggle Switches */}
+              {/* Tactile Toggle Grid */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <label className="flex items-start justify-between gap-3 p-4 rounded-lg bg-[#090F1D] border border-slate-800 cursor-pointer">
-                  <div>
-                    <div className="text-xs font-semibold text-slate-200">Enable / Disable HAWKEYE</div>
-                    <p className="text-[11px] text-slate-400 mt-0.5">Master switch controlling all automated RCA, AI Debugging, and Auto-Repair tasks.</p>
-                  </div>
-                  <input
-                    type="checkbox"
-                    checked={configDraft.enabled}
-                    onChange={(e) => setConfigDraft({ ...configDraft, enabled: e.target.checked })}
-                    className="mt-0.5 h-4 w-4 rounded border-slate-600 bg-slate-800 text-sky-500"
-                  />
-                </label>
-
-                <label className="flex items-start justify-between gap-3 p-4 rounded-lg bg-[#090F1D] border border-slate-800 cursor-pointer">
-                  <div>
-                    <div className="text-xs font-semibold text-slate-200">Auto-Investigate Detected Incidents</div>
-                    <p className="text-[11px] text-slate-400 mt-0.5">Automatically trigger Stage 1 RCA &amp; Stage 2 Debugging when new incidents arrive.</p>
-                  </div>
-                  <input
-                    type="checkbox"
-                    checked={configDraft.autoInvestigateIncidents}
-                    onChange={(e) => setConfigDraft({ ...configDraft, autoInvestigateIncidents: e.target.checked })}
-                    className="mt-0.5 h-4 w-4 rounded border-slate-600 bg-slate-800 text-sky-500"
-                  />
-                </label>
-
-                <label className="flex items-start justify-between gap-3 p-4 rounded-lg bg-[#090F1D] border border-slate-800 cursor-pointer">
-                  <div>
-                    <div className="text-xs font-semibold text-slate-200">Auto-Repair Authorized Websites</div>
-                    <p className="text-[11px] text-slate-400 mt-0.5">Allow autonomous crash recovery ONLY for ownership-verified authorized websites.</p>
-                  </div>
-                  <input
-                    type="checkbox"
-                    checked={configDraft.autoRepairAuthorizedWebsites}
-                    onChange={(e) => setConfigDraft({ ...configDraft, autoRepairAuthorizedWebsites: e.target.checked })}
-                    className="mt-0.5 h-4 w-4 rounded border-slate-600 bg-slate-800 text-sky-500"
-                  />
-                </label>
-
-                <label className="flex items-start justify-between gap-3 p-4 rounded-lg bg-[#090F1D] border border-slate-800 cursor-pointer">
-                  <div>
-                    <div className="text-xs font-semibold text-slate-200">Auto-Rollback on Failure</div>
-                    <p className="text-[11px] text-slate-400 mt-0.5">Automatically invoke configured rollback endpoint or recommend rollback if recovery verification fails.</p>
-                  </div>
-                  <input
-                    type="checkbox"
-                    checked={configDraft.autoRollbackOnFailure}
-                    onChange={(e) => setConfigDraft({ ...configDraft, autoRollbackOnFailure: e.target.checked })}
-                    className="mt-0.5 h-4 w-4 rounded border-slate-600 bg-slate-800 text-sky-500"
-                  />
-                </label>
-
-                <label className="flex items-start justify-between gap-3 p-4 rounded-lg bg-[#090F1D] border border-slate-800 cursor-pointer md:col-span-2">
-                  <div>
-                    <div className="text-xs font-semibold text-slate-200">Activity Logging</div>
-                    <p className="text-[11px] text-slate-400 mt-0.5">Record every HAWKEYE stage transition, authorization check, and repair outcome in persistent execution history.</p>
-                  </div>
-                  <input
-                    type="checkbox"
-                    checked={configDraft.activityLoggingEnabled}
-                    onChange={(e) => setConfigDraft({ ...configDraft, activityLoggingEnabled: e.target.checked })}
-                    className="mt-0.5 h-4 w-4 rounded border-slate-600 bg-slate-800 text-sky-500"
-                  />
-                </label>
+                {[
+                  {
+                    key: 'enabled' as const,
+                    title: 'Enable HAWKEYE Agent',
+                    desc: 'Master switch controlling automated Root Cause Analysis, Debugging, and Auto-Repair.',
+                  },
+                  {
+                    key: 'autoInvestigateIncidents' as const,
+                    title: 'Auto-Investigate New Incidents',
+                    desc: 'Automatically start RCA and debugging when new error incidents arrive.',
+                  },
+                  {
+                    key: 'autoRepairAuthorizedWebsites' as const,
+                    title: 'Auto-Repair Authorized Websites',
+                    desc: 'Permit autonomous crash recovery only on ownership-verified domains.',
+                  },
+                  {
+                    key: 'autoRollbackOnFailure' as const,
+                    title: 'Auto-Rollback on Verification Failure',
+                    desc: 'Restore previous state automatically if post-repair health checks fail.',
+                  },
+                  {
+                    key: 'activityLoggingEnabled' as const,
+                    title: 'Persistent Execution Logging',
+                    desc: 'Record every stage transition, authorization decision, and recovery outcome.',
+                  },
+                ].map((item) => {
+                  const checked = configDraft[item.key];
+                  return (
+                    <div
+                      key={item.key}
+                      className={`surface-inset p-4 flex items-start justify-between gap-4 ${
+                        item.key === 'activityLoggingEnabled' ? 'md:col-span-2' : ''
+                      }`}
+                    >
+                      <div>
+                        <div className="text-[14px] font-medium text-[#F1F5FA]">{item.title}</div>
+                        <p className="text-[13px] text-[#94A3B8] mt-0.5 leading-relaxed">{item.desc}</p>
+                      </div>
+                      <button
+                        type="button"
+                        role="switch"
+                        aria-checked={checked}
+                        aria-label={item.title}
+                        onClick={() => setConfigDraft({ ...configDraft, [item.key]: !checked })}
+                        className={`tactile-switch relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full p-0.5 mt-0.5 ${
+                          checked ? 'bg-[#16B9F4]' : 'bg-slate-700'
+                        }`}
+                      >
+                        <span
+                          aria-hidden="true"
+                          className={`tactile-switch-thumb pointer-events-none inline-block h-5 w-5 rounded-full bg-white ${
+                            checked ? 'translate-x-5' : 'translate-x-0'
+                          }`}
+                        />
+                      </button>
+                    </div>
+                  );
+                })}
               </div>
 
               {/* Allowed Repair Operations */}
-              <div className="space-y-2.5">
-                <div className="text-xs font-semibold text-slate-200">Allowed Repair Operations</div>
-                <p className="text-[11px] text-slate-400">
-                  Global HAWKEYE policy intersected with each authorized website&apos;s per-site allowlist. Malware and spam issues remain detection-only regardless of this setting.
-                </p>
+              <div className="space-y-3">
+                <div>
+                  <div className="text-[14.5px] font-semibold text-[#F1F5FA]">Allowed Repair Operations</div>
+                  <p className="text-[13px] text-[#94A3B8] mt-0.5">
+                    Intersected with each authorized website&apos;s per-site allowlist. Malware and spam findings remain detection-only.
+                  </p>
+                </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
                   {ALL_RECOVERY_OPERATIONS.map((op) => {
                     const checked = configDraft.allowedRepairOperations.includes(op.id);
                     return (
                       <label
                         key={op.id}
-                        className={`flex items-center gap-2.5 px-3 py-2.5 rounded-md border text-xs cursor-pointer transition-colors ${
+                        className={`flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl border text-[13.5px] cursor-pointer transition-colors ${
                           checked
-                            ? 'bg-sky-950/40 border-sky-500/40 text-sky-200'
-                            : 'bg-[#090F1D] border-slate-800 text-slate-400'
+                            ? 'bg-[#16B9F4]/12 border-[#16B9F4]/40 text-[#F1F5FA]'
+                            : 'bg-[#0B1220] border-slate-800/80 text-[#94A3B8] hover:text-[#E2E8F0]'
                         }`}
                       >
                         <input
                           type="checkbox"
                           checked={checked}
                           onChange={() => toggleAllowedOp(op.id)}
-                          className="h-3.5 w-3.5 rounded border-slate-600 bg-slate-800 text-sky-500"
+                          className="h-4 w-4 rounded border-slate-600 bg-[#0B1220] accent-[#16B9F4]"
                         />
                         <span>{op.label}</span>
                       </label>
@@ -841,10 +1007,10 @@ export const HawkeyeView: React.FC = () => {
                 </div>
               </div>
 
-              {/* Numeric Limits & Integrations */}
+              {/* Limits & Integrations */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label htmlFor="hawkeye-max-attempts" className="block text-xs font-semibold text-slate-200 mb-1.5">
+                  <label htmlFor="hawkeye-max-attempts" className="block text-[13.5px] font-medium text-[#CBD5E1] mb-1.5">
                     Maximum Repair Attempts (1–5)
                   </label>
                   <input
@@ -859,12 +1025,12 @@ export const HawkeyeView: React.FC = () => {
                         maxRepairAttempts: Math.max(1, Math.min(5, Number(e.target.value) || 1)),
                       })
                     }
-                    className="w-full px-3 py-2 text-xs bg-[#090F1D] border border-slate-700 rounded-md text-slate-100 font-mono"
+                    className="w-full h-10 px-3.5 text-[13.5px] bg-[#0B1220] border border-slate-700/70 rounded-xl text-[#F1F5FA] font-mono focus:outline-none focus:border-[#16B9F4]"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="hawkeye-timeout-sec" className="block text-xs font-semibold text-slate-200 mb-1.5">
+                  <label htmlFor="hawkeye-timeout-sec" className="block text-[13.5px] font-medium text-[#CBD5E1] mb-1.5">
                     Repair Timeout Duration (10–300 seconds)
                   </label>
                   <input
@@ -879,12 +1045,12 @@ export const HawkeyeView: React.FC = () => {
                         repairTimeoutSec: Math.max(10, Math.min(300, Number(e.target.value) || 45)),
                       })
                     }
-                    className="w-full px-3 py-2 text-xs bg-[#090F1D] border border-slate-700 rounded-md text-slate-100 font-mono"
+                    className="w-full h-10 px-3.5 text-[13.5px] bg-[#0B1220] border border-slate-700/70 rounded-xl text-[#F1F5FA] font-mono focus:outline-none focus:border-[#16B9F4]"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="hawkeye-monitoring-integration" className="block text-xs font-semibold text-slate-200 mb-1.5">
+                  <label htmlFor="hawkeye-monitoring-integration" className="block text-[13.5px] font-medium text-[#CBD5E1] mb-1.5">
                     Monitoring Integration
                   </label>
                   <input
@@ -892,12 +1058,12 @@ export const HawkeyeView: React.FC = () => {
                     type="text"
                     value={configDraft.monitoringIntegration}
                     onChange={(e) => setConfigDraft({ ...configDraft, monitoringIntegration: e.target.value })}
-                    className="w-full px-3 py-2 text-xs bg-[#090F1D] border border-slate-700 rounded-md text-slate-100"
+                    className="w-full h-10 px-3.5 text-[13.5px] bg-[#0B1220] border border-slate-700/70 rounded-xl text-[#F1F5FA] focus:outline-none focus:border-[#16B9F4]"
                   />
                 </div>
 
                 <div>
-                  <label htmlFor="hawkeye-deployment-integration" className="block text-xs font-semibold text-slate-200 mb-1.5">
+                  <label htmlFor="hawkeye-deployment-integration" className="block text-[13.5px] font-medium text-[#CBD5E1] mb-1.5">
                     Deployment / Infrastructure Integration
                   </label>
                   <input
@@ -905,23 +1071,23 @@ export const HawkeyeView: React.FC = () => {
                     type="text"
                     value={configDraft.deploymentIntegration}
                     onChange={(e) => setConfigDraft({ ...configDraft, deploymentIntegration: e.target.value })}
-                    className="w-full px-3 py-2 text-xs bg-[#090F1D] border border-slate-700 rounded-md text-slate-100"
+                    className="w-full h-10 px-3.5 text-[13.5px] bg-[#0B1220] border border-slate-700/70 rounded-xl text-[#F1F5FA] focus:outline-none focus:border-[#16B9F4]"
                   />
                 </div>
               </div>
 
-              <div className="pt-3 border-t border-slate-800 flex items-center justify-between gap-3">
-                <span className="text-xs text-slate-400">
-                  Operator Role: <strong className="font-mono text-sky-300 uppercase">{userRole}</strong>
+              <div className="pt-4 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-3">
+                <span className="text-[13.5px] text-[#94A3B8]">
+                  Operator role: <strong className="font-mono text-[#16B9F4] uppercase">{userRole}</strong>
                 </span>
                 <button
                   type="submit"
                   data-testid="hawkeye-save-config"
                   disabled={savingConfig || userRole === 'viewer'}
-                  className="inline-flex items-center gap-2 px-4 py-2 text-xs font-medium bg-sky-600 hover:bg-sky-500 text-white rounded-md transition-colors disabled:opacity-50"
+                  className="btn-primary-tactile h-10 inline-flex items-center gap-2 px-5 text-[13.5px] rounded-xl disabled:opacity-45 cursor-pointer"
                 >
-                  <Save className="w-3.5 h-3.5" />
-                  {savingConfig ? 'Saving Configuration...' : 'Save HAWKEYE Configuration'}
+                  <Save className="w-4 h-4" />
+                  {savingConfig ? 'Saving...' : 'Save Configuration'}
                 </button>
               </div>
             </>
@@ -929,602 +1095,686 @@ export const HawkeyeView: React.FC = () => {
         </form>
       )}
 
-      {/* TAB 1: UNIFIED PIPELINE & REPAIR */}
+      {/* TAB 1: INVESTIGATION & RECOVERY */}
       {activeTab === 'pipeline' && (
-        <div className="space-y-5">
-          {/* Quick URL Investigation Strip */}
+        <div className="space-y-6">
+          {/* Website URL Investigation Strip */}
           <form
             onSubmit={handleRunHawkeyeWebsite}
-            className="bg-[#0F172A] border border-slate-800 rounded-lg p-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-3"
+            className="surface-card p-4 flex flex-col sm:flex-row items-stretch sm:items-center gap-3"
           >
-            <div className="flex items-center gap-2 text-xs font-medium text-slate-300 shrink-0">
-              <Globe className="w-4 h-4 text-sky-400" />
-              <span>Website Crash Investigation</span>
+            <div className="flex items-center gap-2 text-[13.5px] font-medium text-[#CBD5E1] shrink-0 px-1">
+              <Globe className="w-4 h-4 text-[#16B9F4]" />
+              <span>Website URL Investigation</span>
             </div>
             <input
               type="url"
               value={websiteUrlInput}
               onChange={(e) => setWebsiteUrlInput(e.target.value)}
-              placeholder="Paste website URL (e.g. https://example.com) for HAWKEYE crash analysis & authorized recovery"
+              placeholder="https://example.com — live DNS, TLS, HTTP & authorized recovery check"
               aria-label="Website URL for HAWKEYE investigation"
-              className="flex-1 px-3 py-2 text-xs bg-[#090F1D] border border-slate-700 rounded-md text-slate-100 placeholder:text-slate-500"
+              className="flex-1 h-10 px-3.5 text-[13.5px] bg-[#0B1220] border border-slate-700/70 rounded-xl text-[#F1F5FA] placeholder:text-[#64748B] focus:outline-none focus:border-[#16B9F4]"
             />
             <button
               type="submit"
               disabled={!enabled || busyAction !== null || userRole === 'viewer'}
-              className="inline-flex items-center justify-center gap-1.5 px-4 py-2 text-xs font-medium bg-sky-600 hover:bg-sky-500 text-white rounded-md transition-colors whitespace-nowrap disabled:opacity-50"
+              className="btn-secondary-tactile h-10 inline-flex items-center justify-center gap-2 px-4 text-[13.5px] font-medium rounded-xl whitespace-nowrap disabled:opacity-45 cursor-pointer"
             >
-              <Crosshair className="w-3.5 h-3.5" />
+              <Crosshair className="w-4 h-4 text-[#16B9F4]" />
               {busyAction === 'hawkeye-url' ? 'Investigating...' : 'Investigate URL'}
             </button>
           </form>
 
-          {/* Live 5-Stage Progress Strip */}
-          {latestExecution && (
-            <section className="bg-[#0F172A] border border-slate-800 rounded-lg p-5 space-y-3">
-              <div className="flex flex-wrap items-center justify-between gap-2">
-                <div>
-                  <h2 className="text-sm font-semibold text-slate-100">
-                    {hawkeyeStatus?.activeExecution ? 'Live HAWKEYE Stage Execution' : 'Latest HAWKEYE Stage Execution'}
-                  </h2>
-                  <p className="text-xs font-mono text-slate-400">
-                    {latestExecution.executionId}
-                    {latestExecution.incidentId ? ` · Incident: ${latestExecution.incidentId}` : ''}
-                    {latestExecution.websiteUrl ? ` · URL: ${latestExecution.websiteUrl}` : ''}
+          {/* 6-Step Investigation Workflow Tracker */}
+          <section className="surface-card p-6 space-y-4">
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <h2 className="text-[17px] font-semibold text-[#F1F5FA]">Investigation Workflow</h2>
+                <p className="text-[13px] text-[#94A3B8] mt-0.5">
+                  Six-stage autonomous debugging and safety-gated recovery progress.
+                </p>
+              </div>
+              {latestExecution && (
+                <span className="font-mono text-[12.5px] text-[#94A3B8]">
+                  {latestExecution.executionId} · <span className="text-[#16B9F4]">{latestExecution.overallStatus}</span>
+                </span>
+              )}
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6 gap-3">
+              {workflowSteps.map((step) => (
+                <div key={step.number} className="surface-inset p-3.5 space-y-2">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="font-mono text-[12px] text-[#64748B]">0{step.number}</span>
+                    <WorkflowStateIcon state={step.state} />
+                  </div>
+                  <div className="text-[13.5px] font-semibold text-[#F1F5FA] leading-snug">{step.title}</div>
+                  <div className={`text-[12px] font-medium ${workflowStateTone(step.state)}`}>{step.state}</div>
+                  <p className="text-[12px] text-[#94A3B8] line-clamp-2 leading-relaxed" title={step.detail}>
+                    {step.detail}
                   </p>
                 </div>
-                <span className="font-mono text-xs font-semibold text-sky-300">
-                  {latestExecution.overallStatus}
-                </span>
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2.5">
-                {stageRows.map((row) => (
-                  <div key={row.key} className="bg-[#090F1D] border border-slate-800 rounded-md p-3 space-y-1.5">
-                    <div className="flex items-center justify-between gap-1.5">
-                      <span className="text-[11px] font-semibold text-slate-200 truncate">{row.label}</span>
-                      <StageStatusIcon status={row.stage.status} />
-                    </div>
-                    <div className={`font-mono text-[11px] font-semibold ${stageTone(row.stage.status)}`}>
-                      {formatStageLabel(row.stage.status)}
-                    </div>
-                    {row.stage.summary && (
-                      <p className="text-[11px] text-slate-400 line-clamp-2" title={row.stage.summary}>
-                        {row.stage.summary}
-                      </p>
-                    )}
-                  </div>
-                ))}
-              </div>
-            </section>
-          )}
+              ))}
+            </div>
+          </section>
 
           {!currentIncident ? (
-            <div className="bg-[#0F172A] border border-slate-800 rounded-lg p-8 text-center text-sm text-slate-400">
-              No incidents available in {operatingMode} mode. Ingest logs on Error Logs or scan a website URL above.
+            <div className="surface-card p-10 text-center text-[14px] text-[#94A3B8]">
+              No incidents available in {operatingMode} mode. Ingest logs on Error Logs or investigate a website URL above.
             </div>
           ) : (
             <>
-              {/* Selected Incident & Unified Controls */}
-              <section className="bg-[#0F172A] border border-slate-800 rounded-lg p-5 space-y-4">
-                <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
-                  <div className="space-y-1 min-w-0">
-                    <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400 font-mono">
-                      <span className="text-sky-300 font-semibold">{currentIncident.id}</span>
-                      <span>·</span>
+              {/* Current Incident Summary & Permitted Recovery Controls */}
+              <section className="surface-card p-6 space-y-5">
+                <div className="flex flex-col md:flex-row md:items-start justify-between gap-4">
+                  <div className="space-y-2 min-w-0">
+                    <div className="flex flex-wrap items-center gap-2.5 text-[13px] text-[#94A3B8]">
+                      <span className="font-mono font-semibold text-[#16B9F4]">{currentIncident.id}</span>
+                      <span className="text-[#475569]">·</span>
                       <SeverityLabel severity={currentIncident.severity} />
-                      <span>·</span>
-                      <span>{currentIncident.service}</span>
-                      <span>·</span>
+                      <span className="text-[#475569]">·</span>
+                      <span className="text-[#CBD5E1]">{currentIncident.service}</span>
+                      <span className="text-[#475569]">·</span>
                       <IncidentStatusLabel status={currentRepair?.status ?? currentIncident.status} />
                     </div>
-                    <h2 className="text-base font-semibold text-slate-100">{currentIncident.title}</h2>
-                    <p className="text-xs font-mono text-red-300 break-words">{currentIncident.errorMessage}</p>
+                    <h2 className="text-[19px] font-semibold text-[#F1F5FA] leading-snug">{currentIncident.title}</h2>
+                    <p className="text-[13.5px] font-mono text-red-300 break-words leading-relaxed">
+                      {currentIncident.errorMessage}
+                    </p>
                   </div>
+
                   {currentIncident.rca && (
-                    <div className="shrink-0 md:text-right">
-                      <div className="text-xs text-slate-400">RCA Confidence</div>
-                      <div className="text-xl font-bold font-mono text-cyan-400 tabular-nums">
+                    <div className="surface-inset px-4 py-3 shrink-0 md:text-right">
+                      <div className="text-[12px] text-[#94A3B8]">RCA Confidence</div>
+                      <div className="text-[24px] font-bold font-mono text-[#16B9F4] tabular-nums leading-tight mt-0.5">
                         {currentIncident.rca.confidenceScore}%
                       </div>
                     </div>
                   )}
                 </div>
 
-                {/* Unified Action Bar */}
-                <div className="flex flex-wrap items-center gap-2 pt-3 border-t border-slate-800/80">
-                  <button
-                    type="button"
-                    data-testid="hawkeye-run-e2e"
-                    onClick={handleRunHawkeyeIncident}
-                    disabled={!enabled || busyAction !== null || userRole === 'viewer'}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold bg-sky-600 hover:bg-sky-500 text-white rounded-md transition-colors whitespace-nowrap disabled:opacity-45"
-                  >
-                    <Sparkles className="w-3.5 h-3.5" />
-                    {busyAction === 'hawkeye-pipeline' ? 'Running HAWKEYE...' : 'Run HAWKEYE End-to-End'}
-                  </button>
+                {/* Primary & Gated Recovery Controls */}
+                <div className="pt-4 border-t border-slate-800/80 space-y-3">
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <button
+                      type="button"
+                      data-testid="hawkeye-run-e2e"
+                      onClick={handleRunHawkeyeIncident}
+                      disabled={!enabled || busyAction !== null || userRole === 'viewer'}
+                      className="btn-primary-tactile h-10 inline-flex items-center gap-2 px-4.5 text-[13.5px] rounded-xl whitespace-nowrap disabled:opacity-45 cursor-pointer"
+                    >
+                      <Sparkles className="w-4 h-4" />
+                      {busyAction === 'hawkeye-pipeline' ? 'Running HAWKEYE...' : 'Run HAWKEYE End-to-End'}
+                    </button>
 
-                  <button
-                    type="button"
-                    onClick={handleAnalyzeRootCause}
-                    disabled={!enabled || busyAction !== null || userRole === 'viewer'}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium bg-indigo-600 hover:bg-indigo-500 text-white rounded-md transition-colors whitespace-nowrap disabled:opacity-45"
-                  >
-                    <Play className="w-3.5 h-3.5" />
-                    Stage 1: Analyze RCA
-                  </button>
+                    <button
+                      type="button"
+                      onClick={handleAnalyzeRootCause}
+                      disabled={!enabled || busyAction !== null || userRole === 'viewer'}
+                      className="btn-secondary-tactile h-10 inline-flex items-center gap-2 px-3.5 text-[13.5px] font-medium rounded-xl whitespace-nowrap disabled:opacity-45 cursor-pointer"
+                    >
+                      <Play className="w-3.5 h-3.5 text-[#16B9F4]" />
+                      Analyze RCA
+                    </button>
 
-                  <button
-                    type="button"
-                    onClick={handleGenerateFix}
-                    disabled={!enabled || busyAction !== null || userRole === 'viewer'}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 rounded-md transition-colors whitespace-nowrap disabled:opacity-45"
-                  >
-                    <Play className="w-3.5 h-3.5" />
-                    Stage 2: Debug &amp; Generate Fix
-                  </button>
+                    <button
+                      type="button"
+                      onClick={handleGenerateFix}
+                      disabled={!enabled || busyAction !== null || userRole === 'viewer'}
+                      className="btn-secondary-tactile h-10 inline-flex items-center gap-2 px-3.5 text-[13.5px] font-medium rounded-xl whitespace-nowrap disabled:opacity-45 cursor-pointer"
+                    >
+                      <Code2 className="w-4 h-4 text-[#8B7CFF]" />
+                      Debug &amp; Generate Fix
+                    </button>
 
-                  <button
-                    type="button"
-                    onClick={() => setPreviewOpen(true)}
-                    disabled={!currentRepair}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 rounded-md transition-colors whitespace-nowrap disabled:opacity-40"
-                  >
-                    <Code2 className="w-3.5 h-3.5" />
-                    Preview Diff
-                  </button>
+                    <button
+                      type="button"
+                      onClick={handleRunTests}
+                      disabled={!currentRepair || busyAction !== null}
+                      className="btn-secondary-tactile h-10 inline-flex items-center gap-2 px-3.5 text-[13.5px] font-medium rounded-xl whitespace-nowrap disabled:opacity-40 cursor-pointer"
+                    >
+                      <CheckCircle2 className="w-4 h-4 text-emerald-400" />
+                      Run Sandbox Tests
+                    </button>
 
-                  <button
-                    type="button"
-                    onClick={handleCreateBranch}
-                    disabled={!currentRepair || busyAction !== null}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-700 rounded-md transition-colors whitespace-nowrap disabled:opacity-40"
-                  >
-                    <GitBranch className="w-3.5 h-3.5" />
-                    Create Repair Branch
-                  </button>
+                    <button
+                      type="button"
+                      onClick={() => setPreviewOpen(true)}
+                      disabled={!currentRepair}
+                      className="btn-secondary-tactile h-10 inline-flex items-center gap-2 px-3.5 text-[13.5px] font-medium rounded-xl whitespace-nowrap disabled:opacity-40 cursor-pointer"
+                    >
+                      <Code2 className="w-4 h-4 text-[#94A3B8]" />
+                      Preview Diff
+                    </button>
 
-                  <button
-                    type="button"
-                    onClick={handleRunTests}
-                    disabled={!currentRepair || busyAction !== null}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium bg-cyan-700 hover:bg-cyan-600 text-white rounded-md transition-colors whitespace-nowrap disabled:opacity-40"
-                  >
-                    <CheckCircle2 className="w-3.5 h-3.5" />
-                    Run Sandbox Tests
-                  </button>
+                    <button
+                      type="button"
+                      onClick={() => setReportOpen(true)}
+                      disabled={!currentRepair}
+                      className="btn-secondary-tactile h-10 inline-flex items-center gap-2 px-3.5 text-[13.5px] font-medium rounded-xl whitespace-nowrap disabled:opacity-40 cursor-pointer"
+                    >
+                      <FileText className="w-4 h-4 text-[#94A3B8]" />
+                      Repair Report
+                    </button>
+                  </div>
 
-                  <button
-                    type="button"
-                    onClick={() => currentRepair && setConfirmAction({ type: 'approve', repairId: currentRepair.id })}
-                    disabled={
-                      !currentRepair ||
-                      currentRepair.testResult?.overallStatus !== 'PASSED' ||
-                      Boolean(currentRepair.approvedAt) ||
-                      busyAction !== null
-                    }
-                    className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium bg-emerald-700 hover:bg-emerald-600 text-white rounded-md transition-colors whitespace-nowrap disabled:opacity-40"
-                  >
-                    <ShieldCheck className="w-3.5 h-3.5" />
-                    Approve Repair
-                  </button>
+                  {/* Approval, Deployment & Rollback Controls */}
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <button
+                      type="button"
+                      onClick={() => currentRepair && setConfirmAction({ type: 'approve', repairId: currentRepair.id })}
+                      disabled={
+                        !currentRepair ||
+                        currentRepair.testResult?.overallStatus !== 'PASSED' ||
+                        Boolean(currentRepair.approvedAt) ||
+                        busyAction !== null
+                      }
+                      className="h-9 inline-flex items-center gap-1.5 px-3.5 text-[13px] font-medium bg-emerald-500/15 hover:bg-emerald-500/25 text-emerald-300 border border-emerald-500/35 rounded-xl transition-colors whitespace-nowrap disabled:opacity-35 cursor-pointer"
+                    >
+                      <ShieldCheck className="w-3.5 h-3.5" />
+                      Approve Repair
+                    </button>
 
-                  <button
-                    type="button"
-                    onClick={() => currentRepair && setConfirmAction({ type: 'staging', repairId: currentRepair.id })}
-                    disabled={!currentRepair || !currentRepair.approvedAt || activeRepairMode === 'SUGGEST_ONLY' || busyAction !== null}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium bg-sky-700 hover:bg-sky-600 text-white rounded-md transition-colors whitespace-nowrap disabled:opacity-40"
-                  >
-                    <UploadCloud className="w-3.5 h-3.5" />
-                    Apply to Staging
-                  </button>
+                    <button
+                      type="button"
+                      onClick={() => currentRepair && setConfirmAction({ type: 'staging', repairId: currentRepair.id })}
+                      disabled={!currentRepair || !currentRepair.approvedAt || activeRepairMode === 'SUGGEST_ONLY' || busyAction !== null}
+                      className="h-9 inline-flex items-center gap-1.5 px-3.5 text-[13px] font-medium bg-[#16B9F4]/15 hover:bg-[#16B9F4]/25 text-sky-200 border border-[#16B9F4]/35 rounded-xl transition-colors whitespace-nowrap disabled:opacity-35 cursor-pointer"
+                    >
+                      <UploadCloud className="w-3.5 h-3.5" />
+                      Apply to Staging
+                    </button>
 
-                  <button
-                    type="button"
-                    onClick={() => currentRepair && setConfirmAction({ type: 'production', repairId: currentRepair.id })}
-                    disabled={!currentRepair || !currentRepair.approvedAt || activeRepairMode === 'SUGGEST_ONLY' || busyAction !== null}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium bg-amber-600 hover:bg-amber-500 text-white rounded-md transition-colors whitespace-nowrap disabled:opacity-40"
-                  >
-                    <UploadCloud className="w-3.5 h-3.5" />
-                    Deploy Production
-                  </button>
+                    <button
+                      type="button"
+                      onClick={() => currentRepair && setConfirmAction({ type: 'production', repairId: currentRepair.id })}
+                      disabled={!currentRepair || !currentRepair.approvedAt || activeRepairMode === 'SUGGEST_ONLY' || busyAction !== null}
+                      className="h-9 inline-flex items-center gap-1.5 px-3.5 text-[13px] font-medium bg-amber-500/15 hover:bg-amber-500/25 text-amber-200 border border-amber-500/35 rounded-xl transition-colors whitespace-nowrap disabled:opacity-35 cursor-pointer"
+                    >
+                      <UploadCloud className="w-3.5 h-3.5" />
+                      Deploy Production
+                    </button>
 
-                  <button
-                    type="button"
-                    onClick={() => currentRepair && setConfirmAction({ type: 'rollback', repairId: currentRepair.id })}
-                    disabled={!currentRepair || busyAction !== null}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium bg-red-700 hover:bg-red-600 text-white rounded-md transition-colors whitespace-nowrap disabled:opacity-40"
-                  >
-                    <RotateCcw className="w-3.5 h-3.5" />
-                    Roll Back
-                  </button>
+                    <button
+                      type="button"
+                      onClick={handleCreateBranch}
+                      disabled={!currentRepair || busyAction !== null}
+                      className="h-9 inline-flex items-center gap-1.5 px-3.5 text-[13px] font-medium bg-[#0B1220] hover:bg-[#17243A] text-[#CBD5E1] border border-slate-700/70 rounded-xl transition-colors whitespace-nowrap disabled:opacity-35 cursor-pointer"
+                    >
+                      <GitBranch className="w-3.5 h-3.5" />
+                      Create Branch
+                    </button>
 
-                  <button
-                    type="button"
-                    onClick={() => setReportOpen(true)}
-                    disabled={!currentRepair}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 text-xs font-medium bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 rounded-md transition-colors whitespace-nowrap disabled:opacity-40"
-                  >
-                    <FileText className="w-3.5 h-3.5" />
-                    Repair Report
-                  </button>
+                    <button
+                      type="button"
+                      onClick={() => currentRepair && setConfirmAction({ type: 'rollback', repairId: currentRepair.id })}
+                      disabled={!currentRepair || busyAction !== null}
+                      className="h-9 inline-flex items-center gap-1.5 px-3.5 text-[13px] font-medium bg-red-500/15 hover:bg-red-500/25 text-red-300 border border-red-500/35 rounded-xl transition-colors whitespace-nowrap disabled:opacity-35 cursor-pointer"
+                    >
+                      <RotateCcw className="w-3.5 h-3.5" />
+                      Roll Back
+                    </button>
+                  </div>
                 </div>
               </section>
 
-              {/* LEARNING AGENT ADAPTIVE INTELLIGENCE SUPPORT FOR HAWKEYE */}
-              <HistoricalIncidentComparison incidentId={currentIncident.id} compact />
-
-              {/* STAGE 1: ROOT CAUSE ANALYSIS */}
-              <section className="bg-[#0F172A] border border-slate-800 rounded-lg p-5 space-y-4">
-                <div className="flex items-center justify-between gap-2 pb-2 border-b border-slate-800/80">
-                  <h3 className="text-sm font-semibold text-slate-100">Stage 1 — Root Cause Analysis</h3>
-                  {currentIncident.rca && (
-                    <span className="font-mono text-xs text-slate-500">{currentIncident.rca.modelUsed}</span>
+              {/* Collapsible Section 1: Root Cause Evidence & Hypotheses */}
+              <section className="surface-card overflow-hidden">
+                <button
+                  type="button"
+                  aria-expanded={rcaOpen}
+                  onClick={() => setRcaOpen((v) => !v)}
+                  className="w-full px-6 py-4 flex items-center justify-between gap-3 text-left hover:bg-[#17243A]/45 transition-colors cursor-pointer"
+                >
+                  <div>
+                    <h3 className="text-[16px] font-semibold text-[#F1F5FA]">Root Cause Analysis &amp; Evidence</h3>
+                    <p className="text-[13px] text-[#94A3B8] mt-0.5">
+                      {currentIncident.rca
+                        ? `${currentIncident.rca.confidenceScore}% confidence · ${currentIncident.rca.modelUsed}`
+                        : 'Not analyzed yet'}
+                    </p>
+                  </div>
+                  {rcaOpen ? (
+                    <ChevronUp className="w-5 h-5 text-[#94A3B8] shrink-0" />
+                  ) : (
+                    <ChevronDown className="w-5 h-5 text-[#94A3B8] shrink-0" />
                   )}
-                </div>
+                </button>
 
-                {!currentIncident.rca ? (
-                  <p className="text-xs text-slate-400">
-                    Stage 1 Root Cause Analysis has not run for {currentIncident.id} yet. Click &quot;Run HAWKEYE End-to-End&quot; or &quot;Stage 1: Analyze RCA&quot;.
-                  </p>
-                ) : (
-                  <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-                    <div className="lg:col-span-2 space-y-4">
-                      <div className="space-y-2">
-                        <p className="text-sm text-slate-200 leading-relaxed">{currentIncident.rca.primaryRootCause}</p>
-                        <div className="text-xs text-slate-400 space-y-1">
-                          <div><strong className="text-slate-300">Summary:</strong> {currentIncident.rca.errorSummary}</div>
+                {rcaOpen && (
+                  <div className="px-6 pb-6 pt-2 border-t border-slate-800/70">
+                    {!currentIncident.rca ? (
+                      <p className="text-[14px] text-[#94A3B8]">
+                        Run Root Cause Analysis or HAWKEYE End-to-End to inspect log evidence and affected components.
+                      </p>
+                    ) : (
+                      <div className="space-y-5 pt-2">
+                        <div className="space-y-2.5">
+                          <p className="text-[15px] text-[#F1F5FA] leading-relaxed font-medium">
+                            {currentIncident.rca.primaryRootCause}
+                          </p>
+                          <p className="text-[13.5px] text-[#94A3B8] leading-relaxed">
+                            <strong className="text-[#CBD5E1]">Summary:</strong> {currentIncident.rca.errorSummary}
+                          </p>
                           {currentIncident.rca.suggestedSolution && (
-                            <div><strong className="text-emerald-300">Suggested Solution:</strong> <span className="text-slate-200">{currentIncident.rca.suggestedSolution}</span></div>
+                            <p className="text-[13.5px] text-[#CBD5E1] leading-relaxed">
+                              <strong className="text-emerald-400">Suggested solution:</strong> {currentIncident.rca.suggestedSolution}
+                            </p>
                           )}
                           {currentIncident.rca.affectedFiles && currentIncident.rca.affectedFiles.length > 0 && (
-                            <div className="flex flex-wrap items-center gap-1.5 pt-1">
-                              <strong className="text-slate-300">Affected Files:</strong>
+                            <div className="flex flex-wrap items-center gap-2 pt-1">
+                              <span className="text-[13px] font-medium text-[#94A3B8]">Affected files:</span>
                               {currentIncident.rca.affectedFiles.map((file) => (
-                                <code key={file} className="px-2 py-0.5 bg-[#090F1D] border border-slate-700 rounded font-mono text-[11px] text-sky-300">
+                                <code
+                                  key={file}
+                                  className="px-2.5 py-1 bg-[#0B1220] border border-slate-700/70 rounded-lg font-mono text-[12px] text-[#16B9F4]"
+                                >
                                   {file}
                                 </code>
                               ))}
                             </div>
                           )}
                         </div>
-                      </div>
 
-                      <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                        <div className="bg-[#090F1D] border border-slate-800 rounded-md p-3.5 space-y-2">
-                          <div className="flex items-center gap-1.5 text-emerald-400 text-xs font-semibold">
-                            <CheckCircle2 className="w-3.5 h-3.5" />
-                            <span>Confirmed Log Evidence</span>
-                          </div>
-                          <ul className="space-y-1.5 text-xs text-slate-300 list-disc pl-4">
-                            {currentIncident.rca.confirmedEvidence.map((item, idx) => (
-                              <li key={idx}>{item}</li>
-                            ))}
-                          </ul>
-                        </div>
-                        <div className="bg-[#090F1D] border border-slate-800 rounded-md p-3.5 space-y-2">
-                          <div className="flex items-center gap-1.5 text-amber-400 text-xs font-semibold">
-                            <HelpCircle className="w-3.5 h-3.5" />
-                            <span>Hypotheses &amp; Alternatives</span>
-                          </div>
-                          <ul className="space-y-1.5 text-xs text-slate-300 list-disc pl-4">
-                            {currentIncident.rca.hypotheses.map((item, idx) => (
-                              <li key={`h-${idx}`}>{item}</li>
-                            ))}
-                            {currentIncident.rca.alternativeHypotheses.map((item, idx) => (
-                              <li key={`a-${idx}`} className="text-slate-400">{item}</li>
-                            ))}
-                          </ul>
-                        </div>
-                      </div>
-                    </div>
-
-                    <div className="space-y-3">
-                      <div className="bg-[#090F1D] border border-slate-800 rounded-md p-3.5 space-y-1.5 text-xs font-mono text-slate-300">
-                        <div className="font-sans font-semibold text-slate-200 mb-1">Timestamps</div>
-                        <div>First Seen: {new Date(currentIncident.firstSeenAt).toLocaleString()}</div>
-                        <div>Last Seen: {new Date(currentIncident.lastSeenAt).toLocaleString()}</div>
-                        <div>Analyzed: {new Date(currentIncident.rca.analyzedAt).toLocaleString()}</div>
-                      </div>
-                      {currentIncident.similarHistoricalFixes.length > 0 && (
-                        <div className="bg-[#090F1D] border border-slate-800 rounded-md p-3.5 space-y-2">
-                          <div className="text-xs font-semibold text-slate-200">Similar Historical Fixes</div>
-                          {currentIncident.similarHistoricalFixes.map((match) => (
-                            <div key={match.fixId} className="text-xs border-t border-slate-800/80 pt-2 first:border-t-0 first:pt-0">
-                              <div className="flex justify-between font-mono text-[11px]">
-                                <span className="text-sky-300">{match.incidentId}</span>
-                                <span className="text-cyan-400">{match.similarityScore}% match</span>
-                              </div>
-                              <div className="text-slate-300 mt-0.5">{match.repairAction}</div>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                          <div className="surface-inset p-4 space-y-2.5">
+                            <div className="flex items-center gap-2 text-emerald-400 text-[13.5px] font-semibold">
+                              <CheckCircle2 className="w-4 h-4" />
+                              <span>Confirmed Log Evidence</span>
                             </div>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  </div>
-                )}
-              </section>
-
-              {/* STAGE 2: AI DEBUGGING & PATCH SYNTHESIS */}
-              <section className="bg-[#0F172A] border border-slate-800 rounded-lg p-5 space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800/80">
-                  <h3 className="text-sm font-semibold text-slate-100">Stage 2 — AI Debugging &amp; Repair Planning</h3>
-                  {currentIncident.debugging && (
-                    <span className="font-mono text-xs text-sky-300">
-                      {currentIncident.debugging.problematicCodeLocation}
-                    </span>
-                  )}
-                </div>
-
-                {!currentIncident.debugging ? (
-                  <p className="text-xs text-slate-400">
-                    Stage 2 AI Debugging has not generated a patch for {currentIncident.id} yet.
-                  </p>
-                ) : (
-                  <div className="space-y-4">
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                      <div>
-                        <span className="font-semibold text-slate-400">Why the Error Occurs</span>
-                        <p className="text-slate-200 mt-1">{currentIncident.debugging.whyErrorOccurs}</p>
-                      </div>
-                      <div>
-                        <span className="font-semibold text-slate-400">Expected Result</span>
-                        <p className="text-emerald-300 mt-1">{currentIncident.debugging.expectedResult}</p>
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
-                      <div className="bg-[#090F1D] border border-slate-800 rounded-md overflow-hidden">
-                        <div className="px-3.5 py-2 bg-[#0B1222] border-b border-slate-800 text-xs font-semibold text-red-300">
-                          Original / Problematic Code
-                        </div>
-                        <pre className="p-3.5 text-xs font-mono text-slate-300 overflow-x-auto leading-relaxed">
-                          {currentIncident.debugging.beforeSnippet}
-                        </pre>
-                      </div>
-                      <div className="bg-[#090F1D] border border-slate-800 rounded-md overflow-hidden">
-                        <div className="px-3.5 py-2 bg-[#0B1222] border-b border-slate-800 text-xs font-semibold text-emerald-400">
-                          Suggested Corrected Code
-                        </div>
-                        <pre className="p-3.5 text-xs font-mono text-emerald-200 overflow-x-auto leading-relaxed">
-                          {currentIncident.debugging.suggestedCode}
-                        </pre>
-                      </div>
-                    </div>
-
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                      <div className="bg-[#090F1D] border border-slate-800 rounded-md p-4 space-y-2.5">
-                        <div className="flex items-center gap-2 text-xs font-semibold text-slate-200">
-                          <Terminal className="w-3.5 h-3.5 text-sky-400" />
-                          <span>Debugging Commands</span>
-                        </div>
-                        <div className="space-y-1.5">
-                          {currentIncident.debugging.debuggingCommands.map((cmd, idx) => (
-                            <div
-                              key={idx}
-                              className="flex items-center justify-between gap-2 bg-[#070C17] border border-slate-800 rounded px-3 py-1.5 font-mono text-xs text-slate-200"
-                            >
-                              <code className="truncate">{cmd}</code>
-                              <button
-                                type="button"
-                                onClick={() => copyCommand(cmd, idx)}
-                                aria-label={`Copy debugging command ${idx + 1}`}
-                                className="text-slate-400 hover:text-sky-400 shrink-0"
-                              >
-                                {copiedIdx === idx ? <Check className="w-3.5 h-3.5 text-emerald-400" /> : <Copy className="w-3.5 h-3.5" />}
-                              </button>
-                            </div>
-                          ))}
-                        </div>
-                      </div>
-
-                      <div className="bg-[#090F1D] border border-slate-800 rounded-md p-4 space-y-2.5">
-                        <div className="text-xs font-semibold text-slate-200">Verification Checklist &amp; Side Effects</div>
-                        <ul className="space-y-1 text-xs text-slate-300 list-disc pl-4">
-                          {currentIncident.debugging.verificationChecklist.map((item, idx) => (
-                            <li key={idx}>{item}</li>
-                          ))}
-                        </ul>
-                        {currentIncident.debugging.possibleSideEffects.length > 0 && (
-                          <div className="pt-2 border-t border-slate-800">
-                            <div className="text-[11px] font-semibold text-amber-400 mb-1">Possible Side Effects</div>
-                            <ul className="space-y-1 text-xs text-slate-400 list-disc pl-4">
-                              {currentIncident.debugging.possibleSideEffects.map((s, i) => (
-                                <li key={i}>{s}</li>
+                            <ul className="space-y-1.5 text-[13.5px] text-[#CBD5E1] list-disc pl-5 leading-relaxed">
+                              {currentIncident.rca.confirmedEvidence.map((item, idx) => (
+                                <li key={idx}>{item}</li>
                               ))}
                             </ul>
                           </div>
-                        )}
+
+                          <div className="surface-inset p-4 space-y-2.5">
+                            <div className="flex items-center gap-2 text-amber-300 text-[13.5px] font-semibold">
+                              <HelpCircle className="w-4 h-4" />
+                              <span>Hypotheses &amp; Alternatives</span>
+                            </div>
+                            <ul className="space-y-1.5 text-[13.5px] text-[#CBD5E1] list-disc pl-5 leading-relaxed">
+                              {currentIncident.rca.hypotheses.map((item, idx) => (
+                                <li key={`h-${idx}`}>{item}</li>
+                              ))}
+                              {currentIncident.rca.alternativeHypotheses.map((item, idx) => (
+                                <li key={`a-${idx}`} className="text-[#94A3B8]">{item}</li>
+                              ))}
+                            </ul>
+                          </div>
+                        </div>
                       </div>
-                    </div>
+                    )}
                   </div>
                 )}
               </section>
 
-              {/* STAGE 3: AUTO-REPAIR & 13-STEP CONTROLLED WORKFLOW */}
-              <section className="bg-[#0F172A] border border-slate-800 rounded-lg p-5 space-y-4">
-                <div className="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-800/80">
-                  <h3 className="text-sm font-semibold text-slate-100">Stage 3 — Auto-Repair &amp; Recovery Verification</h3>
-                  {currentRepair && <span className="font-mono text-xs text-sky-300">{currentRepair.id}</span>}
-                </div>
+              {/* Collapsible Section 2: Learning Agent Historical Comparison */}
+              <section className="surface-card overflow-hidden">
+                <button
+                  type="button"
+                  aria-expanded={learningOpen}
+                  onClick={() => setLearningOpen((v) => !v)}
+                  className="w-full px-6 py-4 flex items-center justify-between gap-3 text-left hover:bg-[#17243A]/45 transition-colors cursor-pointer"
+                >
+                  <div>
+                    <h3 className="text-[16px] font-semibold text-[#F1F5FA]">Historical Operational Memory &amp; Adaptive Guidance</h3>
+                    <p className="text-[13px] text-[#94A3B8] mt-0.5">
+                      Compare this incident against verified SQLite incident history before authorizing recovery.
+                    </p>
+                  </div>
+                  {learningOpen ? (
+                    <ChevronUp className="w-5 h-5 text-[#94A3B8] shrink-0" />
+                  ) : (
+                    <ChevronDown className="w-5 h-5 text-[#94A3B8] shrink-0" />
+                  )}
+                </button>
+                {learningOpen && (
+                  <div className="px-6 pb-6 pt-3 border-t border-slate-800/70">
+                    <HistoricalIncidentComparison incidentId={currentIncident.id} compact />
+                  </div>
+                )}
+              </section>
 
-                {!currentRepair ? (
-                  <p className="text-xs text-slate-400">
-                    Run Stage 2 or &quot;Run HAWKEYE End-to-End&quot; to initialize an isolated repair candidate and 13-step safety workflow.
-                  </p>
-                ) : (
-                  <div className="space-y-4">
-                    <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-3">
-                      <div className="bg-[#090F1D] border border-slate-800 rounded-md p-3.5">
-                        <div className="text-[11px] text-slate-400">Repair Eligibility</div>
-                        <div className={`mt-1 text-xs font-semibold font-mono ${currentRepair.eligible ? 'text-emerald-400' : 'text-red-400'}`}>
-                          {currentRepair.eligible ? 'ELIGIBLE' : 'BLOCKED BY POLICY'}
-                        </div>
-                        <p className="text-[11px] text-slate-400 mt-1">{currentRepair.eligibilityReason}</p>
-                      </div>
-                      <div className="bg-[#090F1D] border border-slate-800 rounded-md p-3.5">
-                        <div className="text-[11px] text-slate-400">Backup Snapshot</div>
-                        <div className="mt-1 text-xs font-semibold font-mono text-sky-300">{currentRepair.backupStatus}</div>
-                        <p className="text-[11px] text-slate-400 mt-1 font-mono truncate">ID: {currentRepair.backupId ?? 'None'}</p>
-                      </div>
-                      <div className="bg-[#090F1D] border border-slate-800 rounded-md p-3.5">
-                        <div className="text-[11px] text-slate-400">Repository &amp; Branch</div>
-                        <div className="mt-1 text-xs font-semibold font-mono text-slate-200 truncate">{currentRepair.branchName ?? 'Isolated Sandbox'}</div>
-                        <p className="text-[11px] text-slate-400 mt-1">
-                          {currentRepair.repositoryConnected ? (
-                            'GitHub Connected'
-                          ) : (
-                            <button type="button" onClick={() => setActiveNav('integrations')} className="text-amber-400 hover:underline">
-                              Connect GitHub Integration
-                            </button>
-                          )}
-                        </p>
-                      </div>
-                      <div className="bg-[#090F1D] border border-slate-800 rounded-md p-3.5">
-                        <div className="text-[11px] text-slate-400">Sandbox Test Result</div>
-                        <div
-                          className={`mt-1 text-xs font-semibold font-mono ${
-                            currentRepair.testResult?.overallStatus === 'PASSED'
-                              ? 'text-emerald-400'
-                              : currentRepair.testResult?.overallStatus === 'FAILED'
-                                ? 'text-red-400'
-                                : 'text-amber-400'
-                          }`}
-                        >
-                          {currentRepair.testResult?.overallStatus ?? 'NOT RUN'}
-                        </div>
-                        <p className="text-[11px] text-slate-400 mt-1">
-                          {currentRepair.approvedBy ? `Approved by ${currentRepair.approvedBy}` : 'Human approval pending'}
-                        </p>
-                      </div>
-                    </div>
+              {/* Collapsible Section 3: AI Debugging & Code Diff */}
+              <section className="surface-card overflow-hidden">
+                <button
+                  type="button"
+                  aria-expanded={debugOpen}
+                  onClick={() => setDebugOpen((v) => !v)}
+                  className="w-full px-6 py-4 flex items-center justify-between gap-3 text-left hover:bg-[#17243A]/45 transition-colors cursor-pointer"
+                >
+                  <div>
+                    <h3 className="text-[16px] font-semibold text-[#F1F5FA]">AI Debugging, Patch Diff &amp; Commands</h3>
+                    <p className="text-[13px] text-[#94A3B8] mt-0.5">
+                      {currentIncident.debugging
+                        ? currentIncident.debugging.problematicCodeLocation
+                        : 'Generate a fix to inspect code diffs and verification commands'}
+                    </p>
+                  </div>
+                  {debugOpen ? (
+                    <ChevronUp className="w-5 h-5 text-[#94A3B8] shrink-0" />
+                  ) : (
+                    <ChevronDown className="w-5 h-5 text-[#94A3B8] shrink-0" />
+                  )}
+                </button>
 
-                    <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
-                      <div className="space-y-3">
-                        <div className="bg-[#090F1D] border border-slate-800 rounded-md p-4 space-y-2.5">
-                          <h4 className="text-xs font-semibold text-slate-200">Isolated Sandbox Verification Checks</h4>
-                          {!currentRepair.testResult ? (
-                            <p className="text-xs text-slate-400">Click &quot;Run Sandbox Tests&quot; to validate syntax, build transform, and safety rules.</p>
-                          ) : (
+                {debugOpen && (
+                  <div className="px-6 pb-6 pt-4 border-t border-slate-800/70 space-y-5">
+                    {!currentIncident.debugging ? (
+                      <p className="text-[14px] text-[#94A3B8]">
+                        Stage 2 AI Debugging has not generated a patch for {currentIncident.id} yet.
+                      </p>
+                    ) : (
+                      <>
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-[13.5px]">
+                          <div className="surface-inset p-4">
+                            <div className="text-[12.5px] font-semibold text-[#94A3B8]">Why the Error Occurs</div>
+                            <p className="text-[#E2E8F0] mt-1.5 leading-relaxed">{currentIncident.debugging.whyErrorOccurs}</p>
+                          </div>
+                          <div className="surface-inset p-4">
+                            <div className="text-[12.5px] font-semibold text-[#94A3B8]">Expected Result</div>
+                            <p className="text-emerald-300 mt-1.5 leading-relaxed">{currentIncident.debugging.expectedResult}</p>
+                          </div>
+                        </div>
+
+                        <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
+                          <div className="surface-inset overflow-hidden">
+                            <div className="px-4 py-2.5 border-b border-slate-800/80 text-[12.5px] font-semibold text-red-300">
+                              Original Code
+                            </div>
+                            <pre className="p-4 text-[12.5px] font-mono text-[#CBD5E1] overflow-x-auto leading-relaxed">
+                              {currentIncident.debugging.beforeSnippet}
+                            </pre>
+                          </div>
+                          <div className="surface-inset overflow-hidden">
+                            <div className="px-4 py-2.5 border-b border-slate-800/80 text-[12.5px] font-semibold text-emerald-400">
+                              Suggested Corrected Code
+                            </div>
+                            <pre className="p-4 text-[12.5px] font-mono text-emerald-200 overflow-x-auto leading-relaxed">
+                              {currentIncident.debugging.suggestedCode}
+                            </pre>
+                          </div>
+                        </div>
+
+                        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                          <div className="surface-inset p-4 space-y-2.5">
+                            <div className="flex items-center gap-2 text-[13.5px] font-semibold text-[#F1F5FA]">
+                              <Terminal className="w-4 h-4 text-[#16B9F4]" />
+                              <span>Debugging Commands</span>
+                            </div>
                             <div className="space-y-2">
-                              {currentRepair.testResult.checks.map((chk, idx) => (
-                                <div key={idx} className="p-2.5 bg-[#070C17] border border-slate-800 rounded flex items-start justify-between gap-2">
-                                  <div className="space-y-0.5">
-                                    <div className="text-xs font-semibold text-slate-200 flex items-center gap-1.5">
-                                      {chk.status === 'PASSED' ? (
-                                        <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-                                      ) : (
-                                        <XCircle className="w-3.5 h-3.5 text-red-400 shrink-0" />
-                                      )}
-                                      <span>{chk.name}</span>
-                                    </div>
-                                    <p className="text-[11px] text-slate-400">{chk.details}</p>
-                                  </div>
-                                  <span className="font-mono text-[11px] text-slate-500 whitespace-nowrap">{chk.durationMs}ms</span>
+                              {currentIncident.debugging.debuggingCommands.map((cmd, idx) => (
+                                <div
+                                  key={idx}
+                                  className="flex items-center justify-between gap-2 bg-[#080D18] border border-slate-800 rounded-lg px-3.5 py-2 font-mono text-[12.5px] text-[#E2E8F0]"
+                                >
+                                  <code className="truncate">{cmd}</code>
+                                  <button
+                                    type="button"
+                                    onClick={() => copyCommand(cmd, idx)}
+                                    aria-label={`Copy debugging command ${idx + 1}`}
+                                    className="text-[#94A3B8] hover:text-[#16B9F4] shrink-0 cursor-pointer"
+                                  >
+                                    {copiedIdx === idx ? (
+                                      <Check className="w-4 h-4 text-emerald-400" />
+                                    ) : (
+                                      <Copy className="w-4 h-4" />
+                                    )}
+                                  </button>
                                 </div>
                               ))}
                             </div>
-                          )}
-                        </div>
-                        <div className="bg-[#090F1D] border border-slate-800 rounded-md p-4 space-y-2">
-                          <div className="flex items-center justify-between text-xs">
-                            <span className="font-semibold text-slate-200">Proposed Patch Diff</span>
-                            <span className="font-mono text-sky-300">{currentRepair.filesAffected.join(', ')}</span>
                           </div>
-                          <pre className="p-3 text-xs font-mono bg-[#070C17] border border-slate-800 rounded text-slate-300 overflow-x-auto max-h-56">
-                            {currentRepair.diffPreview}
-                          </pre>
-                        </div>
-                      </div>
 
-                      <div className="bg-[#090F1D] border border-slate-800 rounded-md p-4">
-                        <h4 className="text-xs font-semibold text-slate-200 mb-2.5">13-Step Controlled Auto-Repair Workflow</h4>
-                        <ol className="space-y-1.5">
-                          {currentRepair.workflowSteps.map((st) => (
-                            <li key={st.step} className="flex items-start justify-between gap-3 py-1 border-b border-slate-800/60 last:border-b-0 text-xs">
-                              <div className="flex items-start gap-2 min-w-0">
-                                <span className="font-mono text-slate-500 w-5 shrink-0 tabular-nums">
-                                  {String(st.step).padStart(2, '0')}
-                                </span>
-                                <div className="min-w-0">
-                                  <div className="font-medium text-slate-200">{st.title}</div>
-                                  <div className="text-slate-400 text-[11px]">{st.details}</div>
-                                </div>
+                          <div className="surface-inset p-4 space-y-3">
+                            <div className="text-[13.5px] font-semibold text-[#F1F5FA]">Verification Checklist</div>
+                            <ul className="space-y-1.5 text-[13px] text-[#CBD5E1] list-disc pl-5 leading-relaxed">
+                              {currentIncident.debugging.verificationChecklist.map((item, idx) => (
+                                <li key={idx}>{item}</li>
+                              ))}
+                            </ul>
+                            {currentIncident.debugging.possibleSideEffects.length > 0 && (
+                              <div className="pt-2.5 border-t border-slate-800/80">
+                                <div className="text-[12.5px] font-semibold text-amber-300 mb-1">Possible Side Effects</div>
+                                <ul className="space-y-1 text-[13px] text-[#94A3B8] list-disc pl-5">
+                                  {currentIncident.debugging.possibleSideEffects.map((s, i) => (
+                                    <li key={i}>{s}</li>
+                                  ))}
+                                </ul>
                               </div>
-                              <span
-                                className={`font-mono text-[11px] font-medium whitespace-nowrap shrink-0 ${
-                                  st.status === 'COMPLETED'
-                                    ? 'text-emerald-400'
-                                    : st.status === 'IN_PROGRESS'
-                                      ? 'text-sky-400'
-                                      : st.status === 'FAILED' || st.status === 'BLOCKED'
-                                        ? 'text-red-400'
-                                        : 'text-slate-500'
-                                }`}
-                              >
-                                {st.status}
-                              </span>
-                            </li>
-                          ))}
-                        </ol>
-                      </div>
-                    </div>
+                            )}
+                          </div>
+                        </div>
+                      </>
+                    )}
+                  </div>
+                )}
+              </section>
+
+              {/* Collapsible Section 4: Sandbox Verification & 13-Step Safety Workflow */}
+              <section className="surface-card overflow-hidden">
+                <button
+                  type="button"
+                  aria-expanded={sandboxOpen}
+                  onClick={() => setSandboxOpen((v) => !v)}
+                  className="w-full px-6 py-4 flex items-center justify-between gap-3 text-left hover:bg-[#17243A]/45 transition-colors cursor-pointer"
+                >
+                  <div>
+                    <h3 className="text-[16px] font-semibold text-[#F1F5FA]">Sandbox Verification &amp; 13-Step Safety Audit</h3>
+                    <p className="text-[13px] text-[#94A3B8] mt-0.5">
+                      {currentRepair
+                        ? `${currentRepair.id} · Test status: ${currentRepair.testResult?.overallStatus ?? 'Not run'}`
+                        : 'Initialize a repair candidate to inspect isolated sandbox checks'}
+                    </p>
+                  </div>
+                  {sandboxOpen ? (
+                    <ChevronUp className="w-5 h-5 text-[#94A3B8] shrink-0" />
+                  ) : (
+                    <ChevronDown className="w-5 h-5 text-[#94A3B8] shrink-0" />
+                  )}
+                </button>
+
+                {sandboxOpen && (
+                  <div className="px-6 pb-6 pt-4 border-t border-slate-800/70 space-y-5">
+                    {!currentRepair ? (
+                      <p className="text-[14px] text-[#94A3B8]">
+                        Run &quot;Debug &amp; Generate Fix&quot; or &quot;Run HAWKEYE End-to-End&quot; to create a sandboxed repair candidate.
+                      </p>
+                    ) : (
+                      <>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
+                          <div className="surface-inset p-4">
+                            <div className="text-[12px] text-[#94A3B8]">Repair Eligibility</div>
+                            <div className={`mt-1 text-[14px] font-semibold font-mono ${currentRepair.eligible ? 'text-emerald-400' : 'text-red-400'}`}>
+                              {currentRepair.eligible ? 'ELIGIBLE' : 'BLOCKED'}
+                            </div>
+                            <p className="text-[12.5px] text-[#94A3B8] mt-1">{currentRepair.eligibilityReason}</p>
+                          </div>
+                          <div className="surface-inset p-4">
+                            <div className="text-[12px] text-[#94A3B8]">Backup Snapshot</div>
+                            <div className="mt-1 text-[14px] font-semibold font-mono text-[#16B9F4]">{currentRepair.backupStatus}</div>
+                            <p className="text-[12px] text-[#94A3B8] mt-1 font-mono truncate">{currentRepair.backupId ?? 'None'}</p>
+                          </div>
+                          <div className="surface-inset p-4">
+                            <div className="text-[12px] text-[#94A3B8]">Branch</div>
+                            <div className="mt-1 text-[14px] font-semibold font-mono text-[#F1F5FA] truncate">
+                              {currentRepair.branchName ?? 'Isolated Sandbox'}
+                            </div>
+                            <p className="text-[12.5px] text-[#94A3B8] mt-1">
+                              {currentRepair.repositoryConnected ? (
+                                'GitHub Connected'
+                              ) : (
+                                <button
+                                  type="button"
+                                  onClick={() => setActiveNav('integrations')}
+                                  className="text-[#16B9F4] hover:underline cursor-pointer"
+                                >
+                                  Connect GitHub
+                                </button>
+                              )}
+                            </p>
+                          </div>
+                          <div className="surface-inset p-4">
+                            <div className="text-[12px] text-[#94A3B8]">Sandbox Test Result</div>
+                            <div
+                              className={`mt-1 text-[14px] font-semibold font-mono ${
+                                currentRepair.testResult?.overallStatus === 'PASSED'
+                                  ? 'text-emerald-400'
+                                  : currentRepair.testResult?.overallStatus === 'FAILED'
+                                    ? 'text-red-400'
+                                    : 'text-amber-300'
+                              }`}
+                            >
+                              {currentRepair.testResult?.overallStatus ?? 'NOT RUN'}
+                            </div>
+                            <p className="text-[12.5px] text-[#94A3B8] mt-1">
+                              {currentRepair.approvedBy ? `Approved by ${currentRepair.approvedBy}` : 'Approval pending'}
+                            </p>
+                          </div>
+                        </div>
+
+                        <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">
+                          <div className="surface-inset p-4 space-y-3">
+                            <h4 className="text-[14px] font-semibold text-[#F1F5FA]">Sandbox Checks</h4>
+                            {!currentRepair.testResult ? (
+                              <p className="text-[13.5px] text-[#94A3B8]">
+                                Click &quot;Run Sandbox Tests&quot; above to run syntax, build, and safety verification checks.
+                              </p>
+                            ) : (
+                              <div className="space-y-2.5">
+                                {currentRepair.testResult.checks.map((chk, idx) => (
+                                  <div key={idx} className="p-3 bg-[#080D18] border border-slate-800/80 rounded-lg flex items-start justify-between gap-3">
+                                    <div className="space-y-0.5">
+                                      <div className="text-[13.5px] font-medium text-[#F1F5FA] flex items-center gap-2">
+                                        {chk.status === 'PASSED' ? (
+                                          <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+                                        ) : (
+                                          <XCircle className="w-4 h-4 text-red-400 shrink-0" />
+                                        )}
+                                        <span>{chk.name}</span>
+                                      </div>
+                                      <p className="text-[12.5px] text-[#94A3B8]">{chk.details}</p>
+                                    </div>
+                                    <span className="font-mono text-[12px] text-[#64748B] whitespace-nowrap">{chk.durationMs}ms</span>
+                                  </div>
+                                ))}
+                              </div>
+                            )}
+                          </div>
+
+                          <div className="surface-inset p-4 space-y-2.5">
+                            <h4 className="text-[14px] font-semibold text-[#F1F5FA]">13-Step Controlled Workflow</h4>
+                            <ol className="space-y-2">
+                              {currentRepair.workflowSteps.map((st) => (
+                                <li
+                                  key={st.step}
+                                  className="flex items-start justify-between gap-3 py-1.5 border-b border-slate-800/60 last:border-b-0 text-[13px]"
+                                >
+                                  <div className="flex items-start gap-2.5 min-w-0">
+                                    <span className="font-mono text-[#64748B] w-5 shrink-0 tabular-nums">
+                                      {String(st.step).padStart(2, '0')}
+                                    </span>
+                                    <div className="min-w-0">
+                                      <div className="font-medium text-[#E2E8F0]">{st.title}</div>
+                                      <div className="text-[#94A3B8] text-[12px]">{st.details}</div>
+                                    </div>
+                                  </div>
+                                  <span
+                                    className={`font-mono text-[11.5px] font-medium whitespace-nowrap shrink-0 ${
+                                      st.status === 'COMPLETED'
+                                        ? 'text-emerald-400'
+                                        : st.status === 'IN_PROGRESS'
+                                          ? 'text-[#16B9F4]'
+                                          : st.status === 'FAILED' || st.status === 'BLOCKED'
+                                            ? 'text-red-400'
+                                            : 'text-[#64748B]'
+                                    }`}
+                                  >
+                                    {st.status}
+                                  </span>
+                                </li>
+                              ))}
+                            </ol>
+                          </div>
+                        </div>
+                      </>
+                    )}
                   </div>
                 )}
               </section>
             </>
           )}
 
-          {/* HAWKEYE Execution History Table */}
+          {/* Collapsible HAWKEYE Execution History */}
           {hawkeyeStatus && hawkeyeStatus.history.length > 0 && (
-            <section className="bg-[#0F172A] border border-slate-800 rounded-lg overflow-hidden">
-              <div className="px-5 py-3.5 border-b border-slate-800 flex items-center justify-between">
-                <h3 className="text-sm font-semibold text-slate-100">HAWKEYE Execution History</h3>
-                <span className="font-mono text-xs text-slate-500">{hawkeyeStatus.history.length} executions</span>
-              </div>
-              <div className="overflow-x-auto">
-                <table className="w-full text-left border-collapse text-xs">
-                  <thead>
-                    <tr className="bg-[#0B1222] border-b border-slate-800 text-slate-400">
-                      <th className="py-2.5 px-4 font-medium">Execution ID</th>
-                      <th className="py-2.5 px-4 font-medium">Target</th>
-                      <th className="py-2.5 px-4 font-medium">Trigger</th>
-                      <th className="py-2.5 px-4 font-medium">Status</th>
-                      <th className="py-2.5 px-4 font-medium">Result Summary</th>
-                      <th className="py-2.5 px-4 font-medium">Started</th>
-                    </tr>
-                  </thead>
-                  <tbody className="divide-y divide-slate-800/60">
-                    {hawkeyeStatus.history.slice(0, 12).map((run) => (
-                      <tr key={run.executionId} className="hover:bg-slate-800/30">
-                        <td className="py-2.5 px-4 font-mono text-sky-300 whitespace-nowrap">{run.executionId}</td>
-                        <td className="py-2.5 px-4 font-mono text-slate-200 max-w-xs truncate">
-                          {run.websiteUrl || run.incidentId || '—'}
-                        </td>
-                        <td className="py-2.5 px-4 font-mono text-slate-400 whitespace-nowrap">{run.triggerSource}</td>
-                        <td className="py-2.5 px-4 font-mono font-semibold whitespace-nowrap">
-                          <span
-                            className={
-                              run.overallStatus === 'COMPLETED'
-                                ? 'text-emerald-400'
-                                : run.overallStatus === 'FAILED'
-                                  ? 'text-red-400'
-                                  : 'text-amber-400'
-                            }
-                          >
-                            {run.overallStatus}
-                          </span>
-                        </td>
-                        <td className="py-2.5 px-4 text-slate-300 max-w-md truncate" title={run.resultSummary}>
-                          {run.resultSummary}
-                        </td>
-                        <td className="py-2.5 px-4 font-mono text-slate-400 whitespace-nowrap">
-                          {new Date(run.startedAt).toLocaleString()}
-                        </td>
+            <section className="surface-card overflow-hidden">
+              <button
+                type="button"
+                aria-expanded={historyOpen}
+                onClick={() => setHistoryOpen((v) => !v)}
+                className="w-full px-6 py-4 flex items-center justify-between gap-3 text-left hover:bg-[#17243A]/45 transition-colors cursor-pointer"
+              >
+                <div>
+                  <h3 className="text-[16px] font-semibold text-[#F1F5FA]">Execution History</h3>
+                  <p className="text-[13px] text-[#94A3B8] mt-0.5">
+                    {hawkeyeStatus.history.length} recorded HAWKEYE pipeline run{hawkeyeStatus.history.length === 1 ? '' : 's'}
+                  </p>
+                </div>
+                {historyOpen ? (
+                  <ChevronUp className="w-5 h-5 text-[#94A3B8] shrink-0" />
+                ) : (
+                  <ChevronDown className="w-5 h-5 text-[#94A3B8] shrink-0" />
+                )}
+              </button>
+
+              {historyOpen && (
+                <div className="overflow-x-auto border-t border-slate-800/80">
+                  <table className="w-full text-left border-collapse text-[13px]">
+                    <thead>
+                      <tr className="bg-[#0B1220]/70 border-b border-slate-800/80 text-[#94A3B8]">
+                        <th className="py-3 px-4 font-medium">Execution ID</th>
+                        <th className="py-3 px-4 font-medium">Target</th>
+                        <th className="py-3 px-4 font-medium">Trigger</th>
+                        <th className="py-3 px-4 font-medium">Status</th>
+                        <th className="py-3 px-4 font-medium">Summary</th>
+                        <th className="py-3 px-4 font-medium">Started</th>
                       </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
+                    </thead>
+                    <tbody className="divide-y divide-slate-800/60">
+                      {hawkeyeStatus.history.slice(0, 12).map((run) => (
+                        <tr key={run.executionId} className="hover:bg-[#17243A]/50">
+                          <td className="py-3 px-4 font-mono text-[#16B9F4] whitespace-nowrap">{run.executionId}</td>
+                          <td className="py-3 px-4 font-mono text-[#E2E8F0] max-w-xs truncate">
+                            {run.websiteUrl || run.incidentId || '—'}
+                          </td>
+                          <td className="py-3 px-4 font-mono text-[#94A3B8] whitespace-nowrap">{run.triggerSource}</td>
+                          <td className="py-3 px-4 font-mono font-medium whitespace-nowrap">
+                            <span
+                              className={
+                                run.overallStatus === 'COMPLETED'
+                                  ? 'text-emerald-400'
+                                  : run.overallStatus === 'FAILED'
+                                    ? 'text-red-400'
+                                    : 'text-amber-300'
+                              }
+                            >
+                              {run.overallStatus}
+                            </span>
+                          </td>
+                          <td className="py-3 px-4 text-[#CBD5E1] max-w-md truncate" title={run.resultSummary}>
+                            {run.resultSummary}
+                          </td>
+                          <td className="py-3 px-4 font-mono text-[#94A3B8] whitespace-nowrap tabular-nums">
+                            {new Date(run.startedAt).toLocaleString()}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              )}
             </section>
           )}
         </div>
@@ -1532,40 +1782,56 @@ export const HawkeyeView: React.FC = () => {
 
       {/* Preview Code Changes Modal */}
       {previewOpen && currentRepair && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75" role="dialog" aria-modal="true" aria-label="Code Changes Preview">
-          <div className="w-full max-w-5xl bg-[#0F172A] border border-slate-700 rounded-lg p-6 space-y-4 max-h-[88vh] overflow-y-auto">
-            <div className="flex items-center justify-between">
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-[2px]"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Code Changes Preview"
+          onClick={() => setPreviewOpen(false)}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="surface-elevated animate-modal-enter w-full max-w-5xl p-6 sm:p-7 space-y-5 max-h-[88vh] overflow-y-auto"
+          >
+            <div className="flex items-start justify-between gap-4">
               <div>
-                <h2 className="text-base font-semibold text-slate-100">Code Changes Preview — {currentRepair.filesAffected.join(', ')}</h2>
-                <p className="text-xs text-slate-400 mt-0.5">
-                  Isolated workspace preview. Original source files are never overwritten without explicit human approval.
+                <h2 className="text-[18px] font-semibold text-[#F1F5FA]">
+                  Code Changes Preview — {currentRepair.filesAffected.join(', ')}
+                </h2>
+                <p className="text-[13.5px] text-[#94A3B8] mt-1">
+                  Isolated workspace preview. Source files are never modified without explicit approval.
                 </p>
               </div>
-              <button type="button" onClick={() => setPreviewOpen(false)} aria-label="Close code diff preview" className="text-slate-400 hover:text-white">
+              <button
+                type="button"
+                onClick={() => setPreviewOpen(false)}
+                aria-label="Close code diff preview"
+                className="p-2 rounded-lg text-[#94A3B8] hover:text-[#F1F5FA] hover:bg-slate-800/60 cursor-pointer"
+              >
                 <X className="w-5 h-5" />
               </button>
             </div>
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-              <div className="border border-slate-800 rounded-md overflow-hidden bg-[#090F1D]">
-                <div className="px-3 py-2 text-xs font-semibold text-red-300 border-b border-slate-800 bg-[#0B1222]">
-                  Original Code Snapshot (Backup {currentRepair.backupId})
+              <div className="surface-inset overflow-hidden">
+                <div className="px-4 py-2.5 text-[12.5px] font-semibold text-red-300 border-b border-slate-800/80">
+                  Original Snapshot ({currentRepair.backupId})
                 </div>
-                <pre className="p-3.5 text-xs font-mono text-slate-300 overflow-x-auto whitespace-pre-wrap">
+                <pre className="p-4 text-[12.5px] font-mono text-[#CBD5E1] overflow-x-auto whitespace-pre-wrap leading-relaxed">
                   {currentRepair.originalCodeSnapshot}
                 </pre>
               </div>
-              <div className="border border-slate-800 rounded-md overflow-hidden bg-[#090F1D]">
-                <div className="px-3 py-2 text-xs font-semibold text-emerald-400 border-b border-slate-800 bg-[#0B1222]">
+              <div className="surface-inset overflow-hidden">
+                <div className="px-4 py-2.5 text-[12.5px] font-semibold text-emerald-400 border-b border-slate-800/80">
                   Proposed Modified Code
                 </div>
-                <pre className="p-3.5 text-xs font-mono text-emerald-200 overflow-x-auto whitespace-pre-wrap">
+                <pre className="p-4 text-[12.5px] font-mono text-emerald-200 overflow-x-auto whitespace-pre-wrap leading-relaxed">
                   {currentRepair.proposedCode}
                 </pre>
               </div>
             </div>
             <div>
-              <div className="text-xs font-semibold text-slate-400 mb-1.5">Unified Patch Diff</div>
-              <pre className="p-4 text-xs font-mono bg-[#090F1D] border border-slate-800 rounded text-slate-200 overflow-x-auto whitespace-pre-wrap">
+              <div className="text-[13px] font-semibold text-[#94A3B8] mb-2">Unified Patch Diff</div>
+              <pre className="surface-inset p-4 text-[12.5px] font-mono text-[#E2E8F0] overflow-x-auto whitespace-pre-wrap leading-relaxed">
                 {currentRepair.diffPreview}
               </pre>
             </div>
@@ -1575,24 +1841,46 @@ export const HawkeyeView: React.FC = () => {
 
       {/* Repair Report Modal */}
       {reportOpen && currentRepair && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75" role="dialog" aria-modal="true" aria-label="Repair Report">
-          <div className="w-full max-w-2xl bg-[#0F172A] border border-slate-700 rounded-lg p-6 space-y-4">
-            <div className="flex items-center justify-between">
-              <h2 className="text-base font-semibold text-slate-100">HAWKEYE Repair Report — {currentRepair.id}</h2>
-              <button type="button" onClick={() => setReportOpen(false)} aria-label="Close repair report" className="text-slate-400 hover:text-white">
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-[2px]"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Repair Report"
+          onClick={() => setReportOpen(false)}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="surface-elevated animate-modal-enter w-full max-w-2xl p-6 sm:p-7 space-y-5"
+          >
+            <div className="flex items-start justify-between gap-4">
+              <h2 className="text-[18px] font-semibold text-[#F1F5FA]">
+                HAWKEYE Repair Report — {currentRepair.id}
+              </h2>
+              <button
+                type="button"
+                onClick={() => setReportOpen(false)}
+                aria-label="Close repair report"
+                className="p-2 rounded-lg text-[#94A3B8] hover:text-[#F1F5FA] hover:bg-slate-800/60 cursor-pointer"
+              >
                 <X className="w-5 h-5" />
               </button>
             </div>
-            <div className="space-y-2 text-xs text-slate-300 font-mono bg-[#090F1D] p-4 rounded border border-slate-800">
+            <div className="surface-inset p-4 space-y-2 text-[13px] text-[#CBD5E1] font-mono">
               <div>Incident: {currentRepair.incidentId}</div>
               <div>Status: {currentRepair.status}</div>
-              <div>Backup ID: {currentRepair.backupId} ({currentRepair.backupStatus})</div>
+              <div>Backup: {currentRepair.backupId} ({currentRepair.backupStatus})</div>
               <div>Branch: {currentRepair.branchName ?? 'Isolated Sandbox'}</div>
               <div>Approved By: {currentRepair.approvedBy ?? 'Not approved'}</div>
               <div>Applied Target: {currentRepair.appliedTarget ?? 'Not applied'}</div>
-              {currentRepair.rolledBackAt && <div>Rolled Back: {new Date(currentRepair.rolledBackAt).toLocaleString()} ({currentRepair.rollbackReason})</div>}
+              {currentRepair.rolledBackAt && (
+                <div>
+                  Rolled Back: {new Date(currentRepair.rolledBackAt).toLocaleString()} ({currentRepair.rollbackReason})
+                </div>
+              )}
             </div>
-            <p className="text-sm text-slate-200">{currentRepair.repairReport ?? 'Run sandbox tests to generate a full verification report.'}</p>
+            <p className="text-[14.5px] text-[#E2E8F0] leading-relaxed">
+              {currentRepair.repairReport ?? 'Run sandbox tests to generate a full verification report.'}
+            </p>
           </div>
         </div>
       )}

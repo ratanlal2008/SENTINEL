@@ -1,9 +1,12 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
+  Activity,
   AlertTriangle,
-  Bot,
+  ArrowUp,
   Check,
   CheckCircle2,
+  ChevronDown,
+  ChevronRight,
   Copy,
   Eraser,
   FileText,
@@ -18,7 +21,6 @@ import {
   Minimize2,
   Paperclip,
   RefreshCw,
-  Send,
   ShieldAlert,
   ShieldCheck,
   Sparkles,
@@ -56,9 +58,9 @@ const DEFAULT_LANGUAGES: LanguageMetadata[] = [
     scriptName: 'Latin',
     samplePrompts: [
       'https://example.com',
+      'Hawkeye, find the root cause of the latest critical incident.',
+      'What is the current website health and active incident status?',
       'Hawkeye, check the recovery status and explain the previous repair.',
-      'Hawkeye, find the root cause of the latest critical error.',
-      'What is the current website status?',
     ],
   },
   {
@@ -128,6 +130,29 @@ const DEFAULT_LANGUAGES: LanguageMetadata[] = [
   },
 ];
 
+const SUGGESTION_META = [
+  {
+    title: 'Analyze a Website URL',
+    hint: 'Run live DNS, TLS, HTTP, crash & security checks',
+    icon: Globe,
+  },
+  {
+    title: 'Investigate Critical Incident',
+    hint: 'Identify root cause and recommended recovery',
+    icon: ShieldAlert,
+  },
+  {
+    title: 'Check Website Health',
+    hint: 'Review availability, latency & open alerts',
+    icon: Activity,
+  },
+  {
+    title: 'Review Previous Recovery',
+    hint: 'Verify last HAWKEYE repair and audit outcome',
+    icon: ShieldCheck,
+  },
+];
+
 interface SentinelAssistantProps {
   variant: 'page' | 'drawer';
   expanded?: boolean;
@@ -149,6 +174,7 @@ export const SentinelAssistant: React.FC<SentinelAssistantProps> = ({
     navigateToIncident,
     setActiveNav,
     hawkeyeStatus,
+    sseStatus,
     user,
     userRole,
     bumpRevision,
@@ -162,9 +188,7 @@ export const SentinelAssistant: React.FC<SentinelAssistantProps> = ({
   const [activeConversation, setActiveConversation] = useState<ChatConversation | null>(null);
   const [preferredLanguage, setPreferredLanguage] = useState<SupportedLanguageCode>('auto');
   const [activeLanguage, setActiveLanguage] = useState<ResolvedLanguageCode>('en');
-  const [historyOpen, setHistoryOpen] = useState(
-    variant === 'page' && (typeof window === 'undefined' || window.innerWidth >= 768)
-  );
+  const [historyOpen, setHistoryOpen] = useState(false);
 
   const [inputText, setInputText] = useState('');
   const [pendingFile, setPendingFile] = useState<{ filename: string; content: string; sizeBytes: number } | null>(null);
@@ -178,6 +202,7 @@ export const SentinelAssistant: React.FC<SentinelAssistantProps> = ({
   const [chatError, setChatError] = useState<string | null>(null);
   const [copiedMsgId, setCopiedMsgId] = useState<string | null>(null);
   const [executingActionId, setExecutingActionId] = useState<string | null>(null);
+  const [expandedActivityIds, setExpandedActivityIds] = useState<Record<string, boolean>>({});
 
   const abortControllerRef = useRef<AbortController | null>(null);
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
@@ -204,7 +229,6 @@ export const SentinelAssistant: React.FC<SentinelAssistantProps> = ({
     onTranscriptReady: handleVoiceTranscript,
   });
 
-  // Load supported language list + conversation history for current operating mode
   const loadConversations = useCallback(async () => {
     try {
       const [langRes, listRes] = await Promise.all([
@@ -246,7 +270,6 @@ export const SentinelAssistant: React.FC<SentinelAssistantProps> = ({
     void loadConversations();
   }, [loadConversations]);
 
-  // Auto-scroll to latest streamed token
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth', block: 'end' });
   }, [
@@ -288,12 +311,12 @@ export const SentinelAssistant: React.FC<SentinelAssistantProps> = ({
         setActiveConversation(res.conversation);
         setPreferredLanguage(res.conversation.preferredLanguage);
         setActiveLanguage(res.conversation.activeLanguage);
-        if (variant === 'drawer') setHistoryOpen(false);
+        setHistoryOpen(false);
       } catch (err) {
         setChatError(err instanceof Error ? err.message : 'Failed to load conversation.');
       }
     },
-    [actor, userRole, variant, voice]
+    [actor, userRole, voice]
   );
 
   const handleDeleteConversation = useCallback(
@@ -343,7 +366,7 @@ export const SentinelAssistant: React.FC<SentinelAssistantProps> = ({
         setActiveConversation(res.conversation);
         setConversations((prev) => prev.map((c) => (c.id === res.summary.id ? res.summary : c)));
       } catch {
-        // Non-blocking preference sync
+        // Non-blocking sync
       }
     },
     [activeConversation, actor, userRole]
@@ -378,7 +401,9 @@ export const SentinelAssistant: React.FC<SentinelAssistantProps> = ({
       }
 
       const attachmentToSend = !options.regenerate ? pendingFile : null;
-      const trimmedText = options.text.trim() || (attachmentToSend ? `Analyze uploaded log file: ${attachmentToSend.filename}` : '');
+      const trimmedText =
+        options.text.trim() ||
+        (attachmentToSend ? `Analyze uploaded log file: ${attachmentToSend.filename}` : '');
       if (!options.regenerate && !trimmedText) return;
 
       if (!options.regenerate) {
@@ -408,7 +433,6 @@ export const SentinelAssistant: React.FC<SentinelAssistantProps> = ({
         setInputText('');
         setPendingFile(null);
       } else {
-        // Optimistically remove last assistant turn for Regenerate
         setActiveConversation((prev) => {
           if (!prev) return prev;
           const msgs = [...prev.messages];
@@ -437,7 +461,9 @@ export const SentinelAssistant: React.FC<SentinelAssistantProps> = ({
           message: trimmedText,
           inputMode: options.inputMode,
           preferredLanguage: options.overrideLanguage ?? preferredLanguage,
-          attachment: attachmentToSend ? { filename: attachmentToSend.filename, content: attachmentToSend.content } : null,
+          attachment: attachmentToSend
+            ? { filename: attachmentToSend.filename, content: attachmentToSend.content }
+            : null,
           regenerate: options.regenerate,
           role: userRole,
           actor,
@@ -459,7 +485,9 @@ export const SentinelAssistant: React.FC<SentinelAssistantProps> = ({
               );
             } else if (evt.type === 'agent_activity') {
               setStreamingActivities((prev) => {
-                const idx = prev.findIndex((a) => a.id === evt.activity.id || (a.agent === evt.activity.agent && a.status === 'RUNNING'));
+                const idx = prev.findIndex(
+                  (a) => a.id === evt.activity.id || (a.agent === evt.activity.agent && a.status === 'RUNNING')
+                );
                 if (idx >= 0) {
                   const next = [...prev];
                   next[idx] = evt.activity;
@@ -520,7 +548,6 @@ export const SentinelAssistant: React.FC<SentinelAssistantProps> = ({
           },
         });
 
-        // Auto-speak reply if user spoke via microphone or enabled Voice Mode
         if (finalAssistantMsg && !voice.muted && (options.inputMode === 'voice' || voice.voiceModeAutoSpeak)) {
           const msg = finalAssistantMsg as ChatMessage;
           void voice.speakText(msg.content, resolvedLangForSpeech, msg.id);
@@ -529,7 +556,6 @@ export const SentinelAssistant: React.FC<SentinelAssistantProps> = ({
         if (!(err instanceof DOMException && err.name === 'AbortError')) {
           setChatError(err instanceof Error ? err.message : 'Assistant request failed.');
         } else {
-          // Reload canonical conversation state after manual Stop Generating
           try {
             const refreshed = await sentinelChatApi.getConversation(conv.id, userRole, actor);
             setActiveConversation(refreshed.conversation);
@@ -614,7 +640,10 @@ export const SentinelAssistant: React.FC<SentinelAssistantProps> = ({
         const res = await sentinelApi.applyFix(action.repairId, 'PRODUCTION', true);
         note = res.message || `Applied to Production (${res.repair.status}).`;
       } else if (action.type === 'ROLLBACK_REPAIR') {
-        const res = await sentinelApi.rollbackFix(action.repairId, `Authorized rollback via Sentinel AI by ${actor}`);
+        const res = await sentinelApi.rollbackFix(
+          action.repairId,
+          `Authorized rollback via Sentinel AI by ${actor}`
+        );
         note = `Rolled back (${res.repair.backupStatus}).`;
       }
 
@@ -645,89 +674,100 @@ export const SentinelAssistant: React.FC<SentinelAssistantProps> = ({
   const messages = activeConversation?.messages ?? [];
   const lastAssistantId = [...messages].reverse().find((m) => m.role === 'assistant')?.id ?? null;
 
-  const renderAgentActivityBar = (acts: ChatAgentActivity[]) => {
+  const renderAgentActivityCollapsible = (
+    acts: ChatAgentActivity[],
+    messageId: string,
+    defaultOpen = false
+  ) => {
     if (!acts || acts.length === 0) return null;
+    const isOpen = expandedActivityIds[messageId] ?? defaultOpen;
+
     return (
-      <div className="mb-2.5 space-y-1.5" aria-label="Backend agent activity">
-        <div className="text-[11px] font-mono uppercase tracking-wider text-slate-400">
-          Agent Execution Activity
-        </div>
-        <div className="grid grid-cols-1 gap-1.5">
-          {acts.map((act) => (
-            <div
-              key={act.id}
-              className={`flex items-start justify-between gap-2 px-2.5 py-1.5 rounded-md border text-xs ${
-                act.status === 'COMPLETED'
-                  ? 'bg-emerald-950/30 border-emerald-500/25 text-emerald-200'
-                  : act.status === 'AWAITING_APPROVAL'
-                    ? 'bg-amber-950/35 border-amber-500/35 text-amber-200'
-                    : act.status === 'FAILED'
-                      ? 'bg-red-950/35 border-red-500/35 text-red-200'
-                      : 'bg-sky-950/35 border-sky-500/30 text-sky-200'
-              }`}
-            >
-              <div className="flex items-start gap-2 min-w-0">
-                {act.status === 'RUNNING' ? (
-                  <Loader2 className="w-3.5 h-3.5 animate-spin shrink-0 mt-0.5 text-sky-400" />
-                ) : act.status === 'COMPLETED' ? (
-                  <CheckCircle2 className="w-3.5 h-3.5 shrink-0 mt-0.5 text-emerald-400" />
-                ) : act.status === 'AWAITING_APPROVAL' ? (
-                  <ShieldAlert className="w-3.5 h-3.5 shrink-0 mt-0.5 text-amber-400" />
-                ) : (
-                  <AlertTriangle className="w-3.5 h-3.5 shrink-0 mt-0.5 text-red-400" />
-                )}
-                <div className="min-w-0">
-                  <span className="font-semibold">{act.label}</span>
-                  <span className="text-slate-400 mx-1.5">–</span>
-                  <span className="text-slate-200">{act.summary}</span>
+      <div className="mb-3 rounded-[10px] border border-slate-800/80 bg-[#0D1524]/90 overflow-hidden">
+        <button
+          type="button"
+          onClick={() =>
+            setExpandedActivityIds((prev) => ({ ...prev, [messageId]: !isOpen }))
+          }
+          className="w-full px-3.5 py-2.5 flex items-center justify-between gap-2 text-[12.5px] font-medium text-[#94A3B8] hover:text-[#F1F5FA] transition-colors"
+        >
+          <span className="inline-flex items-center gap-2">
+            {isOpen ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronRight className="w-3.5 h-3.5" />}
+            <span>Technical execution details ({acts.length} step{acts.length === 1 ? '' : 's'})</span>
+          </span>
+          <span className="font-mono text-[11.5px] text-[#64748B]">
+            {acts.every((a) => a.status === 'COMPLETED') ? 'Completed' : 'In progress'}
+          </span>
+        </button>
+
+        {isOpen && (
+          <div className="px-3.5 pb-3 pt-1 space-y-2 border-t border-slate-800/70">
+            {acts.map((act) => (
+              <div
+                key={act.id}
+                className="flex items-start justify-between gap-3 text-[13px] py-1"
+              >
+                <div className="flex items-start gap-2 min-w-0">
+                  {act.status === 'RUNNING' ? (
+                    <Loader2 className="w-3.5 h-3.5 animate-spin shrink-0 mt-1 text-[#16B9F4]" />
+                  ) : act.status === 'COMPLETED' ? (
+                    <CheckCircle2 className="w-3.5 h-3.5 shrink-0 mt-1 text-emerald-400" />
+                  ) : act.status === 'AWAITING_APPROVAL' ? (
+                    <ShieldAlert className="w-3.5 h-3.5 shrink-0 mt-1 text-amber-300" />
+                  ) : (
+                    <AlertTriangle className="w-3.5 h-3.5 shrink-0 mt-1 text-red-400" />
+                  )}
+                  <div className="min-w-0">
+                    <span className="font-medium text-[#F1F5FA]">{act.label}</span>
+                    <span className="text-slate-600 mx-1.5">·</span>
+                    <span className="text-[#94A3B8]">{act.summary}</span>
+                  </div>
                 </div>
+                {typeof act.durationMs === 'number' && (
+                  <span className="font-mono text-[11.5px] text-[#64748B] shrink-0 tabular-nums">
+                    {act.durationMs}ms
+                  </span>
+                )}
               </div>
-              {typeof act.durationMs === 'number' && (
-                <span className="font-mono text-[10px] text-slate-400 shrink-0">{act.durationMs}ms</span>
-              )}
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        )}
       </div>
     );
   };
 
   const renderPendingActionCard = (msg: ChatMessage, action: ChatPendingAction) => (
-    <div className="mt-3 p-3 rounded-lg border border-amber-500/40 bg-amber-950/25">
-      <div className="flex items-start justify-between gap-3">
-        <div className="space-y-1">
-          <div className="flex items-center gap-1.5 text-xs font-semibold text-amber-300">
-            <ShieldCheck className="w-4 h-4" />
-            <span>Human Authorization Required</span>
-            {action.requiresAdmin && (
-              <span className="font-mono text-[10px] px-1.5 py-0.5 rounded bg-red-500/20 text-red-300 border border-red-500/30">
-                ADMIN ONLY
-              </span>
-            )}
-          </div>
-          <p className="text-xs text-slate-300">{action.description}</p>
+    <div className="mt-4 p-4 rounded-[12px] border border-amber-500/35 bg-amber-950/20 space-y-3">
+      <div className="space-y-1">
+        <div className="flex items-center gap-2 text-[13.5px] font-semibold text-amber-300">
+          <ShieldCheck className="w-4 h-4 shrink-0" />
+          <span>Authorization Required</span>
+          {action.requiresAdmin && (
+            <span className="font-mono text-[11.5px] text-red-300">· Admin only</span>
+          )}
         </div>
+        <p className="text-[13.5px] text-slate-300 leading-relaxed">{action.description}</p>
       </div>
 
       {action.executed ? (
-        <div className="mt-2.5 flex items-center gap-2 text-xs text-emerald-300 font-medium">
-          <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
+        <div className="flex items-center gap-2 text-[13px] text-emerald-400 font-medium">
+          <CheckCircle2 className="w-4 h-4 shrink-0" />
           <span>{action.executionNote || 'Authorized action executed.'}</span>
         </div>
       ) : (
-        <div className="mt-2.5 flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2.5">
           <button
             type="button"
             disabled={executingActionId === msg.id}
             onClick={() => void handleExecuteAuthorizedAction(msg, action)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md text-xs font-semibold bg-amber-500 hover:bg-amber-400 text-slate-950 disabled:opacity-50 transition-colors"
+            className="inline-flex items-center gap-2 px-4 h-9 rounded-[10px] text-[13px] font-semibold bg-amber-400 hover:bg-amber-300 text-slate-950 disabled:opacity-45 transition-colors"
           >
             {executingActionId === msg.id ? (
               <Loader2 className="w-3.5 h-3.5 animate-spin" />
             ) : (
               <ShieldCheck className="w-3.5 h-3.5" />
             )}
-            {action.label}
+            <span>{action.label}</span>
           </button>
           <button
             type="button"
@@ -735,7 +775,7 @@ export const SentinelAssistant: React.FC<SentinelAssistantProps> = ({
               navigateToIncident('hawkeye', action.incidentId);
               onCloseDrawer?.();
             }}
-            className="px-3 py-1.5 rounded-md text-xs font-medium text-slate-200 bg-slate-800 hover:bg-slate-700 border border-slate-700 transition-colors"
+            className="btn-secondary-tactile px-3.5 h-9 rounded-[10px] text-[13px] font-medium"
           >
             Open in HAWKEYE
           </button>
@@ -745,189 +785,178 @@ export const SentinelAssistant: React.FC<SentinelAssistantProps> = ({
   );
 
   const containerHeightClass =
-    variant === 'page'
-      ? 'h-[calc(100vh-7.5rem)] min-h-[600px]'
-      : 'h-full';
+    variant === 'page' ? 'h-[calc(100vh-6.25rem)] min-h-[600px]' : 'h-full';
 
   return (
     <div
-      className={`flex flex-col bg-[#0B1222] border border-slate-800/90 rounded-xl overflow-hidden ${containerHeightClass}`}
+      className={`flex flex-col bg-[#0A111F] border border-slate-800/80 rounded-[16px] overflow-hidden ${containerHeightClass}`}
       data-testid="sentinel-ai-assistant"
     >
-      {/* Top Header Bar */}
-      <div className="px-3.5 py-2.5 bg-[#0D1628] border-b border-slate-800 space-y-2 shrink-0">
-        <div className="flex items-center justify-between gap-2">
+      {/* Subtle Minimal Top Bar */}
+      <div className="px-4 sm:px-6 h-14 bg-[#0D1524]/95 border-b border-slate-800/75 flex items-center justify-between gap-3 shrink-0">
+        <div className="flex items-center gap-3 min-w-0">
+          <button
+            type="button"
+            onClick={() => setHistoryOpen((v) => !v)}
+            aria-label="Toggle conversation history"
+            title="Conversation History"
+            className={`p-2 rounded-[9px] transition-colors ${
+              historyOpen
+                ? 'bg-[#17243A] text-[#16B9F4]'
+                : 'text-[#94A3B8] hover:text-[#F1F5FA] hover:bg-[#121D30]'
+            }`}
+          >
+            <History className="w-[18px] h-[18px]" />
+          </button>
+
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="w-8 h-8 rounded-lg bg-sky-500/15 border border-sky-500/35 flex items-center justify-center shrink-0">
-              <Sparkles className="w-4 h-4 text-sky-400" />
+            <Sparkles className="w-[18px] h-[18px] text-[#8B7CFF] shrink-0" />
+            <div className="min-w-0 flex items-baseline gap-2.5">
+              <h2 className="text-[15.5px] font-semibold text-[#F1F5FA] truncate">Sentinel AI</h2>
+              {variant === 'page' && (
+                <span className="hidden md:inline text-[13px] text-[#64748B] truncate">
+                  Your intelligent website operations assistant
+                </span>
+              )}
             </div>
-            <div className="min-w-0">
-              <h2 className="text-sm font-semibold text-white truncate">
-                {variant === 'drawer' ? 'SENTINEL AI' : 'SENTINEL AI – Intelligent Operations Assistant'}
-              </h2>
-              <div className="flex items-center gap-1.5 text-[11px] text-slate-400 truncate">
-                <span className="font-mono text-sky-400">{currentLangMeta.nativeName}</span>
-                <span aria-hidden="true">·</span>
-                <span>7 Agents</span>
-                <span aria-hidden="true">·</span>
-                <button
-                  type="button"
-                  data-testid="chat-hawkeye-status"
-                  onClick={() => {
-                    setActiveNav('hawkeye');
-                    onCloseDrawer?.();
-                  }}
-                  className={`font-mono text-[10px] px-1.5 py-0.5 rounded border transition-colors ${
-                    hawkeyeStatus?.enabled === false
-                      ? 'bg-amber-950/50 border-amber-500/40 text-amber-300 hover:bg-amber-950'
-                      : 'bg-emerald-950/40 border-emerald-500/35 text-emerald-300 hover:bg-emerald-950'
-                  }`}
-                >
-                  HAWKEYE {hawkeyeStatus?.enabled === false ? 'OFF' : 'ON'}
-                </button>
-                {activeConversation?.activeWebsiteUrl && (
-                  <>
-                    <span aria-hidden="true">·</span>
-                    <span className="font-mono text-emerald-300 truncate max-w-[160px]" title={activeConversation.activeWebsiteUrl}>
-                      {activeConversation.activeWebsiteUrl}
-                    </span>
-                  </>
-                )}
-                {activeConversation?.activeIncidentId && (
-                  <>
-                    <span aria-hidden="true">·</span>
-                    <span className="font-mono text-amber-300 truncate">{activeConversation.activeIncidentId}</span>
-                  </>
-                )}
-              </div>
-            </div>
-          </div>
-
-          <div className="flex items-center gap-1.5 shrink-0">
-            {variant === 'drawer' && onToggleExpand && (
-              <button
-                type="button"
-                onClick={onToggleExpand}
-                aria-label={expanded ? 'Compact chat drawer' : 'Expand chat drawer'}
-                title={expanded ? 'Compact Width' : 'Expand Width'}
-                className="p-1.5 rounded-md bg-slate-800/60 hover:bg-slate-800 border border-slate-700/80 text-slate-300 hover:text-white transition-colors"
-              >
-                {expanded ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
-              </button>
-            )}
-
-            {variant === 'drawer' && onOpenFullPage && (
-              <button
-                type="button"
-                onClick={onOpenFullPage}
-                className="inline-flex items-center px-2 py-1.5 rounded-md text-xs font-medium text-sky-300 bg-sky-500/10 hover:bg-sky-500/20 border border-sky-500/30 transition-colors whitespace-nowrap"
-              >
-                Full View
-              </button>
-            )}
-
-            {variant === 'drawer' && onCloseDrawer && (
-              <button
-                type="button"
-                onClick={onCloseDrawer}
-                aria-label="Close Sentinel AI assistant"
-                className="p-1.5 rounded-md bg-slate-800/60 hover:bg-slate-800 border border-slate-700/80 text-slate-300 hover:text-white transition-colors"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            )}
           </div>
         </div>
 
-        {/* Toolbar Row: Language Selector, History, New Chat, Clear */}
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="relative flex items-center">
-            <Globe className="w-3.5 h-3.5 text-slate-400 absolute left-2 pointer-events-none" />
-            <select
-              aria-label="Select assistant language"
-              value={preferredLanguage}
-              onChange={(e) => void handleLanguageChange(e.target.value as SupportedLanguageCode)}
-              className="pl-7 pr-2 py-1 text-xs bg-[#090F1D] text-slate-200 border border-slate-700 rounded-md focus:outline-none focus:border-sky-500"
-            >
-              <option value="auto">Auto-Detect</option>
-              {languages.map((lang) => (
-                <option key={lang.code} value={lang.code}>
-                  {lang.name} ({lang.nativeName})
-                </option>
-              ))}
-            </select>
-          </div>
-
-          <div className="flex items-center gap-1.5">
-            <button
-              type="button"
-              onClick={() => setHistoryOpen((v) => !v)}
-              aria-label="Toggle conversation history"
-              title="Conversation History"
-              className={`p-1.5 rounded-md border transition-colors ${
-                historyOpen
-                  ? 'bg-sky-500/20 border-sky-500/40 text-sky-300'
-                  : 'bg-slate-800/60 border-slate-700/80 text-slate-300 hover:text-white'
+        <div className="flex items-center gap-2 shrink-0">
+          <button
+            type="button"
+            data-testid="chat-hawkeye-status"
+            onClick={() => {
+              setActiveNav('hawkeye');
+              onCloseDrawer?.();
+            }}
+            className="hidden sm:inline-flex items-center gap-2 px-2.5 h-8 rounded-[8px] text-[12.5px] font-medium text-[#94A3B8] hover:text-[#F1F5FA] hover:bg-[#121D30] transition-colors"
+            title="Open HAWKEYE recovery workspace"
+          >
+            <span
+              className={`w-1.5 h-1.5 rounded-full ${
+                hawkeyeStatus?.enabled === false ? 'bg-amber-400' : 'bg-emerald-400'
               }`}
-            >
-              <History className="w-4 h-4" />
-            </button>
+            />
+            <span>HAWKEYE {hawkeyeStatus?.enabled === false ? 'Paused' : 'Ready'}</span>
+          </button>
 
-            <button
-              type="button"
-              onClick={() => void handleNewChat()}
-              aria-label="New chat"
-              title="New Chat"
-              className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-md text-xs font-medium bg-sky-600 hover:bg-sky-500 text-white transition-colors whitespace-nowrap"
-            >
-              <MessageSquarePlus className="w-3.5 h-3.5" />
-              <span>New Chat</span>
-            </button>
+          <button
+            type="button"
+            onClick={() => voice.setVoiceModeAutoSpeak((v) => !v)}
+            title={voice.voiceModeAutoSpeak ? 'Voice Auto-Speak On' : 'Voice Auto-Speak Off'}
+            aria-label={voice.voiceModeAutoSpeak ? 'Turn off voice auto-speak' : 'Turn on voice auto-speak'}
+            className={`p-2 rounded-[9px] transition-colors ${
+              voice.voiceModeAutoSpeak
+                ? 'bg-[#17243A] text-[#16B9F4]'
+                : 'text-[#94A3B8] hover:text-[#F1F5FA] hover:bg-[#121D30]'
+            }`}
+          >
+            <Headphones className="w-4 h-4" />
+          </button>
 
+          <button
+            type="button"
+            onClick={voice.toggleMute}
+            aria-label={voice.muted ? 'Unmute voice audio' : 'Mute voice audio'}
+            title={voice.muted ? 'Unmute Audio' : 'Mute Audio'}
+            className={`p-2 rounded-[9px] transition-colors ${
+              voice.muted
+                ? 'text-red-400 bg-red-950/30'
+                : 'text-[#94A3B8] hover:text-[#F1F5FA] hover:bg-[#121D30]'
+            }`}
+          >
+            {voice.muted ? <VolumeX className="w-4 h-4" /> : <Volume2 className="w-4 h-4" />}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => void handleNewChat()}
+            aria-label="New chat"
+            title="New Chat"
+            className="btn-secondary-tactile inline-flex items-center gap-1.5 px-3 h-8 rounded-[9px] text-[13px] font-medium whitespace-nowrap"
+          >
+            <MessageSquarePlus className="w-3.5 h-3.5 text-[#16B9F4]" />
+            <span className="hidden sm:inline">New Chat</span>
+          </button>
+
+          {messages.length > 0 && (
             <button
               type="button"
               onClick={() => void handleClearConversation()}
               aria-label="Clear conversation"
               title="Clear Conversation"
-              className="p-1.5 rounded-md bg-slate-800/60 hover:bg-slate-800 border border-slate-700/80 text-slate-300 hover:text-white transition-colors"
+              className="p-2 rounded-[9px] text-[#94A3B8] hover:text-[#F1F5FA] hover:bg-[#121D30] transition-colors"
             >
               <Eraser className="w-4 h-4" />
             </button>
-          </div>
+          )}
+
+          {variant === 'drawer' && onToggleExpand && (
+            <button
+              type="button"
+              onClick={onToggleExpand}
+              aria-label={expanded ? 'Compact chat drawer' : 'Expand chat drawer'}
+              className="p-2 rounded-[9px] text-[#94A3B8] hover:text-[#F1F5FA] hover:bg-[#121D30] transition-colors"
+            >
+              {expanded ? <Minimize2 className="w-4 h-4" /> : <Maximize2 className="w-4 h-4" />}
+            </button>
+          )}
+
+          {variant === 'drawer' && onOpenFullPage && (
+            <button
+              type="button"
+              onClick={onOpenFullPage}
+              className="px-2.5 h-8 rounded-[8px] text-[12.5px] font-medium text-[#16B9F4] hover:bg-[#17243A] transition-colors whitespace-nowrap"
+            >
+              Full View
+            </button>
+          )}
+
+          {variant === 'drawer' && onCloseDrawer && (
+            <button
+              type="button"
+              onClick={onCloseDrawer}
+              aria-label="Close Sentinel AI assistant"
+              className="p-2 rounded-[9px] text-[#94A3B8] hover:text-[#F1F5FA] hover:bg-[#121D30] transition-colors"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          )}
         </div>
       </div>
 
-      {/* Main Split Body (Responsive History Sidebar + Chat Stream) */}
+      {/* Main Split Body */}
       <div className="relative flex-1 flex min-h-0 overflow-hidden">
+        {/* Slide-In Conversation History Drawer */}
         {historyOpen && (
           <aside
             aria-label="Conversation history"
-            className="absolute inset-y-0 left-0 z-20 md:static w-64 max-w-[82%] shrink-0 bg-[#080E1C] border-r border-slate-800 flex flex-col min-h-0 shadow-2xl md:shadow-none"
+            className="absolute inset-y-0 left-0 z-20 md:static w-72 max-w-[84%] shrink-0 bg-[#0D1524] border-r border-slate-800/80 flex flex-col min-h-0 shadow-2xl md:shadow-none"
           >
-            <div className="px-3 py-2.5 border-b border-slate-800/80 flex items-center justify-between">
-              <span className="text-xs font-semibold text-slate-300">Conversations ({conversations.length})</span>
-              <div className="flex items-center gap-2">
-                <span className="font-mono text-[10px] text-slate-500">{operatingMode}</span>
-                <button
-                  type="button"
-                  onClick={() => setHistoryOpen(false)}
-                  aria-label="Close conversation history"
-                  className="md:hidden p-0.5 text-slate-400 hover:text-white"
-                >
-                  <X className="w-3.5 h-3.5" />
-                </button>
-              </div>
+            <div className="px-4 py-3 border-b border-slate-800/75 flex items-center justify-between">
+              <span className="text-[13px] font-semibold text-[#F1F5FA]">
+                Recent Chats ({conversations.length})
+              </span>
+              <button
+                type="button"
+                onClick={() => setHistoryOpen(false)}
+                aria-label="Close conversation history"
+                className="p-1 text-[#94A3B8] hover:text-white rounded"
+              >
+                <X className="w-4 h-4" />
+              </button>
             </div>
-            <div className="flex-1 overflow-y-auto p-2 space-y-1">
+            <div className="flex-1 overflow-y-auto p-2.5 space-y-1">
               {conversations.map((conv) => {
                 const isSelected = conv.id === activeConversation?.id;
                 return (
                   <div
                     key={conv.id}
-                    className={`group flex items-start justify-between gap-1.5 p-2 rounded-lg border transition-colors ${
+                    className={`group flex items-start justify-between gap-2 px-3 py-2.5 rounded-[10px] transition-colors ${
                       isSelected
-                        ? 'bg-sky-500/15 border-sky-500/35 text-slate-100'
-                        : 'bg-transparent border-transparent hover:bg-slate-800/50 text-slate-400 hover:text-slate-200'
+                        ? 'bg-[#17243A] text-[#F1F5FA]'
+                        : 'text-[#94A3B8] hover:bg-[#121D30] hover:text-[#F1F5FA]'
                     }`}
                   >
                     <button
@@ -935,9 +964,9 @@ export const SentinelAssistant: React.FC<SentinelAssistantProps> = ({
                       onClick={() => void handleSelectConversation(conv.id)}
                       className="flex-1 text-left min-w-0"
                     >
-                      <div className="text-xs font-medium truncate">{conv.title}</div>
-                      <div className="text-[11px] text-slate-500 truncate mt-0.5">
-                        {conv.messageCount} msg · {conv.activeLanguage.toUpperCase()}
+                      <div className="text-[13.5px] font-medium truncate">{conv.title}</div>
+                      <div className="text-[12px] text-[#64748B] mt-0.5">
+                        {conv.messageCount} messages · {conv.activeLanguage.toUpperCase()}
                       </div>
                     </button>
                     <button
@@ -955,210 +984,298 @@ export const SentinelAssistant: React.FC<SentinelAssistantProps> = ({
           </aside>
         )}
 
-        {/* Messages & Controls Column */}
+        {/* Chat Canvas + Composer */}
         <div className="flex-1 flex flex-col min-w-0 min-h-0">
-          {/* Voice Status & Mode Bar */}
-          <div className="px-4 py-2 bg-[#090F1D]/90 border-b border-slate-800/80 flex flex-wrap items-center justify-between gap-2 text-xs shrink-0">
-            <div className="flex items-center gap-2">
-              <button
-                type="button"
-                onClick={() => voice.setVoiceModeAutoSpeak((v) => !v)}
-                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md border font-medium transition-colors ${
-                  voice.voiceModeAutoSpeak
-                    ? 'bg-sky-500/20 border-sky-500/40 text-sky-300'
-                    : 'bg-slate-900 border-slate-700/80 text-slate-400 hover:text-slate-200'
-                }`}
-              >
-                <Headphones className="w-3.5 h-3.5" />
-                <span>Voice Mode: {voice.voiceModeAutoSpeak ? 'ON' : 'OFF'}</span>
-              </button>
-
-              <button
-                type="button"
-                onClick={voice.toggleMute}
-                aria-label={voice.muted ? 'Unmute voice audio' : 'Mute voice audio'}
-                className={`inline-flex items-center gap-1 px-2 py-1 rounded-md border transition-colors ${
-                  voice.muted
-                    ? 'bg-red-950/40 border-red-500/40 text-red-300'
-                    : 'bg-slate-900 border-slate-700/80 text-slate-300 hover:text-white'
-                }`}
-              >
-                {voice.muted ? <VolumeX className="w-3.5 h-3.5" /> : <Volume2 className="w-3.5 h-3.5" />}
-                <span>{voice.muted ? 'Muted' : 'Audio On'}</span>
-              </button>
+          {/* Active Voice Pipeline Banner (shown ONLY when voice is actively listening/speaking) */}
+          {voice.phase !== 'idle' && (
+            <div className="px-5 py-2.5 bg-[#0D1524] border-b border-slate-800/80 flex items-center justify-between gap-3 text-[13px] shrink-0">
+              <div className="flex items-center gap-2.5">
+                {voice.phase === 'listening' && (
+                  <>
+                    <span className="w-2.5 h-2.5 rounded-full bg-red-500 animate-pulse" />
+                    <span className="text-red-300 font-medium">Listening for speech...</span>
+                  </>
+                )}
+                {voice.phase === 'transcribing' && (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin text-[#16B9F4]" />
+                    <span className="text-[#16B9F4] font-medium">Transcribing speech...</span>
+                  </>
+                )}
+                {voice.phase === 'synthesizing' && (
+                  <>
+                    <Loader2 className="w-4 h-4 animate-spin text-[#16B9F4]" />
+                    <span className="text-[#16B9F4] font-medium">Preparing voice response...</span>
+                  </>
+                )}
+                {voice.phase === 'speaking' && (
+                  <>
+                    <Volume2 className="w-4 h-4 text-emerald-400" />
+                    <span className="text-emerald-300 font-medium">
+                      Speaking ({currentLangMeta.nativeName})
+                    </span>
+                  </>
+                )}
+              </div>
 
               {(voice.phase === 'speaking' || voice.phase === 'synthesizing') && (
                 <button
                   type="button"
                   onClick={voice.stopSpeaking}
-                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-200 font-medium transition-colors"
+                  className="inline-flex items-center gap-1.5 px-3 py-1 rounded-[8px] bg-amber-500/15 hover:bg-amber-500/25 text-amber-300 text-[12.5px] font-medium transition-colors"
                 >
                   <Square className="w-3 h-3 fill-current" />
-                  <span>Interrupt Speech</span>
+                  <span>Stop Audio</span>
                 </button>
               )}
             </div>
+          )}
 
-            {/* Live Voice Pipeline Indicator */}
-            <div className="flex items-center gap-2 font-mono text-[11px]">
-              {voice.phase === 'listening' && (
-                <span className="inline-flex items-center gap-2 text-red-400">
-                  <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
-                  <span>LISTENING</span>
-                  <span className="inline-flex items-end gap-0.5 h-3">
-                    {[0.4, 0.7, 1, 0.6].map((mult, idx) => (
-                      <span
-                        key={idx}
-                        className="w-1 bg-red-400 rounded-full transition-all"
-                        style={{ height: `${Math.max(3, Math.round((voice.audioLevel || 25) * mult * 0.12))}px` }}
-                      />
-                    ))}
-                  </span>
-                </span>
-              )}
-              {voice.phase === 'transcribing' && (
-                <span className="inline-flex items-center gap-1.5 text-sky-400">
-                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                  <span>TRANSCRIBING SPEECH...</span>
-                </span>
-              )}
-              {voice.phase === 'synthesizing' && (
-                <span className="inline-flex items-center gap-1.5 text-sky-400">
-                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                  <span>GENERATING VOICE...</span>
-                </span>
-              )}
-              {voice.phase === 'speaking' && (
-                <span className="inline-flex items-center gap-1.5 text-emerald-400">
-                  <Volume2 className="w-3.5 h-3.5 animate-pulse" />
-                  <span>SPEAKING ({activeLanguage.toUpperCase()})</span>
-                </span>
-              )}
-              {voice.phase === 'idle' && (
-                <span className="text-slate-500">EN · தமிழ் · हिन्दी · తెలుగు · ಕನ್ನಡ · മലയാളം</span>
-              )}
-            </div>
-          </div>
-
-          {/* Real Error Notification Banner (Chat or Voice) */}
+          {/* Error Banner */}
           {(chatError || voice.voiceError) && (
             <div
               role="alert"
-              className="mx-4 mt-3 px-3.5 py-2.5 rounded-lg bg-red-950/60 border border-red-500/40 text-xs text-red-200 flex items-start justify-between gap-2 shrink-0"
+              className="mx-auto w-full max-w-3xl px-4 sm:px-6 pt-4 shrink-0"
             >
-              <div className="flex items-start gap-2">
-                <AlertTriangle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
-                <span>{chatError || voice.voiceError}</span>
+              <div className="px-4 py-3 rounded-[12px] bg-red-950/45 border border-red-500/35 text-[13.5px] text-red-200 flex items-start justify-between gap-3">
+                <div className="flex items-start gap-2.5">
+                  <AlertTriangle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
+                  <span>{chatError || voice.voiceError}</span>
+                </div>
+                <button
+                  type="button"
+                  aria-label="Dismiss error"
+                  onClick={() => {
+                    setChatError(null);
+                    voice.clearVoiceError();
+                  }}
+                  className="text-red-300 hover:text-white"
+                >
+                  <X className="w-4 h-4" />
+                </button>
               </div>
-              <button
-                type="button"
-                aria-label="Dismiss error"
-                onClick={() => {
-                  setChatError(null);
-                  voice.clearVoiceError();
-                }}
-                className="text-red-300 hover:text-white"
-              >
-                <X className="w-4 h-4" />
-              </button>
             </div>
           )}
 
-          {/* Conversation Messages Scroll Area */}
-          <div className="flex-1 overflow-y-auto px-4 py-4 space-y-4">
-            {messages.length === 0 && !isStreaming && (
-              <div className="max-w-2xl mx-auto py-6 space-y-5">
-                <div className="space-y-2 text-center">
-                  <div className="w-11 h-11 mx-auto rounded-xl bg-sky-500/15 border border-sky-500/35 flex items-center justify-center">
-                    <Bot className="w-6 h-6 text-sky-400" />
+          {/* Conversation Scroll Area */}
+          <div className="flex-1 overflow-y-auto px-4 sm:px-6 py-6 sm:py-8">
+            <div className="max-w-3xl mx-auto space-y-6">
+              {/* Gemini-Inspired Welcome Screen */}
+              {messages.length === 0 && !isStreaming && (
+                <div className="py-8 sm:py-14 space-y-10">
+                  <div className="space-y-3 text-center">
+                    <div className="w-12 h-12 mx-auto rounded-2xl bg-gradient-to-br from-[#16B9F4]/20 to-[#8B7CFF]/20 border border-[#8B7CFF]/30 flex items-center justify-center shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]">
+                      <Sparkles className="w-6 h-6 text-[#16B9F4]" />
+                    </div>
+                    <h1 className="text-[28px] sm:text-[34px] font-semibold tracking-tight text-[#F1F5FA]">
+                      How can I help you today?
+                    </h1>
+                    <p className="text-[15px] text-[#94A3B8] max-w-xl mx-auto leading-relaxed">
+                      Monitor websites, investigate incidents, analyze errors, and manage recovery operations.
+                    </p>
                   </div>
-                  <h3 className="text-lg font-semibold text-white">
-                    SENTINEL AI – Intelligent Operations Assistant
-                  </h3>
-                  <p className="text-xs text-slate-400 max-w-lg mx-auto leading-relaxed">
-                    Paste any website URL (e.g. <span className="font-mono text-sky-300">https://example.com</span>) for live DNS, SSL/TLS, HTTP, crash, malware, and spam analysis — or ask in English, தமிழ், हिन्दी, తెలుగు, ಕನ್ನಡ, or മലയാളം by text or voice.
-                    Connected live to all 7 Project Sentinel AI agents, including unified HAWKEYE.
-                  </p>
+
+                  {/* 4 Clean Spacious Suggestion Cards */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    {SUGGESTION_META.map((meta, idx) => {
+                      const Icon = meta.icon;
+                      const prompt = currentLangMeta.samplePrompts[idx] ?? DEFAULT_LANGUAGES[0].samplePrompts[idx];
+                      return (
+                        <button
+                          key={meta.title}
+                          type="button"
+                          onClick={() => void executeStreamTurn({ text: prompt, inputMode: 'text' })}
+                          className="group surface-card p-5 text-left hover:bg-[#17243A] hover:border-slate-700/90 transition-all duration-150 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#16B9F4]"
+                        >
+                          <div className="flex items-center gap-2.5">
+                            <Icon className="w-[18px] h-[18px] text-[#16B9F4] shrink-0" />
+                            <span className="text-[15px] font-semibold text-[#F1F5FA] group-hover:text-white">
+                              {meta.title}
+                            </span>
+                          </div>
+                          <p className="mt-2 text-[13.5px] text-[#94A3B8] leading-relaxed line-clamp-2">
+                            {preferredLanguage === 'auto' || preferredLanguage === 'en' ? meta.hint : prompt}
+                          </p>
+                        </button>
+                      );
+                    })}
+                  </div>
                 </div>
+              )}
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                  {currentLangMeta.samplePrompts.map((prompt, idx) => (
-                    <button
-                      key={idx}
-                      type="button"
-                      onClick={() => void executeStreamTurn({ text: prompt, inputMode: 'text' })}
-                      className="p-3 rounded-lg bg-[#0F172A] hover:bg-slate-800/80 border border-slate-800 hover:border-sky-500/40 text-left text-xs text-slate-200 transition-colors"
-                    >
-                      {prompt}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
+              {/* Message Turns */}
+              {messages.map((msg) => {
+                const isUser = msg.role === 'user';
+                const isSpeakingThis =
+                  voice.speakingMessageId === msg.id &&
+                  (voice.phase === 'speaking' || voice.phase === 'synthesizing');
 
-            {messages.map((msg) => {
-              const isUser = msg.role === 'user';
-              const isSpeakingThis =
-                voice.speakingMessageId === msg.id && (voice.phase === 'speaking' || voice.phase === 'synthesizing');
-
-              return (
-                <div
-                  key={msg.id}
-                  className={`flex ${isUser ? 'justify-end' : 'justify-start'}`}
-                >
-                  <div
-                    className={`max-w-[92%] sm:max-w-[85%] rounded-xl px-4 py-3 border ${
-                      isUser
-                        ? 'bg-sky-600/20 border-sky-500/35 text-slate-100'
-                        : 'bg-[#0F172A] border-slate-800 text-slate-200'
-                    }`}
-                  >
-                    <div className="flex items-center justify-between gap-3 mb-1.5 text-[11px] text-slate-400">
-                      <div className="flex items-center gap-2">
-                        <span className="font-semibold text-slate-300">
-                          {isUser ? 'You' : 'SENTINEL AI'}
-                        </span>
-                        <span className="font-mono uppercase text-[10px] px-1.5 py-0.5 rounded bg-slate-800/90 text-sky-300">
-                          {msg.language}
-                          {msg.isMixedLanguage ? '+MIX' : ''}
-                        </span>
-                        {msg.inputMode === 'voice' && (
-                          <span className="inline-flex items-center gap-1 text-emerald-400 font-mono text-[10px]">
-                            <Mic className="w-3 h-3" /> VOICE
-                          </span>
+                if (isUser) {
+                  return (
+                    <div key={msg.id} className="flex justify-end animate-page-enter">
+                      <div className="max-w-[85%] sm:max-w-[78%] rounded-[18px] rounded-tr-[6px] bg-[#17243A] border border-slate-700/60 px-4.5 py-3.5 text-[#F1F5FA] shadow-[inset_0_1px_0_rgba(255,255,255,0.06)]">
+                        {msg.attachments && msg.attachments.length > 0 && (
+                          <div className="mb-2 flex flex-wrap gap-2">
+                            {msg.attachments.map((att) => (
+                              <div
+                                key={att.id}
+                                className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-[8px] bg-[#0D1524] border border-slate-700/70 text-[12px] text-slate-300"
+                              >
+                                <FileText className="w-3.5 h-3.5 text-[#16B9F4]" />
+                                <span>{att.filename}</span>
+                                <span className="font-mono text-[#64748B]">({att.lineCount} lines)</span>
+                              </div>
+                            ))}
+                          </div>
                         )}
+                        <p className="text-[14.5px] leading-[1.6] whitespace-pre-wrap break-words">
+                          {msg.content}
+                        </p>
                       </div>
-                      <span className="font-mono text-[10px]">
-                        {new Date(msg.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}
-                      </span>
+                    </div>
+                  );
+                }
+
+                return (
+                  <div key={msg.id} className="flex items-start gap-3.5 animate-page-enter">
+                    <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#16B9F4]/20 to-[#8B7CFF]/20 border border-[#8B7CFF]/30 flex items-center justify-center shrink-0 mt-0.5">
+                      <Sparkles className="w-4 h-4 text-[#16B9F4]" />
                     </div>
 
-                    {/* Uploaded Log Attachment Chips */}
-                    {msg.attachments && msg.attachments.length > 0 && (
-                      <div className="mb-2 flex flex-wrap gap-1.5">
-                        {msg.attachments.map((att) => (
-                          <div
-                            key={att.id}
-                            className="inline-flex items-center gap-1.5 px-2 py-1 rounded bg-slate-900 border border-slate-700 text-[11px] text-slate-300"
+                    <div className="flex-1 min-w-0 space-y-2">
+                      <div className="flex items-center justify-between gap-2 text-[12.5px] text-[#64748B]">
+                        <span className="font-semibold text-[#CBD5E1]">Sentinel AI</span>
+                        <span className="font-mono tabular-nums">
+                          {new Date(msg.timestamp).toLocaleTimeString([], {
+                            hour: '2-digit',
+                            minute: '2-digit',
+                          })}
+                        </span>
+                      </div>
+
+                      {msg.agentActivities &&
+                        renderAgentActivityCollapsible(msg.agentActivities, msg.id, false)}
+
+                      {msg.websiteReport && (
+                        <WebsiteReportCard
+                          report={msg.websiteReport}
+                          compact
+                          onOpenAutoRepair={() => {
+                            setActiveNav('hawkeye');
+                            onCloseDrawer?.();
+                          }}
+                          onOpenFixHistory={() => {
+                            setActiveNav('fix-history');
+                            onCloseDrawer?.();
+                          }}
+                          onInspectIncident={(incId) => {
+                            navigateToIncident('hawkeye', incId);
+                            onCloseDrawer?.();
+                          }}
+                        />
+                      )}
+
+                      <MarkdownMessage
+                        content={msg.content}
+                        onSelectIncident={(incId) => {
+                          navigateToIncident('hawkeye', incId);
+                          onCloseDrawer?.();
+                        }}
+                      />
+
+                      {msg.pendingAction && renderPendingActionCard(msg, msg.pendingAction)}
+
+                      {/* Subtle Assistant Message Actions */}
+                      <div className="pt-2 flex flex-wrap items-center gap-1 text-[#94A3B8]">
+                        <button
+                          type="button"
+                          onClick={() => void handleCopyMessage(msg)}
+                          aria-label="Copy response"
+                          className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[8px] text-[12.5px] hover:text-[#F1F5FA] hover:bg-[#121D30] transition-colors"
+                        >
+                          {copiedMsgId === msg.id ? (
+                            <Check className="w-3.5 h-3.5 text-emerald-400" />
+                          ) : (
+                            <Copy className="w-3.5 h-3.5" />
+                          )}
+                          <span>{copiedMsgId === msg.id ? 'Copied' : 'Copy'}</span>
+                        </button>
+
+                        <button
+                          type="button"
+                          onClick={() => void voice.speakText(msg.content, msg.language, msg.id)}
+                          aria-label={isSpeakingThis ? 'Stop reading response' : 'Read response aloud'}
+                          className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[8px] text-[12.5px] transition-colors ${
+                            isSpeakingThis
+                              ? 'text-emerald-300 bg-emerald-950/40'
+                              : 'hover:text-[#F1F5FA] hover:bg-[#121D30]'
+                          }`}
+                        >
+                          {isSpeakingThis ? (
+                            <Square className="w-3 h-3 fill-current" />
+                          ) : (
+                            <Volume2 className="w-3.5 h-3.5" />
+                          )}
+                          <span>{isSpeakingThis ? 'Stop' : 'Listen'}</span>
+                        </button>
+
+                        {msg.id === lastAssistantId && !isStreaming && (
+                          <button
+                            type="button"
+                            onClick={() =>
+                              void executeStreamTurn({ text: '', inputMode: 'text', regenerate: true })
+                            }
+                            aria-label="Regenerate response"
+                            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[8px] text-[12.5px] hover:text-[#F1F5FA] hover:bg-[#121D30] transition-colors"
                           >
-                            <FileText className="w-3.5 h-3.5 text-sky-400" />
-                            <span>{att.filename}</span>
-                            <span className="font-mono text-slate-500">({att.lineCount} lines)</span>
-                            {att.redactedCount > 0 && (
-                              <span className="font-mono text-emerald-400">{att.redactedCount} redacted</span>
+                            <RefreshCw className="w-3.5 h-3.5" />
+                            <span>Regenerate</span>
+                          </button>
+                        )}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })}
+
+              {/* Live Streaming Assistant Response */}
+              {isStreaming && (
+                <div className="flex items-start gap-3.5">
+                  <div className="w-8 h-8 rounded-full bg-gradient-to-br from-[#16B9F4]/25 to-[#8B7CFF]/25 border border-[#16B9F4]/40 flex items-center justify-center shrink-0 mt-0.5">
+                    <Loader2 className="w-4 h-4 text-[#16B9F4] animate-spin" />
+                  </div>
+
+                  <div className="flex-1 min-w-0 space-y-3">
+                    <div className="text-[12.5px] font-medium text-[#16B9F4]">
+                      Sentinel AI is investigating...
+                    </div>
+
+                    {renderAgentActivityCollapsible(streamingActivities, 'streaming', true)}
+
+                    {streamingUrlProgress.length > 0 && (
+                      <div className="p-3.5 rounded-[12px] bg-[#0D1524] border border-slate-800 space-y-2">
+                        <div className="text-[12.5px] font-medium text-[#16B9F4]">
+                          Website Investigation Progress
+                        </div>
+                        {streamingUrlProgress.map((st, idx) => (
+                          <div key={`${st.step}-${idx}`} className="flex items-start gap-2 text-[13px]">
+                            {st.status === 'RUNNING' ? (
+                              <Loader2 className="w-3.5 h-3.5 animate-spin text-[#16B9F4] shrink-0 mt-0.5" />
+                            ) : st.status === 'COMPLETED' ? (
+                              <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
+                            ) : (
+                              <AlertTriangle className="w-3.5 h-3.5 text-amber-300 shrink-0 mt-0.5" />
                             )}
+                            <span className="text-slate-200">{st.message}</span>
                           </div>
                         ))}
                       </div>
                     )}
 
-                    {/* Real Backend Agent Activity */}
-                    {!isUser && msg.agentActivities && renderAgentActivityBar(msg.agentActivities)}
-
-                    {/* Structured Real-Time Website Investigation Report Card */}
-                    {!isUser && msg.websiteReport && (
+                    {streamingWebsiteReport && (
                       <WebsiteReportCard
-                        report={msg.websiteReport}
+                        report={streamingWebsiteReport}
+                        compact
                         onOpenAutoRepair={() => {
                           setActiveNav('hawkeye');
                           onCloseDrawer?.();
@@ -1174,137 +1291,7 @@ export const SentinelAssistant: React.FC<SentinelAssistantProps> = ({
                       />
                     )}
 
-                    {/* Message Body */}
-                    {isUser ? (
-                      <p className="text-sm text-slate-100 whitespace-pre-wrap break-words">{msg.content}</p>
-                    ) : (
-                      <MarkdownMessage
-                        content={msg.content}
-                        onSelectIncident={(incId) => {
-                          navigateToIncident('hawkeye', incId);
-                          onCloseDrawer?.();
-                        }}
-                      />
-                    )}
-
-                    {/* Inline Human-Authorized Infrastructure Action Card */}
-                    {!isUser && msg.pendingAction && renderPendingActionCard(msg, msg.pendingAction)}
-
-                    {/* Assistant Action Bar: Copy, TTS Speak, Regenerate */}
-                    {!isUser && (
-                      <div className="mt-2.5 pt-2 border-t border-slate-800/80 flex flex-wrap items-center justify-between gap-2">
-                        <div className="flex items-center gap-1.5">
-                          <button
-                            type="button"
-                            onClick={() => void handleCopyMessage(msg)}
-                            aria-label="Copy response"
-                            className="inline-flex items-center gap-1 px-2 py-1 rounded text-[11px] text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
-                          >
-                            {copiedMsgId === msg.id ? (
-                              <Check className="w-3.5 h-3.5 text-emerald-400" />
-                            ) : (
-                              <Copy className="w-3.5 h-3.5" />
-                            )}
-                            <span>{copiedMsgId === msg.id ? 'Copied' : 'Copy'}</span>
-                          </button>
-
-                          <button
-                            type="button"
-                            onClick={() => void voice.speakText(msg.content, msg.language, msg.id)}
-                            aria-label={isSpeakingThis ? 'Stop reading response' : 'Read response aloud'}
-                            className={`inline-flex items-center gap-1 px-2 py-1 rounded text-[11px] transition-colors ${
-                              isSpeakingThis
-                                ? 'bg-emerald-500/20 text-emerald-300'
-                                : 'text-slate-400 hover:text-white hover:bg-slate-800'
-                            }`}
-                          >
-                            {isSpeakingThis ? (
-                              <Square className="w-3 h-3 fill-current" />
-                            ) : (
-                              <Volume2 className="w-3.5 h-3.5" />
-                            )}
-                            <span>{isSpeakingThis ? 'Stop Audio' : 'Listen'}</span>
-                          </button>
-
-                          {msg.id === lastAssistantId && !isStreaming && (
-                            <button
-                              type="button"
-                              onClick={() =>
-                                void executeStreamTurn({ text: '', inputMode: 'text', regenerate: true })
-                              }
-                              aria-label="Regenerate response"
-                              className="inline-flex items-center gap-1 px-2 py-1 rounded text-[11px] text-slate-400 hover:text-white hover:bg-slate-800 transition-colors"
-                            >
-                              <RefreshCw className="w-3.5 h-3.5" />
-                              <span>Regenerate</span>
-                            </button>
-                          )}
-                        </div>
-
-                        {msg.modelUsed && (
-                          <span className="font-mono text-[10px] text-slate-500">{msg.modelUsed}</span>
-                        )}
-                      </div>
-                    )}
-                  </div>
-                </div>
-              );
-            })}
-
-            {/* Live Streaming Assistant Turn */}
-            {isStreaming && (
-              <div className="flex justify-start">
-                <div className="max-w-[92%] sm:max-w-[85%] rounded-xl px-4 py-3 border bg-[#0F172A] border-sky-500/40 text-slate-200">
-                  <div className="flex items-center gap-2 mb-2 text-[11px] text-sky-400 font-medium">
-                    <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                    <span>SENTINEL AI is coordinating backend agents...</span>
-                  </div>
-
-                  {renderAgentActivityBar(streamingActivities)}
-
-                  {streamingUrlProgress.length > 0 && (
-                    <div className="mb-2.5 p-2.5 rounded-lg bg-[#090F1D] border border-slate-800 space-y-1.5">
-                      <div className="text-[11px] font-mono uppercase tracking-wider text-sky-400">
-                        Live Website Investigation Progress
-                      </div>
-                      {streamingUrlProgress.map((st, idx) => (
-                        <div key={`${st.step}-${idx}`} className="flex items-start gap-2 text-xs">
-                          {st.status === 'RUNNING' ? (
-                            <Loader2 className="w-3.5 h-3.5 animate-spin text-sky-400 shrink-0 mt-0.5" />
-                          ) : st.status === 'COMPLETED' ? (
-                            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-400 shrink-0 mt-0.5" />
-                          ) : st.status === 'WARNING' ? (
-                            <AlertTriangle className="w-3.5 h-3.5 text-amber-400 shrink-0 mt-0.5" />
-                          ) : (
-                            <AlertTriangle className="w-3.5 h-3.5 text-red-400 shrink-0 mt-0.5" />
-                          )}
-                          <span className="text-slate-200">{st.message}</span>
-                        </div>
-                      ))}
-                    </div>
-                  )}
-
-                  {streamingWebsiteReport && (
-                    <WebsiteReportCard
-                      report={streamingWebsiteReport}
-                      compact
-                      onOpenAutoRepair={() => {
-                        setActiveNav('hawkeye');
-                        onCloseDrawer?.();
-                      }}
-                      onOpenFixHistory={() => {
-                        setActiveNav('fix-history');
-                        onCloseDrawer?.();
-                      }}
-                      onInspectIncident={(incId) => {
-                        navigateToIncident('hawkeye', incId);
-                        onCloseDrawer?.();
-                      }}
-                    />
-                  )}
-
-                  {streamingContent ? (
-                    <div className="relative">
+                    {streamingContent ? (
                       <MarkdownMessage
                         content={streamingContent}
                         onSelectIncident={(incId) => {
@@ -1312,136 +1299,175 @@ export const SentinelAssistant: React.FC<SentinelAssistantProps> = ({
                           onCloseDrawer?.();
                         }}
                       />
-                      <span className="inline-block w-2 h-4 bg-sky-400 animate-pulse ml-1 align-middle" />
-                    </div>
-                  ) : (
-                    <div className="text-xs text-slate-400">
-                      Gathering verified monitoring, incident, and telemetry evidence...
-                    </div>
-                  )}
+                    ) : (
+                      <div className="inline-flex items-center gap-1.5 py-2" aria-label="Thinking">
+                        <span className="w-1.5 h-1.5 rounded-full bg-[#16B9F4] typing-dot" />
+                        <span
+                          className="w-1.5 h-1.5 rounded-full bg-[#16B9F4] typing-dot"
+                          style={{ animationDelay: '150ms' }}
+                        />
+                        <span
+                          className="w-1.5 h-1.5 rounded-full bg-[#16B9F4] typing-dot"
+                          style={{ animationDelay: '300ms' }}
+                        />
+                      </div>
+                    )}
 
-                  {streamingPendingAction && (
-                    <div className="mt-2 text-xs text-amber-300 font-mono">
-                      Preparing human authorization gate: {streamingPendingAction.label}...
-                    </div>
-                  )}
+                    {streamingPendingAction && (
+                      <div className="text-[13px] text-amber-300">
+                        Preparing authorization gate: {streamingPendingAction.label}...
+                      </div>
+                    )}
+                  </div>
                 </div>
-              </div>
-            )}
+              )}
 
-            <div ref={messagesEndRef} />
+              <div ref={messagesEndRef} />
+            </div>
           </div>
 
-          {/* Pending Log Attachment Preview */}
-          {pendingFile && (
-            <div className="mx-4 mb-2 px-3 py-2 rounded-lg bg-[#0D1628] border border-sky-500/35 flex items-center justify-between gap-2 text-xs">
-              <div className="flex items-center gap-2 min-w-0">
-                <FileText className="w-4 h-4 text-sky-400 shrink-0" />
-                <span className="text-slate-200 font-medium truncate">{pendingFile.filename}</span>
-                <span className="font-mono text-[11px] text-slate-400">
-                  ({Math.max(1, Math.round(pendingFile.sizeBytes / 1024))} KB · secrets auto-redacted)
-                </span>
-              </div>
-              <button
-                type="button"
-                aria-label="Remove attached log file"
-                onClick={() => setPendingFile(null)}
-                className="text-slate-400 hover:text-white"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-          )}
-
-          {/* Composer Form */}
-          <form
-            onSubmit={handleSubmit}
-            className="p-3 bg-[#0D1628] border-t border-slate-800 shrink-0"
-          >
-            <input
-              ref={fileInputRef}
-              type="file"
-              accept=".log,.txt,.json,.jsonl,.csv"
-              onChange={(e) => void handleFileChange(e)}
-              className="hidden"
-            />
-            <div className="flex items-end gap-2">
-              <button
-                type="button"
-                disabled={isStreaming}
-                onClick={() => fileInputRef.current?.click()}
-                aria-label="Upload error log file"
-                title="Upload Error Log (.log, .txt, .json, .csv)"
-                className="p-2.5 rounded-lg bg-[#090F1D] hover:bg-slate-800 border border-slate-700 text-slate-300 hover:text-sky-300 disabled:opacity-50 transition-colors shrink-0"
-              >
-                <Paperclip className="w-4 h-4" />
-              </button>
-
-              <button
-                type="button"
-                disabled={isStreaming || voice.phase === 'transcribing'}
-                onClick={() => {
-                  if (voice.phase === 'listening') {
-                    voice.stopListening();
-                  } else {
-                    void voice.startListening();
-                  }
-                }}
-                aria-label={voice.phase === 'listening' ? 'Stop listening' : 'Start voice input'}
-                title={voice.phase === 'listening' ? 'Stop Listening & Send' : 'Speak in any supported language'}
-                className={`p-2.5 rounded-lg border transition-colors shrink-0 ${
-                  voice.phase === 'listening'
-                    ? 'bg-red-600 hover:bg-red-500 border-red-400 text-white animate-pulse'
-                    : 'bg-[#090F1D] hover:bg-slate-800 border-slate-700 text-slate-300 hover:text-sky-300 disabled:opacity-50'
-                }`}
-              >
-                {voice.phase === 'listening' ? <MicOff className="w-4 h-4" /> : <Mic className="w-4 h-4" />}
-              </button>
-
-              <textarea
-                rows={1}
-                value={inputText}
-                onChange={(e) => setInputText(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' && !e.shiftKey) {
-                    e.preventDefault();
-                    if (!isStreaming) {
-                      void executeStreamTurn({ text: inputText, inputMode: 'text' });
-                    }
-                  }
-                }}
-                placeholder={
-                  voice.phase === 'listening'
-                    ? 'Listening... click microphone to stop & send.'
-                    : `Paste a website URL to inspect or ask SENTINEL AI (${currentLangMeta.nativeName})...`
-                }
-                aria-label="Message SENTINEL AI"
-                className="flex-1 resize-none bg-[#090F1D] border border-slate-700 focus:border-sky-500 rounded-lg px-3.5 py-2.5 text-sm leading-snug text-slate-100 placeholder:text-slate-500 focus:outline-none min-h-[42px] max-h-32"
-              />
-
-              {isStreaming ? (
-                <button
-                  type="button"
-                  onClick={handleStopGenerating}
-                  aria-label="Stop generating"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg bg-red-600 hover:bg-red-500 text-white text-xs font-semibold transition-colors shrink-0"
-                >
-                  <Square className="w-3.5 h-3.5 fill-current" />
-                  <span>Stop</span>
-                </button>
-              ) : (
-                <button
-                  type="submit"
-                  disabled={!inputText.trim() && !pendingFile}
-                  aria-label="Send message"
-                  className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-lg bg-sky-600 hover:bg-sky-500 disabled:opacity-45 text-white text-xs font-semibold transition-colors shrink-0"
-                >
-                  <Send className="w-4 h-4" />
-                  <span className="hidden sm:inline">Send</span>
-                </button>
+          {/* Gemini-Inspired Elevated Composer Bar */}
+          <div className="px-4 sm:px-6 pb-4 sm:pb-6 pt-2 shrink-0">
+            <div className="max-w-3xl mx-auto space-y-2.5">
+              {pendingFile && (
+                <div className="px-4 py-2.5 rounded-[12px] bg-[#121D30] border border-[#16B9F4]/35 flex items-center justify-between gap-2 text-[13px]">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <FileText className="w-4 h-4 text-[#16B9F4] shrink-0" />
+                    <span className="text-[#F1F5FA] font-medium truncate">{pendingFile.filename}</span>
+                    <span className="font-mono text-[12px] text-[#94A3B8]">
+                      ({Math.max(1, Math.round(pendingFile.sizeBytes / 1024))} KB · secrets redacted)
+                    </span>
+                  </div>
+                  <button
+                    type="button"
+                    aria-label="Remove attached log file"
+                    onClick={() => setPendingFile(null)}
+                    className="text-[#94A3B8] hover:text-white p-1"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                </div>
               )}
+
+              <form onSubmit={handleSubmit} className="gemini-composer px-4 pt-3.5 pb-2.5">
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept=".log,.txt,.json,.jsonl,.csv"
+                  onChange={(e) => void handleFileChange(e)}
+                  className="hidden"
+                />
+
+                <textarea
+                  rows={1}
+                  value={inputText}
+                  onChange={(e) => setInputText(e.target.value)}
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter' && !e.shiftKey) {
+                      e.preventDefault();
+                      if (!isStreaming) {
+                        void executeStreamTurn({ text: inputText, inputMode: 'text' });
+                      }
+                    }
+                  }}
+                  placeholder={
+                    voice.phase === 'listening'
+                      ? 'Listening... click microphone to stop & send.'
+                      : 'Ask Sentinel AI or paste a website URL to investigate...'
+                  }
+                  aria-label="Message Sentinel AI"
+                  className="w-full resize-none bg-transparent text-[15px] leading-relaxed text-[#F1F5FA] placeholder:text-[#64748B] focus:outline-none min-h-[28px] max-h-36 px-1"
+                />
+
+                <div className="mt-2.5 pt-2 border-t border-slate-800/60 flex items-center justify-between gap-2">
+                  {/* Left Composer Tools: Attach, Voice, Language */}
+                  <div className="flex items-center gap-1.5 flex-wrap">
+                    <button
+                      type="button"
+                      disabled={isStreaming}
+                      onClick={() => fileInputRef.current?.click()}
+                      aria-label="Upload error log file"
+                      title="Attach Log File (.log, .txt, .json, .csv)"
+                      className="p-2 rounded-full text-[#94A3B8] hover:text-[#F1F5FA] hover:bg-[#1E2E47]/70 disabled:opacity-45 transition-colors"
+                    >
+                      <Paperclip className="w-[18px] h-[18px]" />
+                    </button>
+
+                    <button
+                      type="button"
+                      disabled={isStreaming || voice.phase === 'transcribing'}
+                      onClick={() => {
+                        if (voice.phase === 'listening') {
+                          voice.stopListening();
+                        } else {
+                          void voice.startListening();
+                        }
+                      }}
+                      aria-label={voice.phase === 'listening' ? 'Stop listening' : 'Start voice input'}
+                      title={voice.phase === 'listening' ? 'Stop Listening & Send' : 'Voice Input'}
+                      className={`p-2 rounded-full transition-colors ${
+                        voice.phase === 'listening'
+                          ? 'bg-red-500 text-white'
+                          : 'text-[#94A3B8] hover:text-[#F1F5FA] hover:bg-[#1E2E47]/70 disabled:opacity-45'
+                      }`}
+                    >
+                      {voice.phase === 'listening' ? (
+                        <MicOff className="w-[18px] h-[18px]" />
+                      ) : (
+                        <Mic className="w-[18px] h-[18px]" />
+                      )}
+                    </button>
+
+                    <div className="relative flex items-center ml-1">
+                      <Globe className="w-3.5 h-3.5 text-[#64748B] absolute left-2.5 pointer-events-none" />
+                      <select
+                        aria-label="Select assistant language"
+                        value={preferredLanguage}
+                        onChange={(e) =>
+                          void handleLanguageChange(e.target.value as SupportedLanguageCode)
+                        }
+                        className="pl-8 pr-2.5 h-8 text-[12.5px] bg-[#0D1524] text-[#CBD5E1] border border-slate-800 hover:border-slate-700 rounded-full focus:outline-none focus:border-[#16B9F4] transition-colors"
+                      >
+                        <option value="auto">Auto-Detect</option>
+                        {languages.map((lang) => (
+                          <option key={lang.code} value={lang.code}>
+                            {lang.name} ({lang.nativeName})
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
+
+                  {/* Right: Connection hint + Send / Stop Button */}
+                  <div className="flex items-center gap-3 shrink-0">
+                    <span className="hidden sm:inline text-[12px] text-[#64748B]">
+                      {sseStatus === 'CONNECTED' ? 'Connected' : 'Reconnecting'}
+                    </span>
+
+                    {isStreaming ? (
+                      <button
+                        type="button"
+                        onClick={handleStopGenerating}
+                        aria-label="Stop generating"
+                        className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-red-500 hover:bg-red-400 text-slate-950 transition-colors"
+                      >
+                        <Square className="w-3.5 h-3.5 fill-current" />
+                      </button>
+                    ) : (
+                      <button
+                        type="submit"
+                        disabled={!inputText.trim() && !pendingFile}
+                        aria-label="Send message"
+                        className="btn-primary-tactile inline-flex items-center justify-center w-9 h-9 rounded-full disabled:opacity-35"
+                      >
+                        <ArrowUp className="w-4 h-4 stroke-[2.5]" />
+                      </button>
+                    )}
+                  </div>
+                </div>
+              </form>
             </div>
-          </form>
+          </div>
         </div>
       </div>
     </div>
